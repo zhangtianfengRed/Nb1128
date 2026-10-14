@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-04-01",
+  "runtimeConfig": "Client/Assets/Resources/Ref/tb_relationTypeGroup_ref.json",
+  "notes": [
+    "这是战斗内克制提示使用的临时分组文案草案。",
+    "运行时实际读取的是 tb_relationTypeGroup_ref.json 里的 displayName 字段。",
+    "这里主要用于先按兵种名称聚合，方便调整 groupName。"
+  ],
+  "groups": [
+    {
+      "groupId": 1,
+      "groupName": "前排",
+      "memberUnitTypes": [1001, 1002, 1004, 1009],
+      "memberNames": ["剑士", "枪兵", "盾兵", "壮鹅"]
+    },
+    {
+      "groupId": 2,
+      "groupName": "远程",
+      "memberUnitTypes": [1003, 1005, 1006, 1008],
+      "memberNames": ["弓兵", "牧师", "法师", "投石车"]
+    },
+    {
+      "groupId": 3,
+      "groupName": "机动",
+      "memberUnitTypes": [1007, 1010],
+      "memberNames": ["骑兵", "刺客"]
+    }
+  ],
+  "rules": [
+    {
+      "atkGroupId": 1,
+      "defGroupId": 3,
+      "summary": "前排克机动"
+    },
+    {
+      "atkGroupId": 2,
+      "defGroupId": 1,
+      "summary": "远程克前排"
+    },
+    {
+      "atkGroupId": 3,
+      "defGroupId": 2,
+      "summary": "机动克远程"
+    }
+  ]
+}

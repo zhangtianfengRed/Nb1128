@@ -1,0 +1,47 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1789812764967,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Retrieved 4 log entries.\",\"data\":[{\"type\":\"Error\",\"message\":\"The referenced script (Unknown) on this Behaviour is missing!\",\"file\":\"./Library/PackageCache/com.unity.addressables@1.22.3/Editor/Build/AddressableAssetSettingsLocator.cs\",\"line\":226,\"stackTrace\":\"UnityEngine.AddressableAssets.Addressables:GetDownloadSizeAsync (object)\\nResMgr/<StartCdnPredownloadLabelOnce>d__13:MoveNext () (at Assets/Src/Managers/ResMgr.cs:97)\\nUnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)\"},{\"type\":\"Error\",\"message\":\"The referenced script (Unknown) on this Behaviour is missing!\",\"file\":\"./Library/PackageCache/com.unity.addressables@1.22.3/Editor/Build/AddressableAssetSettingsLocator.cs\",\"line\":226,\"stackTrace\":\"UnityEngine.AddressableAssets.Addressables:GetDownloadSizeAsync (object)\\nResMgr/<StartCdnPredownloadLabelOnce>d__13:MoveNext () (at Assets/Src/Managers/ResMgr.cs:97)\\nUnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)\"},{\"type\":\"Exception\",\"message\":\"NullReferenceException: Object reference not set to an instance of an object\",\"file\":\"Assets/Src/Managers/ResMgr.cs\",\"line\":301,\"stackTrace\":\"ResMgr.GetAssetCache[T] (System.String name, System.String suffix) (at Assets/Src/Managers/ResMgr.cs:301)\\nUIGrayGroup.EnsureGreyMaterial () (at Assets/Src/Game/Com/UI/Image/UIGrayGroup.cs:91)\\nUIGrayGroup.OnValidateDelayed () (at Assets/Src/Game/Com/UI/Image/UIGrayGroup.cs:76)\\nUnityEditor.EditorApplication.Internal_CallDelayFunctions () (at <31c98fd5b57049059bcc8967ad78980a>:0)\"},{\"type\":\"Error\",\"message\":\"<b><color=#cc3333>MCP-FOR-UNITY</color></b>: Error processing command: Unknown or unsupported command type: get_rendering_stats\",\"file\":\"Assets/Plugins/MCPForUnity/Editor/Helpers/McpLog.cs\",\"line\":50,\"stackTrace\":\"  at MCPForUnity.Editor.Tools.CommandRegistry.GetHandlerInfo (System.String commandName) [0x00020] in E:\\\\numberBattle\\\\Client\\\\Assets\\\\Plugins\\\\MCPForUnity\\\\Editor\\\\Tools\\\\CommandRegistry.cs:190 \\n  at MCPForUnity.Editor.Tools.CommandRegistry.ExecuteCommand (System.String commandName, Newtonsoft.Json.Linq.JObject params, System.Threading.Tasks.TaskCompletionSource`1[TResult] tcs) [0x00000] in E:\\\\numberBattle\\\\Client\\\\Assets\\\\Plugins\\\\MCPForUnity\\\\Editor\\\\Tools\\\\CommandRegistry.cs:223 \\n  at MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher.ProcessCommand (System.String id, MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher+PendingCommand pending) [0x002d7] in E:\\\\numberBattle\\\\Client\\\\Assets\\\\Plugins\\\\MCPForUnity\\\\Editor\\\\Services\\\\Transport\\\\TransportCommandDispatcher.cs:364 \\nUnityEngine.Debug:LogError (object)\\nMCPForUnity.Editor.Helpers.McpLog:Error (string) (at Assets/Plugins/MCPForUnity/Editor/Helpers/McpLog.cs:50)\\nMCPForUnity.Editor.Services.Transport.TransportCommandDispatcher:ProcessCommand (string,MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher/PendingCommand) (at Assets/Plugins/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:382)\\nMCPForUnity.Editor.Services.Transport.TransportCommandDispatcher:ProcessQueue () (at Assets/Plugins/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:262)\\nUnityEditor.EditorApplication:Internal_CallUpdateFunctions ()\"}]}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Retrieved 4 log entries.",
+      "data": [
+        {
+          "type": "Error",
+          "message": "The referenced script (Unknown) on this Behaviour is missing!",
+          "file": "./Library/PackageCache/com.unity.addressables@1.22.3/Editor/Build/AddressableAssetSettingsLocator.cs",
+          "line": 226,
+          "stackTrace": "UnityEngine.AddressableAssets.Addressables:GetDownloadSizeAsync (object)\nResMgr/<StartCdnPredownloadLabelOnce>d__13:MoveNext () (at Assets/Src/Managers/ResMgr.cs:97)\nUnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)"
+        },
+        {
+          "type": "Error",
+          "message": "The referenced script (Unknown) on this Behaviour is missing!",
+          "file": "./Library/PackageCache/com.unity.addressables@1.22.3/Editor/Build/AddressableAssetSettingsLocator.cs",
+          "line": 226,
+          "stackTrace": "UnityEngine.AddressableAssets.Addressables:GetDownloadSizeAsync (object)\nResMgr/<StartCdnPredownloadLabelOnce>d__13:MoveNext () (at Assets/Src/Managers/ResMgr.cs:97)\nUnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)"
+        },
+        {
+          "type": "Exception",
+          "message": "NullReferenceException: Object reference not set to an instance of an object",
+          "file": "Assets/Src/Managers/ResMgr.cs",
+          "line": 301,
+          "stackTrace": "ResMgr.GetAssetCache[T] (System.String name, System.String suffix) (at Assets/Src/Managers/ResMgr.cs:301)\nUIGrayGroup.EnsureGreyMaterial () (at Assets/Src/Game/Com/UI/Image/UIGrayGroup.cs:91)\nUIGrayGroup.OnValidateDelayed () (at Assets/Src/Game/Com/UI/Image/UIGrayGroup.cs:76)\nUnityEditor.EditorApplication.Internal_CallDelayFunctions () (at <31c98fd5b57049059bcc8967ad78980a>:0)"
+        },
+        {
+          "type": "Error",
+          "message": "<b><color=#cc3333>MCP-FOR-UNITY</color></b>: Error processing command: Unknown or unsupported command type: get_rendering_stats",
+          "file": "Assets/Plugins/MCPForUnity/Editor/Helpers/McpLog.cs",
+          "line": 50,
+          "stackTrace": "  at MCPForUnity.Editor.Tools.CommandRegistry.GetHandlerInfo (System.String commandName) [0x00020] in E:\\numberBattle\\Client\\Assets\\Plugins\\MCPForUnity\\Editor\\Tools\\CommandRegistry.cs:190 \n  at MCPForUnity.Editor.Tools.CommandRegistry.ExecuteCommand (System.String commandName, Newtonsoft.Json.Linq.JObject params, System.Threading.Tasks.TaskCompletionSource`1[TResult] tcs) [0x00000] in E:\\numberBattle\\Client\\Assets\\Plugins\\MCPForUnity\\Editor\\Tools\\CommandRegistry.cs:223 \n  at MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher.ProcessCommand (System.String id, MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher+PendingCommand pending) [0x002d7] in E:\\numberBattle\\Client\\Assets\\Plugins\\MCPForUnity\\Editor\\Services\\Transport\\TransportCommandDispatcher.cs:364 \nUnityEngine.Debug:LogError (object)\nMCPForUnity.Editor.Helpers.McpLog:Error (string) (at Assets/Plugins/MCPForUnity/Editor/Helpers/McpLog.cs:50)\nMCPForUnity.Editor.Services.Transport.TransportCommandDispatcher:ProcessCommand (string,MCPForUnity.Editor.Services.Transport.TransportCommandDispatcher/PendingCommand) (at Assets/Plugins/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:382)\nMCPForUnity.Editor.Services.Transport.TransportCommandDispatcher:ProcessQueue () (at Assets/Plugins/MCPForUnity/Editor/Services/Transport/TransportCommandDispatcher.cs:262)\nUnityEditor.EditorApplication:Internal_CallUpdateFunctions ()"
+        }
+      ]
+    },
+    "isError": false
+  }
+}

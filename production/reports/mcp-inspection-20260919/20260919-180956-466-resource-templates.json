@@ -1,0 +1,74 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1789812596460,
+  "result": {
+    "resourceTemplates": [
+      {
+        "name": "gameobject",
+        "uriTemplate": "mcpforunity://scene/gameobject/{instance_id}",
+        "description": "Get detailed information about a single GameObject by instance ID. Returns name, tag, layer, active state, transform data, parent/children IDs, and component type list (no full component properties).\n\nURI: mcpforunity://scene/gameobject/{instance_id}",
+        "mimeType": "text/plain",
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        }
+      },
+      {
+        "name": "gameobject_components",
+        "uriTemplate": "mcpforunity://scene/gameobject/{instance_id}/components",
+        "description": "Get all components on a GameObject with full property serialization. Supports pagination with pageSize and cursor parameters.\n\nURI: mcpforunity://scene/gameobject/{instance_id}/components",
+        "mimeType": "text/plain",
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        }
+      },
+      {
+        "name": "gameobject_component",
+        "uriTemplate": "mcpforunity://scene/gameobject/{instance_id}/component/{component_name}",
+        "description": "Get a specific component on a GameObject by type name. Returns the fully serialized component with all properties.\n\nURI: mcpforunity://scene/gameobject/{instance_id}/component/{component_name}",
+        "mimeType": "text/plain",
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        }
+      },
+      {
+        "name": "prefab_info",
+        "uriTemplate": "mcpforunity://prefab/{encoded_path}",
+        "description": "Get detailed information about a prefab asset by URL-encoded path. Returns prefab type, root object name, component types, child count, and variant info.\n\nURI: mcpforunity://prefab/{encoded_path}",
+        "mimeType": "text/plain",
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        }
+      },
+      {
+        "name": "prefab_hierarchy",
+        "uriTemplate": "mcpforunity://prefab/{encoded_path}/hierarchy",
+        "description": "Get the full hierarchy of a prefab with nested prefab information. Returns all GameObjects with their components and nesting depth.\n\nURI: mcpforunity://prefab/{encoded_path}/hierarchy",
+        "mimeType": "text/plain",
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        }
+      },
+      {
+        "name": "get_tests_for_mode",
+        "uriTemplate": "mcpforunity://tests/{mode}",
+        "description": "Provides the first page of tests for a specific mode (EditMode or PlayMode). For filtering or pagination, use the run_tests tool instead.\n\nURI: mcpforunity://tests/{mode}",
+        "mimeType": "text/plain",
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        }
+      }
+    ]
+  }
+}

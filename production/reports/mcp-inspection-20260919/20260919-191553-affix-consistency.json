@@ -1,0 +1,130 @@
+{
+  "Time": "2026-09-19T19:15:53.8615489+08:00",
+  "AffixCount": 239,
+  "InvalidEnumOrChance": [],
+  "DescriptionCandidates": [
+    {
+      "Affix": {
+        "id": 30025,
+        "name": "盾兵生命+10%",
+        "quality": 1,
+        "scope": 1,
+        "triggerType": 1,
+        "triggerChance": 0,
+        "triggerPara1": 0,
+        "triggerPara2": 0,
+        "triggerPara3": 0,
+        "targetType": 1,
+        "targetCamp": 3,
+        "targetPara1": 0,
+        "targetPara2": 0,
+        "targetPara3": 0,
+        "effectType": 2,
+        "effectPara1": 200,
+        "effectPara2": 0,
+        "effectPara3": 0,
+        "durationMs": 0,
+        "intervalMs": 0,
+        "maxPerPhase": 1,
+        "maxPerMatch": 0,
+        "stackMode": 3,
+        "maxStack": 1,
+        "priority": 7,
+        "desc": "盾兵生命+10%"
+      },
+      "TextPermille": 100.0,
+      "UnitUnlocks": [
+        {
+          "id": 200401005,
+          "name": "盾兵",
+          "level": 5,
+          "soliderType": 1004,
+          "unlockAffixId": 30025
+        }
+      ],
+      "Verification": "Static configuration and code-path analysis only; no live attribute mutation."
+    },
+    {
+      "Affix": {
+        "id": 40022,
+        "name": "攻击点燃目标造成额外<color=#017015>10%</color>伤害",
+        "quality": 2,
+        "scope": 1,
+        "triggerType": 19,
+        "triggerChance": 0,
+        "triggerPara1": 0,
+        "triggerPara2": 0,
+        "triggerPara3": 0,
+        "targetType": 1,
+        "targetCamp": 3,
+        "targetPara1": 0,
+        "targetPara2": 0,
+        "targetPara3": 0,
+        "effectType": 1,
+        "effectPara1": 150,
+        "effectPara2": 0,
+        "effectPara3": 0,
+        "durationMs": 0,
+        "intervalMs": 0,
+        "maxPerPhase": 1,
+        "maxPerMatch": 0,
+        "stackMode": 3,
+        "maxStack": 1,
+        "priority": 7,
+        "desc": "攻击点燃目标造成额外<color=#017015>10%</color>伤害"
+      },
+      "TextPermille": 100.0,
+      "UnitUnlocks": [
+        {
+          "id": 201400020,
+          "name": "罗宾汉",
+          "level": 20,
+          "soliderType": 1014,
+          "unlockAffixId": 40022
+        }
+      ],
+      "Verification": "Static configuration and code-path analysis only; no live attribute mutation."
+    },
+    {
+      "Affix": {
+        "id": 40030,
+        "name": "受到伤害<color=#017015>-10%</color>",
+        "quality": 2,
+        "scope": 1,
+        "triggerType": 1,
+        "triggerChance": 0,
+        "triggerPara1": 0,
+        "triggerPara2": 0,
+        "triggerPara3": 0,
+        "targetType": 1,
+        "targetCamp": 3,
+        "targetPara1": 0,
+        "targetPara2": 0,
+        "targetPara3": 0,
+        "effectType": 4,
+        "effectPara1": 1000,
+        "effectPara2": 0,
+        "effectPara3": 0,
+        "durationMs": 0,
+        "intervalMs": 0,
+        "maxPerPhase": 1,
+        "maxPerMatch": 0,
+        "stackMode": 3,
+        "maxStack": 1,
+        "priority": 7,
+        "desc": "受到伤害<color=#017015>-10%</color>"
+      },
+      "TextPermille": 100.0,
+      "UnitUnlocks": [
+        {
+          "id": 201500030,
+          "name": "查理",
+          "level": 30,
+          "soliderType": 1015,
+          "unlockAffixId": 40030
+        }
+      ],
+      "Verification": "Static configuration and code-path analysis only; no live attribute mutation."
+    }
+  ]
+}

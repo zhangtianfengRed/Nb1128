@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75559b8b510b2714f93204feb6b4bd1a, type: 3}
+  m_Name: BuildToolConfig_WX_Dingfeng
+  m_EditorClassIdentifier: 
+  buildVersion: 0.0.4
+  isDebug: 0
+  targetPlatform: WeChat
+  cdnProvider: Aliyun
+  addressablesLoadMode: Remote
+  outputRoot: BuildOutputDingfeng
+  addressablesBuildPath: BuildArtifactsDingfeng/ServerData
+  addressablesBuildMode: CleanBuild
+  contentMode: Full
+  previousContentStatePath: 
+  archiveContentStateFile: 0
+  addressablesPersistRemoteProfile: 1
+  cdnBaseUrl: https://static2.zcoregames.com/shuinengzhanshangdf09101200
+  cdnAutoPrefixByVersion: 1
+  cdnPrefixPattern: v{version}/{platform}_Dingfeng
+  cdnPrefix: 
+  cdnLocalFolder: 
+  cdnUseMd5: 1
+  aliyunEndpoint: oss-cn-shenzhen.aliyuncs.com
+  aliyunBucket: oss-sz-open-static-5764f5a1abffe5c14064493e69db25aa
+  tencentCosRegion: 
+  tencentCosBucket: 
+  tencentCosAppId: 
+  tencentCosIsHttps: 1
+  tencentCosEndpointSuffix: 
+  tencentCosHost: 
+  appId: wx56ffd5735d49973a
+  buildDesc: Dingfeng WeChat development build
+  devtoolsPath: 
+  douyinProjectOutputDir: BuildOutput/DouyinProject
+  douyinIdeCliCommand: tmg
+  douyinUploadChannel: 
+  douyinDebugSymbolMode: 1
+  douyinProfiling: 0
+  douyinDevelopmentBuild: 0
+  douyinConnectProfiler: 0
+  douyinAllowDebugging: 0
+  douyinDeepProfiling: 0
+  douyinBrotliCompression: -1
+  douyinBuildOptionsOverride: -1
+  wechatProjectOutputDir: WXProjDingfeng
+  wechatAppId: wx56ffd5735d49973a
+  wechatMemorySizeMb: 496
+  wechatPrivateKeyPath: 
+  wechatRobot: 12
+  wechatUploadVersion: 
+  wechatUploadDesc: 
+  tencentAdsUserActionSetId: 1224288538
+  tencentAdsSecretEnvVarName: DATANEXUS_DINGFENG_SECRET_KEY
+  tencentAdsAutoTrack: 1
+  douyinRewardedAdId: 
+  douyinInterstitialAdId: 
+  douyinBannerAdId: 
+  wechatRewardedAdId: adunit-2b906b0b1102de1d
+  wechatInterstitialAdId: 
+  wechatBannerAdId: 
+  wechatNativeAdId: 
+  steps: Init,AddressablesBuild,PlayerBuild,PostProcess,TencentAdsInject
+  uploadToPlatform: 0
+  stripTtfReferenceFromStaticTmpFonts: 1
+  stripPlatformUiNodes: 1
+  staticTmpFontsToStripTtf:
+  - {fileID: 11400000, guid: 3907cd4913d8ad74cae576dedae0b7a1, type: 2}
+  resourcesOnly: 0
+  autoInstallDeps: 0

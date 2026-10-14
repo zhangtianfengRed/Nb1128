@@ -1,0 +1,375 @@
+[
+  {
+    "Table": "tb_card_ref",
+    "Field": "skillID",
+    "Target": "tb_skill_ref",
+    "Checked": 65,
+    "Missing": []
+  },
+  {
+    "Table": "tb_choice_ref",
+    "Field": "itemId",
+    "Target": "tb_item_ref",
+    "Checked": 48,
+    "Missing": [
+      {
+        "SourceId": 1001001,
+        "Value": 3001
+      },
+      {
+        "SourceId": 1001002,
+        "Value": 3002
+      },
+      {
+        "SourceId": 1001003,
+        "Value": 3003
+      },
+      {
+        "SourceId": 1001004,
+        "Value": 3004
+      },
+      {
+        "SourceId": 1001005,
+        "Value": 3007
+      },
+      {
+        "SourceId": 1001006,
+        "Value": 3008
+      },
+      {
+        "SourceId": 1001007,
+        "Value": 3009
+      },
+      {
+        "SourceId": 1001008,
+        "Value": 3010
+      },
+      {
+        "SourceId": 1001009,
+        "Value": 3011
+      },
+      {
+        "SourceId": 1001010,
+        "Value": 3012
+      },
+      {
+        "SourceId": 1001011,
+        "Value": 3013
+      },
+      {
+        "SourceId": 1001012,
+        "Value": 3014
+      },
+      {
+        "SourceId": 1001013,
+        "Value": 3015
+      },
+      {
+        "SourceId": 1001014,
+        "Value": 3016
+      },
+      {
+        "SourceId": 1001015,
+        "Value": 3006
+      },
+      {
+        "SourceId": 1001016,
+        "Value": 3017
+      },
+      {
+        "SourceId": 1001017,
+        "Value": 3005
+      },
+      {
+        "SourceId": 2001001,
+        "Value": 3001
+      },
+      {
+        "SourceId": 2001002,
+        "Value": 3002
+      },
+      {
+        "SourceId": 2001003,
+        "Value": 3003
+      },
+      {
+        "SourceId": 2001004,
+        "Value": 3004
+      },
+      {
+        "SourceId": 2001005,
+        "Value": 3005
+      },
+      {
+        "SourceId": 2001006,
+        "Value": 3007
+      },
+      {
+        "SourceId": 2001007,
+        "Value": 3008
+      },
+      {
+        "SourceId": 2001008,
+        "Value": 3009
+      },
+      {
+        "SourceId": 2001009,
+        "Value": 3010
+      },
+      {
+        "SourceId": 2001010,
+        "Value": 3011
+      },
+      {
+        "SourceId": 2001011,
+        "Value": 3012
+      },
+      {
+        "SourceId": 2001012,
+        "Value": 3013
+      },
+      {
+        "SourceId": 2001013,
+        "Value": 3014
+      },
+      {
+        "SourceId": 2001014,
+        "Value": 3015
+      },
+      {
+        "SourceId": 2001015,
+        "Value": 3016
+      },
+      {
+        "SourceId": 2001016,
+        "Value": 3006
+      },
+      {
+        "SourceId": 2001017,
+        "Value": 3017
+      },
+      {
+        "SourceId": 2008001,
+        "Value": 3029
+      },
+      {
+        "SourceId": 2008002,
+        "Value": 3030
+      },
+      {
+        "SourceId": 2008003,
+        "Value": 3031
+      },
+      {
+        "SourceId": 2008004,
+        "Value": 3018
+      },
+      {
+        "SourceId": 2008005,
+        "Value": 3019
+      },
+      {
+        "SourceId": 2008006,
+        "Value": 3020
+      },
+      {
+        "SourceId": 2008007,
+        "Value": 3021
+      },
+      {
+        "SourceId": 2008008,
+        "Value": 3022
+      },
+      {
+        "SourceId": 2008009,
+        "Value": 3023
+      },
+      {
+        "SourceId": 2008010,
+        "Value": 3024
+      },
+      {
+        "SourceId": 2008011,
+        "Value": 3025
+      },
+      {
+        "SourceId": 2008012,
+        "Value": 3026
+      },
+      {
+        "SourceId": 2008013,
+        "Value": 3027
+      },
+      {
+        "SourceId": 2008014,
+        "Value": 3028
+      }
+    ]
+  },
+  {
+    "Table": "tb_item_ref",
+    "Field": "affixId",
+    "Target": "tb_affix_ref",
+    "Checked": 77,
+    "Missing": []
+  },
+  {
+    "Table": "tb_level_ref",
+    "Field": "nextId",
+    "Target": "tb_level_ref",
+    "Checked": 195,
+    "Missing": []
+  },
+  {
+    "Table": "tb_level_ref",
+    "Field": "dropId",
+    "Target": "tb_drop_ref",
+    "Checked": 196,
+    "Missing": []
+  },
+  {
+    "Table": "tb_level_ref",
+    "Field": "unlockFragmentId",
+    "Target": "tb_item_ref",
+    "Checked": 15,
+    "Missing": []
+  },
+  {
+    "Table": "tb_level_ref",
+    "Field": "passRewardItemId",
+    "Target": "tb_item_ref",
+    "Checked": 196,
+    "Missing": []
+  },
+  {
+    "Table": "tb_guide_ref",
+    "Field": "nextId",
+    "Target": "tb_guide_ref",
+    "Checked": 5,
+    "Missing": [
+      {
+        "SourceId": 100050,
+        "Value": 200010
+      }
+    ]
+  },
+  {
+    "Table": "tb_guide_ref",
+    "Field": "backId",
+    "Target": "tb_guide_ref",
+    "Checked": 5,
+    "Missing": []
+  },
+  {
+    "Table": "tb_unit_ref",
+    "Field": "itemId",
+    "Target": "tb_item_ref",
+    "Checked": 2418,
+    "Missing": []
+  },
+  {
+    "Table": "tb_unit_ref",
+    "Field": "unlockAffixId",
+    "Target": "tb_affix_ref",
+    "Checked": 156,
+    "Missing": []
+  },
+  {
+    "Table": "tb_unit_ref",
+    "Field": "skill",
+    "Target": "tb_skill_ref",
+    "Checked": 744,
+    "Missing": []
+  },
+  {
+    "Table": "tb_unit_ref",
+    "Field": "skill2",
+    "Target": "tb_skill_ref",
+    "Checked": 93,
+    "Missing": []
+  },
+  {
+    "Table": "tb_unit_ref",
+    "Field": "skill3",
+    "Target": "tb_skill_ref",
+    "Checked": 0,
+    "Missing": []
+  },
+  {
+    "Table": "tb_unit_ref",
+    "Field": "skill4",
+    "Target": "tb_skill_ref",
+    "Checked": 0,
+    "Missing": []
+  },
+  {
+    "Table": "tb_Strategy_ref",
+    "Field": "unit1",
+    "Target": "tb_unit_ref",
+    "Checked": 3,
+    "Missing": []
+  },
+  {
+    "Table": "tb_Strategy_ref",
+    "Field": "unit2",
+    "Target": "tb_unit_ref",
+    "Checked": 3,
+    "Missing": []
+  },
+  {
+    "Table": "tb_Strategy_ref",
+    "Field": "unit3",
+    "Target": "tb_unit_ref",
+    "Checked": 3,
+    "Missing": []
+  },
+  {
+    "Table": "tb_Strategy_ref",
+    "Field": "unit4",
+    "Target": "tb_unit_ref",
+    "Checked": 1,
+    "Missing": []
+  },
+  {
+    "Table": "tb_Strategy_ref",
+    "Field": "unit5",
+    "Target": "tb_unit_ref",
+    "Checked": 0,
+    "Missing": []
+  },
+  {
+    "Table": "tb_Strategy_ref",
+    "Field": "unit6",
+    "Target": "tb_unit_ref",
+    "Checked": 0,
+    "Missing": []
+  },
+  {
+    "Table": "tb_Strategy_ref",
+    "Field": "unit7",
+    "Target": "tb_unit_ref",
+    "Checked": 0,
+    "Missing": []
+  },
+  {
+    "Table": "tb_Strategy_ref",
+    "Field": "unit8",
+    "Target": "tb_unit_ref",
+    "Checked": 0,
+    "Missing": []
+  },
+  {
+    "Table": "tb_Strategy_ref",
+    "Field": "unit9",
+    "Target": "tb_unit_ref",
+    "Checked": 0,
+    "Missing": []
+  },
+  {
+    "Table": "tb_Strategy_ref",
+    "Field": "unit10",
+    "Target": "tb_unit_ref",
+    "Checked": 0,
+    "Missing": []
+  }
+]

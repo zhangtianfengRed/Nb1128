@@ -1,0 +1,229 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1789812715354,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Retrieved 30 log entries.\",\"data\":[{\"type\":\"Log\",\"message\":\"ByteREC[Unity]SceneLoaded: Loading has been loaded (4)\",\"file\":\"\",\"line\":0,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"TTSDKLog:Awake\",\"file\":\"\",\"line\":0,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"TTSDKLog:Init\",\"file\":\"\",\"line\":0,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"DEBUG/TTSDK: set s_Inited true\",\"file\":\"\",\"line\":0,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"INFO/TTSDK: TTSDK Init : TTSDKVersion : 6.6.7, UnityVersion : 2022.3.62f3c1 , IsEditor : True. ThreadID : 1\",\"file\":\"\",\"line\":0,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"DEBUG/TTSDK: Dont find anchor func\",\"file\":\"\",\"line\":0,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"INFO/TTSDK: Init SDK Success, Now Is Running in Container\",\"file\":\"\",\"line\":0,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"DEBUG/TTSDK:  create TTAPIMock. ThreadID : 1\",\"file\":\"\",\"line\":0,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"SDKMgr初始化\",\"file\":\"Assets/Src/SDK/SDKMgr.cs\",\"line\":52,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"SDK Init\",\"file\":\"Assets/Src/SDK/Platform/BasePlatformsSDK.cs\",\"line\":21,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"[UMeng] 当前平台不支持JS桥接（非WebGL/小游戏），跳过初始化（AppKey: 698c35a09a7f3764886035b9）\",\"file\":\"Assets/Src/SDK/Umeng/UMeng.cs\",\"line\":41,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"[DataReportMgr] 友盟初始化成功，AppKey: 698c35a09a7f3764886035b9, ChannelId: douyin\",\"file\":\"Assets/Src/SDK/Umeng/DataReportMgr.cs\",\"line\":124,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"[UMeng] Editor模式，事件: all_xinjiazai1, 参数: {\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/36\\\"}\",\"file\":\"Assets/Src/SDK/Umeng/UMeng.cs\",\"line\":70,\"stackTrace\":null},{\"type\":\"Error\",\"message\":\"The referenced script (Unknown) on this Behaviour is missing!\",\"file\":\"./Library/PackageCache/com.unity.addressables@1.22.3/Editor/Build/AddressableAssetSettingsLocator.cs\",\"line\":226,\"stackTrace\":null},{\"type\":\"Error\",\"message\":\"The referenced script (Unknown) on this Behaviour is missing!\",\"file\":\"./Library/PackageCache/com.unity.addressables@1.22.3/Editor/Build/AddressableAssetSettingsLocator.cs\",\"line\":226,\"stackTrace\":null},{\"type\":\"Exception\",\"message\":\"NullReferenceException: Object reference not set to an instance of an object\",\"file\":\"Assets/Src/Managers/ResMgr.cs\",\"line\":301,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"[UMeng] Editor模式，事件: all_xinjiazai2, 参数: {\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/38\\\"}\",\"file\":\"Assets/Src/SDK/Umeng/UMeng.cs\",\"line\":70,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"正交相机适配: 设计尺寸=5, 实际宽高比=0.462, 设计宽高比=0.563, 最终尺寸=6.083\",\"file\":\"Assets/Src/Game/Com/Model/CameraAutoFix.cs\",\"line\":71,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"Main\",\"file\":\"Assets/Src/Main.cs\",\"line\":25,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"正交相机适配: 设计尺寸=5, 实际宽高比=0.462, 设计宽高比=0.563, 最终尺寸=6.083\",\"file\":\"Assets/Src/Game/Com/Model/CameraAutoFix.cs\",\"line\":71,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"正交相机适配: 设计尺寸=5, 实际宽高比=0.462, 设计宽高比=0.563, 最终尺寸=6.083\",\"file\":\"Assets/Src/Game/Com/Model/CameraAutoFix.cs\",\"line\":71,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"ByteREC[Unity]SceneLoaded: Main has been loaded (Single)\",\"file\":\"\",\"line\":0,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"(x:0.00, y:0.00, width:1080.00, height:2336.00)\",\"file\":\"Assets/Src/Game/GameConfig.cs\",\"line\":48,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"[DouyinSDKMgr] TT.InitSDK requested; waiting for completion callback before reading launch options.\",\"file\":\"Assets/Src/SDK/DouyinSDKMgr.cs\",\"line\":852,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"[AdMgr] 使用抖音平台广告Wrapper\",\"file\":\"Assets/Src/Game/Modules/Ad/AdMgr.cs\",\"line\":241,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"[DouyinAdWrapper] 初始化抖音广告SDK\",\"file\":\"Assets/Src/Game/Modules/Ad/Platform/DouyinAdWrapper.cs\",\"line\":48,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"游戏时长:00:00:00\",\"file\":\"Assets/Src/Game/Modules/Player/PlayerMgr.cs\",\"line\":213,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"[SoliderMgr] Synced default playable units into save data.\",\"file\":\"Assets/Src/Game/Modules/Fight/Scene/Living/Solider/SoliderMgr.cs\",\"line\":304,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"商店刷新开始\",\"file\":\"Assets/Src/Game/Modules/Shop/ShopMgr.cs\",\"line\":408,\"stackTrace\":null},{\"type\":\"Log\",\"message\":\"商店刷新完成，共9个物品\",\"file\":\"Assets/Src/Game/Modules/Shop/ShopMgr.cs\",\"line\":427,\"stackTrace\":null}]}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Retrieved 30 log entries.",
+      "data": [
+        {
+          "type": "Log",
+          "message": "ByteREC[Unity]SceneLoaded: Loading has been loaded (4)",
+          "file": "",
+          "line": 0,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "TTSDKLog:Awake",
+          "file": "",
+          "line": 0,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "TTSDKLog:Init",
+          "file": "",
+          "line": 0,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "DEBUG/TTSDK: set s_Inited true",
+          "file": "",
+          "line": 0,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "INFO/TTSDK: TTSDK Init : TTSDKVersion : 6.6.7, UnityVersion : 2022.3.62f3c1 , IsEditor : True. ThreadID : 1",
+          "file": "",
+          "line": 0,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "DEBUG/TTSDK: Dont find anchor func",
+          "file": "",
+          "line": 0,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "INFO/TTSDK: Init SDK Success, Now Is Running in Container",
+          "file": "",
+          "line": 0,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "DEBUG/TTSDK:  create TTAPIMock. ThreadID : 1",
+          "file": "",
+          "line": 0,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "SDKMgr初始化",
+          "file": "Assets/Src/SDK/SDKMgr.cs",
+          "line": 52,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "SDK Init",
+          "file": "Assets/Src/SDK/Platform/BasePlatformsSDK.cs",
+          "line": 21,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "[UMeng] 当前平台不支持JS桥接（非WebGL/小游戏），跳过初始化（AppKey: 698c35a09a7f3764886035b9）",
+          "file": "Assets/Src/SDK/Umeng/UMeng.cs",
+          "line": 41,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "[DataReportMgr] 友盟初始化成功，AppKey: 698c35a09a7f3764886035b9, ChannelId: douyin",
+          "file": "Assets/Src/SDK/Umeng/DataReportMgr.cs",
+          "line": 124,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "[UMeng] Editor模式，事件: all_xinjiazai1, 参数: {\"Date\":\"2026/09/19\",\"Time\":\"18/11/36\"}",
+          "file": "Assets/Src/SDK/Umeng/UMeng.cs",
+          "line": 70,
+          "stackTrace": null
+        },
+        {
+          "type": "Error",
+          "message": "The referenced script (Unknown) on this Behaviour is missing!",
+          "file": "./Library/PackageCache/com.unity.addressables@1.22.3/Editor/Build/AddressableAssetSettingsLocator.cs",
+          "line": 226,
+          "stackTrace": null
+        },
+        {
+          "type": "Error",
+          "message": "The referenced script (Unknown) on this Behaviour is missing!",
+          "file": "./Library/PackageCache/com.unity.addressables@1.22.3/Editor/Build/AddressableAssetSettingsLocator.cs",
+          "line": 226,
+          "stackTrace": null
+        },
+        {
+          "type": "Exception",
+          "message": "NullReferenceException: Object reference not set to an instance of an object",
+          "file": "Assets/Src/Managers/ResMgr.cs",
+          "line": 301,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "[UMeng] Editor模式，事件: all_xinjiazai2, 参数: {\"Date\":\"2026/09/19\",\"Time\":\"18/11/38\"}",
+          "file": "Assets/Src/SDK/Umeng/UMeng.cs",
+          "line": 70,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "正交相机适配: 设计尺寸=5, 实际宽高比=0.462, 设计宽高比=0.563, 最终尺寸=6.083",
+          "file": "Assets/Src/Game/Com/Model/CameraAutoFix.cs",
+          "line": 71,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "Main",
+          "file": "Assets/Src/Main.cs",
+          "line": 25,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "正交相机适配: 设计尺寸=5, 实际宽高比=0.462, 设计宽高比=0.563, 最终尺寸=6.083",
+          "file": "Assets/Src/Game/Com/Model/CameraAutoFix.cs",
+          "line": 71,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "正交相机适配: 设计尺寸=5, 实际宽高比=0.462, 设计宽高比=0.563, 最终尺寸=6.083",
+          "file": "Assets/Src/Game/Com/Model/CameraAutoFix.cs",
+          "line": 71,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "ByteREC[Unity]SceneLoaded: Main has been loaded (Single)",
+          "file": "",
+          "line": 0,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "(x:0.00, y:0.00, width:1080.00, height:2336.00)",
+          "file": "Assets/Src/Game/GameConfig.cs",
+          "line": 48,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "[DouyinSDKMgr] TT.InitSDK requested; waiting for completion callback before reading launch options.",
+          "file": "Assets/Src/SDK/DouyinSDKMgr.cs",
+          "line": 852,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "[AdMgr] 使用抖音平台广告Wrapper",
+          "file": "Assets/Src/Game/Modules/Ad/AdMgr.cs",
+          "line": 241,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "[DouyinAdWrapper] 初始化抖音广告SDK",
+          "file": "Assets/Src/Game/Modules/Ad/Platform/DouyinAdWrapper.cs",
+          "line": 48,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "游戏时长:00:00:00",
+          "file": "Assets/Src/Game/Modules/Player/PlayerMgr.cs",
+          "line": 213,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "[SoliderMgr] Synced default playable units into save data.",
+          "file": "Assets/Src/Game/Modules/Fight/Scene/Living/Solider/SoliderMgr.cs",
+          "line": 304,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "商店刷新开始",
+          "file": "Assets/Src/Game/Modules/Shop/ShopMgr.cs",
+          "line": 408,
+          "stackTrace": null
+        },
+        {
+          "type": "Log",
+          "message": "商店刷新完成，共9个物品",
+          "file": "Assets/Src/Game/Modules/Shop/ShopMgr.cs",
+          "line": 427,
+          "stackTrace": null
+        }
+      ]
+    },
+    "isError": false
+  }
+}

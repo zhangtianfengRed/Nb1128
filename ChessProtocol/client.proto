@@ -1,0 +1,79 @@
+syntax="proto3";
+import "comm.proto";
+import "aext.proto";
+package CS;
+
+enum CMD {
+    CMD_INVALID = 0;
+    CMD_LOBBY_LOGIN = 1; 
+    CMD_GAME_END = 2;
+    CMD_LOBBY_GET_RANK = 3;
+    CMD_LOBBY_GM = 4;
+}
+
+enum ERR_CODE {
+    ERR_CODE_DB_NONE = 0;
+    ERR_CODE_DB_FAIL_QUERY_OPENID_MAPPING = 10001;
+    ERR_CODE_DB_FAIL_QUERY_PLAYER = 10002;
+    ERR_CODE_DB_FAIL_INSERT_OPENID_MAPPING = 10003;
+    ERR_CODE_DB_FAIL_INSERT_PLAYER = 10004;
+    ERR_CODE_LOBBY_FULL = 10005;
+    ERR_CODE_SERVER_UNKNOWN_ERR = 10006;
+    ERR_CODE_SERVER_UPDATING = 10007;
+    ERR_CODE_NETWORK_ERROR = 10008;
+    ERR_CODE_CMD_NOT_FOUND = 10009;
+    ERR_CODE_FAIL_ALLOC_LOBBY_PLAYER = 10010;
+    ERR_CODE_PAGE_SIZE_TOO_LARGE = 10011;
+    ERR_CODE_GM_NOT_FOUND = 10012;
+    ERR_CODE_FAIL_EXECUTE_GM = 10013;
+    ERR_CODE_LOGIN_EXPIRE = 10014;
+}
+
+message MsgReqLogin {
+    int32 szSysType = 2;
+}
+
+message MsgReqGetRank {
+    int32 iPage = 1;
+    int32 iPageSize = 2;
+}
+
+message MsgReqGM {
+    string szCommand = 1[(AExt.size) = "COMM::MAX_LEN_STRING"];
+}
+
+message MsgReqConstruct {
+    int32 iCardResId = 1;
+    int32 iLevel = 2;
+}
+
+message MsgHead {
+    int32 iCmd = 1;
+    uint64 ullConnx = 2;
+    uint64 ullPlayerId = 3;
+    string szOpenId = 4[(AExt.size) = "COMM::MAX_LEN_OPENID"];
+    string szCode = 5[(AExt.size) = "COMM::MAX_LEN_OPENID"];
+}
+
+message MsgReq {
+    MsgHead stMsgHead = 1;
+    oneof MsgReqBody {
+        option (AExt.select) = "stMsgHead.iCmd";
+        MsgReqLogin stMsgReqLogIn = 2[(AExt.oneof_id) = "CS::CMD_LOBBY_LOGIN"];
+        MsgReqGetRank stMsgReqGetRank = 3[(AExt.oneof_id) = "CS::CMD_LOBBY_GET_RANK"];
+        MsgReqGM stMsgReqGm = 4[(AExt.oneof_id) = "CS:CMD_LOBBY_GM"];
+    }
+}
+
+message MsgGameEnd {
+    int32 iDummy = 1;
+}
+
+message MsgRsp {
+    int32 iError = 1;
+    MsgHead stMsgHead = 2;
+    oneof MsgRspBody {
+        option (AExt.select) = "stMsgHead.iCmd";
+        MsgGameEnd stGameEnd = 3[(AExt.oneof_id) = "CS::CMD_GAME_END"];
+    }
+}

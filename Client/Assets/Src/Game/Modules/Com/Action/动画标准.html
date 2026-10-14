@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unity AnimationEvent 配置指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-left: 10px;
+            border-left: 4px solid #3498db;
+        }
+        
+        h3 {
+            color: #555;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        
+        .overview {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .action-type {
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s;
+        }
+        
+        .action-type:hover {
+            border-color: #3498db;
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+        }
+        
+        .action-type.required {
+            border-left: 5px solid #e74c3c;
+        }
+        
+        .action-type.optional {
+            border-left: 5px solid #f39c12;
+        }
+        
+        .action-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .action-name {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-right: 15px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .badge.required {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .badge.optional {
+            background: #f39c12;
+            color: white;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .info-item {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 5px;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            color: #333;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+        }
+        
+        .code-block .keyword {
+            color: #c678dd;
+        }
+        
+        .code-block .string {
+            color: #98c379;
+        }
+        
+        .code-block .comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+        
+        .step-list {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .step-list ol {
+            margin-left: 20px;
+        }
+        
+        .step-list li {
+            margin: 10px 0;
+            padding-left: 10px;
+        }
+        
+        .step-list li strong {
+            color: #3498db;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin: 15px 0;
+        }
+        
+        th {
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .warning::before {
+            content: "⚠️ ";
+            font-weight: bold;
+        }
+        
+        .tip {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .tip::before {
+            content: "💡 ";
+            font-weight: bold;
+        }
+        
+        .checklist {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .checklist ul {
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .checklist li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .checklist li::before {
+            content: "☐";
+            position: absolute;
+            left: 0;
+            font-size: 1.2em;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+            text-align: center;
+            color: #777;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Unity AnimationEvent 配置指南</h1>
+
+        <h2>🎯 动画事件配置列表</h2>
+
+        <!-- Attack 动画 -->
+        <div class="action-type required">
+            <div class="action-header">
+                <span class="action-name">attack - 攻击动画</span>
+                <span class="badge required">必需</span>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">事件名称</div>
+                    <div class="info-value"><code>Attack_Enter</code></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">推荐时间点</div>
+                    <div class="info-value">30%-60% 动画时长</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">触发时机</div>
+                    <div class="info-value">武器/技能命中目标</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">作用</div>
+                    <div class="info-value">触发伤害计算和攻击逻辑</div>
+                </div>
+            </div>
+            <div class="code-block">
+<span class="comment">// BaseAnimator.cs</span>
+<span class="keyword">public virtual void</span> Attack_Enter()
+{
+    <span class="keyword">this</span>.attackEnter?.Invoke();  <span class="comment">// 触发攻击回调</span>
+}
+            </div>
+            <div class="tip">
+                <strong>重要：</strong><code>Attack_Enter</code> 事件是<strong>必须配置</strong>的。配置建议：根据动画实际命中帧调整时间点。
+            </div>
+        </div>
+
+        <!-- Walk 动画 -->
+        <div class="action-type required">
+            <div class="action-header">
+                <span class="action-name">walk - 移动动画</span>
+                <span class="badge required">必需</span>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">事件名称</div>
+                    <div class="info-value">无特定事件</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">动画状态</div>
+                    <div class="info-value">循环播放</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">触发时机</div>
+                    <div class="info-value">角色移动时自动播放</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">作用</div>
+                    <div class="info-value">角色移动时的视觉表现</div>
+                </div>
+            </div>
+            <div class="code-block">
+<span class="comment">// BaseLiving.cs</span>
+<span class="keyword">protected virtual void</span> OnMove()
+{
+    <span class="keyword">this</span>.OnChangeAnim(RoleActionType.walk);
+}
+            </div>
+            <div class="tip">
+                <strong>说明：</strong>移动动画通常不需要配置事件，系统会根据角色状态自动切换。
+            </div>
+        </div>
+
+        <!-- Die 动画 -->
+        <div class="action-type required">
+            <div class="action-header">
+                <span class="action-name">die - 死亡动画</span>
+                <span class="badge required">必需</span>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">事件名称</div>
+                    <div class="info-value">无特定事件</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">动画状态</div>
+                    <div class="info-value">播放一次</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">触发时机</div>
+                    <div class="info-value">角色死亡时</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">作用</div>
+                    <div class="info-value">角色死亡时的视觉表现</div>
+                </div>
+            </div>
+            <div class="code-block">
+<span class="comment">// BaseLiving.cs</span>
+<span class="keyword">protected virtual void</span> OnDead()
+{
+    <span class="keyword">this</span>.OnChangeAnim(RoleActionType.die);
+}
+            </div>
+            <div class="tip">
+                <strong>说明：</strong>死亡动画通常不需要配置事件，系统会在角色死亡时自动播放。
+            </div>
+        </div>
+
+        <!-- Idle 动画 -->
+        <div class="action-type required">
+            <div class="action-header">
+                <span class="action-name">idle - 待机动画</span>
+                <span class="badge required">必需</span>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">事件名称</div>
+                    <div class="info-value">无特定事件</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">动画状态</div>
+                    <div class="info-value">循环播放</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">触发时机</div>
+                    <div class="info-value">角色待机时</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">作用</div>
+                    <div class="info-value">角色待机时的视觉表现</div>
+                </div>
+            </div>
+            <div class="code-block">
+<span class="comment">// BaseLiving.cs</span>
+<span class="keyword">protected virtual void</span> OnWait()
+{
+    <span class="keyword">this</span>.OnChangeAnim(RoleActionType.idle);
+}
+            </div>
+            <div class="tip">
+                <strong>说明：</strong>待机动画通常不需要配置事件，系统会在角色待机时自动播放。
+            </div>
+        </div>
+
+        <!-- Hit 动画 -->
+        <div class="action-type required">
+            <div class="action-header">
+                <span class="action-name">hit - 受击动画</span>
+                <span class="badge required">必需</span>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">事件名称</div>
+                    <div class="info-value">无特定事件</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">动画状态</div>
+                    <div class="info-value">播放一次</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">触发时机</div>
+                    <div class="info-value">角色受到伤害时</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">作用</div>
+                    <div class="info-value">角色受击时的视觉表现</div>
+                </div>
+            </div>
+            <div class="code-block">
+<span class="comment">// BaseLiving.cs</span>
+<span class="keyword">protected virtual void</span> OnHit()
+{
+    <span class="keyword">this</span>.OnChangeAnim(RoleActionType.hit);
+}
+            </div>
+            <div class="tip">
+                <strong>说明：</strong>受击动画通常不需要配置事件，系统会在角色受到伤害时自动播放。
+            </div>
+        </div>
+
+        <h2>📊 配置示例表</h2>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>动画类型</th>
+                        <th>状态名称</th>
+                        <th>事件名称</th>
+                        <th>推荐时间点</th>
+                        <th>是否必需</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>attack</strong></td>
+                        <td>attack</td>
+                        <td><code>Attack_Enter</code></td>
+                        <td>30%-60%</td>
+                        <td><span class="badge required">必需</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>walk</strong></td>
+                        <td>walk</td>
+                        <td>无</td>
+                        <td>-</td>
+                        <td><span class="badge required">必需</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>die</strong></td>
+                        <td>die</td>
+                        <td>无</td>
+                        <td>-</td>
+                        <td><span class="badge required">必需</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>idle</strong></td>
+                        <td>idle</td>
+                        <td>无</td>
+                        <td>-</td>
+                        <td><span class="badge required">必需</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>hit</strong></td>
+                        <td>hit</td>
+                        <td>无</td>
+                        <td>-</td>
+                        <td><span class="badge required">必需</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>🔄 替换动画 Prefab</h2>
+        
+        <div class="step-list">
+            <h3>步骤 1: 找到兵种 Prefab</h3>
+            <ol>
+                <li>在 <strong>Project 窗口</strong>中导航到以下路径：</li>
+                <li style="list-style: none; margin-left: 20px; margin-top: 10px;">
+                    <code>Assets/Resources/Prefab/Fight/Unit/</code>
+                </li>
+                <li>根据兵种类型选择对应的子文件夹（如 <code>1</code>、<code>2</code>、<code>3</code>、<code>4</code> 等）</li>
+                <li>找到需要替换动画的兵种 prefab 文件</li>
+            </ol>
+        </div>
+
+        <div class="step-list">
+            <h3>步骤 2: 定位 Ani 节点</h3>
+            <ol>
+                <li>双击打开兵种 prefab，进入 Prefab 编辑模式</li>
+                <li>在 <strong>Hierarchy 窗口</strong>中找到 <code>body</code> 节点</li>
+                <li>在 <code>body</code> 节点下找到 <code>Ani</code> 节点</li>
+                <li style="list-style: none; margin-top: 10px;">
+                    <div class="warning">
+                        <strong>注意：</strong>代码中通过 <code>this.body.Find("Ani")</code> 查找该节点（见 <code>FlashWhiteMaterialMonster.cs</code>），因此节点名称必须保持为 <code>Ani</code>。
+                    </div>
+                </li>
+            </ol>
+        </div>
+
+        <div class="step-list">
+            <h3>步骤 3: 替换动画 Prefab</h3>
+            <ol>
+                <li>选中 <code>Ani</code> 节点</li>
+                <li>按 <code>Delete</code> 键删除原有的 <code>Ani</code> 节点</li>
+                <li>从 <strong>Project 窗口</strong>拖拽新的动画 prefab 到 <code>body</code> 节点下</li>
+                <li>将新添加的节点重命名为 <code>Ani</code></li>
+                <li style="list-style: none; margin-top: 10px;">
+                    <div class="tip">
+                        <strong>重要：</strong><strong>必须将新节点重命名为 <code>Ani</code></strong>，否则代码无法正确找到该节点。
+                    </div>
+                </li>
+            </ol>
+        </div>
+
+        <div class="step-list">
+            <h3>步骤 4: 验证配置</h3>
+            <ol>
+                <li>确认新 <code>Ani</code> 节点下包含 <strong>Animator</strong> 组件</li>
+                <li>确认 Animator Controller 已正确配置（包含五种动画状态：idle、walk、attack、die、hit）</li>
+                <li>确认 <code>attack</code> 动画中已配置 <code>Attack_Enter</code> 事件</li>
+                <li>保存 prefab（<code>Ctrl+S</code> 或 <code>Cmd+S</code>）</li>
+            </ol>
+        </div>
+
+        <div class="warning">
+            <strong>⚠️ 注意事项：</strong>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>节点名称必须为 <code>Ani</code>（区分大小写），否则 <code>FlashWhiteMaterialMonster</code> 无法找到该节点</li>
+                <li>新动画 prefab 必须包含完整的五种动画状态（idle、walk、attack、die、hit）</li>
+                <li>确保新动画 prefab 的层级结构与原 prefab 一致，特别是 <code>body/Ani</code> 的路径结构</li>
+            </ul>
+        </div>
+
+        <h2>✅ 配置检查清单</h2>
+        
+        <div class="checklist">
+            <ul>
+                <li>Animator Controller 已正确配置</li>
+                <li>idle 动画状态已创建并关联动画文件</li>
+                <li>walk 动画状态已创建并关联动画文件</li>
+                <li>attack 动画状态已创建并关联动画文件</li>
+                <li>die 动画状态已创建并关联动画文件</li>
+                <li>hit 动画状态已创建并关联动画文件</li>
+                <li>Animator 的默认状态（Default State）已设置为 idle</li>
+                <li>Attack_Enter 事件已添加到 attack 动画中</li>
+                <li>事件 Function Name 设置为 <code>Attack_Enter</code>（大小写正确）</li>
+                <li>事件 Time 设置在合理范围内（0 &lt; time &lt; 动画总时长）</li>
+                <li>已在 Unity 中测试，确认事件正常触发</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
+

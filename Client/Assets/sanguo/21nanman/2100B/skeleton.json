@@ -1,0 +1,87 @@
+{
+"skeleton": {
+	"hash": "ibW2U24cZC8",
+	"spine": "4.2.43",
+	"x": -15.13,
+	"y": -14.76,
+	"width": 47.26,
+	"height": 32.38,
+	"images": "",
+	"audio": "../../%%【源文件】兵敌rogue牌地图/音频/"
+},
+"bones": [
+	{ "name": "root" },
+	{
+		"name": "bone6",
+		"parent": "root",
+		"length": 20.96,
+		"rotation": -0.27,
+		"x": 8.8,
+		"y": -6.57,
+		"scaleX": -1
+	},
+	{ "name": "bone7", "parent": "bone6", "length": 23.21, "x": -2.58, "y": 9.27 },
+	{ "name": "bone8", "parent": "bone6", "length": 24.9, "x": -3.68, "y": 18.97 }
+],
+"slots": [
+	{ "name": "火球3", "bone": "bone8", "attachment": "火球3" },
+	{ "name": "火球2", "bone": "bone7", "attachment": "火球2" },
+	{ "name": "火球1", "bone": "bone6", "attachment": "火球1" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"火球1": {
+				"火球1": { "x": 0.49, "y": 6.89, "rotation": 0.27, "width": 45, "height": 28 }
+			},
+			"火球2": {
+				"火球2": { "x": 2.9, "y": -1.96, "rotation": 0.27, "width": 47, "height": 27 }
+			},
+			"火球3": {
+				"火球3": { "x": 7.49, "y": -10.99, "rotation": 0.27, "width": 40, "height": 32 }
+			}
+		}
+	}
+],
+"events": {
+	"block": { "audio": "block.MP3" },
+	"die5": { "audio": "die5.MP3" }
+},
+"animations": {
+	"bulletgo": {
+		"slots": {
+			"火球1": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.0333, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.0667, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 0.1, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 0.1333, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.1667, "color": "ffffff00" }
+				]
+			},
+			"火球2": {
+				"rgba": [
+					{ "time": 0.0333, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 0.0667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.1, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 0.1333, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 0.1667, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.2, "color": "ffffff00" }
+				]
+			},
+			"火球3": {
+				"rgba": [
+					{ "color": "ffffff00", "curve": "stepped" },
+					{ "time": 0.0667, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 0.1, "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.1333, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 0.1667, "color": "ffffff00", "curve": "stepped" },
+					{ "time": 0.2, "color": "ffffffff" }
+				]
+			}
+		}
+	}
+}
+}

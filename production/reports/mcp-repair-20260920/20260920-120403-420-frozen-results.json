@@ -1,0 +1,673 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1789877043368,
+  "result": {
+    "_meta": {
+      "fastmcp": {
+        "wrap_result": true
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Test job status retrieved.\",\"error\":null,\"data\":{\"job_id\":\"abc7537f9bc043008babca8934a2bab6\",\"status\":\"succeeded\",\"mode\":\"EditMode\",\"started_unix_ms\":1789877033291,\"finished_unix_ms\":1789877034804,\"last_update_unix_ms\":1789877034804,\"progress\":{\"completed\":68,\"total\":198,\"current_test_full_name\":null,\"current_test_started_unix_ms\":1789877034561,\"last_finished_test_full_name\":\"UnlockedCharacterFragmentPoolTests.WeChatXiaobingStartup_UsesSdkSupportedHeapAndDisablesReleaseOnlyPeaks\",\"last_finished_unix_ms\":1789877034562,\"stuck_suspected\":false,\"editor_is_focused\":true,\"blocked_reason\":null,\"failures_so_far\":[],\"failures_capped\":false},\"error\":null,\"result\":{\"mode\":\"EditMode\",\"summary\":{\"total\":68,\"passed\":66,\"failed\":0,\"skipped\":2,\"durationSeconds\":0.8052387,\"resultState\":\"Skipped:Ignored\"},\"results\":[{\"name\":\"DisabledTraceAllocatesNoManagedBytesInIsolatedHotpath(False)\",\"fullName\":\"AffixDamageDiagnosticTests.DisabledTraceAllocatesNoManagedBytesInIsolatedHotpath(False)\",\"state\":\"Skipped:Ignored\",\"durationSeconds\":0.0094988,\"message\":\"Per-thread allocation counter failed retained-object positive control (0 bytes). Allocation result is NOT MEASURED; Unity Profiler GC.Alloc verification remains required.\",\"stackTrace\":\"at AffixDamageDiagnosticTests.DisabledTraceAllocatesNoManagedBytesInIsolatedHotpath (System.Boolean withModifiers) [0x000de] in E:\\\\numberBattle\\\\Client\\\\Assets\\\\Editor\\\\AffixDamageDiagnosticTests.cs:142\\r\\n\",\"output\":\"\"},{\"name\":\"DisabledTraceAllocatesNoManagedBytesInIsolatedHotpath(True)\",\"fullName\":\"AffixDamageDiagnosticTests.DisabledTraceAllocatesNoManagedBytesInIsolatedHotpath(True)\",\"state\":\"Skipped:Ignored\",\"durationSeconds\":0.001193,\"message\":\"Per-thread allocation counter failed retained-object positive control (0 bytes). Allocation result is NOT MEASURED; Unity Profiler GC.Alloc verification remains required.\",\"stackTrace\":\"at AffixDamageDiagnosticTests.DisabledTraceAllocatesNoManagedBytesInIsolatedHotpath (System.Boolean withModifiers) [0x000de] in E:\\\\numberBattle\\\\Client\\\\Assets\\\\Editor\\\\AffixDamageDiagnosticTests.cs:142\\r\\n\",\"output\":\"\"},{\"name\":\"EnabledTraceRetainsExactFormattingAndDestination(False)\",\"fullName\":\"AffixDamageDiagnosticTests.EnabledTraceRetainsExactFormattingAndDestination(False)\",\"state\":\"Passed\",\"durationSeconds\":0.003462,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"EnabledTraceRetainsExactFormattingAndDestination(True)\",\"fullName\":\"AffixDamageDiagnosticTests.EnabledTraceRetainsExactFormattingAndDestination(True)\",\"state\":\"Passed\",\"durationSeconds\":0.0005588,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"LoggingSwitchPreservesDamageAndRandomSequence(False)\",\"fullName\":\"AffixDamageDiagnosticTests.LoggingSwitchPreservesDamageAndRandomSequence(False)\",\"state\":\"Passed\",\"durationSeconds\":0.0024456,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"LoggingSwitchPreservesDamageAndRandomSequence(True)\",\"fullName\":\"AffixDamageDiagnosticTests.LoggingSwitchPreservesDamageAndRandomSequence(True)\",\"state\":\"Passed\",\"durationSeconds\":0.0003895,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"Cancel_WaitsForOutstandingUnloadBeforeRebuildingMain\",\"fullName\":\"FightPVPLoadingCompatibilityTests.Cancel_WaitsForOutstandingUnloadBeforeRebuildingMain\",\"state\":\"Passed\",\"durationSeconds\":0.0020417,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"MatchEntry_HasRealtimeWatchdogAndIdempotentTransition\",\"fullName\":\"FightPVPLoadingCompatibilityTests.MatchEntry_HasRealtimeWatchdogAndIdempotentTransition\",\"state\":\"Passed\",\"durationSeconds\":0.0035941,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"MatchSuccess_RendersThenReleasesMainBeforeFullPreload\",\"fullName\":\"FightPVPLoadingCompatibilityTests.MatchSuccess_RendersThenReleasesMainBeforeFullPreload\",\"state\":\"Passed\",\"durationSeconds\":0.0009011,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"MiniGamePreloader_IsSerialGenerationBoundAndDoesNotOverlapFallback\",\"fullName\":\"FightPVPLoadingCompatibilityTests.MiniGamePreloader_IsSerialGenerationBoundAndDoesNotOverlapFallback\",\"state\":\"Passed\",\"durationSeconds\":0.0013399,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"SessionGate_RejectsInactiveAndStaleCallbacks\",\"fullName\":\"FightPVPLoadingCompatibilityTests.SessionGate_RejectsInactiveAndStaleCallbacks\",\"state\":\"Passed\",\"durationSeconds\":0.0003295,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"FightUnload_DoesNotReleaseCrossSceneSoliderInfoOverlayPrefab\",\"fullName\":\"MainUIResourceOwnershipTests.FightUnload_DoesNotReleaseCrossSceneSoliderInfoOverlayPrefab\",\"state\":\"Passed\",\"durationSeconds\":0.0016302,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"AuthorizedAffixes_AreTenPercent_AndStayOnTheirUnits(40030,4,201500030)\",\"fullName\":\"McpContentRepairTests.AuthorizedAffixes_AreTenPercent_AndStayOnTheirUnits(40030,4,201500030)\",\"state\":\"Passed\",\"durationSeconds\":0.1089998,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"AuthorizedAffixes_AreTenPercent_AndStayOnTheirUnits(30025,2,200401005)\",\"fullName\":\"McpContentRepairTests.AuthorizedAffixes_AreTenPercent_AndStayOnTheirUnits(30025,2,200401005)\",\"state\":\"Passed\",\"durationSeconds\":0.105318,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"RequiredAudio_ResolvesToImportedAndAddressableShortClip(1,\\\"button\\\")\",\"fullName\":\"McpContentRepairTests.RequiredAudio_ResolvesToImportedAndAddressableShortClip(1,\\\"button\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0034533,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"RequiredAudio_ResolvesToImportedAndAddressableShortClip(10005,\\\"die1\\\")\",\"fullName\":\"McpContentRepairTests.RequiredAudio_ResolvesToImportedAndAddressableShortClip(10005,\\\"die1\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0008603,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"Sidebar_DefaultBranding_ReusesApprovedOriginalSprite_WithoutDuplicatingOverlay\",\"fullName\":\"McpContentRepairTests.Sidebar_DefaultBranding_ReusesApprovedOriginalSprite_WithoutDuplicatingOverlay\",\"state\":\"Passed\",\"durationSeconds\":0.046386,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"Tutorial_StartBattle_UsesWarriorsWording\",\"fullName\":\"McpContentRepairTests.Tutorial_StartBattle_UsesWarriorsWording\",\"state\":\"Passed\",\"durationSeconds\":0.0003045,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"UnknownPositiveSoundId_StillReportsConfigurationError\",\"fullName\":\"McpContentRepairTests.UnknownPositiveSoundId_StillReportsConfigurationError\",\"state\":\"Passed\",\"durationSeconds\":0.0026962,\"message\":null,\"stackTrace\":null,\"output\":\"[SoundMgr] 未找到 SoundRef：id=987654\\r\\n\"},{\"name\":\"ZeroSoundId_IsSilentBeforeInitialization_AndDoesNotEmitPlayback\",\"fullName\":\"McpContentRepairTests.ZeroSoundId_IsSilentBeforeInitialization_AndDoesNotEmitPlayback\",\"state\":\"Passed\",\"durationSeconds\":0.0004507,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"CancelPredownloadResetsOnlyMatchingOwnerAndCanRetry\",\"fullName\":\"McpRepairRuntimeTests.CancelPredownloadResetsOnlyMatchingOwnerAndCanRetry\",\"state\":\"Passed\",\"durationSeconds\":0.0012283,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"CurrentSoldierPreviewPlaysSpineIdleWithoutActivatingLegacyModel\",\"fullName\":\"McpRepairRuntimeTests.CurrentSoldierPreviewPlaysSpineIdleWithoutActivatingLegacyModel\",\"state\":\"Passed\",\"durationSeconds\":0.0268545,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"EveryIconRefreshAndDisableInvalidatePreviousLoad\",\"fullName\":\"McpRepairRuntimeTests.EveryIconRefreshAndDisableInvalidatePreviousLoad\",\"state\":\"Passed\",\"durationSeconds\":0.0015069,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"FailedOrInvalidSizeQueryNeverReportsSuccess(False)\",\"fullName\":\"McpRepairRuntimeTests.FailedOrInvalidSizeQueryNeverReportsSuccess(False)\",\"state\":\"Passed\",\"durationSeconds\":0.0051085,\"message\":null,\"stackTrace\":null,\"output\":\"[ResMgr] CDN predownload attempt failed label=mcp-size-failure-f2c0ee32-8023-4288-b60b-466adf7dc417, err=isolated size query failure; retry=2s\\r\\n\"},{\"name\":\"FailedOrInvalidSizeQueryNeverReportsSuccess(True)\",\"fullName\":\"McpRepairRuntimeTests.FailedOrInvalidSizeQueryNeverReportsSuccess(True)\",\"state\":\"Passed\",\"durationSeconds\":0.0004367,\"message\":null,\"stackTrace\":null,\"output\":\"[ResMgr] CDN predownload attempt failed label=mcp-size-failure-860c49e4-885f-4b14-9216-7a05593987bf, err=GetDownloadSizeAsync(label) invalid handle; retry=2s\\r\\n\"},{\"name\":\"InactiveAnimatorPreviewDoesNotQueryUninitializedState\",\"fullName\":\"McpRepairRuntimeTests.InactiveAnimatorPreviewDoesNotQueryUninitializedState\",\"state\":\"Passed\",\"durationSeconds\":0.0003306,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"PendingCancellationThenNewOwnerSurvivesOldIteratorResume\",\"fullName\":\"McpRepairRuntimeTests.PendingCancellationThenNewOwnerSurvivesOldIteratorResume\",\"state\":\"Passed\",\"durationSeconds\":0.0006469,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ResourceCacheCanLoadBeforeInitAndSurvivesInit\",\"fullName\":\"McpRepairRuntimeTests.ResourceCacheCanLoadBeforeInitAndSurvivesInit\",\"state\":\"Passed\",\"durationSeconds\":0.0012804,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"RewardDisableKillsOwnedPunchAndRestoresScale\",\"fullName\":\"McpRepairRuntimeTests.RewardDisableKillsOwnedPunchAndRestoresScale\",\"state\":\"Passed\",\"durationSeconds\":0.0050256,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ValidDownloadSizeCompletesAndReleasesHandle(0L,0)\",\"fullName\":\"McpRepairRuntimeTests.ValidDownloadSizeCompletesAndReleasesHandle(0L,0)\",\"state\":\"Passed\",\"durationSeconds\":0.0003792,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ValidDownloadSizeCompletesAndReleasesHandle(10L,1)\",\"fullName\":\"McpRepairRuntimeTests.ValidDownloadSizeCompletesAndReleasesHandle(10L,1)\",\"state\":\"Passed\",\"durationSeconds\":0.0017243,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"Branding_IsNaoOnly_AndCoversBothOldIconAndName(True)\",\"fullName\":\"NaoSidebarBrandingContractTests.Branding_IsNaoOnly_AndCoversBothOldIconAndName(True)\",\"state\":\"Passed\",\"durationSeconds\":0.0047391,\"message\":null,\"stackTrace\":null,\"output\":\"The character used for Underline is not available in font asset [NaoSidebarName SDF].\\r\\nThe character used for Underline is not available in font asset [NaoSidebarName SDF].\\r\\n\"},{\"name\":\"Branding_IsNaoOnly_AndCoversBothOldIconAndName(False)\",\"fullName\":\"NaoSidebarBrandingContractTests.Branding_IsNaoOnly_AndCoversBothOldIconAndName(False)\",\"state\":\"Passed\",\"durationSeconds\":0.000894,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"PlatformGate_FailsClosedOutsideDouyin\",\"fullName\":\"NaoSidebarBrandingContractTests.PlatformGate_FailsClosedOutsideDouyin\",\"state\":\"Passed\",\"durationSeconds\":0.0000929,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"Prefab_ReferencesApprovedIconWithBoundedTextureMemory\",\"fullName\":\"NaoSidebarBrandingContractTests.Prefab_ReferencesApprovedIconWithBoundedTextureMemory\",\"state\":\"Passed\",\"durationSeconds\":0.0013601,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"CancelledAndUnavailableAdsHaveDistinctRetryPrompts\",\"fullName\":\"RoundSkillRefreshTests.CancelledAndUnavailableAdsHaveDistinctRetryPrompts\",\"state\":\"Passed\",\"durationSeconds\":0.0012465,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"CancelledVideosKeepActualChoicesAndCountThenCompletedRetryConsumesExactlyOnce\",\"fullName\":\"RoundSkillRefreshTests.CancelledVideosKeepActualChoicesAndCountThenCompletedRetryConsumesExactlyOnce\",\"state\":\"Passed\",\"durationSeconds\":0.0049639,\"message\":null,\"stackTrace\":null,\"output\":\"[WXAdWrapper] 初始化微信广告SDK\\r\\n\"},{\"name\":\"CancellingFallbackInvalidatesLoadWithoutShowingOrRewarding\",\"fullName\":\"RoundSkillRefreshTests.CancellingFallbackInvalidatesLoadWithoutShowingOrRewarding\",\"state\":\"Passed\",\"durationSeconds\":0.000507,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"DuplicateAndLateCallbacksCannotCompleteAnotherRefresh\",\"fullName\":\"RoundSkillRefreshTests.DuplicateAndLateCallbacksCannotCompleteAnotherRefresh\",\"state\":\"Passed\",\"durationSeconds\":0.0001995,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"EarlyCloseAndCancelledCallbacksNeverRefresh\",\"fullName\":\"RoundSkillRefreshTests.EarlyCloseAndCancelledCallbacksNeverRefresh\",\"state\":\"Passed\",\"durationSeconds\":0.0002906,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"EmptyGenerationKeepsOriginalOptionsAndAllowance\",\"fullName\":\"RoundSkillRefreshTests.EmptyGenerationKeepsOriginalOptionsAndAllowance\",\"state\":\"Passed\",\"durationSeconds\":0.000151,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"FailedViewRequestFinishesOnceKeepsChoicesAndCancelInvalidatesLateCallback\",\"fullName\":\"RoundSkillRefreshTests.FailedViewRequestFinishesOnceKeepsChoicesAndCancelInvalidatesLateCallback\",\"state\":\"Passed\",\"durationSeconds\":0.0008271,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"GlobalErrorBeforeShowFailureDoesNotCancelFallbackOrRecursivelyLoad\",\"fullName\":\"RoundSkillRefreshTests.GlobalErrorBeforeShowFailureDoesNotCancelFallbackOrRecursivelyLoad\",\"state\":\"Passed\",\"durationSeconds\":0.0003614,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"OldContextCannotMutateNewSession\",\"fullName\":\"RoundSkillRefreshTests.OldContextCannotMutateNewSession\",\"state\":\"Passed\",\"durationSeconds\":0.0001501,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ResumeWithoutBackgroundFramesStillExcludesWholeAd\",\"fullName\":\"RoundSkillRefreshTests.ResumeWithoutBackgroundFramesStillExcludesWholeAd\",\"state\":\"Passed\",\"durationSeconds\":0.0003159,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"RetryShowFailureOrPlaybackErrorFinishesExactlyOnce(False)\",\"fullName\":\"RoundSkillRefreshTests.RetryShowFailureOrPlaybackErrorFinishesExactlyOnce(False)\",\"state\":\"Passed\",\"durationSeconds\":0.0005115,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"RetryShowFailureOrPlaybackErrorFinishesExactlyOnce(True)\",\"fullName\":\"RoundSkillRefreshTests.RetryShowFailureOrPlaybackErrorFinishesExactlyOnce(True)\",\"state\":\"Passed\",\"durationSeconds\":0.0000679,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ThirdFailedVideoKeepsChoicesAndCountThenRetrySucceeds\",\"fullName\":\"RoundSkillRefreshTests.ThirdFailedVideoKeepsChoicesAndCountThenRetrySucceeds\",\"state\":\"Passed\",\"durationSeconds\":0.0004846,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ThreeSuccessfulRefreshesKeepChoicesAndFourthDoesNotConsume\",\"fullName\":\"RoundSkillRefreshTests.ThreeSuccessfulRefreshesKeepChoicesAndFourthDoesNotConsume\",\"state\":\"Passed\",\"durationSeconds\":0.0002163,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ThreeThirtySecondAdsDoNotConsumeChoiceTime\",\"fullName\":\"RoundSkillRefreshTests.ThreeThirtySecondAdsDoNotConsumeChoiceTime\",\"state\":\"Passed\",\"durationSeconds\":0.0001448,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ThreeVideoRequestsEachShowAndOnlyCompletedCloseRefreshesChoices\",\"fullName\":\"RoundSkillRefreshTests.ThreeVideoRequestsEachShowAndOnlyCompletedCloseRefreshesChoices\",\"state\":\"Passed\",\"durationSeconds\":0.0004495,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"TicketRoutingAndProductionSdkBindingSourceContract\",\"fullName\":\"RoundSkillRefreshTests.TicketRoutingAndProductionSdkBindingSourceContract\",\"state\":\"Passed\",\"durationSeconds\":0.002088,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ViewCannotAutoConfirmOrSelectDuringAdOrAfterContextReplacement\",\"fullName\":\"RoundSkillRefreshTests.ViewCannotAutoConfirmOrSelectDuringAdOrAfterContextReplacement\",\"state\":\"Passed\",\"durationSeconds\":0.0011304,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"CelebrationSprite_IsRgbaPngWithTransparencyAndSpriteImport(\\\"celebration_unlock_burst.png\\\",240,239)\",\"fullName\":\"UnlockCelebrationPresentationTests.CelebrationSprite_IsRgbaPngWithTransparencyAndSpriteImport(\\\"celebration_unlock_burst.png\\\",240,239)\",\"state\":\"Passed\",\"durationSeconds\":0.0024818,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"CelebrationSprite_IsRgbaPngWithTransparencyAndSpriteImport(\\\"celebration_unlock_banner.png\\\",240,91)\",\"fullName\":\"UnlockCelebrationPresentationTests.CelebrationSprite_IsRgbaPngWithTransparencyAndSpriteImport(\\\"celebration_unlock_banner.png\\\",240,91)\",\"state\":\"Passed\",\"durationSeconds\":0.0008762,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"Prefab_ReusesExistingCelebrationNodesAndNewSprites\",\"fullName\":\"UnlockCelebrationPresentationTests.Prefab_ReusesExistingCelebrationNodesAndNewSprites\",\"state\":\"Passed\",\"durationSeconds\":0.0016063,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"UnlockSequenceAndSettlementQueue_RemainIntact\",\"fullName\":\"UnlockCelebrationPresentationTests.UnlockSequenceAndSettlementQueue_RemainIntact\",\"state\":\"Passed\",\"durationSeconds\":0.0028318,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"BattlePool_IncludesOnlyUnlockedCharactersAndThreeLockedExceptions\",\"fullName\":\"UnlockedCharacterFragmentPoolTests.BattlePool_IncludesOnlyUnlockedCharactersAndThreeLockedExceptions\",\"state\":\"Passed\",\"durationSeconds\":0.0014699,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"DefaultRoster_ConfigIsExactlyEight_AndSpecialUnitsNeedFiveFragments\",\"fullName\":\"UnlockedCharacterFragmentPoolTests.DefaultRoster_ConfigIsExactlyEight_AndSpecialUnitsNeedFiveFragments\",\"state\":\"Passed\",\"durationSeconds\":0.3387273,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"HeroPageRemainingOrder_IsSpecialThenRankThenStableFallback\",\"fullName\":\"UnlockedCharacterFragmentPoolTests.HeroPageRemainingOrder_IsSpecialThenRankThenStableFallback\",\"state\":\"Passed\",\"durationSeconds\":0.0012981,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"MilestonePassReward_RemainsAnExplicitDirectGrantException\",\"fullName\":\"UnlockedCharacterFragmentPoolTests.MilestonePassReward_RemainsAnExplicitDirectGrantException\",\"state\":\"Passed\",\"durationSeconds\":0.0006490000000000001,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"Pool_ContainsOnlyUnlockedCharacterFragmentItemIds_DeduplicatedAndSorted\",\"fullName\":\"UnlockedCharacterFragmentPoolTests.Pool_ContainsOnlyUnlockedCharacterFragmentItemIds_DeduplicatedAndSorted\",\"state\":\"Passed\",\"durationSeconds\":0.0003492,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"Pool_WhenNoCharacterIsUnlocked_IsEmptyWithoutFallback\",\"fullName\":\"UnlockedCharacterFragmentPoolTests.Pool_WhenNoCharacterIsUnlocked_IsEmptyWithoutFallback\",\"state\":\"Passed\",\"durationSeconds\":0.0000987,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"RandomFragmentEntrypoints_DoNotContainLegacyFullPoolFallbacks\",\"fullName\":\"UnlockedCharacterFragmentPoolTests.RandomFragmentEntrypoints_DoNotContainLegacyFullPoolFallbacks\",\"state\":\"Passed\",\"durationSeconds\":0.0018619,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ShopDailyRefreshDecision_CoversFirstDaySameDayCrossDayAndInvalidDate\",\"fullName\":\"UnlockedCharacterFragmentPoolTests.ShopDailyRefreshDecision_CoversFirstDaySameDayCrossDayAndInvalidDate\",\"state\":\"Passed\",\"durationSeconds\":0.0011157,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ShopFirstInitialization_SetsDatesBeforeSingleRefresh_AndExpectedEmptyPoolsStaySilent\",\"fullName\":\"UnlockedCharacterFragmentPoolTests.ShopFirstInitialization_SetsDatesBeforeSingleRefresh_AndExpectedEmptyPoolsStaySilent\",\"state\":\"Passed\",\"durationSeconds\":0.0039185,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"WeChatConfigRestoreContract_DetectsAnyMismatchedPersistedValue\",\"fullName\":\"UnlockedCharacterFragmentPoolTests.WeChatConfigRestoreContract_DetectsAnyMismatchedPersistedValue\",\"state\":\"Passed\",\"durationSeconds\":0.0008378,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"WeChatXiaobingStartup_UsesSdkSupportedHeapAndDisablesReleaseOnlyPeaks\",\"fullName\":\"UnlockedCharacterFragmentPoolTests.WeChatXiaobingStartup_UsesSdkSupportedHeapAndDisablesReleaseOnlyPeaks\",\"state\":\"Passed\",\"durationSeconds\":0.0010034,\"message\":null,\"stackTrace\":null,\"output\":\"\"}]}},\"hint\":null}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "success": true,
+        "message": "Test job status retrieved.",
+        "error": null,
+        "data": {
+          "job_id": "abc7537f9bc043008babca8934a2bab6",
+          "status": "succeeded",
+          "mode": "EditMode",
+          "started_unix_ms": 1789877033291,
+          "finished_unix_ms": 1789877034804,
+          "last_update_unix_ms": 1789877034804,
+          "progress": {
+            "completed": 68,
+            "total": 198,
+            "current_test_full_name": null,
+            "current_test_started_unix_ms": 1789877034561,
+            "last_finished_test_full_name": "UnlockedCharacterFragmentPoolTests.WeChatXiaobingStartup_UsesSdkSupportedHeapAndDisablesReleaseOnlyPeaks",
+            "last_finished_unix_ms": 1789877034562,
+            "stuck_suspected": false,
+            "editor_is_focused": true,
+            "blocked_reason": null,
+            "failures_so_far": [],
+            "failures_capped": false
+          },
+          "error": null,
+          "result": {
+            "mode": "EditMode",
+            "summary": {
+              "total": 68,
+              "passed": 66,
+              "failed": 0,
+              "skipped": 2,
+              "durationSeconds": 0.8052387,
+              "resultState": "Skipped:Ignored"
+            },
+            "results": [
+              {
+                "name": "DisabledTraceAllocatesNoManagedBytesInIsolatedHotpath(False)",
+                "fullName": "AffixDamageDiagnosticTests.DisabledTraceAllocatesNoManagedBytesInIsolatedHotpath(False)",
+                "state": "Skipped:Ignored",
+                "durationSeconds": 0.0094988,
+                "message": "Per-thread allocation counter failed retained-object positive control (0 bytes). Allocation result is NOT MEASURED; Unity Profiler GC.Alloc verification remains required.",
+                "stackTrace": "at AffixDamageDiagnosticTests.DisabledTraceAllocatesNoManagedBytesInIsolatedHotpath (System.Boolean withModifiers) [0x000de] in E:\\numberBattle\\Client\\Assets\\Editor\\AffixDamageDiagnosticTests.cs:142\r\n",
+                "output": ""
+              },
+              {
+                "name": "DisabledTraceAllocatesNoManagedBytesInIsolatedHotpath(True)",
+                "fullName": "AffixDamageDiagnosticTests.DisabledTraceAllocatesNoManagedBytesInIsolatedHotpath(True)",
+                "state": "Skipped:Ignored",
+                "durationSeconds": 0.001193,
+                "message": "Per-thread allocation counter failed retained-object positive control (0 bytes). Allocation result is NOT MEASURED; Unity Profiler GC.Alloc verification remains required.",
+                "stackTrace": "at AffixDamageDiagnosticTests.DisabledTraceAllocatesNoManagedBytesInIsolatedHotpath (System.Boolean withModifiers) [0x000de] in E:\\numberBattle\\Client\\Assets\\Editor\\AffixDamageDiagnosticTests.cs:142\r\n",
+                "output": ""
+              },
+              {
+                "name": "EnabledTraceRetainsExactFormattingAndDestination(False)",
+                "fullName": "AffixDamageDiagnosticTests.EnabledTraceRetainsExactFormattingAndDestination(False)",
+                "state": "Passed",
+                "durationSeconds": 0.003462,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "EnabledTraceRetainsExactFormattingAndDestination(True)",
+                "fullName": "AffixDamageDiagnosticTests.EnabledTraceRetainsExactFormattingAndDestination(True)",
+                "state": "Passed",
+                "durationSeconds": 0.0005588,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "LoggingSwitchPreservesDamageAndRandomSequence(False)",
+                "fullName": "AffixDamageDiagnosticTests.LoggingSwitchPreservesDamageAndRandomSequence(False)",
+                "state": "Passed",
+                "durationSeconds": 0.0024456,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "LoggingSwitchPreservesDamageAndRandomSequence(True)",
+                "fullName": "AffixDamageDiagnosticTests.LoggingSwitchPreservesDamageAndRandomSequence(True)",
+                "state": "Passed",
+                "durationSeconds": 0.0003895,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "Cancel_WaitsForOutstandingUnloadBeforeRebuildingMain",
+                "fullName": "FightPVPLoadingCompatibilityTests.Cancel_WaitsForOutstandingUnloadBeforeRebuildingMain",
+                "state": "Passed",
+                "durationSeconds": 0.0020417,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "MatchEntry_HasRealtimeWatchdogAndIdempotentTransition",
+                "fullName": "FightPVPLoadingCompatibilityTests.MatchEntry_HasRealtimeWatchdogAndIdempotentTransition",
+                "state": "Passed",
+                "durationSeconds": 0.0035941,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "MatchSuccess_RendersThenReleasesMainBeforeFullPreload",
+                "fullName": "FightPVPLoadingCompatibilityTests.MatchSuccess_RendersThenReleasesMainBeforeFullPreload",
+                "state": "Passed",
+                "durationSeconds": 0.0009011,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "MiniGamePreloader_IsSerialGenerationBoundAndDoesNotOverlapFallback",
+                "fullName": "FightPVPLoadingCompatibilityTests.MiniGamePreloader_IsSerialGenerationBoundAndDoesNotOverlapFallback",
+                "state": "Passed",
+                "durationSeconds": 0.0013399,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "SessionGate_RejectsInactiveAndStaleCallbacks",
+                "fullName": "FightPVPLoadingCompatibilityTests.SessionGate_RejectsInactiveAndStaleCallbacks",
+                "state": "Passed",
+                "durationSeconds": 0.0003295,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "FightUnload_DoesNotReleaseCrossSceneSoliderInfoOverlayPrefab",
+                "fullName": "MainUIResourceOwnershipTests.FightUnload_DoesNotReleaseCrossSceneSoliderInfoOverlayPrefab",
+                "state": "Passed",
+                "durationSeconds": 0.0016302,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "AuthorizedAffixes_AreTenPercent_AndStayOnTheirUnits(40030,4,201500030)",
+                "fullName": "McpContentRepairTests.AuthorizedAffixes_AreTenPercent_AndStayOnTheirUnits(40030,4,201500030)",
+                "state": "Passed",
+                "durationSeconds": 0.1089998,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "AuthorizedAffixes_AreTenPercent_AndStayOnTheirUnits(30025,2,200401005)",
+                "fullName": "McpContentRepairTests.AuthorizedAffixes_AreTenPercent_AndStayOnTheirUnits(30025,2,200401005)",
+                "state": "Passed",
+                "durationSeconds": 0.105318,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "RequiredAudio_ResolvesToImportedAndAddressableShortClip(1,\"button\")",
+                "fullName": "McpContentRepairTests.RequiredAudio_ResolvesToImportedAndAddressableShortClip(1,\"button\")",
+                "state": "Passed",
+                "durationSeconds": 0.0034533,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "RequiredAudio_ResolvesToImportedAndAddressableShortClip(10005,\"die1\")",
+                "fullName": "McpContentRepairTests.RequiredAudio_ResolvesToImportedAndAddressableShortClip(10005,\"die1\")",
+                "state": "Passed",
+                "durationSeconds": 0.0008603,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "Sidebar_DefaultBranding_ReusesApprovedOriginalSprite_WithoutDuplicatingOverlay",
+                "fullName": "McpContentRepairTests.Sidebar_DefaultBranding_ReusesApprovedOriginalSprite_WithoutDuplicatingOverlay",
+                "state": "Passed",
+                "durationSeconds": 0.046386,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "Tutorial_StartBattle_UsesWarriorsWording",
+                "fullName": "McpContentRepairTests.Tutorial_StartBattle_UsesWarriorsWording",
+                "state": "Passed",
+                "durationSeconds": 0.0003045,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "UnknownPositiveSoundId_StillReportsConfigurationError",
+                "fullName": "McpContentRepairTests.UnknownPositiveSoundId_StillReportsConfigurationError",
+                "state": "Passed",
+                "durationSeconds": 0.0026962,
+                "message": null,
+                "stackTrace": null,
+                "output": "[SoundMgr] 未找到 SoundRef：id=987654\r\n"
+              },
+              {
+                "name": "ZeroSoundId_IsSilentBeforeInitialization_AndDoesNotEmitPlayback",
+                "fullName": "McpContentRepairTests.ZeroSoundId_IsSilentBeforeInitialization_AndDoesNotEmitPlayback",
+                "state": "Passed",
+                "durationSeconds": 0.0004507,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "CancelPredownloadResetsOnlyMatchingOwnerAndCanRetry",
+                "fullName": "McpRepairRuntimeTests.CancelPredownloadResetsOnlyMatchingOwnerAndCanRetry",
+                "state": "Passed",
+                "durationSeconds": 0.0012283,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "CurrentSoldierPreviewPlaysSpineIdleWithoutActivatingLegacyModel",
+                "fullName": "McpRepairRuntimeTests.CurrentSoldierPreviewPlaysSpineIdleWithoutActivatingLegacyModel",
+                "state": "Passed",
+                "durationSeconds": 0.0268545,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "EveryIconRefreshAndDisableInvalidatePreviousLoad",
+                "fullName": "McpRepairRuntimeTests.EveryIconRefreshAndDisableInvalidatePreviousLoad",
+                "state": "Passed",
+                "durationSeconds": 0.0015069,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "FailedOrInvalidSizeQueryNeverReportsSuccess(False)",
+                "fullName": "McpRepairRuntimeTests.FailedOrInvalidSizeQueryNeverReportsSuccess(False)",
+                "state": "Passed",
+                "durationSeconds": 0.0051085,
+                "message": null,
+                "stackTrace": null,
+                "output": "[ResMgr] CDN predownload attempt failed label=mcp-size-failure-f2c0ee32-8023-4288-b60b-466adf7dc417, err=isolated size query failure; retry=2s\r\n"
+              },
+              {
+                "name": "FailedOrInvalidSizeQueryNeverReportsSuccess(True)",
+                "fullName": "McpRepairRuntimeTests.FailedOrInvalidSizeQueryNeverReportsSuccess(True)",
+                "state": "Passed",
+                "durationSeconds": 0.0004367,
+                "message": null,
+                "stackTrace": null,
+                "output": "[ResMgr] CDN predownload attempt failed label=mcp-size-failure-860c49e4-885f-4b14-9216-7a05593987bf, err=GetDownloadSizeAsync(label) invalid handle; retry=2s\r\n"
+              },
+              {
+                "name": "InactiveAnimatorPreviewDoesNotQueryUninitializedState",
+                "fullName": "McpRepairRuntimeTests.InactiveAnimatorPreviewDoesNotQueryUninitializedState",
+                "state": "Passed",
+                "durationSeconds": 0.0003306,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "PendingCancellationThenNewOwnerSurvivesOldIteratorResume",
+                "fullName": "McpRepairRuntimeTests.PendingCancellationThenNewOwnerSurvivesOldIteratorResume",
+                "state": "Passed",
+                "durationSeconds": 0.0006469,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ResourceCacheCanLoadBeforeInitAndSurvivesInit",
+                "fullName": "McpRepairRuntimeTests.ResourceCacheCanLoadBeforeInitAndSurvivesInit",
+                "state": "Passed",
+                "durationSeconds": 0.0012804,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "RewardDisableKillsOwnedPunchAndRestoresScale",
+                "fullName": "McpRepairRuntimeTests.RewardDisableKillsOwnedPunchAndRestoresScale",
+                "state": "Passed",
+                "durationSeconds": 0.0050256,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ValidDownloadSizeCompletesAndReleasesHandle(0L,0)",
+                "fullName": "McpRepairRuntimeTests.ValidDownloadSizeCompletesAndReleasesHandle(0L,0)",
+                "state": "Passed",
+                "durationSeconds": 0.0003792,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ValidDownloadSizeCompletesAndReleasesHandle(10L,1)",
+                "fullName": "McpRepairRuntimeTests.ValidDownloadSizeCompletesAndReleasesHandle(10L,1)",
+                "state": "Passed",
+                "durationSeconds": 0.0017243,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "Branding_IsNaoOnly_AndCoversBothOldIconAndName(True)",
+                "fullName": "NaoSidebarBrandingContractTests.Branding_IsNaoOnly_AndCoversBothOldIconAndName(True)",
+                "state": "Passed",
+                "durationSeconds": 0.0047391,
+                "message": null,
+                "stackTrace": null,
+                "output": "The character used for Underline is not available in font asset [NaoSidebarName SDF].\r\nThe character used for Underline is not available in font asset [NaoSidebarName SDF].\r\n"
+              },
+              {
+                "name": "Branding_IsNaoOnly_AndCoversBothOldIconAndName(False)",
+                "fullName": "NaoSidebarBrandingContractTests.Branding_IsNaoOnly_AndCoversBothOldIconAndName(False)",
+                "state": "Passed",
+                "durationSeconds": 0.000894,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "PlatformGate_FailsClosedOutsideDouyin",
+                "fullName": "NaoSidebarBrandingContractTests.PlatformGate_FailsClosedOutsideDouyin",
+                "state": "Passed",
+                "durationSeconds": 9.29E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "Prefab_ReferencesApprovedIconWithBoundedTextureMemory",
+                "fullName": "NaoSidebarBrandingContractTests.Prefab_ReferencesApprovedIconWithBoundedTextureMemory",
+                "state": "Passed",
+                "durationSeconds": 0.0013601,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "CancelledAndUnavailableAdsHaveDistinctRetryPrompts",
+                "fullName": "RoundSkillRefreshTests.CancelledAndUnavailableAdsHaveDistinctRetryPrompts",
+                "state": "Passed",
+                "durationSeconds": 0.0012465,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "CancelledVideosKeepActualChoicesAndCountThenCompletedRetryConsumesExactlyOnce",
+                "fullName": "RoundSkillRefreshTests.CancelledVideosKeepActualChoicesAndCountThenCompletedRetryConsumesExactlyOnce",
+                "state": "Passed",
+                "durationSeconds": 0.0049639,
+                "message": null,
+                "stackTrace": null,
+                "output": "[WXAdWrapper] 初始化微信广告SDK\r\n"
+              },
+              {
+                "name": "CancellingFallbackInvalidatesLoadWithoutShowingOrRewarding",
+                "fullName": "RoundSkillRefreshTests.CancellingFallbackInvalidatesLoadWithoutShowingOrRewarding",
+                "state": "Passed",
+                "durationSeconds": 0.000507,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "DuplicateAndLateCallbacksCannotCompleteAnotherRefresh",
+                "fullName": "RoundSkillRefreshTests.DuplicateAndLateCallbacksCannotCompleteAnotherRefresh",
+                "state": "Passed",
+                "durationSeconds": 0.0001995,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "EarlyCloseAndCancelledCallbacksNeverRefresh",
+                "fullName": "RoundSkillRefreshTests.EarlyCloseAndCancelledCallbacksNeverRefresh",
+                "state": "Passed",
+                "durationSeconds": 0.0002906,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "EmptyGenerationKeepsOriginalOptionsAndAllowance",
+                "fullName": "RoundSkillRefreshTests.EmptyGenerationKeepsOriginalOptionsAndAllowance",
+                "state": "Passed",
+                "durationSeconds": 0.000151,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "FailedViewRequestFinishesOnceKeepsChoicesAndCancelInvalidatesLateCallback",
+                "fullName": "RoundSkillRefreshTests.FailedViewRequestFinishesOnceKeepsChoicesAndCancelInvalidatesLateCallback",
+                "state": "Passed",
+                "durationSeconds": 0.0008271,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "GlobalErrorBeforeShowFailureDoesNotCancelFallbackOrRecursivelyLoad",
+                "fullName": "RoundSkillRefreshTests.GlobalErrorBeforeShowFailureDoesNotCancelFallbackOrRecursivelyLoad",
+                "state": "Passed",
+                "durationSeconds": 0.0003614,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "OldContextCannotMutateNewSession",
+                "fullName": "RoundSkillRefreshTests.OldContextCannotMutateNewSession",
+                "state": "Passed",
+                "durationSeconds": 0.0001501,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ResumeWithoutBackgroundFramesStillExcludesWholeAd",
+                "fullName": "RoundSkillRefreshTests.ResumeWithoutBackgroundFramesStillExcludesWholeAd",
+                "state": "Passed",
+                "durationSeconds": 0.0003159,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "RetryShowFailureOrPlaybackErrorFinishesExactlyOnce(False)",
+                "fullName": "RoundSkillRefreshTests.RetryShowFailureOrPlaybackErrorFinishesExactlyOnce(False)",
+                "state": "Passed",
+                "durationSeconds": 0.0005115,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "RetryShowFailureOrPlaybackErrorFinishesExactlyOnce(True)",
+                "fullName": "RoundSkillRefreshTests.RetryShowFailureOrPlaybackErrorFinishesExactlyOnce(True)",
+                "state": "Passed",
+                "durationSeconds": 6.79E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ThirdFailedVideoKeepsChoicesAndCountThenRetrySucceeds",
+                "fullName": "RoundSkillRefreshTests.ThirdFailedVideoKeepsChoicesAndCountThenRetrySucceeds",
+                "state": "Passed",
+                "durationSeconds": 0.0004846,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ThreeSuccessfulRefreshesKeepChoicesAndFourthDoesNotConsume",
+                "fullName": "RoundSkillRefreshTests.ThreeSuccessfulRefreshesKeepChoicesAndFourthDoesNotConsume",
+                "state": "Passed",
+                "durationSeconds": 0.0002163,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ThreeThirtySecondAdsDoNotConsumeChoiceTime",
+                "fullName": "RoundSkillRefreshTests.ThreeThirtySecondAdsDoNotConsumeChoiceTime",
+                "state": "Passed",
+                "durationSeconds": 0.0001448,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ThreeVideoRequestsEachShowAndOnlyCompletedCloseRefreshesChoices",
+                "fullName": "RoundSkillRefreshTests.ThreeVideoRequestsEachShowAndOnlyCompletedCloseRefreshesChoices",
+                "state": "Passed",
+                "durationSeconds": 0.0004495,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "TicketRoutingAndProductionSdkBindingSourceContract",
+                "fullName": "RoundSkillRefreshTests.TicketRoutingAndProductionSdkBindingSourceContract",
+                "state": "Passed",
+                "durationSeconds": 0.002088,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ViewCannotAutoConfirmOrSelectDuringAdOrAfterContextReplacement",
+                "fullName": "RoundSkillRefreshTests.ViewCannotAutoConfirmOrSelectDuringAdOrAfterContextReplacement",
+                "state": "Passed",
+                "durationSeconds": 0.0011304,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "CelebrationSprite_IsRgbaPngWithTransparencyAndSpriteImport(\"celebration_unlock_burst.png\",240,239)",
+                "fullName": "UnlockCelebrationPresentationTests.CelebrationSprite_IsRgbaPngWithTransparencyAndSpriteImport(\"celebration_unlock_burst.png\",240,239)",
+                "state": "Passed",
+                "durationSeconds": 0.0024818,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "CelebrationSprite_IsRgbaPngWithTransparencyAndSpriteImport(\"celebration_unlock_banner.png\",240,91)",
+                "fullName": "UnlockCelebrationPresentationTests.CelebrationSprite_IsRgbaPngWithTransparencyAndSpriteImport(\"celebration_unlock_banner.png\",240,91)",
+                "state": "Passed",
+                "durationSeconds": 0.0008762,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "Prefab_ReusesExistingCelebrationNodesAndNewSprites",
+                "fullName": "UnlockCelebrationPresentationTests.Prefab_ReusesExistingCelebrationNodesAndNewSprites",
+                "state": "Passed",
+                "durationSeconds": 0.0016063,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "UnlockSequenceAndSettlementQueue_RemainIntact",
+                "fullName": "UnlockCelebrationPresentationTests.UnlockSequenceAndSettlementQueue_RemainIntact",
+                "state": "Passed",
+                "durationSeconds": 0.0028318,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "BattlePool_IncludesOnlyUnlockedCharactersAndThreeLockedExceptions",
+                "fullName": "UnlockedCharacterFragmentPoolTests.BattlePool_IncludesOnlyUnlockedCharactersAndThreeLockedExceptions",
+                "state": "Passed",
+                "durationSeconds": 0.0014699,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "DefaultRoster_ConfigIsExactlyEight_AndSpecialUnitsNeedFiveFragments",
+                "fullName": "UnlockedCharacterFragmentPoolTests.DefaultRoster_ConfigIsExactlyEight_AndSpecialUnitsNeedFiveFragments",
+                "state": "Passed",
+                "durationSeconds": 0.3387273,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "HeroPageRemainingOrder_IsSpecialThenRankThenStableFallback",
+                "fullName": "UnlockedCharacterFragmentPoolTests.HeroPageRemainingOrder_IsSpecialThenRankThenStableFallback",
+                "state": "Passed",
+                "durationSeconds": 0.0012981,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "MilestonePassReward_RemainsAnExplicitDirectGrantException",
+                "fullName": "UnlockedCharacterFragmentPoolTests.MilestonePassReward_RemainsAnExplicitDirectGrantException",
+                "state": "Passed",
+                "durationSeconds": 0.0006490000000000001,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "Pool_ContainsOnlyUnlockedCharacterFragmentItemIds_DeduplicatedAndSorted",
+                "fullName": "UnlockedCharacterFragmentPoolTests.Pool_ContainsOnlyUnlockedCharacterFragmentItemIds_DeduplicatedAndSorted",
+                "state": "Passed",
+                "durationSeconds": 0.0003492,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "Pool_WhenNoCharacterIsUnlocked_IsEmptyWithoutFallback",
+                "fullName": "UnlockedCharacterFragmentPoolTests.Pool_WhenNoCharacterIsUnlocked_IsEmptyWithoutFallback",
+                "state": "Passed",
+                "durationSeconds": 9.87E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "RandomFragmentEntrypoints_DoNotContainLegacyFullPoolFallbacks",
+                "fullName": "UnlockedCharacterFragmentPoolTests.RandomFragmentEntrypoints_DoNotContainLegacyFullPoolFallbacks",
+                "state": "Passed",
+                "durationSeconds": 0.0018619,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ShopDailyRefreshDecision_CoversFirstDaySameDayCrossDayAndInvalidDate",
+                "fullName": "UnlockedCharacterFragmentPoolTests.ShopDailyRefreshDecision_CoversFirstDaySameDayCrossDayAndInvalidDate",
+                "state": "Passed",
+                "durationSeconds": 0.0011157,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ShopFirstInitialization_SetsDatesBeforeSingleRefresh_AndExpectedEmptyPoolsStaySilent",
+                "fullName": "UnlockedCharacterFragmentPoolTests.ShopFirstInitialization_SetsDatesBeforeSingleRefresh_AndExpectedEmptyPoolsStaySilent",
+                "state": "Passed",
+                "durationSeconds": 0.0039185,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "WeChatConfigRestoreContract_DetectsAnyMismatchedPersistedValue",
+                "fullName": "UnlockedCharacterFragmentPoolTests.WeChatConfigRestoreContract_DetectsAnyMismatchedPersistedValue",
+                "state": "Passed",
+                "durationSeconds": 0.0008378,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "WeChatXiaobingStartup_UsesSdkSupportedHeapAndDisablesReleaseOnlyPeaks",
+                "fullName": "UnlockedCharacterFragmentPoolTests.WeChatXiaobingStartup_UsesSdkSupportedHeapAndDisablesReleaseOnlyPeaks",
+                "state": "Passed",
+                "durationSeconds": 0.0010034,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              }
+            ]
+          }
+        },
+        "hint": null
+      }
+    },
+    "isError": false
+  }
+}

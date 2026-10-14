@@ -1,0 +1,177 @@
+--- baseline/Main/Tab/Solider/MainSoliderItem.cs
++++ Main/Tab/Solider/MainSoliderItem.cs
+@@ -86,6 +86,7 @@
+     {
+         // 对象池隐藏后，之前尚未结束的 Addressables 回调不允许再写入此卡。
+         this.spineLoadToken++;
++        this.roleLoadToken++;
+         base.Hide();
+         if (this.lockBox != null)
+         {
+@@ -98,6 +99,7 @@
+     {
+         // 覆盖非 Hide 路径（切页、父节点失活、销毁）对对象池卡牌的隐藏。
+         this.spineLoadToken++;
++        this.roleLoadToken++;
+     }
+     /// <summary>
+     /// 
+@@ -111,7 +113,17 @@
+             this.roleObj = null;
+         }
+ 
+-        // 卡面必须使用 SkeletonGraphic，才能正确受 UI 遮罩裁切。
++        this.roleLoadToken++;
++        this.spineLoadToken++;
++        if (BadNorthUIPreview.IsMapped(this.itemData.currRef.soliderType))
++        {
++            mSke_Anima.Clear();
++            mSke_Anima.gameObject.SetActive(false);
++            this.LoadBadNorthCardAsync(this.itemData.currRef.link, this.roleLoadToken, this.itemData.currRef.id);
++            return;
++        }
++
++        // 原角色继续使用 SkeletonGraphic，受 UI 遮罩裁切。
+         if (this.InitHeroPortrait())
+         {
+             return;
+@@ -172,6 +184,20 @@
+     }
+ 
+ #endif
++
++    private async void LoadBadNorthCardAsync(string url, int token, int refId)
++    {
++        try
++        {
++            GameObject prefab = await ResMgr.Instance.GetOrLoadAddressableAsync<GameObject>(url);
++            if (this == null || token != this.roleLoadToken || !gameObject.activeInHierarchy
++                || itemData == null || itemData.currRef == null || itemData.currRef.id != refId) return;
++            roleObj = BadNorthUIPreview.Create(prefab, url, mSke_Anima.transform.parent,
++                new Vector2(190f, 190f), new Vector2(mOriginLocalPos.x, 45f));
++            if (roleObj != null) roleObj.transform.SetSiblingIndex(mSke_Anima.transform.GetSiblingIndex());
++        }
++        catch (Exception e) { Debug.LogError($"BadNorth card load failed url={url}, err={e}"); }
++    }
+ 
+     private async Task LoadSpine(int token, int refId, string spinePath)
+     {
+--- baseline/Main/Tab/Solider/MainSoliderInfoView.cs
++++ Main/Tab/Solider/MainSoliderInfoView.cs
+@@ -135,6 +135,12 @@
+ 
+     public override void Hide()
+     {
++        this.roleLoadToken++;
++        if (this.roleObj != null && this.roleObj.GetComponent<BadNorthUIPreview>() != null)
++        {
++            GameObject.Destroy(this.roleObj);
++            this.roleObj = null;
++        }
+         base.Hide();
+         this.GetRuntimeBridge()?.ClearPendingOpenArgs();
+         SoliderInfoOverlay.OnInfoViewHidden();
+@@ -214,12 +220,19 @@
+     {
+         try
+         {
+-            await ResMgr.Instance.GetOrLoadAddressableAsync<GameObject>(url);
++            GameObject prefab = await ResMgr.Instance.GetOrLoadAddressableAsync<GameObject>(url);
+             if (token != this.roleLoadToken || this == null || this.gameObject == null || !this.gameObject.activeInHierarchy)
+             {
+                 return;
+             }
+ 
++            GameObject preview = BadNorthUIPreview.Create(prefab, url, this.roleRoot, new Vector2(320f, 320f), new Vector2(0f, 75f));
++            if (preview != null)
++            {
++                this.roleObj = preview;
++                this.roleObj.name = url;
++                return;
++            }
+             GameObject obj = UIMgr.Instance.AddPrefab(url, this.roleRoot.gameObject);
+             // 详情页与原 16 种一致：直接采用战斗预制体自身的构图。
+             // Unit 表的 Scale/OffsetY 属于 SkeletonGraphic 卡面坐标；roleRoot 已放大，
+@@ -846,6 +859,8 @@
+     {
+         string url = "Effect/Upgrate";
+         Transform body = this.roleObj != null ? this.roleObj.transform.Find("body") : null;
++        if (body == null && this.roleObj != null && this.roleObj.GetComponent<BadNorthUIPreview>() != null)
++            body = this.roleRoot;
+         if (body == null)
+         {
+             return;
+--- baseline/Main/Tab/Solider/UnlockSolider/MainUnlockSoliderView.cs
++++ Main/Tab/Solider/UnlockSolider/MainUnlockSoliderView.cs
+@@ -143,12 +143,19 @@
+     {
+         try
+         {
+-            await ResMgr.Instance.GetOrLoadAddressableAsync<GameObject>(url);
++            GameObject prefab = await ResMgr.Instance.GetOrLoadAddressableAsync<GameObject>(url);
+             if (token != this.roleLoadToken || this == null || this.gameObject == null || !this.gameObject.activeInHierarchy)
+             {
+                 return;
+             }
+ 
++            GameObject preview = BadNorthUIPreview.Create(prefab, url, this.box.Find("RoleBox"), new Vector2(360f, 360f), new Vector2(0f, 125f));
++            if (preview != null)
++            {
++                this.roleObj = preview;
++                this.PlayCelebrationEnter(preview.transform, token);
++                return;
++            }
+             GameObject obj = UIMgr.Instance.AddPrefab(url, this.box.Find("RoleBox").gameObject);
+         // obj.transform.localScale = Vector3.one * 100;
+         // obj.transform.localScale *= 300;
+--- baseline/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs
++++ Fight/RoundRecruit/UI/RoundSkillOptionItem.cs
+@@ -275,13 +275,15 @@
+     {
+         try
+         {
+-            await ResMgr.Instance.GetOrLoadAddressableAsync<GameObject>(url);
++            GameObject prefab = await ResMgr.Instance.GetOrLoadAddressableAsync<GameObject>(url);
+             if (!IsCurrentIconLoad(token) || iconRoot == null)
+             {
+                 return;
+             }
+ 
+             ClearIcon();
++            iconObj = BadNorthUIPreview.Create(prefab, url, iconRoot, new Vector2(210f, 210f), new Vector2(0f, 70f));
++            if (iconObj != null) return;
+             iconObj = UIMgr.Instance.AddPrefab(url, iconRoot.gameObject);
+             if (iconObj == null) return;
+ 
+--- baseline/Main/Tab/Level/MainLevelView.cs
++++ Main/Tab/Level/MainLevelView.cs
+@@ -1140,7 +1140,8 @@
+             // 缩放时不能设置z，只缩放x和y轴
+             float baseScale = 150f;
+             float finalScale = baseScale * additionalScale;
+-            roleObj.transform.localScale = new Vector3(finalScale, finalScale, 1f);
++            bool badNorthPreview = BadNorthUIPreview.PrepareWorldPreview(roleObj);
++            roleObj.transform.localScale = new Vector3(finalScale, finalScale, badNorthPreview ? finalScale : 1f);
+ 
+             roleObj.name = url;
+ 
+@@ -1187,6 +1188,8 @@
+             return;
+         }
+ 
++        if (BadNorthUIPreview.PrepareWorldPreview(roleObj)) return;
++
+         var spinePlay = false;
+         SkeletonAnimation[] skeletonAnimations = roleObj.GetComponentsInChildren<SkeletonAnimation>(true);
+         foreach (SkeletonAnimation skeletonAnimation in skeletonAnimations)
+--- baseline/Main/Tab/Solider/MainUnlockSolider.cs
++++ Main/Tab/Solider/MainUnlockSolider.cs
+@@ -76,6 +76,8 @@
+         // obj.transform.localScale = Vector3.one * 100;
+         obj.transform.localScale *= 300;
+ 
++        bool badNorth = BadNorthUIPreview.PrepareWorldPreview(obj);
++        if (badNorth) obj.transform.localScale = new Vector3(obj.transform.localScale.x, obj.transform.localScale.y, obj.transform.localScale.x);
+         obj.transform.localPosition = new Vector3(0, 0, 1000);
+         obj.AddComponent<SortingGroup>().sortingOrder = 10;
+ 

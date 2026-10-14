@@ -1,0 +1,70 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1789812659539,
+  "result": {
+    "_meta": {
+      "fastmcp": {
+        "wrap_result": true
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Test job status retrieved.\",\"error\":null,\"data\":{\"job_id\":\"607d982087a24c21a942b346c22895db\",\"status\":\"succeeded\",\"mode\":\"PlayMode\",\"started_unix_ms\":1789812647734,\"finished_unix_ms\":1789812648781,\"last_update_unix_ms\":1789812648781,\"progress\":{\"completed\":1,\"total\":173,\"current_test_full_name\":null,\"current_test_started_unix_ms\":1789812648722,\"last_finished_test_full_name\":\"numberBattle\",\"last_finished_unix_ms\":1789812648723,\"stuck_suspected\":false,\"editor_is_focused\":false,\"blocked_reason\":null,\"failures_so_far\":[],\"failures_capped\":false},\"error\":null,\"result\":{\"mode\":\"PlayMode\",\"summary\":{\"total\":0,\"passed\":0,\"failed\":0,\"skipped\":0,\"durationSeconds\":0.0000949,\"resultState\":\"Passed\"},\"results\":[{\"name\":\"numberBattle\",\"fullName\":\"numberBattle\",\"state\":\"Passed\",\"durationSeconds\":0.0000949,\"message\":null,\"stackTrace\":null,\"output\":\"\"}]}},\"hint\":null}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "success": true,
+        "message": "Test job status retrieved.",
+        "error": null,
+        "data": {
+          "job_id": "607d982087a24c21a942b346c22895db",
+          "status": "succeeded",
+          "mode": "PlayMode",
+          "started_unix_ms": 1789812647734,
+          "finished_unix_ms": 1789812648781,
+          "last_update_unix_ms": 1789812648781,
+          "progress": {
+            "completed": 1,
+            "total": 173,
+            "current_test_full_name": null,
+            "current_test_started_unix_ms": 1789812648722,
+            "last_finished_test_full_name": "numberBattle",
+            "last_finished_unix_ms": 1789812648723,
+            "stuck_suspected": false,
+            "editor_is_focused": false,
+            "blocked_reason": null,
+            "failures_so_far": [],
+            "failures_capped": false
+          },
+          "error": null,
+          "result": {
+            "mode": "PlayMode",
+            "summary": {
+              "total": 0,
+              "passed": 0,
+              "failed": 0,
+              "skipped": 0,
+              "durationSeconds": 9.49E-05,
+              "resultState": "Passed"
+            },
+            "results": [
+              {
+                "name": "numberBattle",
+                "fullName": "numberBattle",
+                "state": "Passed",
+                "durationSeconds": 9.49E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              }
+            ]
+          }
+        },
+        "hint": null
+      }
+    },
+    "isError": false
+  }
+}

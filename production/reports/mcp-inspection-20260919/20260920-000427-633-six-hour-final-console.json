@@ -1,0 +1,54 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1789833867529,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Retrieved 5 log entries.\",\"data\":[{\"type\":\"Error\",\"message\":\"The referenced script (Unknown) on this Behaviour is missing!\",\"file\":\"./Library/PackageCache/com.unity.addressables@1.22.3/Editor/Build/AddressableAssetSettingsLocator.cs\",\"line\":226,\"stackTrace\":\"UnityEngine.AddressableAssets.Addressables:GetDownloadSizeAsync (object)\\nResMgr/<StartCdnPredownloadLabelOnce>d__13:MoveNext () (at Assets/Src/Managers/ResMgr.cs:97)\\nUnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)\"},{\"type\":\"Error\",\"message\":\"The referenced script (Unknown) on this Behaviour is missing!\",\"file\":\"./Library/PackageCache/com.unity.addressables@1.22.3/Editor/Build/AddressableAssetSettingsLocator.cs\",\"line\":226,\"stackTrace\":\"UnityEngine.AddressableAssets.Addressables:GetDownloadSizeAsync (object)\\nResMgr/<StartCdnPredownloadLabelOnce>d__13:MoveNext () (at Assets/Src/Managers/ResMgr.cs:97)\\nUnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)\"},{\"type\":\"Exception\",\"message\":\"NullReferenceException: Object reference not set to an instance of an object\",\"file\":\"Assets/Src/Managers/ResMgr.cs\",\"line\":301,\"stackTrace\":\"ResMgr.GetAssetCache[T] (System.String name, System.String suffix) (at Assets/Src/Managers/ResMgr.cs:301)\\nUIGrayGroup.EnsureGreyMaterial () (at Assets/Src/Game/Com/UI/Image/UIGrayGroup.cs:91)\\nUIGrayGroup.OnValidateDelayed () (at Assets/Src/Game/Com/UI/Image/UIGrayGroup.cs:76)\\nUnityEditor.EditorApplication.Internal_CallDelayFunctions () (at <31c98fd5b57049059bcc8967ad78980a>:0)\"},{\"type\":\"Warning\",\"message\":\"[DataReportMgr] InitData: 友盟已初始化，跳过重复初始化\",\"file\":\"Assets/Src/SDK/Umeng/DataReportMgr.cs\",\"line\":70,\"stackTrace\":\"UnityEngine.Debug:LogWarning (object)\\nDataReportMgr:InitData () (at Assets/Src/SDK/Umeng/DataReportMgr.cs:70)\\nMgrCenter:InitData () (at Assets/Src/Managers/MgrCenter.cs:75)\\nMgrCenter:Init () (at Assets/Src/Managers/MgrCenter.cs:64)\\nGameApp:Init () (at Assets/Src/Game/GameApp.cs:35)\\nMain/<InitGame>d__8:MoveNext () (at Assets/Src/Main.cs:75)\\nUnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)\"},{\"type\":\"Warning\",\"message\":\"[SoundMgr] 未找到 SoundRef：id=1\",\"file\":\"Assets/Src/Game/Modules/Com/Sound/SoundMgr.cs\",\"line\":164,\"stackTrace\":\"UnityEngine.Debug:LogWarning (object)\\nSoundMgr:GetRefById (int) (at Assets/Src/Game/Modules/Com/Sound/SoundMgr.cs:164)\\nSoundMgr:Play (int) (at Assets/Src/Game/Modules/Com/Sound/SoundMgr.cs:245)\\nMyButton:OnPointerClick (UnityEngine.EventSystems.PointerEventData) (at Assets/Src/Game/Com/UI/Btn/MyButton.cs:25)\\nUnityEngine.EventSystems.EventSystem:Update () (at ./Library/PackageCache/com.unity.ugui@1.0.0/Runtime/EventSystem/EventSystem.cs:530)\"}]}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Retrieved 5 log entries.",
+      "data": [
+        {
+          "type": "Error",
+          "message": "The referenced script (Unknown) on this Behaviour is missing!",
+          "file": "./Library/PackageCache/com.unity.addressables@1.22.3/Editor/Build/AddressableAssetSettingsLocator.cs",
+          "line": 226,
+          "stackTrace": "UnityEngine.AddressableAssets.Addressables:GetDownloadSizeAsync (object)\nResMgr/<StartCdnPredownloadLabelOnce>d__13:MoveNext () (at Assets/Src/Managers/ResMgr.cs:97)\nUnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)"
+        },
+        {
+          "type": "Error",
+          "message": "The referenced script (Unknown) on this Behaviour is missing!",
+          "file": "./Library/PackageCache/com.unity.addressables@1.22.3/Editor/Build/AddressableAssetSettingsLocator.cs",
+          "line": 226,
+          "stackTrace": "UnityEngine.AddressableAssets.Addressables:GetDownloadSizeAsync (object)\nResMgr/<StartCdnPredownloadLabelOnce>d__13:MoveNext () (at Assets/Src/Managers/ResMgr.cs:97)\nUnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)"
+        },
+        {
+          "type": "Exception",
+          "message": "NullReferenceException: Object reference not set to an instance of an object",
+          "file": "Assets/Src/Managers/ResMgr.cs",
+          "line": 301,
+          "stackTrace": "ResMgr.GetAssetCache[T] (System.String name, System.String suffix) (at Assets/Src/Managers/ResMgr.cs:301)\nUIGrayGroup.EnsureGreyMaterial () (at Assets/Src/Game/Com/UI/Image/UIGrayGroup.cs:91)\nUIGrayGroup.OnValidateDelayed () (at Assets/Src/Game/Com/UI/Image/UIGrayGroup.cs:76)\nUnityEditor.EditorApplication.Internal_CallDelayFunctions () (at <31c98fd5b57049059bcc8967ad78980a>:0)"
+        },
+        {
+          "type": "Warning",
+          "message": "[DataReportMgr] InitData: 友盟已初始化，跳过重复初始化",
+          "file": "Assets/Src/SDK/Umeng/DataReportMgr.cs",
+          "line": 70,
+          "stackTrace": "UnityEngine.Debug:LogWarning (object)\nDataReportMgr:InitData () (at Assets/Src/SDK/Umeng/DataReportMgr.cs:70)\nMgrCenter:InitData () (at Assets/Src/Managers/MgrCenter.cs:75)\nMgrCenter:Init () (at Assets/Src/Managers/MgrCenter.cs:64)\nGameApp:Init () (at Assets/Src/Game/GameApp.cs:35)\nMain/<InitGame>d__8:MoveNext () (at Assets/Src/Main.cs:75)\nUnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)"
+        },
+        {
+          "type": "Warning",
+          "message": "[SoundMgr] 未找到 SoundRef：id=1",
+          "file": "Assets/Src/Game/Modules/Com/Sound/SoundMgr.cs",
+          "line": 164,
+          "stackTrace": "UnityEngine.Debug:LogWarning (object)\nSoundMgr:GetRefById (int) (at Assets/Src/Game/Modules/Com/Sound/SoundMgr.cs:164)\nSoundMgr:Play (int) (at Assets/Src/Game/Modules/Com/Sound/SoundMgr.cs:245)\nMyButton:OnPointerClick (UnityEngine.EventSystems.PointerEventData) (at Assets/Src/Game/Com/UI/Btn/MyButton.cs:25)\nUnityEngine.EventSystems.EventSystem:Update () (at ./Library/PackageCache/com.unity.ugui@1.0.0/Runtime/EventSystem/EventSystem.cs:530)"
+        }
+      ]
+    },
+    "isError": false
+  }
+}

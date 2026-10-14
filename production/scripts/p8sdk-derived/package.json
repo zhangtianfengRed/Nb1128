@@ -1,0 +1,13 @@
+{
+  "name": "numberbattle-p8sdk-derived",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "generate": "node generate.js",
+    "validate": "node validate.js",
+    "verify": "npm run generate && npm run validate"
+  },
+  "devDependencies": {
+    "terser": "5.46.0"
+  }
+}

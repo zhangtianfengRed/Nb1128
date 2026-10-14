@@ -1,0 +1,313 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1789815693305,
+  "result": {
+    "_meta": {
+      "fastmcp": {
+        "wrap_result": true
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Test job status retrieved.\",\"error\":null,\"data\":{\"job_id\":\"9cc528390e9c4fdd9883f3cb51b17be8\",\"status\":\"succeeded\",\"mode\":\"EditMode\",\"started_unix_ms\":1789815683132,\"finished_unix_ms\":1789815685516,\"last_update_unix_ms\":1789815685516,\"progress\":{\"completed\":28,\"total\":173,\"current_test_full_name\":null,\"current_test_started_unix_ms\":1789815685275,\"last_finished_test_full_name\":\"WeChatTianqiongGongchengVariantContractTests.LoadingScene_ShowsOnlyOwnLogo(\\\"wx1e40d5c4672b1012\\\",\\\"Bubu\\\")\",\"last_finished_unix_ms\":1789815685275,\"stuck_suspected\":false,\"editor_is_focused\":true,\"blocked_reason\":null,\"failures_so_far\":[],\"failures_capped\":false},\"error\":null,\"result\":{\"mode\":\"EditMode\",\"summary\":{\"total\":28,\"passed\":28,\"failed\":0,\"skipped\":0,\"durationSeconds\":1.6920353,\"resultState\":\"Passed\"},\"results\":[{\"name\":\"Config_IsIndependentAndHasNoUnenrolledSdkSteps\",\"fullName\":\"DouyinNaoVariantContractTests.Config_IsIndependentAndHasNoUnenrolledSdkSteps\",\"state\":\"Passed\",\"durationSeconds\":0.008641,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"LoadingScene_OnlyNaoLogoForNaoApp\",\"fullName\":\"DouyinNaoVariantContractTests.LoadingScene_OnlyNaoLogoForNaoApp\",\"state\":\"Passed\",\"durationSeconds\":0.0024118,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"AnalyticsInitializationAndEventsRespectProductOptOut(\\\"wx1e40d5c4672b1012\\\",False)\",\"fullName\":\"WeChatBubuVariantContractTests.AnalyticsInitializationAndEventsRespectProductOptOut(\\\"wx1e40d5c4672b1012\\\",False)\",\"state\":\"Passed\",\"durationSeconds\":0.0025388,\"message\":null,\"stackTrace\":null,\"output\":\"[TencentAdsMock] AD_PLACEMENT_SHOW {\\\"ad_placement_name\\\":4}\\r\\n\"},{\"name\":\"AnalyticsInitializationAndEventsRespectProductOptOut(\\\"wxa0fa3d9adafd5eea\\\",False)\",\"fullName\":\"WeChatBubuVariantContractTests.AnalyticsInitializationAndEventsRespectProductOptOut(\\\"wxa0fa3d9adafd5eea\\\",False)\",\"state\":\"Passed\",\"durationSeconds\":0.0003884,\"message\":null,\"stackTrace\":null,\"output\":\"[TencentAdsMock] AD_PLACEMENT_SHOW {\\\"ad_placement_name\\\":4}\\r\\n\"},{\"name\":\"AnalyticsInitializationAndEventsRespectProductOptOut(\\\"wx875db20ecac366b9\\\",False)\",\"fullName\":\"WeChatBubuVariantContractTests.AnalyticsInitializationAndEventsRespectProductOptOut(\\\"wx875db20ecac366b9\\\",False)\",\"state\":\"Passed\",\"durationSeconds\":0.0004003,\"message\":null,\"stackTrace\":null,\"output\":\"[TencentAdsMock] AD_PLACEMENT_SHOW {\\\"ad_placement_name\\\":4}\\r\\n\"},{\"name\":\"AnalyticsInitializationAndEventsRespectProductOptOut(\\\"wx4acbd76678156d21\\\",False)\",\"fullName\":\"WeChatBubuVariantContractTests.AnalyticsInitializationAndEventsRespectProductOptOut(\\\"wx4acbd76678156d21\\\",False)\",\"state\":\"Passed\",\"durationSeconds\":0.0003439,\"message\":null,\"stackTrace\":null,\"output\":\"[TencentAdsMock] AD_PLACEMENT_SHOW {\\\"ad_placement_name\\\":4}\\r\\n\"},{\"name\":\"AnalyticsInitializationAndEventsRespectProductOptOut(\\\"wx4d6062397df765c0\\\",True)\",\"fullName\":\"WeChatBubuVariantContractTests.AnalyticsInitializationAndEventsRespectProductOptOut(\\\"wx4d6062397df765c0\\\",True)\",\"state\":\"Passed\",\"durationSeconds\":0.000559,\"message\":null,\"stackTrace\":null,\"output\":\"[DataReportMgr] 友盟初始化成功，AppKey: test-only, ChannelId: test\\r\\n\"},{\"name\":\"AnalyticsInitializationAndEventsRespectProductOptOut(\\\"wx5cefe41aeab223dc\\\",True)\",\"fullName\":\"WeChatBubuVariantContractTests.AnalyticsInitializationAndEventsRespectProductOptOut(\\\"wx5cefe41aeab223dc\\\",True)\",\"state\":\"Passed\",\"durationSeconds\":0.0004289,\"message\":null,\"stackTrace\":null,\"output\":\"[DataReportMgr] 友盟初始化成功，AppKey: test-only, ChannelId: test\\r\\n\"},{\"name\":\"BubuConfig_HasOwnConfirmedCommercialIntegration\",\"fullName\":\"WeChatBubuVariantContractTests.BubuConfig_HasOwnConfirmedCommercialIntegration\",\"state\":\"Passed\",\"durationSeconds\":0.0013533,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"LoadingScene_OnlyShowsMatchingProductLogo(\\\"wx1e40d5c4672b1012\\\",\\\"BgIcon Bubu\\\",\\\"bbb015ca91524ff9aa6be88e61b4eb51\\\")\",\"fullName\":\"WeChatBubuVariantContractTests.LoadingScene_OnlyShowsMatchingProductLogo(\\\"wx1e40d5c4672b1012\\\",\\\"BgIcon Bubu\\\",\\\"bbb015ca91524ff9aa6be88e61b4eb51\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.00102,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"LoadingScene_OnlyShowsMatchingProductLogo(\\\"wxa0fa3d9adafd5eea\\\",\\\"BgIcon Xbgj\\\",\\\"ccc015ca91524ff9aa6be88e61b4eb51\\\")\",\"fullName\":\"WeChatBubuVariantContractTests.LoadingScene_OnlyShowsMatchingProductLogo(\\\"wxa0fa3d9adafd5eea\\\",\\\"BgIcon Xbgj\\\",\\\"ccc015ca91524ff9aa6be88e61b4eb51\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0001124,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"LoadingScene_OnlyShowsMatchingProductLogo(\\\"wx4d6062397df765c0\\\",\\\"BgIcon Cuipi\\\",\\\"9c4bc9ca91524ff9aa6be88e61b4eb51\\\")\",\"fullName\":\"WeChatBubuVariantContractTests.LoadingScene_OnlyShowsMatchingProductLogo(\\\"wx4d6062397df765c0\\\",\\\"BgIcon Cuipi\\\",\\\"9c4bc9ca91524ff9aa6be88e61b4eb51\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0000779,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"LoadingScene_OnlyShowsMatchingProductLogo(\\\"wx5cefe41aeab223dc\\\",\\\"BgIcon (2)\\\",\\\"275bb9c930449644ba99abd2ab14c744\\\")\",\"fullName\":\"WeChatBubuVariantContractTests.LoadingScene_OnlyShowsMatchingProductLogo(\\\"wx5cefe41aeab223dc\\\",\\\"BgIcon (2)\\\",\\\"275bb9c930449644ba99abd2ab14c744\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0000781,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"AddressablesOverride_IsRestoredAfterWholePipeline\",\"fullName\":\"WeChatCuipiXiaobingVariantContractTests.AddressablesOverride_IsRestoredAfterWholePipeline\",\"state\":\"Passed\",\"durationSeconds\":0.0005596,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"CuipiConfig_IsProductScopedAndUsesNextVersion\",\"fullName\":\"WeChatCuipiXiaobingVariantContractTests.CuipiConfig_IsProductScopedAndUsesNextVersion\",\"state\":\"Passed\",\"durationSeconds\":0.00195,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"CuipiLogo_IsTransparentAndPreservesSoldierUpperArtwork\",\"fullName\":\"WeChatCuipiXiaobingVariantContractTests.CuipiLogo_IsTransparentAndPreservesSoldierUpperArtwork\",\"state\":\"Passed\",\"durationSeconds\":1.6301346,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"CuipiSecret_DoesNotFallBackToXiaobingGenericSecret\",\"fullName\":\"WeChatCuipiXiaobingVariantContractTests.CuipiSecret_DoesNotFallBackToXiaobingGenericSecret\",\"state\":\"Passed\",\"durationSeconds\":0.0011641,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"LoadingScene_UsesDedicatedCuipiLogoAndAppIdRules\",\"fullName\":\"WeChatCuipiXiaobingVariantContractTests.LoadingScene_UsesDedicatedCuipiLogoAndAppIdRules\",\"state\":\"Passed\",\"durationSeconds\":0.0008178,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"Config_IndependentIdentity_NoBorrowedServices(\\\"Dingfeng\\\",\\\"wx56ffd5735d49973a\\\",\\\"shuinengzhanshangdf09101200\\\")\",\"fullName\":\"WeChatDingfengShilianVariantContractTests.Config_IndependentIdentity_NoBorrowedServices(\\\"Dingfeng\\\",\\\"wx56ffd5735d49973a\\\",\\\"shuinengzhanshangdf09101200\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.001029,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"Config_IndependentIdentity_NoBorrowedServices(\\\"Shilian\\\",\\\"wx6fa25d2079a71097\\\",\\\"qiangzhedesl09101239\\\")\",\"fullName\":\"WeChatDingfengShilianVariantContractTests.Config_IndependentIdentity_NoBorrowedServices(\\\"Shilian\\\",\\\"wx6fa25d2079a71097\\\",\\\"qiangzhedesl09101239\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0002813,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"LoadingScene_ShowsOnlyOwnLogo(\\\"wx56ffd5735d49973a\\\",\\\"Dingfeng\\\")\",\"fullName\":\"WeChatDingfengShilianVariantContractTests.LoadingScene_ShowsOnlyOwnLogo(\\\"wx56ffd5735d49973a\\\",\\\"Dingfeng\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0011951,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"LoadingScene_ShowsOnlyOwnLogo(\\\"wx6fa25d2079a71097\\\",\\\"Shilian\\\")\",\"fullName\":\"WeChatDingfengShilianVariantContractTests.LoadingScene_ShowsOnlyOwnLogo(\\\"wx6fa25d2079a71097\\\",\\\"Shilian\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0001137,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"Config_IndependentIdentity_OwnConfirmedAnalytics(\\\"Tianqiong\\\",\\\"wx875db20ecac366b9\\\",\\\"tianqiongfangxian2026\\\",\\\"adunit-5830fe6a30207eb3\\\",\\\"\\\",\\\"1223781287\\\")\",\"fullName\":\"WeChatTianqiongGongchengVariantContractTests.Config_IndependentIdentity_OwnConfirmedAnalytics(\\\"Tianqiong\\\",\\\"wx875db20ecac366b9\\\",\\\"tianqiongfangxian2026\\\",\\\"adunit-5830fe6a30207eb3\\\",\\\"\\\",\\\"1223781287\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.000706,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"Config_IndependentIdentity_OwnConfirmedAnalytics(\\\"Gongcheng\\\",\\\"wx4acbd76678156d21\\\",\\\"gongchengxiaofendui2026\\\",\\\"adunit-0d00d33c696c3fb1\\\",\\\"adunit-113b0ce92551cb3a\\\",\\\"1223792925\\\")\",\"fullName\":\"WeChatTianqiongGongchengVariantContractTests.Config_IndependentIdentity_OwnConfirmedAnalytics(\\\"Gongcheng\\\",\\\"wx4acbd76678156d21\\\",\\\"gongchengxiaofendui2026\\\",\\\"adunit-0d00d33c696c3fb1\\\",\\\"adunit-113b0ce92551cb3a\\\",\\\"1223792925\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0002166,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"Config_IndependentIdentity_OwnConfirmedAnalytics(\\\"Bubu\\\",\\\"wx1e40d5c4672b1012\\\",\\\"bubuguoxianguang2026\\\",\\\"adunit-6eae2590d43b0356\\\",\\\"adunit-cc0207dc2cdd7c17\\\",\\\"1224016094\\\")\",\"fullName\":\"WeChatTianqiongGongchengVariantContractTests.Config_IndependentIdentity_OwnConfirmedAnalytics(\\\"Bubu\\\",\\\"wx1e40d5c4672b1012\\\",\\\"bubuguoxianguang2026\\\",\\\"adunit-6eae2590d43b0356\\\",\\\"adunit-cc0207dc2cdd7c17\\\",\\\"1224016094\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0001992,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"LoadingScene_ShowsOnlyOwnLogo(\\\"wx875db20ecac366b9\\\",\\\"Tianqiong\\\")\",\"fullName\":\"WeChatTianqiongGongchengVariantContractTests.LoadingScene_ShowsOnlyOwnLogo(\\\"wx875db20ecac366b9\\\",\\\"Tianqiong\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0007476,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"LoadingScene_ShowsOnlyOwnLogo(\\\"wx4acbd76678156d21\\\",\\\"Gongcheng\\\")\",\"fullName\":\"WeChatTianqiongGongchengVariantContractTests.LoadingScene_ShowsOnlyOwnLogo(\\\"wx4acbd76678156d21\\\",\\\"Gongcheng\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0000961,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"LoadingScene_ShowsOnlyOwnLogo(\\\"wx1e40d5c4672b1012\\\",\\\"Bubu\\\")\",\"fullName\":\"WeChatTianqiongGongchengVariantContractTests.LoadingScene_ShowsOnlyOwnLogo(\\\"wx1e40d5c4672b1012\\\",\\\"Bubu\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0000697,\"message\":null,\"stackTrace\":null,\"output\":\"\"}]}},\"hint\":null}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "success": true,
+        "message": "Test job status retrieved.",
+        "error": null,
+        "data": {
+          "job_id": "9cc528390e9c4fdd9883f3cb51b17be8",
+          "status": "succeeded",
+          "mode": "EditMode",
+          "started_unix_ms": 1789815683132,
+          "finished_unix_ms": 1789815685516,
+          "last_update_unix_ms": 1789815685516,
+          "progress": {
+            "completed": 28,
+            "total": 173,
+            "current_test_full_name": null,
+            "current_test_started_unix_ms": 1789815685275,
+            "last_finished_test_full_name": "WeChatTianqiongGongchengVariantContractTests.LoadingScene_ShowsOnlyOwnLogo(\"wx1e40d5c4672b1012\",\"Bubu\")",
+            "last_finished_unix_ms": 1789815685275,
+            "stuck_suspected": false,
+            "editor_is_focused": true,
+            "blocked_reason": null,
+            "failures_so_far": [],
+            "failures_capped": false
+          },
+          "error": null,
+          "result": {
+            "mode": "EditMode",
+            "summary": {
+              "total": 28,
+              "passed": 28,
+              "failed": 0,
+              "skipped": 0,
+              "durationSeconds": 1.6920353,
+              "resultState": "Passed"
+            },
+            "results": [
+              {
+                "name": "Config_IsIndependentAndHasNoUnenrolledSdkSteps",
+                "fullName": "DouyinNaoVariantContractTests.Config_IsIndependentAndHasNoUnenrolledSdkSteps",
+                "state": "Passed",
+                "durationSeconds": 0.008641,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "LoadingScene_OnlyNaoLogoForNaoApp",
+                "fullName": "DouyinNaoVariantContractTests.LoadingScene_OnlyNaoLogoForNaoApp",
+                "state": "Passed",
+                "durationSeconds": 0.0024118,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "AnalyticsInitializationAndEventsRespectProductOptOut(\"wx1e40d5c4672b1012\",False)",
+                "fullName": "WeChatBubuVariantContractTests.AnalyticsInitializationAndEventsRespectProductOptOut(\"wx1e40d5c4672b1012\",False)",
+                "state": "Passed",
+                "durationSeconds": 0.0025388,
+                "message": null,
+                "stackTrace": null,
+                "output": "[TencentAdsMock] AD_PLACEMENT_SHOW {\"ad_placement_name\":4}\r\n"
+              },
+              {
+                "name": "AnalyticsInitializationAndEventsRespectProductOptOut(\"wxa0fa3d9adafd5eea\",False)",
+                "fullName": "WeChatBubuVariantContractTests.AnalyticsInitializationAndEventsRespectProductOptOut(\"wxa0fa3d9adafd5eea\",False)",
+                "state": "Passed",
+                "durationSeconds": 0.0003884,
+                "message": null,
+                "stackTrace": null,
+                "output": "[TencentAdsMock] AD_PLACEMENT_SHOW {\"ad_placement_name\":4}\r\n"
+              },
+              {
+                "name": "AnalyticsInitializationAndEventsRespectProductOptOut(\"wx875db20ecac366b9\",False)",
+                "fullName": "WeChatBubuVariantContractTests.AnalyticsInitializationAndEventsRespectProductOptOut(\"wx875db20ecac366b9\",False)",
+                "state": "Passed",
+                "durationSeconds": 0.0004003,
+                "message": null,
+                "stackTrace": null,
+                "output": "[TencentAdsMock] AD_PLACEMENT_SHOW {\"ad_placement_name\":4}\r\n"
+              },
+              {
+                "name": "AnalyticsInitializationAndEventsRespectProductOptOut(\"wx4acbd76678156d21\",False)",
+                "fullName": "WeChatBubuVariantContractTests.AnalyticsInitializationAndEventsRespectProductOptOut(\"wx4acbd76678156d21\",False)",
+                "state": "Passed",
+                "durationSeconds": 0.0003439,
+                "message": null,
+                "stackTrace": null,
+                "output": "[TencentAdsMock] AD_PLACEMENT_SHOW {\"ad_placement_name\":4}\r\n"
+              },
+              {
+                "name": "AnalyticsInitializationAndEventsRespectProductOptOut(\"wx4d6062397df765c0\",True)",
+                "fullName": "WeChatBubuVariantContractTests.AnalyticsInitializationAndEventsRespectProductOptOut(\"wx4d6062397df765c0\",True)",
+                "state": "Passed",
+                "durationSeconds": 0.000559,
+                "message": null,
+                "stackTrace": null,
+                "output": "[DataReportMgr] 友盟初始化成功，AppKey: test-only, ChannelId: test\r\n"
+              },
+              {
+                "name": "AnalyticsInitializationAndEventsRespectProductOptOut(\"wx5cefe41aeab223dc\",True)",
+                "fullName": "WeChatBubuVariantContractTests.AnalyticsInitializationAndEventsRespectProductOptOut(\"wx5cefe41aeab223dc\",True)",
+                "state": "Passed",
+                "durationSeconds": 0.0004289,
+                "message": null,
+                "stackTrace": null,
+                "output": "[DataReportMgr] 友盟初始化成功，AppKey: test-only, ChannelId: test\r\n"
+              },
+              {
+                "name": "BubuConfig_HasOwnConfirmedCommercialIntegration",
+                "fullName": "WeChatBubuVariantContractTests.BubuConfig_HasOwnConfirmedCommercialIntegration",
+                "state": "Passed",
+                "durationSeconds": 0.0013533,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "LoadingScene_OnlyShowsMatchingProductLogo(\"wx1e40d5c4672b1012\",\"BgIcon Bubu\",\"bbb015ca91524ff9aa6be88e61b4eb51\")",
+                "fullName": "WeChatBubuVariantContractTests.LoadingScene_OnlyShowsMatchingProductLogo(\"wx1e40d5c4672b1012\",\"BgIcon Bubu\",\"bbb015ca91524ff9aa6be88e61b4eb51\")",
+                "state": "Passed",
+                "durationSeconds": 0.00102,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "LoadingScene_OnlyShowsMatchingProductLogo(\"wxa0fa3d9adafd5eea\",\"BgIcon Xbgj\",\"ccc015ca91524ff9aa6be88e61b4eb51\")",
+                "fullName": "WeChatBubuVariantContractTests.LoadingScene_OnlyShowsMatchingProductLogo(\"wxa0fa3d9adafd5eea\",\"BgIcon Xbgj\",\"ccc015ca91524ff9aa6be88e61b4eb51\")",
+                "state": "Passed",
+                "durationSeconds": 0.0001124,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "LoadingScene_OnlyShowsMatchingProductLogo(\"wx4d6062397df765c0\",\"BgIcon Cuipi\",\"9c4bc9ca91524ff9aa6be88e61b4eb51\")",
+                "fullName": "WeChatBubuVariantContractTests.LoadingScene_OnlyShowsMatchingProductLogo(\"wx4d6062397df765c0\",\"BgIcon Cuipi\",\"9c4bc9ca91524ff9aa6be88e61b4eb51\")",
+                "state": "Passed",
+                "durationSeconds": 7.79E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "LoadingScene_OnlyShowsMatchingProductLogo(\"wx5cefe41aeab223dc\",\"BgIcon (2)\",\"275bb9c930449644ba99abd2ab14c744\")",
+                "fullName": "WeChatBubuVariantContractTests.LoadingScene_OnlyShowsMatchingProductLogo(\"wx5cefe41aeab223dc\",\"BgIcon (2)\",\"275bb9c930449644ba99abd2ab14c744\")",
+                "state": "Passed",
+                "durationSeconds": 7.81E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "AddressablesOverride_IsRestoredAfterWholePipeline",
+                "fullName": "WeChatCuipiXiaobingVariantContractTests.AddressablesOverride_IsRestoredAfterWholePipeline",
+                "state": "Passed",
+                "durationSeconds": 0.0005596,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "CuipiConfig_IsProductScopedAndUsesNextVersion",
+                "fullName": "WeChatCuipiXiaobingVariantContractTests.CuipiConfig_IsProductScopedAndUsesNextVersion",
+                "state": "Passed",
+                "durationSeconds": 0.00195,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "CuipiLogo_IsTransparentAndPreservesSoldierUpperArtwork",
+                "fullName": "WeChatCuipiXiaobingVariantContractTests.CuipiLogo_IsTransparentAndPreservesSoldierUpperArtwork",
+                "state": "Passed",
+                "durationSeconds": 1.6301346,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "CuipiSecret_DoesNotFallBackToXiaobingGenericSecret",
+                "fullName": "WeChatCuipiXiaobingVariantContractTests.CuipiSecret_DoesNotFallBackToXiaobingGenericSecret",
+                "state": "Passed",
+                "durationSeconds": 0.0011641,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "LoadingScene_UsesDedicatedCuipiLogoAndAppIdRules",
+                "fullName": "WeChatCuipiXiaobingVariantContractTests.LoadingScene_UsesDedicatedCuipiLogoAndAppIdRules",
+                "state": "Passed",
+                "durationSeconds": 0.0008178,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "Config_IndependentIdentity_NoBorrowedServices(\"Dingfeng\",\"wx56ffd5735d49973a\",\"shuinengzhanshangdf09101200\")",
+                "fullName": "WeChatDingfengShilianVariantContractTests.Config_IndependentIdentity_NoBorrowedServices(\"Dingfeng\",\"wx56ffd5735d49973a\",\"shuinengzhanshangdf09101200\")",
+                "state": "Passed",
+                "durationSeconds": 0.001029,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "Config_IndependentIdentity_NoBorrowedServices(\"Shilian\",\"wx6fa25d2079a71097\",\"qiangzhedesl09101239\")",
+                "fullName": "WeChatDingfengShilianVariantContractTests.Config_IndependentIdentity_NoBorrowedServices(\"Shilian\",\"wx6fa25d2079a71097\",\"qiangzhedesl09101239\")",
+                "state": "Passed",
+                "durationSeconds": 0.0002813,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "LoadingScene_ShowsOnlyOwnLogo(\"wx56ffd5735d49973a\",\"Dingfeng\")",
+                "fullName": "WeChatDingfengShilianVariantContractTests.LoadingScene_ShowsOnlyOwnLogo(\"wx56ffd5735d49973a\",\"Dingfeng\")",
+                "state": "Passed",
+                "durationSeconds": 0.0011951,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "LoadingScene_ShowsOnlyOwnLogo(\"wx6fa25d2079a71097\",\"Shilian\")",
+                "fullName": "WeChatDingfengShilianVariantContractTests.LoadingScene_ShowsOnlyOwnLogo(\"wx6fa25d2079a71097\",\"Shilian\")",
+                "state": "Passed",
+                "durationSeconds": 0.0001137,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "Config_IndependentIdentity_OwnConfirmedAnalytics(\"Tianqiong\",\"wx875db20ecac366b9\",\"tianqiongfangxian2026\",\"adunit-5830fe6a30207eb3\",\"\",\"1223781287\")",
+                "fullName": "WeChatTianqiongGongchengVariantContractTests.Config_IndependentIdentity_OwnConfirmedAnalytics(\"Tianqiong\",\"wx875db20ecac366b9\",\"tianqiongfangxian2026\",\"adunit-5830fe6a30207eb3\",\"\",\"1223781287\")",
+                "state": "Passed",
+                "durationSeconds": 0.000706,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "Config_IndependentIdentity_OwnConfirmedAnalytics(\"Gongcheng\",\"wx4acbd76678156d21\",\"gongchengxiaofendui2026\",\"adunit-0d00d33c696c3fb1\",\"adunit-113b0ce92551cb3a\",\"1223792925\")",
+                "fullName": "WeChatTianqiongGongchengVariantContractTests.Config_IndependentIdentity_OwnConfirmedAnalytics(\"Gongcheng\",\"wx4acbd76678156d21\",\"gongchengxiaofendui2026\",\"adunit-0d00d33c696c3fb1\",\"adunit-113b0ce92551cb3a\",\"1223792925\")",
+                "state": "Passed",
+                "durationSeconds": 0.0002166,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "Config_IndependentIdentity_OwnConfirmedAnalytics(\"Bubu\",\"wx1e40d5c4672b1012\",\"bubuguoxianguang2026\",\"adunit-6eae2590d43b0356\",\"adunit-cc0207dc2cdd7c17\",\"1224016094\")",
+                "fullName": "WeChatTianqiongGongchengVariantContractTests.Config_IndependentIdentity_OwnConfirmedAnalytics(\"Bubu\",\"wx1e40d5c4672b1012\",\"bubuguoxianguang2026\",\"adunit-6eae2590d43b0356\",\"adunit-cc0207dc2cdd7c17\",\"1224016094\")",
+                "state": "Passed",
+                "durationSeconds": 0.0001992,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "LoadingScene_ShowsOnlyOwnLogo(\"wx875db20ecac366b9\",\"Tianqiong\")",
+                "fullName": "WeChatTianqiongGongchengVariantContractTests.LoadingScene_ShowsOnlyOwnLogo(\"wx875db20ecac366b9\",\"Tianqiong\")",
+                "state": "Passed",
+                "durationSeconds": 0.0007476,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "LoadingScene_ShowsOnlyOwnLogo(\"wx4acbd76678156d21\",\"Gongcheng\")",
+                "fullName": "WeChatTianqiongGongchengVariantContractTests.LoadingScene_ShowsOnlyOwnLogo(\"wx4acbd76678156d21\",\"Gongcheng\")",
+                "state": "Passed",
+                "durationSeconds": 9.61E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "LoadingScene_ShowsOnlyOwnLogo(\"wx1e40d5c4672b1012\",\"Bubu\")",
+                "fullName": "WeChatTianqiongGongchengVariantContractTests.LoadingScene_ShowsOnlyOwnLogo(\"wx1e40d5c4672b1012\",\"Bubu\")",
+                "state": "Passed",
+                "durationSeconds": 6.97E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              }
+            ]
+          }
+        },
+        "hint": null
+      }
+    },
+    "isError": false
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "origin": "new authored ordinary RGBA Priest, not an extracted APK asset",
+  "atlasSha256": "85d857bddcb5701bc237ab1081636f8a38b0e49447b3d868ace8518514a2975e",
+  "grid": {
+    "columns": 4,
+    "rows": 2,
+    "slotNamesTopToBottom": [
+      "Head",
+      "Torso",
+      "ArmLeft",
+      "ArmRight",
+      "FootLeft",
+      "FootRight",
+      "Staff",
+      "HealSigil"
+    ],
+    "topBoundaries": [
+      0,
+      384,
+      832,
+      1152,
+      1536
+    ],
+    "bottomBoundaries": [
+      0,
+      384,
+      768,
+      1152,
+      1536
+    ]
+  },
+  "spriteRectPolicy": "metadata bounds alpha>=16 plus 2 pixels padding; atlas pixels unchanged",
+  "spriteRectsBottomOrigin": {
+    "Head": [
+      25,
+      586,
+      325,
+      278
+    ],
+    "Torso": [
+      428,
+      543,
+      349,
+      403
+    ],
+    "ArmLeft": [
+      895,
+      606,
+      205,
+      248
+    ],
+    "ArmRight": [
+      1274,
+      613,
+      219,
+      249
+    ],
+    "FootLeft": [
+      118,
+      153,
+      141,
+      176
+    ],
+    "FootRight": [
+      535,
+      168,
+      154,
+      158
+    ],
+    "Staff": [
+      903,
+      37,
+      134,
+      469
+    ],
+    "HealSigil": [
+      1256,
+      145,
+      200,
+      199
+    ]
+  },
+  "partScales": {
+    "Rig": 1,
+    "Head": 0.708923076923077,
+    "Torso": 0.7922063037249284,
+    "ArmLeft": 0.4495609756097561,
+    "ArmRight": 0.42082191780821915,
+    "FootLeft": 0.5809929078014184,
+    "FootRight": 0.531948051948052,
+    "Staff": 0.8788059701492538,
+    "HealSigil": 1.2288
+  },
+  "partSortingOrders": {
+    "Head": 2,
+    "Torso": 1,
+    "ArmLeft": 0,
+    "ArmRight": 3,
+    "FootLeft": 0,
+    "FootRight": 0,
+    "Staff": 10,
+    "HealSigil": 20
+  },
+  "materials": [
+    {
+      "guid": "6417aeee51895568ace8e52f64fa04c9",
+      "allowedRendererOrders": [
+        0,
+        1,
+        2,
+        3,
+        20
+      ]
+    },
+    {
+      "guid": "193fd99747c455a3aae75a63c48b2073",
+      "allowedRendererOrders": [
+        10
+      ]
+    }
+  ],
+  "castDuration": 0.8,
+  "castRelease": 0.5,
+  "healDuration": 0.3
+}

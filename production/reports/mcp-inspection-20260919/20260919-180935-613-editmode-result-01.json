@@ -1,0 +1,286 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1789812575554,
+  "result": {
+    "_meta": {
+      "fastmcp": {
+        "wrap_result": true
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Test job status retrieved.\",\"error\":null,\"data\":{\"job_id\":\"07b50bb8bd4745e4b0e64b327495fea1\",\"status\":\"succeeded\",\"mode\":\"EditMode\",\"started_unix_ms\":1789812566353,\"finished_unix_ms\":1789812569873,\"last_update_unix_ms\":1789812569873,\"progress\":{\"completed\":25,\"total\":173,\"current_test_full_name\":null,\"current_test_started_unix_ms\":1789812569619,\"last_finished_test_full_name\":\"UnlockedCharacterFragmentPoolTests.WeChatXiaobingStartup_UsesSdkSupportedHeapAndDisablesReleaseOnlyPeaks\",\"last_finished_unix_ms\":1789812569620,\"stuck_suspected\":false,\"editor_is_focused\":false,\"blocked_reason\":null,\"failures_so_far\":[],\"failures_capped\":false},\"error\":null,\"result\":{\"mode\":\"EditMode\",\"summary\":{\"total\":25,\"passed\":25,\"failed\":0,\"skipped\":0,\"durationSeconds\":0.5786114,\"resultState\":\"Passed\"},\"results\":[{\"name\":\"EditTeamCancelDiscardsDraftWithoutSaving\",\"fullName\":\"CardDetailReplacementTests.EditTeamCancelDiscardsDraftWithoutSaving\",\"state\":\"Passed\",\"durationSeconds\":0.0071928,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"EditTeamDraftChangesOnlyClickedSlotUntilConfirmed\",\"fullName\":\"CardDetailReplacementTests.EditTeamDraftChangesOnlyClickedSlotUntilConfirmed\",\"state\":\"Passed\",\"durationSeconds\":0.0017157,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"EditTeamPrefabContainsDeckPoolAndExplicitConfirmCancelControls\",\"fullName\":\"CardDetailReplacementTests.EditTeamPrefabContainsDeckPoolAndExplicitConfirmCancelControls\",\"state\":\"Passed\",\"durationSeconds\":0.0456407,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"EditTeamRejectsLockedDuplicateInvalidAndOutOfSessionChanges\",\"fullName\":\"CardDetailReplacementTests.EditTeamRejectsLockedDuplicateInvalidAndOutOfSessionChanges\",\"state\":\"Passed\",\"durationSeconds\":0.0004033,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"HeroPageHasExplicitEditTeamButtonAndNoLegacyDetailDeployment\",\"fullName\":\"CardDetailReplacementTests.HeroPageHasExplicitEditTeamButtonAndNoLegacyDetailDeployment\",\"state\":\"Passed\",\"durationSeconds\":0.0003622,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"Cancel_WaitsForOutstandingUnloadBeforeRebuildingMain\",\"fullName\":\"FightPVPLoadingCompatibilityTests.Cancel_WaitsForOutstandingUnloadBeforeRebuildingMain\",\"state\":\"Passed\",\"durationSeconds\":0.0006311,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"MatchEntry_HasRealtimeWatchdogAndIdempotentTransition\",\"fullName\":\"FightPVPLoadingCompatibilityTests.MatchEntry_HasRealtimeWatchdogAndIdempotentTransition\",\"state\":\"Passed\",\"durationSeconds\":0.0027135,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"MatchSuccess_RendersThenReleasesMainBeforeFullPreload\",\"fullName\":\"FightPVPLoadingCompatibilityTests.MatchSuccess_RendersThenReleasesMainBeforeFullPreload\",\"state\":\"Passed\",\"durationSeconds\":0.0009428,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"MiniGamePreloader_IsSerialGenerationBoundAndDoesNotOverlapFallback\",\"fullName\":\"FightPVPLoadingCompatibilityTests.MiniGamePreloader_IsSerialGenerationBoundAndDoesNotOverlapFallback\",\"state\":\"Passed\",\"durationSeconds\":0.0013879,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"SessionGate_RejectsInactiveAndStaleCallbacks\",\"fullName\":\"FightPVPLoadingCompatibilityTests.SessionGate_RejectsInactiveAndStaleCallbacks\",\"state\":\"Passed\",\"durationSeconds\":0.0001851,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"CelebrationSprite_IsRgbaPngWithTransparencyAndSpriteImport(\\\"celebration_unlock_burst.png\\\",240,239)\",\"fullName\":\"UnlockCelebrationPresentationTests.CelebrationSprite_IsRgbaPngWithTransparencyAndSpriteImport(\\\"celebration_unlock_burst.png\\\",240,239)\",\"state\":\"Passed\",\"durationSeconds\":0.0038087,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"CelebrationSprite_IsRgbaPngWithTransparencyAndSpriteImport(\\\"celebration_unlock_banner.png\\\",240,91)\",\"fullName\":\"UnlockCelebrationPresentationTests.CelebrationSprite_IsRgbaPngWithTransparencyAndSpriteImport(\\\"celebration_unlock_banner.png\\\",240,91)\",\"state\":\"Passed\",\"durationSeconds\":0.0012165,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"Prefab_ReusesExistingCelebrationNodesAndNewSprites\",\"fullName\":\"UnlockCelebrationPresentationTests.Prefab_ReusesExistingCelebrationNodesAndNewSprites\",\"state\":\"Passed\",\"durationSeconds\":0.0024431,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"UnlockSequenceAndSettlementQueue_RemainIntact\",\"fullName\":\"UnlockCelebrationPresentationTests.UnlockSequenceAndSettlementQueue_RemainIntact\",\"state\":\"Passed\",\"durationSeconds\":0.0028727,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"BattlePool_IncludesOnlyUnlockedCharactersAndThreeLockedExceptions\",\"fullName\":\"UnlockedCharacterFragmentPoolTests.BattlePool_IncludesOnlyUnlockedCharactersAndThreeLockedExceptions\",\"state\":\"Passed\",\"durationSeconds\":0.0008987,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"DefaultRoster_ConfigIsExactlyEight_AndSpecialUnitsNeedFiveFragments\",\"fullName\":\"UnlockedCharacterFragmentPoolTests.DefaultRoster_ConfigIsExactlyEight_AndSpecialUnitsNeedFiveFragments\",\"state\":\"Passed\",\"durationSeconds\":0.1387568,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"HeroPageRemainingOrder_IsSpecialThenRankThenStableFallback\",\"fullName\":\"UnlockedCharacterFragmentPoolTests.HeroPageRemainingOrder_IsSpecialThenRankThenStableFallback\",\"state\":\"Passed\",\"durationSeconds\":0.0007917,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"MilestonePassReward_RemainsAnExplicitDirectGrantException\",\"fullName\":\"UnlockedCharacterFragmentPoolTests.MilestonePassReward_RemainsAnExplicitDirectGrantException\",\"state\":\"Passed\",\"durationSeconds\":0.0006678,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"Pool_ContainsOnlyUnlockedCharacterFragmentItemIds_DeduplicatedAndSorted\",\"fullName\":\"UnlockedCharacterFragmentPoolTests.Pool_ContainsOnlyUnlockedCharacterFragmentItemIds_DeduplicatedAndSorted\",\"state\":\"Passed\",\"durationSeconds\":0.0003931,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"Pool_WhenNoCharacterIsUnlocked_IsEmptyWithoutFallback\",\"fullName\":\"UnlockedCharacterFragmentPoolTests.Pool_WhenNoCharacterIsUnlocked_IsEmptyWithoutFallback\",\"state\":\"Passed\",\"durationSeconds\":0.000121,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"RandomFragmentEntrypoints_DoNotContainLegacyFullPoolFallbacks\",\"fullName\":\"UnlockedCharacterFragmentPoolTests.RandomFragmentEntrypoints_DoNotContainLegacyFullPoolFallbacks\",\"state\":\"Passed\",\"durationSeconds\":0.0018933,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ShopDailyRefreshDecision_CoversFirstDaySameDayCrossDayAndInvalidDate\",\"fullName\":\"UnlockedCharacterFragmentPoolTests.ShopDailyRefreshDecision_CoversFirstDaySameDayCrossDayAndInvalidDate\",\"state\":\"Passed\",\"durationSeconds\":0.0004279,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ShopFirstInitialization_SetsDatesBeforeSingleRefresh_AndExpectedEmptyPoolsStaySilent\",\"fullName\":\"UnlockedCharacterFragmentPoolTests.ShopFirstInitialization_SetsDatesBeforeSingleRefresh_AndExpectedEmptyPoolsStaySilent\",\"state\":\"Passed\",\"durationSeconds\":0.0040863,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"WeChatConfigRestoreContract_DetectsAnyMismatchedPersistedValue\",\"fullName\":\"UnlockedCharacterFragmentPoolTests.WeChatConfigRestoreContract_DetectsAnyMismatchedPersistedValue\",\"state\":\"Passed\",\"durationSeconds\":0.000955,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"WeChatXiaobingStartup_UsesSdkSupportedHeapAndDisablesReleaseOnlyPeaks\",\"fullName\":\"UnlockedCharacterFragmentPoolTests.WeChatXiaobingStartup_UsesSdkSupportedHeapAndDisablesReleaseOnlyPeaks\",\"state\":\"Passed\",\"durationSeconds\":0.0013859,\"message\":null,\"stackTrace\":null,\"output\":\"\"}]}},\"hint\":null}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "success": true,
+        "message": "Test job status retrieved.",
+        "error": null,
+        "data": {
+          "job_id": "07b50bb8bd4745e4b0e64b327495fea1",
+          "status": "succeeded",
+          "mode": "EditMode",
+          "started_unix_ms": 1789812566353,
+          "finished_unix_ms": 1789812569873,
+          "last_update_unix_ms": 1789812569873,
+          "progress": {
+            "completed": 25,
+            "total": 173,
+            "current_test_full_name": null,
+            "current_test_started_unix_ms": 1789812569619,
+            "last_finished_test_full_name": "UnlockedCharacterFragmentPoolTests.WeChatXiaobingStartup_UsesSdkSupportedHeapAndDisablesReleaseOnlyPeaks",
+            "last_finished_unix_ms": 1789812569620,
+            "stuck_suspected": false,
+            "editor_is_focused": false,
+            "blocked_reason": null,
+            "failures_so_far": [],
+            "failures_capped": false
+          },
+          "error": null,
+          "result": {
+            "mode": "EditMode",
+            "summary": {
+              "total": 25,
+              "passed": 25,
+              "failed": 0,
+              "skipped": 0,
+              "durationSeconds": 0.5786114,
+              "resultState": "Passed"
+            },
+            "results": [
+              {
+                "name": "EditTeamCancelDiscardsDraftWithoutSaving",
+                "fullName": "CardDetailReplacementTests.EditTeamCancelDiscardsDraftWithoutSaving",
+                "state": "Passed",
+                "durationSeconds": 0.0071928,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "EditTeamDraftChangesOnlyClickedSlotUntilConfirmed",
+                "fullName": "CardDetailReplacementTests.EditTeamDraftChangesOnlyClickedSlotUntilConfirmed",
+                "state": "Passed",
+                "durationSeconds": 0.0017157,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "EditTeamPrefabContainsDeckPoolAndExplicitConfirmCancelControls",
+                "fullName": "CardDetailReplacementTests.EditTeamPrefabContainsDeckPoolAndExplicitConfirmCancelControls",
+                "state": "Passed",
+                "durationSeconds": 0.0456407,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "EditTeamRejectsLockedDuplicateInvalidAndOutOfSessionChanges",
+                "fullName": "CardDetailReplacementTests.EditTeamRejectsLockedDuplicateInvalidAndOutOfSessionChanges",
+                "state": "Passed",
+                "durationSeconds": 0.0004033,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "HeroPageHasExplicitEditTeamButtonAndNoLegacyDetailDeployment",
+                "fullName": "CardDetailReplacementTests.HeroPageHasExplicitEditTeamButtonAndNoLegacyDetailDeployment",
+                "state": "Passed",
+                "durationSeconds": 0.0003622,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "Cancel_WaitsForOutstandingUnloadBeforeRebuildingMain",
+                "fullName": "FightPVPLoadingCompatibilityTests.Cancel_WaitsForOutstandingUnloadBeforeRebuildingMain",
+                "state": "Passed",
+                "durationSeconds": 0.0006311,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "MatchEntry_HasRealtimeWatchdogAndIdempotentTransition",
+                "fullName": "FightPVPLoadingCompatibilityTests.MatchEntry_HasRealtimeWatchdogAndIdempotentTransition",
+                "state": "Passed",
+                "durationSeconds": 0.0027135,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "MatchSuccess_RendersThenReleasesMainBeforeFullPreload",
+                "fullName": "FightPVPLoadingCompatibilityTests.MatchSuccess_RendersThenReleasesMainBeforeFullPreload",
+                "state": "Passed",
+                "durationSeconds": 0.0009428,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "MiniGamePreloader_IsSerialGenerationBoundAndDoesNotOverlapFallback",
+                "fullName": "FightPVPLoadingCompatibilityTests.MiniGamePreloader_IsSerialGenerationBoundAndDoesNotOverlapFallback",
+                "state": "Passed",
+                "durationSeconds": 0.0013879,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "SessionGate_RejectsInactiveAndStaleCallbacks",
+                "fullName": "FightPVPLoadingCompatibilityTests.SessionGate_RejectsInactiveAndStaleCallbacks",
+                "state": "Passed",
+                "durationSeconds": 0.0001851,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "CelebrationSprite_IsRgbaPngWithTransparencyAndSpriteImport(\"celebration_unlock_burst.png\",240,239)",
+                "fullName": "UnlockCelebrationPresentationTests.CelebrationSprite_IsRgbaPngWithTransparencyAndSpriteImport(\"celebration_unlock_burst.png\",240,239)",
+                "state": "Passed",
+                "durationSeconds": 0.0038087,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "CelebrationSprite_IsRgbaPngWithTransparencyAndSpriteImport(\"celebration_unlock_banner.png\",240,91)",
+                "fullName": "UnlockCelebrationPresentationTests.CelebrationSprite_IsRgbaPngWithTransparencyAndSpriteImport(\"celebration_unlock_banner.png\",240,91)",
+                "state": "Passed",
+                "durationSeconds": 0.0012165,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "Prefab_ReusesExistingCelebrationNodesAndNewSprites",
+                "fullName": "UnlockCelebrationPresentationTests.Prefab_ReusesExistingCelebrationNodesAndNewSprites",
+                "state": "Passed",
+                "durationSeconds": 0.0024431,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "UnlockSequenceAndSettlementQueue_RemainIntact",
+                "fullName": "UnlockCelebrationPresentationTests.UnlockSequenceAndSettlementQueue_RemainIntact",
+                "state": "Passed",
+                "durationSeconds": 0.0028727,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "BattlePool_IncludesOnlyUnlockedCharactersAndThreeLockedExceptions",
+                "fullName": "UnlockedCharacterFragmentPoolTests.BattlePool_IncludesOnlyUnlockedCharactersAndThreeLockedExceptions",
+                "state": "Passed",
+                "durationSeconds": 0.0008987,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "DefaultRoster_ConfigIsExactlyEight_AndSpecialUnitsNeedFiveFragments",
+                "fullName": "UnlockedCharacterFragmentPoolTests.DefaultRoster_ConfigIsExactlyEight_AndSpecialUnitsNeedFiveFragments",
+                "state": "Passed",
+                "durationSeconds": 0.1387568,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "HeroPageRemainingOrder_IsSpecialThenRankThenStableFallback",
+                "fullName": "UnlockedCharacterFragmentPoolTests.HeroPageRemainingOrder_IsSpecialThenRankThenStableFallback",
+                "state": "Passed",
+                "durationSeconds": 0.0007917,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "MilestonePassReward_RemainsAnExplicitDirectGrantException",
+                "fullName": "UnlockedCharacterFragmentPoolTests.MilestonePassReward_RemainsAnExplicitDirectGrantException",
+                "state": "Passed",
+                "durationSeconds": 0.0006678,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "Pool_ContainsOnlyUnlockedCharacterFragmentItemIds_DeduplicatedAndSorted",
+                "fullName": "UnlockedCharacterFragmentPoolTests.Pool_ContainsOnlyUnlockedCharacterFragmentItemIds_DeduplicatedAndSorted",
+                "state": "Passed",
+                "durationSeconds": 0.0003931,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "Pool_WhenNoCharacterIsUnlocked_IsEmptyWithoutFallback",
+                "fullName": "UnlockedCharacterFragmentPoolTests.Pool_WhenNoCharacterIsUnlocked_IsEmptyWithoutFallback",
+                "state": "Passed",
+                "durationSeconds": 0.000121,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "RandomFragmentEntrypoints_DoNotContainLegacyFullPoolFallbacks",
+                "fullName": "UnlockedCharacterFragmentPoolTests.RandomFragmentEntrypoints_DoNotContainLegacyFullPoolFallbacks",
+                "state": "Passed",
+                "durationSeconds": 0.0018933,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ShopDailyRefreshDecision_CoversFirstDaySameDayCrossDayAndInvalidDate",
+                "fullName": "UnlockedCharacterFragmentPoolTests.ShopDailyRefreshDecision_CoversFirstDaySameDayCrossDayAndInvalidDate",
+                "state": "Passed",
+                "durationSeconds": 0.0004279,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ShopFirstInitialization_SetsDatesBeforeSingleRefresh_AndExpectedEmptyPoolsStaySilent",
+                "fullName": "UnlockedCharacterFragmentPoolTests.ShopFirstInitialization_SetsDatesBeforeSingleRefresh_AndExpectedEmptyPoolsStaySilent",
+                "state": "Passed",
+                "durationSeconds": 0.0040863,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "WeChatConfigRestoreContract_DetectsAnyMismatchedPersistedValue",
+                "fullName": "UnlockedCharacterFragmentPoolTests.WeChatConfigRestoreContract_DetectsAnyMismatchedPersistedValue",
+                "state": "Passed",
+                "durationSeconds": 0.000955,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "WeChatXiaobingStartup_UsesSdkSupportedHeapAndDisablesReleaseOnlyPeaks",
+                "fullName": "UnlockedCharacterFragmentPoolTests.WeChatXiaobingStartup_UsesSdkSupportedHeapAndDisablesReleaseOnlyPeaks",
+                "state": "Passed",
+                "durationSeconds": 0.0013859,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              }
+            ]
+          }
+        },
+        "hint": null
+      }
+    },
+    "isError": false
+  }
+}

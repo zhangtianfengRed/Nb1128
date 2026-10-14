@@ -1,0 +1,986 @@
+[
+  {
+    "FullName": "CardDetailReplacementTests.EditTeamCancelDiscardsDraftWithoutSaving",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "CardDetailReplacementTests.EditTeamDraftChangesOnlyClickedSlotUntilConfirmed",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "CardDetailReplacementTests.EditTeamPrefabContainsDeckPoolAndExplicitConfirmCancelControls",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "CardDetailReplacementTests.EditTeamRejectsLockedDuplicateInvalidAndOutOfSessionChanges",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "CardDetailReplacementTests.HeroPageHasExplicitEditTeamButtonAndNoLegacyDetailDeployment",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "DataNexusAutoTrackTests.AutoTrack_IsOptedInPerProduct(\"Bubu\",True)",
+    "State": "Passed",
+    "JobId": "c26c532212c742f4914ae8f4d9247910",
+    "Evidence": "20260919-182615-804-contract-result.json"
+  },
+  {
+    "FullName": "DataNexusAutoTrackTests.AutoTrack_IsOptedInPerProduct(\"Cuipi\",True)",
+    "State": "Passed",
+    "JobId": "c26c532212c742f4914ae8f4d9247910",
+    "Evidence": "20260919-182615-804-contract-result.json"
+  },
+  {
+    "FullName": "DataNexusAutoTrackTests.AutoTrack_IsOptedInPerProduct(\"Gongcheng\",True)",
+    "State": "Passed",
+    "JobId": "c26c532212c742f4914ae8f4d9247910",
+    "Evidence": "20260919-182615-804-contract-result.json"
+  },
+  {
+    "FullName": "DataNexusAutoTrackTests.AutoTrack_IsOptedInPerProduct(\"Tianqiong\",True)",
+    "State": "Passed",
+    "JobId": "c26c532212c742f4914ae8f4d9247910",
+    "Evidence": "20260919-182615-804-contract-result.json"
+  },
+  {
+    "FullName": "DataNexusAutoTrackTests.AutoTrack_IsOptedInPerProduct(\"Xbgj\",True)",
+    "State": "Passed",
+    "JobId": "c26c532212c742f4914ae8f4d9247910",
+    "Evidence": "20260919-182615-804-contract-result.json"
+  },
+  {
+    "FullName": "DataNexusAutoTrackTests.AutoTrack_IsOptedInPerProduct(\"Xiaobing\",True)",
+    "State": "Passed",
+    "JobId": "c26c532212c742f4914ae8f4d9247910",
+    "Evidence": "20260919-182615-804-contract-result.json"
+  },
+  {
+    "FullName": "DataNexusAutoTrackTests.InjectedFlag_UsesBuildOptionAndReplacesStaleMode(False)",
+    "State": "Passed",
+    "JobId": "c26c532212c742f4914ae8f4d9247910",
+    "Evidence": "20260919-182615-804-contract-result.json"
+  },
+  {
+    "FullName": "DataNexusAutoTrackTests.InjectedFlag_UsesBuildOptionAndReplacesStaleMode(True)",
+    "State": "Passed",
+    "JobId": "c26c532212c742f4914ae8f4d9247910",
+    "Evidence": "20260919-182615-804-contract-result.json"
+  },
+  {
+    "FullName": "DataNexusIaaRuntimeTests.LoadAndTutorialAreIdempotentAndFinishNeedsStart",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIaaRuntimeTests.LocalLaunchNeverInventsRegistration",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIaaRuntimeTests.OldBattleOrLobbyRewardDoesNotPolluteCurrentLoop",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIaaRuntimeTests.PlacementIsNotNonRewardedImpression",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIaaRuntimeTests.ResultUsesEnterSnapshotAndClosesExactlyOnce",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIaaRuntimeTests.ServerLifecycleWaitsForIdentityAndIsOnceOnly",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIaaRuntimeTests.VisibilityBindingKeepsSameContextAndResetsForNewPopup",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIaaRuntimeTests.VisibilityZeroScaleResetsExposureWithoutReporting(0.0001f,1.0f)",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIaaRuntimeTests.VisibilityZeroScaleResetsExposureWithoutReporting(0.0f,1.0f)",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIaaRuntimeTests.VisibilityZeroScaleResetsExposureWithoutReporting(1.0f,0.0f)",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.ErrorsAndLegacySocketResponsesAreNotIdentities(\"\")",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.ErrorsAndLegacySocketResponsesAreNotIdentities(\"{}\")",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.ErrorsAndLegacySocketResponsesAreNotIdentities(\"{\\\"dn_error\\\":\\\"request_failed\\\"}\")",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.ErrorsAndLegacySocketResponsesAreNotIdentities(\"{\\\"stMsgHead\\\":{\\\"iCmd\\\":100,\\\"szOpenId\\\":\\\"legacy\\\"}}\")",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.ErrorsAndLegacySocketResponsesAreNotIdentities(\"invalid\")",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.HttpsEndpointIsSupported",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.ProductionIdentityEndpointIsConfiguredAndVerifiedOrigin",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.SixProductsRequireSuccessfulMatchingIdentity(\"wx1e40d5c4672b1012\")",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.SixProductsRequireSuccessfulMatchingIdentity(\"wx4acbd76678156d21\")",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.SixProductsRequireSuccessfulMatchingIdentity(\"wx4d6062397df765c0\")",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.SixProductsRequireSuccessfulMatchingIdentity(\"wx5cefe41aeab223dc\")",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.SixProductsRequireSuccessfulMatchingIdentity(\"wx875db20ecac366b9\")",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.SixProductsRequireSuccessfulMatchingIdentity(\"wxa0fa3d9adafd5eea\")",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.UnknownOrDouyinProductFailsClosed(\"\")",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.UnknownOrDouyinProductFailsClosed(\"ttd651a0ec4837399007\")",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.UnknownOrDouyinProductFailsClosed(\"wx0000000000000000\")",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.UnknownOrDouyinProductFailsClosed(null)",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.UnsafeEndpointFailsClosed(\"\")",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.UnsafeEndpointFailsClosed(\"http://example.com/login\")",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.UnsafeEndpointFailsClosed(\"https://127.0.0.1/login\")",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.UnsafeEndpointFailsClosed(\"https://example.com/login?secret=x\")",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.UnsafeEndpointFailsClosed(\"https://example.com/login#x\")",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.UnsafeEndpointFailsClosed(\"https://localhost/login\")",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.UnsafeEndpointFailsClosed(\"https://user@example.com/login\")",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusIdentityTests.UnsafeEndpointFailsClosed(\"wss://request.puffergame.cn\")",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusRewardCountBoundaryTests.PostResultSettlementCompletionCannotRewritePreviousOrPolluteNextBattle",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DataNexusRewardCountBoundaryTests.ThreeMatchingCompletionsAreIncludedInOneTerminalSnapshot",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.ActualDialogBlocksOnlyWhileVisibleAndCanReopen",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.AllDingfengPanelEntryOverloadsFailClosedWithoutPassword",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.AuthorizationIsRevokedEvenWhenPanelOpeningThrows",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.DialogFontCoversEveryCharacter",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.FiveValidTapsTriggerOnce",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.InvalidPasswordsAreRejected(\"\")",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.InvalidPasswordsAreRejected(\"00000000\")",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.InvalidPasswordsAreRejected(\"03913150 \")",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.InvalidPasswordsAreRejected(\"０３９１３１５０\")",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.InvalidPasswordsAreRejected(\"3913150\")",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.InvalidPasswordsAreRejected(\"a3913150\")",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.InvalidPasswordsAreRejected(null)",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.MatchesPublicWebVectors(\"2024-02-28T16:00:00Z\",\"33715871\")",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.MatchesPublicWebVectors(\"2025-01-01T00:00:00Z\",\"01442283\")",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.MatchesPublicWebVectors(\"2026-01-01T15:59:59Z\",\"03913150\")",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.MatchesPublicWebVectors(\"2026-01-01T16:00:00Z\",\"87135531\")",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.OtherProductsRetainExistingAccess(\"\")",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.OtherProductsRetainExistingAccess(\"ttd651a0ec4837399007\")",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.OtherProductsRetainExistingAccess(\"wx4d6062397df765c0\")",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.OtherProductsRetainExistingAccess(\"wx5cefe41aeab223dc\")",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.OtherProductsRetainExistingAccess(\"wx6fa25d2079a71097\")",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.OutsideTapTimeoutAndLifecycleResetBreakSequence",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.SettingsHotspotIsNotInstalledForOtherProducts(\"wx5cefe41aeab223dc\")",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.SettingsHotspotIsNotInstalledForOtherProducts(\"wx6fa25d2079a71097\")",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.SettingsPrefabRaycastClicksOpenDialogAndHideResetsEntry",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DingfengHiddenGMTests.YesterdayPasswordExpiresAtBeijingMidnight",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "DouyinNaoVariantContractTests.Config_IsIndependentAndHasNoUnenrolledSdkSteps",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "DouyinNaoVariantContractTests.LoadingScene_OnlyNaoLogoForNaoApp",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "FightPVPLoadingCompatibilityTests.Cancel_WaitsForOutstandingUnloadBeforeRebuildingMain",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "FightPVPLoadingCompatibilityTests.MatchEntry_HasRealtimeWatchdogAndIdempotentTransition",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "FightPVPLoadingCompatibilityTests.MatchSuccess_RendersThenReleasesMainBeforeFullPreload",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "FightPVPLoadingCompatibilityTests.MiniGamePreloader_IsSerialGenerationBoundAndDoesNotOverlapFallback",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "FightPVPLoadingCompatibilityTests.SessionGate_RejectsInactiveAndStaleCallbacks",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "MainUIResourceOwnershipTests.FightUnload_DoesNotReleaseCrossSceneSoliderInfoOverlayPrefab",
+    "State": "Passed",
+    "JobId": "660c82415ae64bbab6ccb35e5cffa386",
+    "Evidence": "20260919-182641-594-gm-ownership-result.json"
+  },
+  {
+    "FullName": "NaoSidebarBrandingContractTests.Branding_IsNaoOnly_AndCoversBothOldIconAndName(False)",
+    "State": "Passed",
+    "JobId": "c26c532212c742f4914ae8f4d9247910",
+    "Evidence": "20260919-182615-804-contract-result.json"
+  },
+  {
+    "FullName": "NaoSidebarBrandingContractTests.Branding_IsNaoOnly_AndCoversBothOldIconAndName(True)",
+    "State": "Passed",
+    "JobId": "c26c532212c742f4914ae8f4d9247910",
+    "Evidence": "20260919-182615-804-contract-result.json"
+  },
+  {
+    "FullName": "NaoSidebarBrandingContractTests.PlatformGate_FailsClosedOutsideDouyin",
+    "State": "Passed",
+    "JobId": "c26c532212c742f4914ae8f4d9247910",
+    "Evidence": "20260919-182615-804-contract-result.json"
+  },
+  {
+    "FullName": "NaoSidebarBrandingContractTests.Prefab_ReferencesApprovedIconWithBoundedTextureMemory",
+    "State": "Passed",
+    "JobId": "c26c532212c742f4914ae8f4d9247910",
+    "Evidence": "20260919-182615-804-contract-result.json"
+  },
+  {
+    "FullName": "RoundSkillRefreshTests.CancelledAndUnavailableAdsHaveDistinctRetryPrompts",
+    "State": "Passed",
+    "JobId": "ccf7ba1743564dca8dfea98b08261b61",
+    "Evidence": "20260919-180956-433-roundskill-result.json"
+  },
+  {
+    "FullName": "RoundSkillRefreshTests.CancelledVideosKeepActualChoicesAndCountThenCompletedRetryConsumesExactlyOnce",
+    "State": "Passed",
+    "JobId": "ccf7ba1743564dca8dfea98b08261b61",
+    "Evidence": "20260919-180956-433-roundskill-result.json"
+  },
+  {
+    "FullName": "RoundSkillRefreshTests.CancellingFallbackInvalidatesLoadWithoutShowingOrRewarding",
+    "State": "Passed",
+    "JobId": "ccf7ba1743564dca8dfea98b08261b61",
+    "Evidence": "20260919-180956-433-roundskill-result.json"
+  },
+  {
+    "FullName": "RoundSkillRefreshTests.DuplicateAndLateCallbacksCannotCompleteAnotherRefresh",
+    "State": "Passed",
+    "JobId": "ccf7ba1743564dca8dfea98b08261b61",
+    "Evidence": "20260919-180956-433-roundskill-result.json"
+  },
+  {
+    "FullName": "RoundSkillRefreshTests.EarlyCloseAndCancelledCallbacksNeverRefresh",
+    "State": "Passed",
+    "JobId": "ccf7ba1743564dca8dfea98b08261b61",
+    "Evidence": "20260919-180956-433-roundskill-result.json"
+  },
+  {
+    "FullName": "RoundSkillRefreshTests.EmptyGenerationKeepsOriginalOptionsAndAllowance",
+    "State": "Passed",
+    "JobId": "ccf7ba1743564dca8dfea98b08261b61",
+    "Evidence": "20260919-180956-433-roundskill-result.json"
+  },
+  {
+    "FullName": "RoundSkillRefreshTests.FailedViewRequestFinishesOnceKeepsChoicesAndCancelInvalidatesLateCallback",
+    "State": "Passed",
+    "JobId": "ccf7ba1743564dca8dfea98b08261b61",
+    "Evidence": "20260919-180956-433-roundskill-result.json"
+  },
+  {
+    "FullName": "RoundSkillRefreshTests.GlobalErrorBeforeShowFailureDoesNotCancelFallbackOrRecursivelyLoad",
+    "State": "Passed",
+    "JobId": "ccf7ba1743564dca8dfea98b08261b61",
+    "Evidence": "20260919-180956-433-roundskill-result.json"
+  },
+  {
+    "FullName": "RoundSkillRefreshTests.OldContextCannotMutateNewSession",
+    "State": "Passed",
+    "JobId": "ccf7ba1743564dca8dfea98b08261b61",
+    "Evidence": "20260919-180956-433-roundskill-result.json"
+  },
+  {
+    "FullName": "RoundSkillRefreshTests.ResumeWithoutBackgroundFramesStillExcludesWholeAd",
+    "State": "Passed",
+    "JobId": "ccf7ba1743564dca8dfea98b08261b61",
+    "Evidence": "20260919-180956-433-roundskill-result.json"
+  },
+  {
+    "FullName": "RoundSkillRefreshTests.RetryShowFailureOrPlaybackErrorFinishesExactlyOnce(False)",
+    "State": "Passed",
+    "JobId": "ccf7ba1743564dca8dfea98b08261b61",
+    "Evidence": "20260919-180956-433-roundskill-result.json"
+  },
+  {
+    "FullName": "RoundSkillRefreshTests.RetryShowFailureOrPlaybackErrorFinishesExactlyOnce(True)",
+    "State": "Passed",
+    "JobId": "ccf7ba1743564dca8dfea98b08261b61",
+    "Evidence": "20260919-180956-433-roundskill-result.json"
+  },
+  {
+    "FullName": "RoundSkillRefreshTests.ThirdFailedVideoKeepsChoicesAndCountThenRetrySucceeds",
+    "State": "Passed",
+    "JobId": "ccf7ba1743564dca8dfea98b08261b61",
+    "Evidence": "20260919-180956-433-roundskill-result.json"
+  },
+  {
+    "FullName": "RoundSkillRefreshTests.ThreeSuccessfulRefreshesKeepChoicesAndFourthDoesNotConsume",
+    "State": "Passed",
+    "JobId": "ccf7ba1743564dca8dfea98b08261b61",
+    "Evidence": "20260919-180956-433-roundskill-result.json"
+  },
+  {
+    "FullName": "RoundSkillRefreshTests.ThreeThirtySecondAdsDoNotConsumeChoiceTime",
+    "State": "Passed",
+    "JobId": "ccf7ba1743564dca8dfea98b08261b61",
+    "Evidence": "20260919-180956-433-roundskill-result.json"
+  },
+  {
+    "FullName": "RoundSkillRefreshTests.ThreeVideoRequestsEachShowAndOnlyCompletedCloseRefreshesChoices",
+    "State": "Passed",
+    "JobId": "ccf7ba1743564dca8dfea98b08261b61",
+    "Evidence": "20260919-180956-433-roundskill-result.json"
+  },
+  {
+    "FullName": "RoundSkillRefreshTests.TicketRoutingAndProductionSdkBindingSourceContract",
+    "State": "Passed",
+    "JobId": "ccf7ba1743564dca8dfea98b08261b61",
+    "Evidence": "20260919-180956-433-roundskill-result.json"
+  },
+  {
+    "FullName": "RoundSkillRefreshTests.ViewCannotAutoConfirmOrSelectDuringAdOrAfterContextReplacement",
+    "State": "Passed",
+    "JobId": "ccf7ba1743564dca8dfea98b08261b61",
+    "Evidence": "20260919-180956-433-roundskill-result.json"
+  },
+  {
+    "FullName": "UnlockCelebrationPresentationTests.CelebrationSprite_IsRgbaPngWithTransparencyAndSpriteImport(\"celebration_unlock_banner.png\",240,91)",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "UnlockCelebrationPresentationTests.CelebrationSprite_IsRgbaPngWithTransparencyAndSpriteImport(\"celebration_unlock_burst.png\",240,239)",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "UnlockCelebrationPresentationTests.Prefab_ReusesExistingCelebrationNodesAndNewSprites",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "UnlockCelebrationPresentationTests.UnlockSequenceAndSettlementQueue_RemainIntact",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "UnlockedCharacterFragmentPoolTests.BattlePool_IncludesOnlyUnlockedCharactersAndThreeLockedExceptions",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "UnlockedCharacterFragmentPoolTests.DefaultRoster_ConfigIsExactlyEight_AndSpecialUnitsNeedFiveFragments",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "UnlockedCharacterFragmentPoolTests.HeroPageRemainingOrder_IsSpecialThenRankThenStableFallback",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "UnlockedCharacterFragmentPoolTests.MilestonePassReward_RemainsAnExplicitDirectGrantException",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "UnlockedCharacterFragmentPoolTests.Pool_ContainsOnlyUnlockedCharacterFragmentItemIds_DeduplicatedAndSorted",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "UnlockedCharacterFragmentPoolTests.Pool_WhenNoCharacterIsUnlocked_IsEmptyWithoutFallback",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "UnlockedCharacterFragmentPoolTests.RandomFragmentEntrypoints_DoNotContainLegacyFullPoolFallbacks",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "UnlockedCharacterFragmentPoolTests.ShopDailyRefreshDecision_CoversFirstDaySameDayCrossDayAndInvalidDate",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "UnlockedCharacterFragmentPoolTests.ShopFirstInitialization_SetsDatesBeforeSingleRefresh_AndExpectedEmptyPoolsStaySilent",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "UnlockedCharacterFragmentPoolTests.WeChatConfigRestoreContract_DetectsAnyMismatchedPersistedValue",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "UnlockedCharacterFragmentPoolTests.WeChatXiaobingStartup_UsesSdkSupportedHeapAndDisablesReleaseOnlyPeaks",
+    "State": "Passed",
+    "JobId": "07b50bb8bd4745e4b0e64b327495fea1",
+    "Evidence": "20260919-180935-613-editmode-result-01.json"
+  },
+  {
+    "FullName": "WeChatBubuVariantContractTests.AnalyticsInitializationAndEventsRespectProductOptOut(\"wx1e40d5c4672b1012\",False)",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatBubuVariantContractTests.AnalyticsInitializationAndEventsRespectProductOptOut(\"wx4acbd76678156d21\",False)",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatBubuVariantContractTests.AnalyticsInitializationAndEventsRespectProductOptOut(\"wx4d6062397df765c0\",True)",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatBubuVariantContractTests.AnalyticsInitializationAndEventsRespectProductOptOut(\"wx5cefe41aeab223dc\",True)",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatBubuVariantContractTests.AnalyticsInitializationAndEventsRespectProductOptOut(\"wx875db20ecac366b9\",False)",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatBubuVariantContractTests.AnalyticsInitializationAndEventsRespectProductOptOut(\"wxa0fa3d9adafd5eea\",False)",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatBubuVariantContractTests.BubuConfig_HasOwnConfirmedCommercialIntegration",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatBubuVariantContractTests.LoadingScene_OnlyShowsMatchingProductLogo(\"wx1e40d5c4672b1012\",\"BgIcon Bubu\",\"bbb015ca91524ff9aa6be88e61b4eb51\")",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatBubuVariantContractTests.LoadingScene_OnlyShowsMatchingProductLogo(\"wx4d6062397df765c0\",\"BgIcon Cuipi\",\"9c4bc9ca91524ff9aa6be88e61b4eb51\")",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatBubuVariantContractTests.LoadingScene_OnlyShowsMatchingProductLogo(\"wx5cefe41aeab223dc\",\"BgIcon (2)\",\"275bb9c930449644ba99abd2ab14c744\")",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatBubuVariantContractTests.LoadingScene_OnlyShowsMatchingProductLogo(\"wxa0fa3d9adafd5eea\",\"BgIcon Xbgj\",\"ccc015ca91524ff9aa6be88e61b4eb51\")",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatCuipiXiaobingVariantContractTests.AddressablesOverride_IsRestoredAfterWholePipeline",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatCuipiXiaobingVariantContractTests.CuipiConfig_IsProductScopedAndUsesNextVersion",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatCuipiXiaobingVariantContractTests.CuipiLogo_IsTransparentAndPreservesSoldierUpperArtwork",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatCuipiXiaobingVariantContractTests.CuipiSecret_DoesNotFallBackToXiaobingGenericSecret",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatCuipiXiaobingVariantContractTests.LoadingScene_UsesDedicatedCuipiLogoAndAppIdRules",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatDingfengShilianVariantContractTests.Config_IndependentIdentity_NoBorrowedServices(\"Dingfeng\",\"wx56ffd5735d49973a\",\"shuinengzhanshangdf09101200\")",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatDingfengShilianVariantContractTests.Config_IndependentIdentity_NoBorrowedServices(\"Shilian\",\"wx6fa25d2079a71097\",\"qiangzhedesl09101239\")",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatDingfengShilianVariantContractTests.LoadingScene_ShowsOnlyOwnLogo(\"wx56ffd5735d49973a\",\"Dingfeng\")",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatDingfengShilianVariantContractTests.LoadingScene_ShowsOnlyOwnLogo(\"wx6fa25d2079a71097\",\"Shilian\")",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatTianqiongGongchengVariantContractTests.Config_IndependentIdentity_OwnConfirmedAnalytics(\"Bubu\",\"wx1e40d5c4672b1012\",\"bubuguoxianguang2026\",\"adunit-6eae2590d43b0356\",\"adunit-cc0207dc2cdd7c17\",\"1224016094\")",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatTianqiongGongchengVariantContractTests.Config_IndependentIdentity_OwnConfirmedAnalytics(\"Gongcheng\",\"wx4acbd76678156d21\",\"gongchengxiaofendui2026\",\"adunit-0d00d33c696c3fb1\",\"adunit-113b0ce92551cb3a\",\"1223792925\")",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatTianqiongGongchengVariantContractTests.Config_IndependentIdentity_OwnConfirmedAnalytics(\"Tianqiong\",\"wx875db20ecac366b9\",\"tianqiongfangxian2026\",\"adunit-5830fe6a30207eb3\",\"\",\"1223781287\")",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatTianqiongGongchengVariantContractTests.LoadingScene_ShowsOnlyOwnLogo(\"wx1e40d5c4672b1012\",\"Bubu\")",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatTianqiongGongchengVariantContractTests.LoadingScene_ShowsOnlyOwnLogo(\"wx4acbd76678156d21\",\"Gongcheng\")",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatTianqiongGongchengVariantContractTests.LoadingScene_ShowsOnlyOwnLogo(\"wx875db20ecac366b9\",\"Tianqiong\")",
+    "State": "Passed",
+    "JobId": "9cc528390e9c4fdd9883f3cb51b17be8",
+    "Evidence": "20260919-190133-369-editmode-safe-variants-result.json"
+  },
+  {
+    "FullName": "WeChatXbgjVariantContractTests.XbgjConfig_HasOwnAdsDataNexusAndNoBorrowedUmeng",
+    "State": "Passed",
+    "JobId": "c26c532212c742f4914ae8f4d9247910",
+    "Evidence": "20260919-182615-804-contract-result.json"
+  },
+  {
+    "FullName": "WeChatXiaobingAdsDataNexusContractTests.DataNexusInjection_MissingOrInvalidSecretFailsClosed",
+    "State": "Passed",
+    "JobId": "c26c532212c742f4914ae8f4d9247910",
+    "Evidence": "20260919-182615-804-contract-result.json"
+  },
+  {
+    "FullName": "WeChatXiaobingAdsDataNexusContractTests.DataNexusInjection_ReplacesStaleTaggedBlock",
+    "State": "Passed",
+    "JobId": "c26c532212c742f4914ae8f4d9247910",
+    "Evidence": "20260919-182615-804-contract-result.json"
+  },
+  {
+    "FullName": "WeChatXiaobingAdsDataNexusContractTests.DataNexusInjection_UsesNumericPerBuildIdAndEnvironmentSecret",
+    "State": "Passed",
+    "JobId": "c26c532212c742f4914ae8f4d9247910",
+    "Evidence": "20260919-182615-804-contract-result.json"
+  },
+  {
+    "FullName": "WeChatXiaobingAdsDataNexusContractTests.NativeAdId_IsPlumbedButNotAutoShownOrReclassified",
+    "State": "Passed",
+    "JobId": "c26c532212c742f4914ae8f4d9247910",
+    "Evidence": "20260919-182615-804-contract-result.json"
+  },
+  {
+    "FullName": "WeChatXiaobingAdsDataNexusContractTests.SourceAssetsAndDocs_DoNotContainPlaintextDataNexusSecretLiteral",
+    "State": "Passed",
+    "JobId": "c26c532212c742f4914ae8f4d9247910",
+    "Evidence": "20260919-182615-804-contract-result.json"
+  },
+  {
+    "FullName": "WeChatXiaobingAdsDataNexusContractTests.XiaobingConfig_UsesDedicatedIdentityAdsAndDataSource",
+    "State": "Passed",
+    "JobId": "c26c532212c742f4914ae8f4d9247910",
+    "Evidence": "20260919-182615-804-contract-result.json"
+  },
+  {
+    "FullName": "WXRewardedLifetimeTests.AdMgrRapidDuplicateClickDoesNotCancelFirstRequestAndRetryAfterCancelCompletes",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "WXRewardedLifetimeTests.AdMgrRepeatedIncompleteClosesReleaseBusyReuseCacheAndRejectLateCallbacks",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "WXRewardedLifetimeTests.AdMgrThreeCompletedVideosReuseOneObjectWithoutExplicitPreload",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "WXRewardedLifetimeTests.AdMgrWatchdogDestroysPendingObjectAndLateCallbacksCannotReward",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "WXRewardedLifetimeTests.CancelledObjectSupportsOneFallbackAndFailedFallbackRecreatesOnlyNextRequest",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "WXRewardedLifetimeTests.ErrorMessageMatchingCancellationStillDestroysFaultedObject",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "WXRewardedLifetimeTests.FailureOrCancellationReplacesObjectAndIgnoresOldEvents(False)",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "WXRewardedLifetimeTests.FailureOrCancellationReplacesObjectAndIgnoresOldEvents(True)",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "WXRewardedLifetimeTests.FallbackLoadsOnlyOnceAndLateOldDelegatesCannotFinishNextRequest",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  },
+  {
+    "FullName": "WXRewardedLifetimeTests.IncompleteCloseDoesNotRewardAndChangedSlotDestroysCachedObject",
+    "State": "Passed",
+    "JobId": "54744aa4fb8a484f9d7e263cbad7d506",
+    "Evidence": "20260919-181133-947-ads-identity-result.json"
+  }
+]

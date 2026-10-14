@@ -1,0 +1,79 @@
+# Local version-control metadata (including the imported SVN working copy).
+.svn/
+
+# Unity regenerates these project-local caches and build outputs.
+/Client/[Ll]ibrary/
+/Client/[Tt]emp/
+/Client/[Oo]bj/
+/Client/[Ll]ogs/
+/Client/[Uu]ser[Ss]ettings/
+/Client/[Bb]uild/
+/Client/[Bb]uilds/
+/Client/BuildOutput/
+/Client/ServerData/
+/Client/MemoryCaptures/
+/Client/Recordings/
+/Client/Assets/StreamingAssets/aa/
+/Client/Assets/StreamingAssets/aa.meta
+
+# Unity-generated IDE projects only; keep authored server/tool project files.
+/Client/*.csproj
+/Client/*.sln
+/Client/*.slnx
+/Client/*.unityproj
+/Client/*.pidb
+/Client/*.booproj
+/Client/*.svd
+.vs/
+.idea/
+*.suo
+*.user
+*.userprefs
+*.sln.docstates
+
+# Dependency/compiler caches. Do not ignore vendored DLLs or Unity assets.
+node_modules/
+/server/**/bin/
+/server/**/obj/
+/ChessProtocol/bin/
+/ChessProtocol/obj/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local logs, editor recovery files, and operating-system metadata.
+*.log
+.gamestudio/logs/*.jsonl
+*.tmp
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local environment and signing credentials; keep distributable examples.
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+.npmrc
+*.key
+*.key.meta
+*.pfx
+*.pfx.meta
+*.p12
+*.p12.meta
+*.keystore
+*.keystore.meta
+*.jks
+*.jks.meta
+id_rsa
+id_ed25519
+
+# Keep Assets/Packages/ProjectSettings, all source art, content-state files,
+# Client/BuildInputs (versioned build inputs), and production evidence.

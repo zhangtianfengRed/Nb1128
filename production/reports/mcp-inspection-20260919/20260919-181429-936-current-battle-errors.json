@@ -1,0 +1,96 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1789812869856,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Retrieved 11 log entries.\",\"data\":[{\"type\":\"Error\",\"message\":\"The referenced script (Unknown) on this Behaviour is missing!\",\"file\":\"./Library/PackageCache/com.unity.addressables@1.22.3/Editor/Build/AddressableAssetSettingsLocator.cs\",\"line\":226,\"stackTrace\":null},{\"type\":\"Error\",\"message\":\"The referenced script (Unknown) on this Behaviour is missing!\",\"file\":\"./Library/PackageCache/com.unity.addressables@1.22.3/Editor/Build/AddressableAssetSettingsLocator.cs\",\"line\":226,\"stackTrace\":null},{\"type\":\"Exception\",\"message\":\"NullReferenceException: Object reference not set to an instance of an object\",\"file\":\"Assets/Src/Managers/ResMgr.cs\",\"line\":301,\"stackTrace\":null},{\"type\":\"Warning\",\"message\":\"[DataReportMgr] InitData: 友盟已初始化，跳过重复初始化\",\"file\":\"Assets/Src/SDK/Umeng/DataReportMgr.cs\",\"line\":70,\"stackTrace\":null},{\"type\":\"Warning\",\"message\":\"[Guide] Skip step. id=100010, nextId=100020, reason=玩家 10s 无操作\",\"file\":\"Assets/Src/Game/Modules/Guide/GuideMgr.cs\",\"line\":51,\"stackTrace\":null},{\"type\":\"Error\",\"message\":\"<b><color=#cc3333>MCP-FOR-UNITY</color></b>: Error processing command: Unknown or unsupported command type: get_rendering_stats\",\"file\":\"Assets/Plugins/MCPForUnity/Editor/Helpers/McpLog.cs\",\"line\":50,\"stackTrace\":null},{\"type\":\"Warning\",\"message\":\"[Guide] Skip step. id=100020, nextId=100030, reason=玩家 10s 无操作\",\"file\":\"Assets/Src/Game/Modules/Guide/GuideMgr.cs\",\"line\":51,\"stackTrace\":null},{\"type\":\"Warning\",\"message\":\"[Guide] Skip step. id=100030, nextId=100040, reason=玩家 10s 无操作\",\"file\":\"Assets/Src/Game/Modules/Guide/GuideMgr.cs\",\"line\":51,\"stackTrace\":null},{\"type\":\"Warning\",\"message\":\"[Guide] Skip step. id=100040, nextId=100050, reason=玩家 10s 无操作\",\"file\":\"Assets/Src/Game/Modules/Guide/GuideMgr.cs\",\"line\":51,\"stackTrace\":null},{\"type\":\"Warning\",\"message\":\"[SoundMgr] 未找到 SoundRef：id=10005\",\"file\":\"Assets/Src/Game/Modules/Com/Sound/SoundMgr.cs\",\"line\":164,\"stackTrace\":null},{\"type\":\"Warning\",\"message\":\"[SoundMgr] 未找到 SoundRef：id=0\",\"file\":\"Assets/Src/Game/Modules/Com/Sound/SoundMgr.cs\",\"line\":164,\"stackTrace\":null}]}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Retrieved 11 log entries.",
+      "data": [
+        {
+          "type": "Error",
+          "message": "The referenced script (Unknown) on this Behaviour is missing!",
+          "file": "./Library/PackageCache/com.unity.addressables@1.22.3/Editor/Build/AddressableAssetSettingsLocator.cs",
+          "line": 226,
+          "stackTrace": null
+        },
+        {
+          "type": "Error",
+          "message": "The referenced script (Unknown) on this Behaviour is missing!",
+          "file": "./Library/PackageCache/com.unity.addressables@1.22.3/Editor/Build/AddressableAssetSettingsLocator.cs",
+          "line": 226,
+          "stackTrace": null
+        },
+        {
+          "type": "Exception",
+          "message": "NullReferenceException: Object reference not set to an instance of an object",
+          "file": "Assets/Src/Managers/ResMgr.cs",
+          "line": 301,
+          "stackTrace": null
+        },
+        {
+          "type": "Warning",
+          "message": "[DataReportMgr] InitData: 友盟已初始化，跳过重复初始化",
+          "file": "Assets/Src/SDK/Umeng/DataReportMgr.cs",
+          "line": 70,
+          "stackTrace": null
+        },
+        {
+          "type": "Warning",
+          "message": "[Guide] Skip step. id=100010, nextId=100020, reason=玩家 10s 无操作",
+          "file": "Assets/Src/Game/Modules/Guide/GuideMgr.cs",
+          "line": 51,
+          "stackTrace": null
+        },
+        {
+          "type": "Error",
+          "message": "<b><color=#cc3333>MCP-FOR-UNITY</color></b>: Error processing command: Unknown or unsupported command type: get_rendering_stats",
+          "file": "Assets/Plugins/MCPForUnity/Editor/Helpers/McpLog.cs",
+          "line": 50,
+          "stackTrace": null
+        },
+        {
+          "type": "Warning",
+          "message": "[Guide] Skip step. id=100020, nextId=100030, reason=玩家 10s 无操作",
+          "file": "Assets/Src/Game/Modules/Guide/GuideMgr.cs",
+          "line": 51,
+          "stackTrace": null
+        },
+        {
+          "type": "Warning",
+          "message": "[Guide] Skip step. id=100030, nextId=100040, reason=玩家 10s 无操作",
+          "file": "Assets/Src/Game/Modules/Guide/GuideMgr.cs",
+          "line": 51,
+          "stackTrace": null
+        },
+        {
+          "type": "Warning",
+          "message": "[Guide] Skip step. id=100040, nextId=100050, reason=玩家 10s 无操作",
+          "file": "Assets/Src/Game/Modules/Guide/GuideMgr.cs",
+          "line": 51,
+          "stackTrace": null
+        },
+        {
+          "type": "Warning",
+          "message": "[SoundMgr] 未找到 SoundRef：id=10005",
+          "file": "Assets/Src/Game/Modules/Com/Sound/SoundMgr.cs",
+          "line": 164,
+          "stackTrace": null
+        },
+        {
+          "type": "Warning",
+          "message": "[SoundMgr] 未找到 SoundRef：id=0",
+          "file": "Assets/Src/Game/Modules/Com/Sound/SoundMgr.cs",
+          "line": 164,
+          "stackTrace": null
+        }
+      ]
+    },
+    "isError": false
+  }
+}

@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75559b8b510b2714f93204feb6b4bd1a, type: 3}
+  m_Name: BuildToolConfig_WX_JingJie
+  m_EditorClassIdentifier: 
+  buildVersion: 0.0.9
+  isDebug: 0
+  targetPlatform: WeChat
+  cdnProvider: Aliyun
+  addressablesLoadMode: Remote
+  outputRoot: BuildOutput
+  addressablesBuildPath: ServerData
+  addressablesBuildMode: CleanBuild
+  contentMode: Full
+  previousContentStatePath: 
+  archiveContentStateFile: 1
+  addressablesPersistRemoteProfile: 1
+  cdnBaseUrl: https://numberbattle.redtianfeng.xyz
+  cdnAutoPrefixByVersion: 1
+  cdnPrefixPattern: v{version}/{platform}_JingJie
+  cdnPrefix: 
+  cdnLocalFolder: 
+  cdnUseMd5: 1
+  aliyunEndpoint: oss-cn-beijing.aliyuncs.com
+  aliyunBucket: numberbattle
+  tencentCosRegion: ap-beijing
+  tencentCosBucket: jlj-1322607901
+  tencentCosAppId: 
+  tencentCosIsHttps: 1
+  tencentCosEndpointSuffix: 
+  tencentCosHost: 
+  appId: wxde32dee90c5650c3
+  buildDesc: "\u6D4B\u8BD5\u6784\u5EFA"
+  devtoolsPath: 
+  douyinProjectOutputDir: BuildOutput/DouyinProject
+  douyinIdeCliCommand: I:\Project\RuinSurvivor\RuinsSurvivor\UserSettings\BuildTool\DouyinCli\npm-prefix\tmg.cmd
+  douyinUploadChannel: 12
+  douyinDebugSymbolMode: 1
+  douyinProfiling: 0
+  douyinDevelopmentBuild: 0
+  douyinConnectProfiler: 0
+  douyinAllowDebugging: 0
+  douyinDeepProfiling: 0
+  douyinBrotliCompression: -1
+  douyinBuildOptionsOverride: -1
+  wechatProjectOutputDir: WXProj
+  wechatAppId: wxde32dee90c5650c3
+  wechatPrivateKeyPath: 
+  wechatRobot: 12
+  wechatUploadVersion: 
+  wechatUploadDesc: 
+  douyinRewardedAdId: 
+  douyinInterstitialAdId: 
+  douyinBannerAdId: 
+  wechatRewardedAdId: adunit-0d02470bfaa13842
+  wechatInterstitialAdId: 
+  wechatBannerAdId: 
+  steps: Init,AddressablesBuild,CDNUpload,PlayerBuild,PostProcess,UmengInject,TencentAdsInject,Deploy
+  uploadToPlatform: 0
+  stripTtfReferenceFromStaticTmpFonts: 1
+  stripPlatformUiNodes: 1
+  staticTmpFontsToStripTtf:
+  - {fileID: 11400000, guid: 3907cd4913d8ad74cae576dedae0b7a1, type: 2}
+  resourcesOnly: 0
+  autoInstallDeps: 0

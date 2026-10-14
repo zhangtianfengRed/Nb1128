@@ -1,0 +1,26 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1789877260763,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Retrieved 1 log entries.\",\"data\":[{\"type\":\"Warning\",\"message\":\"[DataReportMgr] InitData: 友盟已初始化，跳过重复初始化\",\"file\":\"Assets/Src/SDK/Umeng/DataReportMgr.cs\",\"line\":70,\"stackTrace\":\"UnityEngine.Debug:LogWarning (object)\\nDataReportMgr:InitData () (at Assets/Src/SDK/Umeng/DataReportMgr.cs:70)\\nMgrCenter:InitData () (at Assets/Src/Managers/MgrCenter.cs:75)\\nMgrCenter:Init () (at Assets/Src/Managers/MgrCenter.cs:64)\\nGameApp:Init () (at Assets/Src/Game/GameApp.cs:35)\\nMain/<InitGame>d__8:MoveNext () (at Assets/Src/Main.cs:75)\\nUnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)\"}]}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Retrieved 1 log entries.",
+      "data": [
+        {
+          "type": "Warning",
+          "message": "[DataReportMgr] InitData: 友盟已初始化，跳过重复初始化",
+          "file": "Assets/Src/SDK/Umeng/DataReportMgr.cs",
+          "line": 70,
+          "stackTrace": "UnityEngine.Debug:LogWarning (object)\nDataReportMgr:InitData () (at Assets/Src/SDK/Umeng/DataReportMgr.cs:70)\nMgrCenter:InitData () (at Assets/Src/Managers/MgrCenter.cs:75)\nMgrCenter:Init () (at Assets/Src/Managers/MgrCenter.cs:64)\nGameApp:Init () (at Assets/Src/Game/GameApp.cs:35)\nMain/<InitGame>d__8:MoveNext () (at Assets/Src/Main.cs:75)\nUnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)"
+        }
+      ]
+    },
+    "isError": false
+  }
+}

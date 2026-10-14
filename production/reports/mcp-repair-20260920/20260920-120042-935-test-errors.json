@@ -1,0 +1,40 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1789876842887,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Retrieved 3 log entries.\",\"data\":[{\"type\":\"Error\",\"message\":\"Assets\\\\Editor\\\\McpRepairRuntimeTests.cs(56,28): error CS1061: 'ResourceManager' does not contain a definition for 'Update' and no accessible extension method 'Update' accepting a first argument of type 'ResourceManager' could be found (are you missing a using directive or an assembly reference?)\",\"file\":\"Assets\\\\Editor\\\\McpRepairRuntimeTests.cs\",\"line\":56,\"stackTrace\":null},{\"type\":\"Error\",\"message\":\"Assets\\\\Editor\\\\McpRepairRuntimeTests.cs(64,28): error CS1061: 'ResourceManager' does not contain a definition for 'Update' and no accessible extension method 'Update' accepting a first argument of type 'ResourceManager' could be found (are you missing a using directive or an assembly reference?)\",\"file\":\"Assets\\\\Editor\\\\McpRepairRuntimeTests.cs\",\"line\":64,\"stackTrace\":null},{\"type\":\"Error\",\"message\":\"Assets\\\\Editor\\\\McpRepairRuntimeTests.cs(89,28): error CS1061: 'ResourceManager' does not contain a definition for 'Update' and no accessible extension method 'Update' accepting a first argument of type 'ResourceManager' could be found (are you missing a using directive or an assembly reference?)\",\"file\":\"Assets\\\\Editor\\\\McpRepairRuntimeTests.cs\",\"line\":89,\"stackTrace\":null}]}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Retrieved 3 log entries.",
+      "data": [
+        {
+          "type": "Error",
+          "message": "Assets\\Editor\\McpRepairRuntimeTests.cs(56,28): error CS1061: 'ResourceManager' does not contain a definition for 'Update' and no accessible extension method 'Update' accepting a first argument of type 'ResourceManager' could be found (are you missing a using directive or an assembly reference?)",
+          "file": "Assets\\Editor\\McpRepairRuntimeTests.cs",
+          "line": 56,
+          "stackTrace": null
+        },
+        {
+          "type": "Error",
+          "message": "Assets\\Editor\\McpRepairRuntimeTests.cs(64,28): error CS1061: 'ResourceManager' does not contain a definition for 'Update' and no accessible extension method 'Update' accepting a first argument of type 'ResourceManager' could be found (are you missing a using directive or an assembly reference?)",
+          "file": "Assets\\Editor\\McpRepairRuntimeTests.cs",
+          "line": 64,
+          "stackTrace": null
+        },
+        {
+          "type": "Error",
+          "message": "Assets\\Editor\\McpRepairRuntimeTests.cs(89,28): error CS1061: 'ResourceManager' does not contain a definition for 'Update' and no accessible extension method 'Update' accepting a first argument of type 'ResourceManager' could be found (are you missing a using directive or an assembly reference?)",
+          "file": "Assets\\Editor\\McpRepairRuntimeTests.cs",
+          "line": 89,
+          "stackTrace": null
+        }
+      ]
+    },
+    "isError": false
+  }
+}

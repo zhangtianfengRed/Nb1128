@@ -1,0 +1,484 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1789812693875,
+  "result": {
+    "_meta": {
+      "fastmcp": {
+        "wrap_result": true
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Test job status retrieved.\",\"error\":null,\"data\":{\"job_id\":\"54744aa4fb8a484f9d7e263cbad7d506\",\"status\":\"succeeded\",\"mode\":\"EditMode\",\"started_unix_ms\":1789812680058,\"finished_unix_ms\":1789812683647,\"last_update_unix_ms\":1789812683647,\"progress\":{\"completed\":47,\"total\":173,\"current_test_full_name\":null,\"current_test_started_unix_ms\":1789812683400,\"last_finished_test_full_name\":\"WXRewardedLifetimeTests.IncompleteCloseDoesNotRewardAndChangedSlotDestroysCachedObject\",\"last_finished_unix_ms\":1789812683401,\"stuck_suspected\":false,\"editor_is_focused\":false,\"blocked_reason\":null,\"failures_so_far\":[],\"failures_capped\":false},\"error\":null,\"result\":{\"mode\":\"EditMode\",\"summary\":{\"total\":47,\"passed\":47,\"failed\":0,\"skipped\":0,\"durationSeconds\":0.6587121,\"resultState\":\"Passed\"},\"results\":[{\"name\":\"LoadAndTutorialAreIdempotentAndFinishNeedsStart\",\"fullName\":\"DataNexusIaaRuntimeTests.LoadAndTutorialAreIdempotentAndFinishNeedsStart\",\"state\":\"Passed\",\"durationSeconds\":0.0014748,\"message\":null,\"stackTrace\":null,\"output\":\"[TencentAdsMock] LOAD_FINISH \\r\\n[TencentAdsMock] LOAD_FINISH \\r\\n[TencentAdsMock] TUTORIAL_START \\r\\n[TencentAdsMock] TUTORIAL_START \\r\\n[TencentAdsMock] TUTORIAL_FINISH\\r\\n[TencentAdsMock] TUTORIAL_FINISH\\r\\n\"},{\"name\":\"LocalLaunchNeverInventsRegistration\",\"fullName\":\"DataNexusIaaRuntimeTests.LocalLaunchNeverInventsRegistration\",\"state\":\"Passed\",\"durationSeconds\":0.0010039,\"message\":null,\"stackTrace\":null,\"output\":\"[TencentAdsMock] identity ready\\r\\n[TencentAdsMock] identity ready\\r\\n\"},{\"name\":\"OldBattleOrLobbyRewardDoesNotPolluteCurrentLoop\",\"fullName\":\"DataNexusIaaRuntimeTests.OldBattleOrLobbyRewardDoesNotPolluteCurrentLoop\",\"state\":\"Passed\",\"durationSeconds\":0.0018965,\"message\":null,\"stackTrace\":null,\"output\":\"[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":4}\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":4}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\\\"entry_type\\\":\\\"MainGetGold\\\",\\\"battle_token\\\":0,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/22\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\\\"entry_type\\\":\\\"MainGetGold\\\",\\\"battle_token\\\":0,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/22\\\"}\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":68}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\\\"entry_type\\\":\\\"FightBuff\\\",\\\"battle_token\\\":0,\\\"in_battle\\\":true,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/22\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\\\"entry_type\\\":\\\"FightBuff\\\",\\\"battle_token\\\":0,\\\"in_battle\\\":true,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/22\\\"}\\r\\n[TencentAdsMock] LEVEL_EXIT {\\\"level_id\\\":73,\\\"ad_cnt\\\":0,\\\"duration\\\":0,\\\"items\\\":[]}\\r\\n[TencentAdsMock] LEVEL_EXIT {\\\"level_id\\\":73,\\\"ad_cnt\\\":0,\\\"duration\\\":0,\\\"items\\\":[]}\\r\\n\"},{\"name\":\"PlacementIsNotNonRewardedImpression\",\"fullName\":\"DataNexusIaaRuntimeTests.PlacementIsNotNonRewardedImpression\",\"state\":\"Passed\",\"durationSeconds\":0.0007583,\"message\":null,\"stackTrace\":null,\"output\":\"[TencentAdsMock] AD_PLACEMENT_SHOW {\\\"ad_placement_name\\\":4}\\r\\n[TencentAdsMock] AD_PLACEMENT_SHOW {\\\"ad_placement_name\\\":4}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_show, 参数: {\\\"entry_type\\\":\\\"MainGetGold\\\",\\\"battle_token\\\":0,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/22\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_show, 参数: {\\\"entry_type\\\":\\\"MainGetGold\\\",\\\"battle_token\\\":0,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/22\\\"}\\r\\n\"},{\"name\":\"ResultUsesEnterSnapshotAndClosesExactlyOnce\",\"fullName\":\"DataNexusIaaRuntimeTests.ResultUsesEnterSnapshotAndClosesExactlyOnce\",\"state\":\"Passed\",\"durationSeconds\":0.0010346,\"message\":null,\"stackTrace\":null,\"output\":\"[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":68}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\\\"entry_type\\\":\\\"FightBuff\\\",\\\"battle_token\\\":0,\\\"in_battle\\\":true,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/22\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\\\"entry_type\\\":\\\"FightBuff\\\",\\\"battle_token\\\":0,\\\"in_battle\\\":true,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/22\\\"}\\r\\n[TencentAdsMock] LEVEL_PASS {\\\"level_id\\\":73,\\\"ad_cnt\\\":1,\\\"duration\\\":0,\\\"items\\\":[]}\\r\\n[TencentAdsMock] LEVEL_PASS {\\\"level_id\\\":73,\\\"ad_cnt\\\":1,\\\"duration\\\":0,\\\"items\\\":[]}\\r\\n\"},{\"name\":\"ServerLifecycleWaitsForIdentityAndIsOnceOnly\",\"fullName\":\"DataNexusIaaRuntimeTests.ServerLifecycleWaitsForIdentityAndIsOnceOnly\",\"state\":\"Passed\",\"durationSeconds\":0.0011409,\"message\":null,\"stackTrace\":null,\"output\":\"[TencentAdsMock] identity ready\\r\\n[TencentAdsMock] identity ready\\r\\n[TencentAdsMock] RE_ACTIVE {\\\"backFlowDay\\\":14}\\r\\n[TencentAdsMock] RE_ACTIVE {\\\"backFlowDay\\\":14}\\r\\n[TencentAdsMock] identity ready\\r\\n[TencentAdsMock] identity ready\\r\\n\"},{\"name\":\"VisibilityBindingKeepsSameContextAndResetsForNewPopup\",\"fullName\":\"DataNexusIaaRuntimeTests.VisibilityBindingKeepsSameContextAndResetsForNewPopup\",\"state\":\"Passed\",\"durationSeconds\":0.0004894,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"VisibilityZeroScaleResetsExposureWithoutReporting(0.0f,1.0f)\",\"fullName\":\"DataNexusIaaRuntimeTests.VisibilityZeroScaleResetsExposureWithoutReporting(0.0f,1.0f)\",\"state\":\"Passed\",\"durationSeconds\":0.0007585,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"VisibilityZeroScaleResetsExposureWithoutReporting(1.0f,0.0f)\",\"fullName\":\"DataNexusIaaRuntimeTests.VisibilityZeroScaleResetsExposureWithoutReporting(1.0f,0.0f)\",\"state\":\"Passed\",\"durationSeconds\":0.0001426,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"VisibilityZeroScaleResetsExposureWithoutReporting(0.0001f,1.0f)\",\"fullName\":\"DataNexusIaaRuntimeTests.VisibilityZeroScaleResetsExposureWithoutReporting(0.0001f,1.0f)\",\"state\":\"Passed\",\"durationSeconds\":0.0001278,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ErrorsAndLegacySocketResponsesAreNotIdentities(\\\"{\\\\\\\"dn_error\\\\\\\":\\\\\\\"request_failed\\\\\\\"}\\\")\",\"fullName\":\"DataNexusIdentityTests.ErrorsAndLegacySocketResponsesAreNotIdentities(\\\"{\\\\\\\"dn_error\\\\\\\":\\\\\\\"request_failed\\\\\\\"}\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0012863,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ErrorsAndLegacySocketResponsesAreNotIdentities(\\\"invalid\\\")\",\"fullName\":\"DataNexusIdentityTests.ErrorsAndLegacySocketResponsesAreNotIdentities(\\\"invalid\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.000237,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ErrorsAndLegacySocketResponsesAreNotIdentities(\\\"{}\\\")\",\"fullName\":\"DataNexusIdentityTests.ErrorsAndLegacySocketResponsesAreNotIdentities(\\\"{}\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0001106,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ErrorsAndLegacySocketResponsesAreNotIdentities(\\\"\\\")\",\"fullName\":\"DataNexusIdentityTests.ErrorsAndLegacySocketResponsesAreNotIdentities(\\\"\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0000793,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ErrorsAndLegacySocketResponsesAreNotIdentities(\\\"{\\\\\\\"stMsgHead\\\\\\\":{\\\\\\\"iCmd\\\\\\\":100,\\\\\\\"szOpenId\\\\\\\":\\\\\\\"legacy\\\\\\\"}}\\\")\",\"fullName\":\"DataNexusIdentityTests.ErrorsAndLegacySocketResponsesAreNotIdentities(\\\"{\\\\\\\"stMsgHead\\\\\\\":{\\\\\\\"iCmd\\\\\\\":100,\\\\\\\"szOpenId\\\\\\\":\\\\\\\"legacy\\\\\\\"}}\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0000662,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"HttpsEndpointIsSupported\",\"fullName\":\"DataNexusIdentityTests.HttpsEndpointIsSupported\",\"state\":\"Passed\",\"durationSeconds\":0.0003344,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ProductionIdentityEndpointIsConfiguredAndVerifiedOrigin\",\"fullName\":\"DataNexusIdentityTests.ProductionIdentityEndpointIsConfiguredAndVerifiedOrigin\",\"state\":\"Passed\",\"durationSeconds\":0.0001499,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"SixProductsRequireSuccessfulMatchingIdentity(\\\"wx5cefe41aeab223dc\\\")\",\"fullName\":\"DataNexusIdentityTests.SixProductsRequireSuccessfulMatchingIdentity(\\\"wx5cefe41aeab223dc\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0004202,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"SixProductsRequireSuccessfulMatchingIdentity(\\\"wx4d6062397df765c0\\\")\",\"fullName\":\"DataNexusIdentityTests.SixProductsRequireSuccessfulMatchingIdentity(\\\"wx4d6062397df765c0\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0001036,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"SixProductsRequireSuccessfulMatchingIdentity(\\\"wx1e40d5c4672b1012\\\")\",\"fullName\":\"DataNexusIdentityTests.SixProductsRequireSuccessfulMatchingIdentity(\\\"wx1e40d5c4672b1012\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0000549,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"SixProductsRequireSuccessfulMatchingIdentity(\\\"wxa0fa3d9adafd5eea\\\")\",\"fullName\":\"DataNexusIdentityTests.SixProductsRequireSuccessfulMatchingIdentity(\\\"wxa0fa3d9adafd5eea\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0000491,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"SixProductsRequireSuccessfulMatchingIdentity(\\\"wx875db20ecac366b9\\\")\",\"fullName\":\"DataNexusIdentityTests.SixProductsRequireSuccessfulMatchingIdentity(\\\"wx875db20ecac366b9\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0000482,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"SixProductsRequireSuccessfulMatchingIdentity(\\\"wx4acbd76678156d21\\\")\",\"fullName\":\"DataNexusIdentityTests.SixProductsRequireSuccessfulMatchingIdentity(\\\"wx4acbd76678156d21\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0000468,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"UnknownOrDouyinProductFailsClosed(\\\"ttd651a0ec4837399007\\\")\",\"fullName\":\"DataNexusIdentityTests.UnknownOrDouyinProductFailsClosed(\\\"ttd651a0ec4837399007\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0002368,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"UnknownOrDouyinProductFailsClosed(\\\"wx0000000000000000\\\")\",\"fullName\":\"DataNexusIdentityTests.UnknownOrDouyinProductFailsClosed(\\\"wx0000000000000000\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0000623,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"UnknownOrDouyinProductFailsClosed(\\\"\\\")\",\"fullName\":\"DataNexusIdentityTests.UnknownOrDouyinProductFailsClosed(\\\"\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0000304,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"UnknownOrDouyinProductFailsClosed(null)\",\"fullName\":\"DataNexusIdentityTests.UnknownOrDouyinProductFailsClosed(null)\",\"state\":\"Passed\",\"durationSeconds\":0.0000282,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"UnsafeEndpointFailsClosed(\\\"\\\")\",\"fullName\":\"DataNexusIdentityTests.UnsafeEndpointFailsClosed(\\\"\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0002371,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"UnsafeEndpointFailsClosed(\\\"wss://request.puffergame.cn\\\")\",\"fullName\":\"DataNexusIdentityTests.UnsafeEndpointFailsClosed(\\\"wss://request.puffergame.cn\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0000644,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"UnsafeEndpointFailsClosed(\\\"http://example.com/login\\\")\",\"fullName\":\"DataNexusIdentityTests.UnsafeEndpointFailsClosed(\\\"http://example.com/login\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0000329,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"UnsafeEndpointFailsClosed(\\\"https://user@example.com/login\\\")\",\"fullName\":\"DataNexusIdentityTests.UnsafeEndpointFailsClosed(\\\"https://user@example.com/login\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.000053,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"UnsafeEndpointFailsClosed(\\\"https://example.com/login?secret=x\\\")\",\"fullName\":\"DataNexusIdentityTests.UnsafeEndpointFailsClosed(\\\"https://example.com/login?secret=x\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0000327,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"UnsafeEndpointFailsClosed(\\\"https://example.com/login#x\\\")\",\"fullName\":\"DataNexusIdentityTests.UnsafeEndpointFailsClosed(\\\"https://example.com/login#x\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0000339,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"UnsafeEndpointFailsClosed(\\\"https://127.0.0.1/login\\\")\",\"fullName\":\"DataNexusIdentityTests.UnsafeEndpointFailsClosed(\\\"https://127.0.0.1/login\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0000294,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"UnsafeEndpointFailsClosed(\\\"https://localhost/login\\\")\",\"fullName\":\"DataNexusIdentityTests.UnsafeEndpointFailsClosed(\\\"https://localhost/login\\\")\",\"state\":\"Passed\",\"durationSeconds\":0.0000292,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"PostResultSettlementCompletionCannotRewritePreviousOrPolluteNextBattle\",\"fullName\":\"DataNexusRewardCountBoundaryTests.PostResultSettlementCompletionCannotRewritePreviousOrPolluteNextBattle\",\"state\":\"Passed\",\"durationSeconds\":0.0025882,\"message\":null,\"stackTrace\":null,\"output\":\"[TencentAdsMock] LEVEL_PASS {\\\"level_id\\\":1001036,\\\"ad_cnt\\\":0,\\\"duration\\\":0,\\\"items\\\":[]}\\r\\n[TencentAdsMock] LEVEL_PASS {\\\"level_id\\\":1001036,\\\"ad_cnt\\\":0,\\\"duration\\\":0,\\\"items\\\":[]}\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":10}\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":10}\\r\\n[DataReportMgr] 检测到上报早于初始化，事件将进入队列并在初始化完成后自动补发\\r\\n[DataReportMgr] 检测到上报早于初始化，事件将进入队列并在初始化完成后自动补发\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] LEVEL_LOSE {\\\"level_id\\\":1001036,\\\"ad_cnt\\\":0,\\\"duration\\\":0,\\\"items\\\":[]}\\r\\n[TencentAdsMock] LEVEL_LOSE {\\\"level_id\\\":1001036,\\\"ad_cnt\\\":0,\\\"duration\\\":0,\\\"items\\\":[]}\\r\\n\"},{\"name\":\"ThreeMatchingCompletionsAreIncludedInOneTerminalSnapshot\",\"fullName\":\"DataNexusRewardCountBoundaryTests.ThreeMatchingCompletionsAreIncludedInOneTerminalSnapshot\",\"state\":\"Passed\",\"durationSeconds\":0.0015344,\"message\":null,\"stackTrace\":null,\"output\":\"[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":68}\\r\\n[DataReportMgr] 检测到上报早于初始化，事件将进入队列并在初始化完成后自动补发\\r\\n[DataReportMgr] 检测到上报早于初始化，事件将进入队列并在初始化完成后自动补发\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":9}\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":9}\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] LEVEL_PASS {\\\"level_id\\\":1001036,\\\"ad_cnt\\\":3,\\\"duration\\\":0,\\\"items\\\":[]}\\r\\n[TencentAdsMock] LEVEL_PASS {\\\"level_id\\\":1001036,\\\"ad_cnt\\\":3,\\\"duration\\\":0,\\\"items\\\":[]}\\r\\n\"},{\"name\":\"AdMgrRapidDuplicateClickDoesNotCancelFirstRequestAndRetryAfterCancelCompletes\",\"fullName\":\"WXRewardedLifetimeTests.AdMgrRapidDuplicateClickDoesNotCancelFirstRequestAndRetryAfterCancelCompletes\",\"state\":\"Passed\",\"durationSeconds\":0.0111336,\"message\":null,\"stackTrace\":null,\"output\":\"[WXAdWrapper] 初始化微信广告SDK\\r\\n[WXAdWrapper] 初始化微信广告SDK\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[AdMgr] RewardedAd already in flight, ignore duplicated request.\\r\\n[AdMgr] RewardedAd already in flight, ignore duplicated request.\\r\\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"in_flight\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"in_flight\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"广告未完整观看\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"广告未完整观看\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[AdMgr] 用户未完整观看激励视频，未发放奖励\\r\\n[AdMgr] 用户未完整观看激励视频，未发放奖励\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[AdMgr] 激励视频广告播放成功\\r\\n[AdMgr] 激励视频广告播放成功\\r\\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\\\"adType\\\":\\\"战斗招募广告刷新\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\\\"adType\\\":\\\"战斗招募广告刷新\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":68}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n\"},{\"name\":\"AdMgrRepeatedIncompleteClosesReleaseBusyReuseCacheAndRejectLateCallbacks\",\"fullName\":\"WXRewardedLifetimeTests.AdMgrRepeatedIncompleteClosesReleaseBusyReuseCacheAndRejectLateCallbacks\",\"state\":\"Passed\",\"durationSeconds\":0.0074974,\"message\":null,\"stackTrace\":null,\"output\":\"[WXAdWrapper] 初始化微信广告SDK\\r\\n[WXAdWrapper] 初始化微信广告SDK\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"广告未完整观看\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"广告未完整观看\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[AdMgr] 用户未完整观看激励视频，未发放奖励\\r\\n[AdMgr] 用户未完整观看激励视频，未发放奖励\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"广告未完整观看\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"广告未完整观看\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[AdMgr] 用户未完整观看激励视频，未发放奖励\\r\\n[AdMgr] 用户未完整观看激励视频，未发放奖励\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"广告未完整观看\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"广告未完整观看\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[AdMgr] 用户未完整观看激励视频，未发放奖励\\r\\n[AdMgr] 用户未完整观看激励视频，未发放奖励\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[AdMgr] 激励视频广告播放成功\\r\\n[AdMgr] 激励视频广告播放成功\\r\\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\\\"adType\\\":\\\"战斗招募广告刷新\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\\\"adType\\\":\\\"战斗招募广告刷新\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":68}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n\"},{\"name\":\"AdMgrThreeCompletedVideosReuseOneObjectWithoutExplicitPreload\",\"fullName\":\"WXRewardedLifetimeTests.AdMgrThreeCompletedVideosReuseOneObjectWithoutExplicitPreload\",\"state\":\"Passed\",\"durationSeconds\":0.0065366,\"message\":null,\"stackTrace\":null,\"output\":\"[WXAdWrapper] 初始化微信广告SDK\\r\\n[WXAdWrapper] 初始化微信广告SDK\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[AdMgr] 激励视频广告播放成功\\r\\n[AdMgr] 激励视频广告播放成功\\r\\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\\\"adType\\\":\\\"战斗招募广告刷新\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\\\"adType\\\":\\\"战斗招募广告刷新\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":68}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[AdMgr] 激励视频广告播放成功\\r\\n[AdMgr] 激励视频广告播放成功\\r\\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\\\"adType\\\":\\\"战斗招募广告刷新\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\\\"adType\\\":\\\"战斗招募广告刷新\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":68}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[AdMgr] 激励视频广告播放成功\\r\\n[AdMgr] 激励视频广告播放成功\\r\\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\\\"adType\\\":\\\"战斗招募广告刷新\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\\\"adType\\\":\\\"战斗招募广告刷新\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":68}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n\"},{\"name\":\"AdMgrWatchdogDestroysPendingObjectAndLateCallbacksCannotReward\",\"fullName\":\"WXRewardedLifetimeTests.AdMgrWatchdogDestroysPendingObjectAndLateCallbacksCannotReward\",\"state\":\"Passed\",\"durationSeconds\":0.0063348,\"message\":null,\"stackTrace\":null,\"output\":\"[WXAdWrapper] 初始化微信广告SDK\\r\\n[WXAdWrapper] 初始化微信广告SDK\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[AdMgr] 广告拉起超时（>180s），已自动关闭遮罩 token=1\\r\\n[AdMgr] 广告拉起超时（>180s），已自动关闭遮罩 token=1\\r\\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"广告服务超时（未收到回调）\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"广告服务超时（未收到回调）\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[AdMgr] 激励视频广告播放失败: 广告服务超时（未收到回调）\\r\\n[AdMgr] 激励视频广告播放失败: 广告服务超时（未收到回调）\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] AD_CLICK {\\\"ad_placement_name\\\":68}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[AdMgr] 激励视频广告播放成功\\r\\n[AdMgr] 激励视频广告播放成功\\r\\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\\\"adType\\\":\\\"战斗招募广告刷新\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\\\"adType\\\":\\\"战斗招募广告刷新\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":68}\\r\\n[TencentAdsMock] AD_VIDEO_FINISH {\\\"ad_placement_name\\\":68}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\\\"entry_type\\\":\\\"FightRecruitRefresh\\\",\\\"battle_token\\\":2,\\\"in_battle\\\":false,\\\"error\\\":\\\"\\\",\\\"Date\\\":\\\"2026/09/19\\\",\\\"Time\\\":\\\"18/11/23\\\"}\\r\\n\"},{\"name\":\"CancelledObjectSupportsOneFallbackAndFailedFallbackRecreatesOnlyNextRequest\",\"fullName\":\"WXRewardedLifetimeTests.CancelledObjectSupportsOneFallbackAndFailedFallbackRecreatesOnlyNextRequest\",\"state\":\"Passed\",\"durationSeconds\":0.0015949,\"message\":null,\"stackTrace\":null,\"output\":\"[WXAdWrapper] 初始化微信广告SDK\\r\\n[WXAdWrapper] 初始化微信广告SDK\\r\\n\"},{\"name\":\"ErrorMessageMatchingCancellationStillDestroysFaultedObject\",\"fullName\":\"WXRewardedLifetimeTests.ErrorMessageMatchingCancellationStillDestroysFaultedObject\",\"state\":\"Passed\",\"durationSeconds\":0.0009754,\"message\":null,\"stackTrace\":null,\"output\":\"[WXAdWrapper] 初始化微信广告SDK\\r\\n[WXAdWrapper] 初始化微信广告SDK\\r\\n\"},{\"name\":\"FailureOrCancellationReplacesObjectAndIgnoresOldEvents(False)\",\"fullName\":\"WXRewardedLifetimeTests.FailureOrCancellationReplacesObjectAndIgnoresOldEvents(False)\",\"state\":\"Passed\",\"durationSeconds\":0.0011634,\"message\":null,\"stackTrace\":null,\"output\":\"[WXAdWrapper] 初始化微信广告SDK\\r\\n[WXAdWrapper] 初始化微信广告SDK\\r\\n\"},{\"name\":\"FailureOrCancellationReplacesObjectAndIgnoresOldEvents(True)\",\"fullName\":\"WXRewardedLifetimeTests.FailureOrCancellationReplacesObjectAndIgnoresOldEvents(True)\",\"state\":\"Passed\",\"durationSeconds\":0.0007851,\"message\":null,\"stackTrace\":null,\"output\":\"[WXAdWrapper] 初始化微信广告SDK\\r\\n[WXAdWrapper] 初始化微信广告SDK\\r\\n\"},{\"name\":\"FallbackLoadsOnlyOnceAndLateOldDelegatesCannotFinishNextRequest\",\"fullName\":\"WXRewardedLifetimeTests.FallbackLoadsOnlyOnceAndLateOldDelegatesCannotFinishNextRequest\",\"state\":\"Passed\",\"durationSeconds\":0.0011653,\"message\":null,\"stackTrace\":null,\"output\":\"[WXAdWrapper] 初始化微信广告SDK\\r\\n[WXAdWrapper] 初始化微信广告SDK\\r\\n\"},{\"name\":\"IncompleteCloseDoesNotRewardAndChangedSlotDestroysCachedObject\",\"fullName\":\"WXRewardedLifetimeTests.IncompleteCloseDoesNotRewardAndChangedSlotDestroysCachedObject\",\"state\":\"Passed\",\"durationSeconds\":0.0014507,\"message\":null,\"stackTrace\":null,\"output\":\"[WXAdWrapper] 初始化微信广告SDK\\r\\n[WXAdWrapper] 初始化微信广告SDK\\r\\n\"}]}},\"hint\":null}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "success": true,
+        "message": "Test job status retrieved.",
+        "error": null,
+        "data": {
+          "job_id": "54744aa4fb8a484f9d7e263cbad7d506",
+          "status": "succeeded",
+          "mode": "EditMode",
+          "started_unix_ms": 1789812680058,
+          "finished_unix_ms": 1789812683647,
+          "last_update_unix_ms": 1789812683647,
+          "progress": {
+            "completed": 47,
+            "total": 173,
+            "current_test_full_name": null,
+            "current_test_started_unix_ms": 1789812683400,
+            "last_finished_test_full_name": "WXRewardedLifetimeTests.IncompleteCloseDoesNotRewardAndChangedSlotDestroysCachedObject",
+            "last_finished_unix_ms": 1789812683401,
+            "stuck_suspected": false,
+            "editor_is_focused": false,
+            "blocked_reason": null,
+            "failures_so_far": [],
+            "failures_capped": false
+          },
+          "error": null,
+          "result": {
+            "mode": "EditMode",
+            "summary": {
+              "total": 47,
+              "passed": 47,
+              "failed": 0,
+              "skipped": 0,
+              "durationSeconds": 0.6587121,
+              "resultState": "Passed"
+            },
+            "results": [
+              {
+                "name": "LoadAndTutorialAreIdempotentAndFinishNeedsStart",
+                "fullName": "DataNexusIaaRuntimeTests.LoadAndTutorialAreIdempotentAndFinishNeedsStart",
+                "state": "Passed",
+                "durationSeconds": 0.0014748,
+                "message": null,
+                "stackTrace": null,
+                "output": "[TencentAdsMock] LOAD_FINISH \r\n[TencentAdsMock] LOAD_FINISH \r\n[TencentAdsMock] TUTORIAL_START \r\n[TencentAdsMock] TUTORIAL_START \r\n[TencentAdsMock] TUTORIAL_FINISH\r\n[TencentAdsMock] TUTORIAL_FINISH\r\n"
+              },
+              {
+                "name": "LocalLaunchNeverInventsRegistration",
+                "fullName": "DataNexusIaaRuntimeTests.LocalLaunchNeverInventsRegistration",
+                "state": "Passed",
+                "durationSeconds": 0.0010039,
+                "message": null,
+                "stackTrace": null,
+                "output": "[TencentAdsMock] identity ready\r\n[TencentAdsMock] identity ready\r\n"
+              },
+              {
+                "name": "OldBattleOrLobbyRewardDoesNotPolluteCurrentLoop",
+                "fullName": "DataNexusIaaRuntimeTests.OldBattleOrLobbyRewardDoesNotPolluteCurrentLoop",
+                "state": "Passed",
+                "durationSeconds": 0.0018965,
+                "message": null,
+                "stackTrace": null,
+                "output": "[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":4}\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":4}\r\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\"entry_type\":\"MainGetGold\",\"battle_token\":0,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/22\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\"entry_type\":\"MainGetGold\",\"battle_token\":0,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/22\"}\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":68}\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":68}\r\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\"entry_type\":\"FightBuff\",\"battle_token\":0,\"in_battle\":true,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/22\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\"entry_type\":\"FightBuff\",\"battle_token\":0,\"in_battle\":true,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/22\"}\r\n[TencentAdsMock] LEVEL_EXIT {\"level_id\":73,\"ad_cnt\":0,\"duration\":0,\"items\":[]}\r\n[TencentAdsMock] LEVEL_EXIT {\"level_id\":73,\"ad_cnt\":0,\"duration\":0,\"items\":[]}\r\n"
+              },
+              {
+                "name": "PlacementIsNotNonRewardedImpression",
+                "fullName": "DataNexusIaaRuntimeTests.PlacementIsNotNonRewardedImpression",
+                "state": "Passed",
+                "durationSeconds": 0.0007583,
+                "message": null,
+                "stackTrace": null,
+                "output": "[TencentAdsMock] AD_PLACEMENT_SHOW {\"ad_placement_name\":4}\r\n[TencentAdsMock] AD_PLACEMENT_SHOW {\"ad_placement_name\":4}\r\n[UMeng] Editor模式，事件: rewarded_entry_show, 参数: {\"entry_type\":\"MainGetGold\",\"battle_token\":0,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/22\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_show, 参数: {\"entry_type\":\"MainGetGold\",\"battle_token\":0,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/22\"}\r\n"
+              },
+              {
+                "name": "ResultUsesEnterSnapshotAndClosesExactlyOnce",
+                "fullName": "DataNexusIaaRuntimeTests.ResultUsesEnterSnapshotAndClosesExactlyOnce",
+                "state": "Passed",
+                "durationSeconds": 0.0010346,
+                "message": null,
+                "stackTrace": null,
+                "output": "[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":68}\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":68}\r\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\"entry_type\":\"FightBuff\",\"battle_token\":0,\"in_battle\":true,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/22\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\"entry_type\":\"FightBuff\",\"battle_token\":0,\"in_battle\":true,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/22\"}\r\n[TencentAdsMock] LEVEL_PASS {\"level_id\":73,\"ad_cnt\":1,\"duration\":0,\"items\":[]}\r\n[TencentAdsMock] LEVEL_PASS {\"level_id\":73,\"ad_cnt\":1,\"duration\":0,\"items\":[]}\r\n"
+              },
+              {
+                "name": "ServerLifecycleWaitsForIdentityAndIsOnceOnly",
+                "fullName": "DataNexusIaaRuntimeTests.ServerLifecycleWaitsForIdentityAndIsOnceOnly",
+                "state": "Passed",
+                "durationSeconds": 0.0011409,
+                "message": null,
+                "stackTrace": null,
+                "output": "[TencentAdsMock] identity ready\r\n[TencentAdsMock] identity ready\r\n[TencentAdsMock] RE_ACTIVE {\"backFlowDay\":14}\r\n[TencentAdsMock] RE_ACTIVE {\"backFlowDay\":14}\r\n[TencentAdsMock] identity ready\r\n[TencentAdsMock] identity ready\r\n"
+              },
+              {
+                "name": "VisibilityBindingKeepsSameContextAndResetsForNewPopup",
+                "fullName": "DataNexusIaaRuntimeTests.VisibilityBindingKeepsSameContextAndResetsForNewPopup",
+                "state": "Passed",
+                "durationSeconds": 0.0004894,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "VisibilityZeroScaleResetsExposureWithoutReporting(0.0f,1.0f)",
+                "fullName": "DataNexusIaaRuntimeTests.VisibilityZeroScaleResetsExposureWithoutReporting(0.0f,1.0f)",
+                "state": "Passed",
+                "durationSeconds": 0.0007585,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "VisibilityZeroScaleResetsExposureWithoutReporting(1.0f,0.0f)",
+                "fullName": "DataNexusIaaRuntimeTests.VisibilityZeroScaleResetsExposureWithoutReporting(1.0f,0.0f)",
+                "state": "Passed",
+                "durationSeconds": 0.0001426,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "VisibilityZeroScaleResetsExposureWithoutReporting(0.0001f,1.0f)",
+                "fullName": "DataNexusIaaRuntimeTests.VisibilityZeroScaleResetsExposureWithoutReporting(0.0001f,1.0f)",
+                "state": "Passed",
+                "durationSeconds": 0.0001278,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ErrorsAndLegacySocketResponsesAreNotIdentities(\"{\\\"dn_error\\\":\\\"request_failed\\\"}\")",
+                "fullName": "DataNexusIdentityTests.ErrorsAndLegacySocketResponsesAreNotIdentities(\"{\\\"dn_error\\\":\\\"request_failed\\\"}\")",
+                "state": "Passed",
+                "durationSeconds": 0.0012863,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ErrorsAndLegacySocketResponsesAreNotIdentities(\"invalid\")",
+                "fullName": "DataNexusIdentityTests.ErrorsAndLegacySocketResponsesAreNotIdentities(\"invalid\")",
+                "state": "Passed",
+                "durationSeconds": 0.000237,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ErrorsAndLegacySocketResponsesAreNotIdentities(\"{}\")",
+                "fullName": "DataNexusIdentityTests.ErrorsAndLegacySocketResponsesAreNotIdentities(\"{}\")",
+                "state": "Passed",
+                "durationSeconds": 0.0001106,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ErrorsAndLegacySocketResponsesAreNotIdentities(\"\")",
+                "fullName": "DataNexusIdentityTests.ErrorsAndLegacySocketResponsesAreNotIdentities(\"\")",
+                "state": "Passed",
+                "durationSeconds": 7.93E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ErrorsAndLegacySocketResponsesAreNotIdentities(\"{\\\"stMsgHead\\\":{\\\"iCmd\\\":100,\\\"szOpenId\\\":\\\"legacy\\\"}}\")",
+                "fullName": "DataNexusIdentityTests.ErrorsAndLegacySocketResponsesAreNotIdentities(\"{\\\"stMsgHead\\\":{\\\"iCmd\\\":100,\\\"szOpenId\\\":\\\"legacy\\\"}}\")",
+                "state": "Passed",
+                "durationSeconds": 6.62E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "HttpsEndpointIsSupported",
+                "fullName": "DataNexusIdentityTests.HttpsEndpointIsSupported",
+                "state": "Passed",
+                "durationSeconds": 0.0003344,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ProductionIdentityEndpointIsConfiguredAndVerifiedOrigin",
+                "fullName": "DataNexusIdentityTests.ProductionIdentityEndpointIsConfiguredAndVerifiedOrigin",
+                "state": "Passed",
+                "durationSeconds": 0.0001499,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "SixProductsRequireSuccessfulMatchingIdentity(\"wx5cefe41aeab223dc\")",
+                "fullName": "DataNexusIdentityTests.SixProductsRequireSuccessfulMatchingIdentity(\"wx5cefe41aeab223dc\")",
+                "state": "Passed",
+                "durationSeconds": 0.0004202,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "SixProductsRequireSuccessfulMatchingIdentity(\"wx4d6062397df765c0\")",
+                "fullName": "DataNexusIdentityTests.SixProductsRequireSuccessfulMatchingIdentity(\"wx4d6062397df765c0\")",
+                "state": "Passed",
+                "durationSeconds": 0.0001036,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "SixProductsRequireSuccessfulMatchingIdentity(\"wx1e40d5c4672b1012\")",
+                "fullName": "DataNexusIdentityTests.SixProductsRequireSuccessfulMatchingIdentity(\"wx1e40d5c4672b1012\")",
+                "state": "Passed",
+                "durationSeconds": 5.49E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "SixProductsRequireSuccessfulMatchingIdentity(\"wxa0fa3d9adafd5eea\")",
+                "fullName": "DataNexusIdentityTests.SixProductsRequireSuccessfulMatchingIdentity(\"wxa0fa3d9adafd5eea\")",
+                "state": "Passed",
+                "durationSeconds": 4.91E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "SixProductsRequireSuccessfulMatchingIdentity(\"wx875db20ecac366b9\")",
+                "fullName": "DataNexusIdentityTests.SixProductsRequireSuccessfulMatchingIdentity(\"wx875db20ecac366b9\")",
+                "state": "Passed",
+                "durationSeconds": 4.82E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "SixProductsRequireSuccessfulMatchingIdentity(\"wx4acbd76678156d21\")",
+                "fullName": "DataNexusIdentityTests.SixProductsRequireSuccessfulMatchingIdentity(\"wx4acbd76678156d21\")",
+                "state": "Passed",
+                "durationSeconds": 4.68E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "UnknownOrDouyinProductFailsClosed(\"ttd651a0ec4837399007\")",
+                "fullName": "DataNexusIdentityTests.UnknownOrDouyinProductFailsClosed(\"ttd651a0ec4837399007\")",
+                "state": "Passed",
+                "durationSeconds": 0.0002368,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "UnknownOrDouyinProductFailsClosed(\"wx0000000000000000\")",
+                "fullName": "DataNexusIdentityTests.UnknownOrDouyinProductFailsClosed(\"wx0000000000000000\")",
+                "state": "Passed",
+                "durationSeconds": 6.23E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "UnknownOrDouyinProductFailsClosed(\"\")",
+                "fullName": "DataNexusIdentityTests.UnknownOrDouyinProductFailsClosed(\"\")",
+                "state": "Passed",
+                "durationSeconds": 3.04E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "UnknownOrDouyinProductFailsClosed(null)",
+                "fullName": "DataNexusIdentityTests.UnknownOrDouyinProductFailsClosed(null)",
+                "state": "Passed",
+                "durationSeconds": 2.82E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "UnsafeEndpointFailsClosed(\"\")",
+                "fullName": "DataNexusIdentityTests.UnsafeEndpointFailsClosed(\"\")",
+                "state": "Passed",
+                "durationSeconds": 0.0002371,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "UnsafeEndpointFailsClosed(\"wss://request.puffergame.cn\")",
+                "fullName": "DataNexusIdentityTests.UnsafeEndpointFailsClosed(\"wss://request.puffergame.cn\")",
+                "state": "Passed",
+                "durationSeconds": 6.44E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "UnsafeEndpointFailsClosed(\"http://example.com/login\")",
+                "fullName": "DataNexusIdentityTests.UnsafeEndpointFailsClosed(\"http://example.com/login\")",
+                "state": "Passed",
+                "durationSeconds": 3.29E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "UnsafeEndpointFailsClosed(\"https://user@example.com/login\")",
+                "fullName": "DataNexusIdentityTests.UnsafeEndpointFailsClosed(\"https://user@example.com/login\")",
+                "state": "Passed",
+                "durationSeconds": 5.3E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "UnsafeEndpointFailsClosed(\"https://example.com/login?secret=x\")",
+                "fullName": "DataNexusIdentityTests.UnsafeEndpointFailsClosed(\"https://example.com/login?secret=x\")",
+                "state": "Passed",
+                "durationSeconds": 3.27E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "UnsafeEndpointFailsClosed(\"https://example.com/login#x\")",
+                "fullName": "DataNexusIdentityTests.UnsafeEndpointFailsClosed(\"https://example.com/login#x\")",
+                "state": "Passed",
+                "durationSeconds": 3.39E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "UnsafeEndpointFailsClosed(\"https://127.0.0.1/login\")",
+                "fullName": "DataNexusIdentityTests.UnsafeEndpointFailsClosed(\"https://127.0.0.1/login\")",
+                "state": "Passed",
+                "durationSeconds": 2.94E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "UnsafeEndpointFailsClosed(\"https://localhost/login\")",
+                "fullName": "DataNexusIdentityTests.UnsafeEndpointFailsClosed(\"https://localhost/login\")",
+                "state": "Passed",
+                "durationSeconds": 2.92E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "PostResultSettlementCompletionCannotRewritePreviousOrPolluteNextBattle",
+                "fullName": "DataNexusRewardCountBoundaryTests.PostResultSettlementCompletionCannotRewritePreviousOrPolluteNextBattle",
+                "state": "Passed",
+                "durationSeconds": 0.0025882,
+                "message": null,
+                "stackTrace": null,
+                "output": "[TencentAdsMock] LEVEL_PASS {\"level_id\":1001036,\"ad_cnt\":0,\"duration\":0,\"items\":[]}\r\n[TencentAdsMock] LEVEL_PASS {\"level_id\":1001036,\"ad_cnt\":0,\"duration\":0,\"items\":[]}\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":10}\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":10}\r\n[DataReportMgr] 检测到上报早于初始化，事件将进入队列并在初始化完成后自动补发\r\n[DataReportMgr] 检测到上报早于初始化，事件将进入队列并在初始化完成后自动补发\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":68}\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":68}\r\n[TencentAdsMock] LEVEL_LOSE {\"level_id\":1001036,\"ad_cnt\":0,\"duration\":0,\"items\":[]}\r\n[TencentAdsMock] LEVEL_LOSE {\"level_id\":1001036,\"ad_cnt\":0,\"duration\":0,\"items\":[]}\r\n"
+              },
+              {
+                "name": "ThreeMatchingCompletionsAreIncludedInOneTerminalSnapshot",
+                "fullName": "DataNexusRewardCountBoundaryTests.ThreeMatchingCompletionsAreIncludedInOneTerminalSnapshot",
+                "state": "Passed",
+                "durationSeconds": 0.0015344,
+                "message": null,
+                "stackTrace": null,
+                "output": "[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":68}\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":68}\r\n[DataReportMgr] 检测到上报早于初始化，事件将进入队列并在初始化完成后自动补发\r\n[DataReportMgr] 检测到上报早于初始化，事件将进入队列并在初始化完成后自动补发\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":9}\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":9}\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":68}\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":68}\r\n[TencentAdsMock] LEVEL_PASS {\"level_id\":1001036,\"ad_cnt\":3,\"duration\":0,\"items\":[]}\r\n[TencentAdsMock] LEVEL_PASS {\"level_id\":1001036,\"ad_cnt\":3,\"duration\":0,\"items\":[]}\r\n"
+              },
+              {
+                "name": "AdMgrRapidDuplicateClickDoesNotCancelFirstRequestAndRetryAfterCancelCompletes",
+                "fullName": "WXRewardedLifetimeTests.AdMgrRapidDuplicateClickDoesNotCancelFirstRequestAndRetryAfterCancelCompletes",
+                "state": "Passed",
+                "durationSeconds": 0.0111336,
+                "message": null,
+                "stackTrace": null,
+                "output": "[WXAdWrapper] 初始化微信广告SDK\r\n[WXAdWrapper] 初始化微信广告SDK\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[AdMgr] RewardedAd already in flight, ignore duplicated request.\r\n[AdMgr] RewardedAd already in flight, ignore duplicated request.\r\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"in_flight\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"in_flight\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"广告未完整观看\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"广告未完整观看\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[AdMgr] 用户未完整观看激励视频，未发放奖励\r\n[AdMgr] 用户未完整观看激励视频，未发放奖励\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[AdMgr] 激励视频广告播放成功\r\n[AdMgr] 激励视频广告播放成功\r\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\"adType\":\"战斗招募广告刷新\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\"adType\":\"战斗招募广告刷新\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":68}\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":68}\r\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n"
+              },
+              {
+                "name": "AdMgrRepeatedIncompleteClosesReleaseBusyReuseCacheAndRejectLateCallbacks",
+                "fullName": "WXRewardedLifetimeTests.AdMgrRepeatedIncompleteClosesReleaseBusyReuseCacheAndRejectLateCallbacks",
+                "state": "Passed",
+                "durationSeconds": 0.0074974,
+                "message": null,
+                "stackTrace": null,
+                "output": "[WXAdWrapper] 初始化微信广告SDK\r\n[WXAdWrapper] 初始化微信广告SDK\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"广告未完整观看\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"广告未完整观看\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[AdMgr] 用户未完整观看激励视频，未发放奖励\r\n[AdMgr] 用户未完整观看激励视频，未发放奖励\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"广告未完整观看\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"广告未完整观看\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[AdMgr] 用户未完整观看激励视频，未发放奖励\r\n[AdMgr] 用户未完整观看激励视频，未发放奖励\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"广告未完整观看\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"广告未完整观看\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[AdMgr] 用户未完整观看激励视频，未发放奖励\r\n[AdMgr] 用户未完整观看激励视频，未发放奖励\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[AdMgr] 激励视频广告播放成功\r\n[AdMgr] 激励视频广告播放成功\r\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\"adType\":\"战斗招募广告刷新\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\"adType\":\"战斗招募广告刷新\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":68}\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":68}\r\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n"
+              },
+              {
+                "name": "AdMgrThreeCompletedVideosReuseOneObjectWithoutExplicitPreload",
+                "fullName": "WXRewardedLifetimeTests.AdMgrThreeCompletedVideosReuseOneObjectWithoutExplicitPreload",
+                "state": "Passed",
+                "durationSeconds": 0.0065366,
+                "message": null,
+                "stackTrace": null,
+                "output": "[WXAdWrapper] 初始化微信广告SDK\r\n[WXAdWrapper] 初始化微信广告SDK\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[AdMgr] 激励视频广告播放成功\r\n[AdMgr] 激励视频广告播放成功\r\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\"adType\":\"战斗招募广告刷新\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\"adType\":\"战斗招募广告刷新\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":68}\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":68}\r\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[AdMgr] 激励视频广告播放成功\r\n[AdMgr] 激励视频广告播放成功\r\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\"adType\":\"战斗招募广告刷新\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\"adType\":\"战斗招募广告刷新\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":68}\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":68}\r\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[AdMgr] 激励视频广告播放成功\r\n[AdMgr] 激励视频广告播放成功\r\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\"adType\":\"战斗招募广告刷新\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\"adType\":\"战斗招募广告刷新\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":68}\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":68}\r\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n"
+              },
+              {
+                "name": "AdMgrWatchdogDestroysPendingObjectAndLateCallbacksCannotReward",
+                "fullName": "WXRewardedLifetimeTests.AdMgrWatchdogDestroysPendingObjectAndLateCallbacksCannotReward",
+                "state": "Passed",
+                "durationSeconds": 0.0063348,
+                "message": null,
+                "stackTrace": null,
+                "output": "[WXAdWrapper] 初始化微信广告SDK\r\n[WXAdWrapper] 初始化微信广告SDK\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[AdMgr] 广告拉起超时（>180s），已自动关闭遮罩 token=1\r\n[AdMgr] 广告拉起超时（>180s），已自动关闭遮罩 token=1\r\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"广告服务超时（未收到回调）\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_failure, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"广告服务超时（未收到回调）\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[AdMgr] 激励视频广告播放失败: 广告服务超时（未收到回调）\r\n[AdMgr] 激励视频广告播放失败: 广告服务超时（未收到回调）\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[TencentAdsMock] AD_CLICK {\"ad_placement_name\":68}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_click, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[AdMgr] 激励视频广告播放成功\r\n[AdMgr] 激励视频广告播放成功\r\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\"adType\":\"战斗招募广告刷新\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: free_gzsuccess, 参数: {\"adType\":\"战斗招募广告刷新\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":68}\r\n[TencentAdsMock] AD_VIDEO_FINISH {\"ad_placement_name\":68}\r\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n[UMeng] Editor模式，事件: rewarded_entry_success, 参数: {\"entry_type\":\"FightRecruitRefresh\",\"battle_token\":2,\"in_battle\":false,\"error\":\"\",\"Date\":\"2026/09/19\",\"Time\":\"18/11/23\"}\r\n"
+              },
+              {
+                "name": "CancelledObjectSupportsOneFallbackAndFailedFallbackRecreatesOnlyNextRequest",
+                "fullName": "WXRewardedLifetimeTests.CancelledObjectSupportsOneFallbackAndFailedFallbackRecreatesOnlyNextRequest",
+                "state": "Passed",
+                "durationSeconds": 0.0015949,
+                "message": null,
+                "stackTrace": null,
+                "output": "[WXAdWrapper] 初始化微信广告SDK\r\n[WXAdWrapper] 初始化微信广告SDK\r\n"
+              },
+              {
+                "name": "ErrorMessageMatchingCancellationStillDestroysFaultedObject",
+                "fullName": "WXRewardedLifetimeTests.ErrorMessageMatchingCancellationStillDestroysFaultedObject",
+                "state": "Passed",
+                "durationSeconds": 0.0009754,
+                "message": null,
+                "stackTrace": null,
+                "output": "[WXAdWrapper] 初始化微信广告SDK\r\n[WXAdWrapper] 初始化微信广告SDK\r\n"
+              },
+              {
+                "name": "FailureOrCancellationReplacesObjectAndIgnoresOldEvents(False)",
+                "fullName": "WXRewardedLifetimeTests.FailureOrCancellationReplacesObjectAndIgnoresOldEvents(False)",
+                "state": "Passed",
+                "durationSeconds": 0.0011634,
+                "message": null,
+                "stackTrace": null,
+                "output": "[WXAdWrapper] 初始化微信广告SDK\r\n[WXAdWrapper] 初始化微信广告SDK\r\n"
+              },
+              {
+                "name": "FailureOrCancellationReplacesObjectAndIgnoresOldEvents(True)",
+                "fullName": "WXRewardedLifetimeTests.FailureOrCancellationReplacesObjectAndIgnoresOldEvents(True)",
+                "state": "Passed",
+                "durationSeconds": 0.0007851,
+                "message": null,
+                "stackTrace": null,
+                "output": "[WXAdWrapper] 初始化微信广告SDK\r\n[WXAdWrapper] 初始化微信广告SDK\r\n"
+              },
+              {
+                "name": "FallbackLoadsOnlyOnceAndLateOldDelegatesCannotFinishNextRequest",
+                "fullName": "WXRewardedLifetimeTests.FallbackLoadsOnlyOnceAndLateOldDelegatesCannotFinishNextRequest",
+                "state": "Passed",
+                "durationSeconds": 0.0011653,
+                "message": null,
+                "stackTrace": null,
+                "output": "[WXAdWrapper] 初始化微信广告SDK\r\n[WXAdWrapper] 初始化微信广告SDK\r\n"
+              },
+              {
+                "name": "IncompleteCloseDoesNotRewardAndChangedSlotDestroysCachedObject",
+                "fullName": "WXRewardedLifetimeTests.IncompleteCloseDoesNotRewardAndChangedSlotDestroysCachedObject",
+                "state": "Passed",
+                "durationSeconds": 0.0014507,
+                "message": null,
+                "stackTrace": null,
+                "output": "[WXAdWrapper] 初始化微信广告SDK\r\n[WXAdWrapper] 初始化微信广告SDK\r\n"
+              }
+            ]
+          }
+        },
+        "hint": null
+      }
+    },
+    "isError": false
+  }
+}

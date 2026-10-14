@@ -1,0 +1,124 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1789812622531,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Retrieved 15 log entries.\",\"data\":[{\"type\":\"Error\",\"message\":\"The referenced script (Unknown) on this Behaviour is missing!\",\"file\":\"./Library/PackageCache/com.unity.addressables@1.22.3/Editor/Build/AddressableAssetSettingsLocator.cs\",\"line\":226,\"stackTrace\":\"UnityEngine.AddressableAssets.Addressables:GetDownloadSizeAsync (object)\\nResMgr/<StartCdnPredownloadLabelOnce>d__13:MoveNext () (at Assets/Src/Managers/ResMgr.cs:97)\\nUnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)\"},{\"type\":\"Error\",\"message\":\"The referenced script (Unknown) on this Behaviour is missing!\",\"file\":\"./Library/PackageCache/com.unity.addressables@1.22.3/Editor/Build/AddressableAssetSettingsLocator.cs\",\"line\":226,\"stackTrace\":\"UnityEngine.AddressableAssets.Addressables:GetDownloadSizeAsync (object)\\nResMgr/<StartCdnPredownloadLabelOnce>d__13:MoveNext () (at Assets/Src/Managers/ResMgr.cs:97)\\nUnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)\"},{\"type\":\"Exception\",\"message\":\"NullReferenceException: Object reference not set to an instance of an object\",\"file\":\"Assets/Src/Managers/ResMgr.cs\",\"line\":301,\"stackTrace\":\"ResMgr.GetAssetCache[T] (System.String name, System.String suffix) (at Assets/Src/Managers/ResMgr.cs:301)\\nUIGrayGroup.EnsureGreyMaterial () (at Assets/Src/Game/Com/UI/Image/UIGrayGroup.cs:91)\\nUIGrayGroup.OnValidateDelayed () (at Assets/Src/Game/Com/UI/Image/UIGrayGroup.cs:76)\\nUnityEditor.EditorApplication.Internal_CallDelayFunctions () (at <31c98fd5b57049059bcc8967ad78980a>:0)\"},{\"type\":\"Error\",\"message\":\"Animator is not playing an AnimatorController\",\"file\":\"Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs\",\"line\":317,\"stackTrace\":\"UnityEngine.StackTraceUtility:ExtractStackTrace ()\\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()\"},{\"type\":\"Error\",\"message\":\"Animator is not playing an AnimatorController\",\"file\":\"Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs\",\"line\":317,\"stackTrace\":\"UnityEngine.StackTraceUtility:ExtractStackTrace ()\\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()\"},{\"type\":\"Error\",\"message\":\"Animator is not playing an AnimatorController\",\"file\":\"Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs\",\"line\":317,\"stackTrace\":\"UnityEngine.StackTraceUtility:ExtractStackTrace ()\\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()\"},{\"type\":\"Error\",\"message\":\"Animator is not playing an AnimatorController\",\"file\":\"Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs\",\"line\":317,\"stackTrace\":\"UnityEngine.StackTraceUtility:ExtractStackTrace ()\\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()\"},{\"type\":\"Error\",\"message\":\"Animator is not playing an AnimatorController\",\"file\":\"Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs\",\"line\":317,\"stackTrace\":\"UnityEngine.StackTraceUtility:ExtractStackTrace ()\\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()\"},{\"type\":\"Error\",\"message\":\"Animator is not playing an AnimatorController\",\"file\":\"Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs\",\"line\":317,\"stackTrace\":\"UnityEngine.StackTraceUtility:ExtractStackTrace ()\\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()\"},{\"type\":\"Error\",\"message\":\"Animator is not playing an AnimatorController\",\"file\":\"Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs\",\"line\":317,\"stackTrace\":\"UnityEngine.StackTraceUtility:ExtractStackTrace ()\\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()\"},{\"type\":\"Error\",\"message\":\"Animator is not playing an AnimatorController\",\"file\":\"Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs\",\"line\":317,\"stackTrace\":\"UnityEngine.StackTraceUtility:ExtractStackTrace ()\\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()\"},{\"type\":\"Error\",\"message\":\"Animator is not playing an AnimatorController\",\"file\":\"Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs\",\"line\":317,\"stackTrace\":\"UnityEngine.StackTraceUtility:ExtractStackTrace ()\\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()\"},{\"type\":\"Error\",\"message\":\"Animator is not playing an AnimatorController\",\"file\":\"Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs\",\"line\":317,\"stackTrace\":\"UnityEngine.StackTraceUtility:ExtractStackTrace ()\\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()\"},{\"type\":\"Error\",\"message\":\"Animator is not playing an AnimatorController\",\"file\":\"Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs\",\"line\":317,\"stackTrace\":\"UnityEngine.StackTraceUtility:ExtractStackTrace ()\\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()\"},{\"type\":\"Error\",\"message\":\"Animator is not playing an AnimatorController\",\"file\":\"Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs\",\"line\":317,\"stackTrace\":\"UnityEngine.StackTraceUtility:ExtractStackTrace ()\\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()\"}]}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Retrieved 15 log entries.",
+      "data": [
+        {
+          "type": "Error",
+          "message": "The referenced script (Unknown) on this Behaviour is missing!",
+          "file": "./Library/PackageCache/com.unity.addressables@1.22.3/Editor/Build/AddressableAssetSettingsLocator.cs",
+          "line": 226,
+          "stackTrace": "UnityEngine.AddressableAssets.Addressables:GetDownloadSizeAsync (object)\nResMgr/<StartCdnPredownloadLabelOnce>d__13:MoveNext () (at Assets/Src/Managers/ResMgr.cs:97)\nUnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)"
+        },
+        {
+          "type": "Error",
+          "message": "The referenced script (Unknown) on this Behaviour is missing!",
+          "file": "./Library/PackageCache/com.unity.addressables@1.22.3/Editor/Build/AddressableAssetSettingsLocator.cs",
+          "line": 226,
+          "stackTrace": "UnityEngine.AddressableAssets.Addressables:GetDownloadSizeAsync (object)\nResMgr/<StartCdnPredownloadLabelOnce>d__13:MoveNext () (at Assets/Src/Managers/ResMgr.cs:97)\nUnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)"
+        },
+        {
+          "type": "Exception",
+          "message": "NullReferenceException: Object reference not set to an instance of an object",
+          "file": "Assets/Src/Managers/ResMgr.cs",
+          "line": 301,
+          "stackTrace": "ResMgr.GetAssetCache[T] (System.String name, System.String suffix) (at Assets/Src/Managers/ResMgr.cs:301)\nUIGrayGroup.EnsureGreyMaterial () (at Assets/Src/Game/Com/UI/Image/UIGrayGroup.cs:91)\nUIGrayGroup.OnValidateDelayed () (at Assets/Src/Game/Com/UI/Image/UIGrayGroup.cs:76)\nUnityEditor.EditorApplication.Internal_CallDelayFunctions () (at <31c98fd5b57049059bcc8967ad78980a>:0)"
+        },
+        {
+          "type": "Error",
+          "message": "Animator is not playing an AnimatorController",
+          "file": "Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs",
+          "line": 317,
+          "stackTrace": "UnityEngine.StackTraceUtility:ExtractStackTrace ()\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()"
+        },
+        {
+          "type": "Error",
+          "message": "Animator is not playing an AnimatorController",
+          "file": "Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs",
+          "line": 317,
+          "stackTrace": "UnityEngine.StackTraceUtility:ExtractStackTrace ()\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()"
+        },
+        {
+          "type": "Error",
+          "message": "Animator is not playing an AnimatorController",
+          "file": "Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs",
+          "line": 317,
+          "stackTrace": "UnityEngine.StackTraceUtility:ExtractStackTrace ()\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()"
+        },
+        {
+          "type": "Error",
+          "message": "Animator is not playing an AnimatorController",
+          "file": "Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs",
+          "line": 317,
+          "stackTrace": "UnityEngine.StackTraceUtility:ExtractStackTrace ()\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()"
+        },
+        {
+          "type": "Error",
+          "message": "Animator is not playing an AnimatorController",
+          "file": "Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs",
+          "line": 317,
+          "stackTrace": "UnityEngine.StackTraceUtility:ExtractStackTrace ()\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()"
+        },
+        {
+          "type": "Error",
+          "message": "Animator is not playing an AnimatorController",
+          "file": "Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs",
+          "line": 317,
+          "stackTrace": "UnityEngine.StackTraceUtility:ExtractStackTrace ()\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()"
+        },
+        {
+          "type": "Error",
+          "message": "Animator is not playing an AnimatorController",
+          "file": "Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs",
+          "line": 317,
+          "stackTrace": "UnityEngine.StackTraceUtility:ExtractStackTrace ()\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()"
+        },
+        {
+          "type": "Error",
+          "message": "Animator is not playing an AnimatorController",
+          "file": "Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs",
+          "line": 317,
+          "stackTrace": "UnityEngine.StackTraceUtility:ExtractStackTrace ()\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()"
+        },
+        {
+          "type": "Error",
+          "message": "Animator is not playing an AnimatorController",
+          "file": "Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs",
+          "line": 317,
+          "stackTrace": "UnityEngine.StackTraceUtility:ExtractStackTrace ()\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()"
+        },
+        {
+          "type": "Error",
+          "message": "Animator is not playing an AnimatorController",
+          "file": "Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs",
+          "line": 317,
+          "stackTrace": "UnityEngine.StackTraceUtility:ExtractStackTrace ()\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()"
+        },
+        {
+          "type": "Error",
+          "message": "Animator is not playing an AnimatorController",
+          "file": "Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs",
+          "line": 317,
+          "stackTrace": "UnityEngine.StackTraceUtility:ExtractStackTrace ()\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()"
+        },
+        {
+          "type": "Error",
+          "message": "Animator is not playing an AnimatorController",
+          "file": "Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs",
+          "line": 317,
+          "stackTrace": "UnityEngine.StackTraceUtility:ExtractStackTrace ()\nRoundSkillOptionItem:TryPlayIdleAnim (UnityEngine.GameObject) (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:317)\nRoundSkillOptionItem/<LoadIconPrefabAsync>d__29:MoveNext () (at Assets/Src/Game/Modules/Fight/RoundRecruit/UI/RoundSkillOptionItem.cs:267)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<UnityEngine.GameObject>:SetResult (UnityEngine.GameObject)\nResMgr/<GetOrLoadAddressableAsync>d__21`1<UnityEngine.GameObject>:MoveNext () (at Assets/Src/Managers/ResMgr.cs:597)\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()"
+        }
+      ]
+    },
+    "isError": false
+  }
+}

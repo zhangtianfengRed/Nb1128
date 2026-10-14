@@ -1,0 +1,49 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1789832959431,
+  "result": {
+    "_meta": {
+      "fastmcp": {
+        "wrap_result": true
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Test job status retrieved.\",\"error\":null,\"data\":{\"job_id\":\"c26c532212c742f4914ae8f4d9247910\",\"status\":\"succeeded\",\"mode\":\"EditMode\",\"started_unix_ms\":1789813566485,\"finished_unix_ms\":1789813570089,\"last_update_unix_ms\":1789813570089,\"progress\":{\"completed\":19,\"total\":173,\"current_test_full_name\":null,\"current_test_started_unix_ms\":1789813569846,\"last_finished_test_full_name\":\"WeChatXiaobingAdsDataNexusContractTests.XiaobingConfig_UsesDedicatedIdentityAdsAndDataSource\",\"last_finished_unix_ms\":1789813569846,\"stuck_suspected\":false,\"editor_is_focused\":true,\"blocked_reason\":null,\"failures_so_far\":[],\"failures_capped\":false},\"error\":null,\"result\":null},\"hint\":null}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "success": true,
+        "message": "Test job status retrieved.",
+        "error": null,
+        "data": {
+          "job_id": "c26c532212c742f4914ae8f4d9247910",
+          "status": "succeeded",
+          "mode": "EditMode",
+          "started_unix_ms": 1789813566485,
+          "finished_unix_ms": 1789813570089,
+          "last_update_unix_ms": 1789813570089,
+          "progress": {
+            "completed": 19,
+            "total": 173,
+            "current_test_full_name": null,
+            "current_test_started_unix_ms": 1789813569846,
+            "last_finished_test_full_name": "WeChatXiaobingAdsDataNexusContractTests.XiaobingConfig_UsesDedicatedIdentityAdsAndDataSource",
+            "last_finished_unix_ms": 1789813569846,
+            "stuck_suspected": false,
+            "editor_is_focused": true,
+            "blocked_reason": null,
+            "failures_so_far": [],
+            "failures_capped": false
+          },
+          "error": null,
+          "result": null
+        },
+        "hint": null
+      }
+    },
+    "isError": false
+  }
+}

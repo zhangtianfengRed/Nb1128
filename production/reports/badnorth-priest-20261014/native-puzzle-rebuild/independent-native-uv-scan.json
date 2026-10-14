@@ -1,0 +1,6605 @@
+{
+  "scope": "All BodyAnim/BodySprite/BodySprite PPtr refs in every candidate role clip, plus all candidate family source frames; mirrored rendering does not change encoded channel lookup values.",
+  "roles": {
+    "English_Archer": {
+      "uniqueBodyFrames": 37,
+      "R_max_Age128": 130,
+      "R_ge128_pixels": 3,
+      "R_gt128_pixels": 1,
+      "highRFrames": [
+        {
+          "frame": "Archer0029.png",
+          "count": 988,
+          "minRGBA": [
+            4,
+            40,
+            0,
+            128
+          ],
+          "maxRGBA": [
+            128,
+            252,
+            8,
+            255
+          ],
+          "r_ge128": 1,
+          "r_gt128": 0,
+          "r_ge192": 0
+        },
+        {
+          "frame": "Archer0043.png",
+          "count": 1001,
+          "minRGBA": [
+            4,
+            41,
+            0,
+            128
+          ],
+          "maxRGBA": [
+            128,
+            250,
+            5,
+            255
+          ],
+          "r_ge128": 1,
+          "r_gt128": 0,
+          "r_ge192": 0
+        },
+        {
+          "frame": "Archer0027.png",
+          "count": 906,
+          "minRGBA": [
+            0,
+            43,
+            0,
+            129
+          ],
+          "maxRGBA": [
+            130,
+            255,
+            8,
+            255
+          ],
+          "r_ge128": 1,
+          "r_gt128": 1,
+          "r_ge192": 0
+        }
+      ]
+    },
+    "English_Spear": {
+      "uniqueBodyFrames": 37,
+      "R_max_Age128": 130,
+      "R_ge128_pixels": 3,
+      "R_gt128_pixels": 1,
+      "highRFrames": [
+        {
+          "frame": "Archer0029.png",
+          "count": 988,
+          "minRGBA": [
+            4,
+            40,
+            0,
+            128
+          ],
+          "maxRGBA": [
+            128,
+            252,
+            8,
+            255
+          ],
+          "r_ge128": 1,
+          "r_gt128": 0,
+          "r_ge192": 0
+        },
+        {
+          "frame": "Archer0043.png",
+          "count": 1001,
+          "minRGBA": [
+            4,
+            41,
+            0,
+            128
+          ],
+          "maxRGBA": [
+            128,
+            250,
+            5,
+            255
+          ],
+          "r_ge128": 1,
+          "r_gt128": 0,
+          "r_ge192": 0
+        },
+        {
+          "frame": "Archer0027.png",
+          "count": 906,
+          "minRGBA": [
+            0,
+            43,
+            0,
+            129
+          ],
+          "maxRGBA": [
+            130,
+            255,
+            8,
+            255
+          ],
+          "r_ge128": 1,
+          "r_gt128": 1,
+          "r_ge192": 0
+        }
+      ]
+    },
+    "English_Militia": {
+      "uniqueBodyFrames": 57,
+      "R_max_Age128": 130,
+      "R_ge128_pixels": 9,
+      "R_gt128_pixels": 5,
+      "highRFrames": [
+        {
+          "frame": "Onehanded0063.png",
+          "count": 1208,
+          "minRGBA": [
+            3,
+            0,
+            0,
+            128
+          ],
+          "maxRGBA": [
+            128,
+            251,
+            13,
+            255
+          ],
+          "r_ge128": 1,
+          "r_gt128": 0,
+          "r_ge192": 0
+        },
+        {
+          "frame": "Onehanded0045.png",
+          "count": 931,
+          "minRGBA": [
+            0,
+            12,
+            0,
+            128
+          ],
+          "maxRGBA": [
+            130,
+            253,
+            8,
+            255
+          ],
+          "r_ge128": 1,
+          "r_gt128": 1,
+          "r_ge192": 0
+        },
+        {
+          "frame": "Onehanded0026.png",
+          "count": 1130,
+          "minRGBA": [
+            1,
+            6,
+            0,
+            128
+          ],
+          "maxRGBA": [
+            130,
+            251,
+            17,
+            255
+          ],
+          "r_ge128": 2,
+          "r_gt128": 2,
+          "r_ge192": 0
+        },
+        {
+          "frame": "Onehanded0022.png",
+          "count": 1153,
+          "minRGBA": [
+            8,
+            11,
+            0,
+            128
+          ],
+          "maxRGBA": [
+            130,
+            251,
+            9,
+            255
+          ],
+          "r_ge128": 2,
+          "r_gt128": 1,
+          "r_ge192": 0
+        },
+        {
+          "frame": "Onehanded0040.png",
+          "count": 932,
+          "minRGBA": [
+            0,
+            8,
+            0,
+            128
+          ],
+          "maxRGBA": [
+            130,
+            253,
+            17,
+            255
+          ],
+          "r_ge128": 2,
+          "r_gt128": 1,
+          "r_ge192": 0
+        },
+        {
+          "frame": "Onehanded0031.png",
+          "count": 1194,
+          "minRGBA": [
+            0,
+            8,
+            0,
+            128
+          ],
+          "maxRGBA": [
+            128,
+            248,
+            10,
+            255
+          ],
+          "r_ge128": 1,
+          "r_gt128": 0,
+          "r_ge192": 0
+        }
+      ]
+    }
+  },
+  "allFamilyFrames": {
+    "Archer": {
+      "frameCount": 37,
+      "R_max_Age128": 130,
+      "R_gt128_pixels": 1,
+      "allHighRFrames": [
+        {
+          "frame": "Archer0027.png",
+          "A_ge128": {
+            "count": 906,
+            "minRGBA": [
+              0,
+              43,
+              0,
+              129
+            ],
+            "maxRGBA": [
+              130,
+              255,
+              8,
+              255
+            ],
+            "r_ge128": 1,
+            "r_gt128": 1,
+            "r_ge192": 0
+          },
+          "A_gt0": {
+            "count": 1667,
+            "minRGBA": [
+              0,
+              39,
+              0,
+              1
+            ],
+            "maxRGBA": [
+              131,
+              255,
+              16,
+              255
+            ],
+            "r_ge128": 3,
+            "r_gt128": 3,
+            "r_ge192": 0
+          }
+        },
+        {
+          "frame": "Archer0029.png",
+          "A_ge128": {
+            "count": 988,
+            "minRGBA": [
+              4,
+              40,
+              0,
+              128
+            ],
+            "maxRGBA": [
+              128,
+              252,
+              8,
+              255
+            ],
+            "r_ge128": 1,
+            "r_gt128": 0,
+            "r_ge192": 0
+          },
+          "A_gt0": {
+            "count": 1810,
+            "minRGBA": [
+              0,
+              40,
+              0,
+              2
+            ],
+            "maxRGBA": [
+              128,
+              252,
+              17,
+              255
+            ],
+            "r_ge128": 1,
+            "r_gt128": 0,
+            "r_ge192": 0
+          }
+        },
+        {
+          "frame": "Archer0043.png",
+          "A_ge128": {
+            "count": 1001,
+            "minRGBA": [
+              4,
+              41,
+              0,
+              128
+            ],
+            "maxRGBA": [
+              128,
+              250,
+              5,
+              255
+            ],
+            "r_ge128": 1,
+            "r_gt128": 0,
+            "r_ge192": 0
+          },
+          "A_gt0": {
+            "count": 1774,
+            "minRGBA": [
+              0,
+              40,
+              0,
+              1
+            ],
+            "maxRGBA": [
+              128,
+              253,
+              8,
+              255
+            ],
+            "r_ge128": 1,
+            "r_gt128": 0,
+            "r_ge192": 0
+          }
+        }
+      ]
+    },
+    "Onehanded": {
+      "frameCount": 58,
+      "R_max_Age128": 130,
+      "R_gt128_pixels": 5,
+      "allHighRFrames": [
+        {
+          "frame": "Onehanded0022.png",
+          "A_ge128": {
+            "count": 1153,
+            "minRGBA": [
+              8,
+              11,
+              0,
+              128
+            ],
+            "maxRGBA": [
+              130,
+              251,
+              9,
+              255
+            ],
+            "r_ge128": 2,
+            "r_gt128": 1,
+            "r_ge192": 0
+          },
+          "A_gt0": {
+            "count": 1977,
+            "minRGBA": [
+              8,
+              0,
+              0,
+              3
+            ],
+            "maxRGBA": [
+              130,
+              251,
+              9,
+              255
+            ],
+            "r_ge128": 6,
+            "r_gt128": 1,
+            "r_ge192": 0
+          }
+        },
+        {
+          "frame": "Onehanded0026.png",
+          "A_ge128": {
+            "count": 1130,
+            "minRGBA": [
+              1,
+              6,
+              0,
+              128
+            ],
+            "maxRGBA": [
+              130,
+              251,
+              17,
+              255
+            ],
+            "r_ge128": 2,
+            "r_gt128": 2,
+            "r_ge192": 0
+          },
+          "A_gt0": {
+            "count": 1981,
+            "minRGBA": [
+              0,
+              6,
+              0,
+              1
+            ],
+            "maxRGBA": [
+              130,
+              255,
+              29,
+              255
+            ],
+            "r_ge128": 2,
+            "r_gt128": 2,
+            "r_ge192": 0
+          }
+        },
+        {
+          "frame": "Onehanded0031.png",
+          "A_ge128": {
+            "count": 1194,
+            "minRGBA": [
+              0,
+              8,
+              0,
+              128
+            ],
+            "maxRGBA": [
+              128,
+              248,
+              10,
+              255
+            ],
+            "r_ge128": 1,
+            "r_gt128": 0,
+            "r_ge192": 0
+          },
+          "A_gt0": {
+            "count": 2099,
+            "minRGBA": [
+              0,
+              6,
+              0,
+              1
+            ],
+            "maxRGBA": [
+              128,
+              249,
+              11,
+              255
+            ],
+            "r_ge128": 1,
+            "r_gt128": 0,
+            "r_ge192": 0
+          }
+        },
+        {
+          "frame": "Onehanded0040.png",
+          "A_ge128": {
+            "count": 932,
+            "minRGBA": [
+              0,
+              8,
+              0,
+              128
+            ],
+            "maxRGBA": [
+              130,
+              253,
+              17,
+              255
+            ],
+            "r_ge128": 2,
+            "r_gt128": 1,
+            "r_ge192": 0
+          },
+          "A_gt0": {
+            "count": 1821,
+            "minRGBA": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "maxRGBA": [
+              130,
+              253,
+              17,
+              255
+            ],
+            "r_ge128": 2,
+            "r_gt128": 1,
+            "r_ge192": 0
+          }
+        },
+        {
+          "frame": "Onehanded0045.png",
+          "A_ge128": {
+            "count": 931,
+            "minRGBA": [
+              0,
+              12,
+              0,
+              128
+            ],
+            "maxRGBA": [
+              130,
+              253,
+              8,
+              255
+            ],
+            "r_ge128": 1,
+            "r_gt128": 1,
+            "r_ge192": 0
+          },
+          "A_gt0": {
+            "count": 1598,
+            "minRGBA": [
+              0,
+              12,
+              0,
+              1
+            ],
+            "maxRGBA": [
+              130,
+              253,
+              8,
+              255
+            ],
+            "r_ge128": 1,
+            "r_gt128": 1,
+            "r_ge192": 0
+          }
+        },
+        {
+          "frame": "Onehanded0063.png",
+          "A_ge128": {
+            "count": 1208,
+            "minRGBA": [
+              3,
+              0,
+              0,
+              128
+            ],
+            "maxRGBA": [
+              128,
+              251,
+              13,
+              255
+            ],
+            "r_ge128": 1,
+            "r_gt128": 0,
+            "r_ge192": 0
+          },
+          "A_gt0": {
+            "count": 2170,
+            "minRGBA": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "maxRGBA": [
+              128,
+              255,
+              17,
+              255
+            ],
+            "r_ge128": 1,
+            "r_gt128": 0,
+            "r_ge192": 0
+          }
+        }
+      ]
+    },
+    "Swordsman": {
+      "frameCount": 71,
+      "R_max_Age128": 144,
+      "R_gt128_pixels": 6,
+      "allHighRFrames": [
+        {
+          "frame": "Swordsman0001.png",
+          "A_ge128": {
+            "count": 1166,
+            "minRGBA": [
+              0,
+              13,
+              0,
+              128
+            ],
+            "maxRGBA": [
+              130,
+              246,
+              9,
+              255
+            ],
+            "r_ge128": 1,
+            "r_gt128": 1,
+            "r_ge192": 0
+          },
+          "A_gt0": {
+            "count": 2031,
+            "minRGBA": [
+              0,
+              0,
+              0,
+              2
+            ],
+            "maxRGBA": [
+              207,
+              247,
+              24,
+              255
+            ],
+            "r_ge128": 2,
+            "r_gt128": 2,
+            "r_ge192": 1
+          }
+        },
+        {
+          "frame": "Swordsman0002.png",
+          "A_ge128": {
+            "count": 1191,
+            "minRGBA": [
+              0,
+              11,
+              0,
+              128
+            ],
+            "maxRGBA": [
+              130,
+              248,
+              6,
+              255
+            ],
+            "r_ge128": 1,
+            "r_gt128": 1,
+            "r_ge192": 0
+          },
+          "A_gt0": {
+            "count": 2030,
+            "minRGBA": [
+              0,
+              0,
+              0,
+              2
+            ],
+            "maxRGBA": [
+              130,
+              248,
+              6,
+              255
+            ],
+            "r_ge128": 1,
+            "r_gt128": 1,
+            "r_ge192": 0
+          }
+        },
+        {
+          "frame": "Swordsman0034.png",
+          "A_ge128": {
+            "count": 1925,
+            "minRGBA": [
+              3,
+              0,
+              0,
+              128
+            ],
+            "maxRGBA": [
+              144,
+              238,
+              255,
+              255
+            ],
+            "r_ge128": 2,
+            "r_gt128": 2,
+            "r_ge192": 0
+          },
+          "A_gt0": {
+            "count": 2928,
+            "minRGBA": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "maxRGBA": [
+              144,
+              245,
+              255,
+              255
+            ],
+            "r_ge128": 2,
+            "r_gt128": 2,
+            "r_ge192": 0
+          }
+        },
+        {
+          "frame": "Swordsman0063.png",
+          "A_ge128": {
+            "count": 1171,
+            "minRGBA": [
+              8,
+              13,
+              0,
+              128
+            ],
+            "maxRGBA": [
+              130,
+              246,
+              9,
+              255
+            ],
+            "r_ge128": 1,
+            "r_gt128": 1,
+            "r_ge192": 0
+          },
+          "A_gt0": {
+            "count": 2042,
+            "minRGBA": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "maxRGBA": [
+              130,
+              247,
+              24,
+              255
+            ],
+            "r_ge128": 1,
+            "r_gt128": 1,
+            "r_ge192": 0
+          }
+        },
+        {
+          "frame": "Swordsman0085.png",
+          "A_ge128": {
+            "count": 955,
+            "minRGBA": [
+              6,
+              13,
+              0,
+              128
+            ],
+            "maxRGBA": [
+              132,
+              250,
+              11,
+              255
+            ],
+            "r_ge128": 1,
+            "r_gt128": 1,
+            "r_ge192": 0
+          },
+          "A_gt0": {
+            "count": 1836,
+            "minRGBA": [
+              0,
+              8,
+              0,
+              1
+            ],
+            "maxRGBA": [
+              132,
+              255,
+              13,
+              255
+            ],
+            "r_ge128": 1,
+            "r_gt128": 1,
+            "r_ge192": 0
+          }
+        }
+      ]
+    }
+  },
+  "frameRecords": [
+    {
+      "role": "English_Archer",
+      "frame": "Archer0019.png",
+      "guid": "03ceedf69ae55c94a927fe9ffbaa1a32",
+      "clips": [
+        "Archer_Run"
+      ],
+      "A_ge128": {
+        "count": 907,
+        "minRGBA": [
+          4,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          246,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1682,
+        "minRGBA": [
+          4,
+          34,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          123,
+          249,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0038.png",
+      "guid": "046cf42ddcd2520f81a1ccbb077e6cf0",
+      "clips": [
+        "Archer_Rise"
+      ],
+      "A_ge128": {
+        "count": 762,
+        "minRGBA": [
+          6,
+          42,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          117,
+          251,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1385,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          117,
+          251,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0023.png",
+      "guid": "170be222befb52d48d1a015c71c750c8",
+      "clips": [
+        "Archer_Run"
+      ],
+      "A_ge128": {
+        "count": 907,
+        "minRGBA": [
+          7,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          123,
+          245,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1633,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          3
+        ],
+        "maxRGBA": [
+          125,
+          247,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0014.png",
+      "guid": "17a3eba8ea785fe0a396d89e64dc7a4e",
+      "clips": [
+        "Archer_Walk"
+      ],
+      "A_ge128": {
+        "count": 995,
+        "minRGBA": [
+          7,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          123,
+          245,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1771,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          125,
+          247,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0017.png",
+      "guid": "2590983b9dd757419024019f16e97fea",
+      "clips": [
+        "Archer_Run",
+        "Archer_Walk"
+      ],
+      "A_ge128": {
+        "count": 995,
+        "minRGBA": [
+          8,
+          40,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          248,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1768,
+        "minRGBA": [
+          0,
+          34,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          125,
+          249,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0029.png",
+      "guid": "2f145142a9af59e69511ec61ba80bad1",
+      "clips": [
+        "Archer_Fall"
+      ],
+      "A_ge128": {
+        "count": 988,
+        "minRGBA": [
+          4,
+          40,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          128,
+          252,
+          8,
+          255
+        ],
+        "r_ge128": 1,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1810,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          128,
+          252,
+          17,
+          255
+        ],
+        "r_ge128": 1,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0041.png",
+      "guid": "30c245af0b165c4a910b327455ee97ed",
+      "clips": [
+        "Archer_Rise"
+      ],
+      "A_ge128": {
+        "count": 841,
+        "minRGBA": [
+          3,
+          42,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          251,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1531,
+        "minRGBA": [
+          2,
+          37,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          125,
+          253,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0031.png",
+      "guid": "3185d4dcc41e5e16925f3cda6d9cfdb9",
+      "clips": [
+        "Archer_Fall"
+      ],
+      "A_ge128": {
+        "count": 754,
+        "minRGBA": [
+          6,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          122,
+          250,
+          6,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1427,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          122,
+          255,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0036.png",
+      "guid": "320b612a36655007b322502a9b3c8cf9",
+      "clips": [
+        "Archer_Sit"
+      ],
+      "A_ge128": {
+        "count": 750,
+        "minRGBA": [
+          4,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          249,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1401,
+        "minRGBA": [
+          0,
+          33,
+          0,
+          9
+        ],
+        "maxRGBA": [
+          125,
+          255,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0022.png",
+      "guid": "32c56400a411566e8a051054433de481",
+      "clips": [
+        "Archer_Run"
+      ],
+      "A_ge128": {
+        "count": 927,
+        "minRGBA": [
+          8,
+          41,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          246,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1651,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          6
+        ],
+        "maxRGBA": [
+          125,
+          247,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0004.png",
+      "guid": "3c5b89e170bd58dabf7728ba894e0ea0",
+      "clips": [
+        "Archer_Idle"
+      ],
+      "A_ge128": {
+        "count": 1068,
+        "minRGBA": [
+          8,
+          42,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          247,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1910,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          10
+        ],
+        "maxRGBA": [
+          125,
+          249,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0044.png",
+      "guid": "40b0e806f3de5cc8b86a8d5ef76276fd",
+      "clips": [
+        "Archer_Rise"
+      ],
+      "A_ge128": {
+        "count": 1042,
+        "minRGBA": [
+          6,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          123,
+          247,
+          16,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1845,
+        "minRGBA": [
+          3,
+          34,
+          0,
+          4
+        ],
+        "maxRGBA": [
+          123,
+          247,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0015.png",
+      "guid": "4620c3d9977e5537829656f2b6b96005",
+      "clips": [
+        "Archer_Walk"
+      ],
+      "A_ge128": {
+        "count": 1038,
+        "minRGBA": [
+          4,
+          41,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          122,
+          247,
+          6,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1797,
+        "minRGBA": [
+          0,
+          34,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          125,
+          249,
+          6,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0043.png",
+      "guid": "54d9c7a20ce753058fe6036466573280",
+      "clips": [
+        "Archer_Rise"
+      ],
+      "A_ge128": {
+        "count": 1001,
+        "minRGBA": [
+          4,
+          41,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          128,
+          250,
+          5,
+          255
+        ],
+        "r_ge128": 1,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1774,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          128,
+          253,
+          8,
+          255
+        ],
+        "r_ge128": 1,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0033.png",
+      "guid": "666eb5962aa955bca616c223bf9c00f5",
+      "clips": [
+        "Archer_Fall"
+      ],
+      "A_ge128": {
+        "count": 755,
+        "minRGBA": [
+          3,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          118,
+          245,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1387,
+        "minRGBA": [
+          0,
+          37,
+          0,
+          15
+        ],
+        "maxRGBA": [
+          122,
+          245,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0012.png",
+      "guid": "68504c6351d058e2a3e8f29fd166846d",
+      "clips": [
+        "Archer_Walk"
+      ],
+      "A_ge128": {
+        "count": 1045,
+        "minRGBA": [
+          4,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          248,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1806,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          4
+        ],
+        "maxRGBA": [
+          123,
+          248,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0039.png",
+      "guid": "6979621d548b56c5b82c0fd280179231",
+      "clips": [
+        "Archer_Rise"
+      ],
+      "A_ge128": {
+        "count": 768,
+        "minRGBA": [
+          4,
+          41,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          254,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1405,
+        "minRGBA": [
+          0,
+          41,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          125,
+          255,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0042.png",
+      "guid": "6d3811cf551557db862f3a25930c6840",
+      "clips": [
+        "Archer_Rise"
+      ],
+      "A_ge128": {
+        "count": 887,
+        "minRGBA": [
+          2,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          249,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1609,
+        "minRGBA": [
+          0,
+          34,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          123,
+          252,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0032.png",
+      "guid": "783c132f48195f19b014cc4a0d50319b",
+      "clips": [
+        "Archer_Fall"
+      ],
+      "A_ge128": {
+        "count": 765,
+        "minRGBA": [
+          2,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          253,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1398,
+        "minRGBA": [
+          0,
+          30,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          131,
+          255,
+          23,
+          255
+        ],
+        "r_ge128": 1,
+        "r_gt128": 1,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0021.png",
+      "guid": "853a6f0d3a3f5977997893a2845a61d4",
+      "clips": [
+        "Archer_Run"
+      ],
+      "A_ge128": {
+        "count": 950,
+        "minRGBA": [
+          8,
+          40,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          243,
+          16,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1709,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          124,
+          247,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0037.png",
+      "guid": "91a574641329552889ca099f8c78658d",
+      "clips": [
+        "Archer_Rise"
+      ],
+      "A_ge128": {
+        "count": 734,
+        "minRGBA": [
+          7,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          118,
+          241,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1389,
+        "minRGBA": [
+          4,
+          33,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          122,
+          245,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0011.png",
+      "guid": "9dc694d54a09563b98f42d82d4902875",
+      "clips": [
+        "Archer_Walk"
+      ],
+      "A_ge128": {
+        "count": 1077,
+        "minRGBA": [
+          8,
+          31,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          247,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1850,
+        "minRGBA": [
+          0,
+          31,
+          0,
+          3
+        ],
+        "maxRGBA": [
+          127,
+          247,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0002.png",
+      "guid": "a25b55992df756d3bed3c2077c2a1f02",
+      "clips": [
+        "Archer_Idle"
+      ],
+      "A_ge128": {
+        "count": 1048,
+        "minRGBA": [
+          4,
+          34,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          248,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1844,
+        "minRGBA": [
+          0,
+          34,
+          0,
+          5
+        ],
+        "maxRGBA": [
+          123,
+          248,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0018.png",
+      "guid": "a400712f7e3e5e61b55e342b199caa04",
+      "clips": [
+        "Archer_Run",
+        "Archer_Walk"
+      ],
+      "A_ge128": {
+        "count": 962,
+        "minRGBA": [
+          4,
+          37,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          122,
+          247,
+          6,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1702,
+        "minRGBA": [
+          0,
+          37,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          127,
+          249,
+          6,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0028.png",
+      "guid": "b004c5966fb8522b933f37521893c6d0",
+      "clips": [
+        "Archer_Ragdoll"
+      ],
+      "A_ge128": {
+        "count": 915,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          124,
+          253,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1606,
+        "minRGBA": [
+          0,
+          37,
+          0,
+          12
+        ],
+        "maxRGBA": [
+          131,
+          253,
+          17,
+          255
+        ],
+        "r_ge128": 3,
+        "r_gt128": 3,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0013.png",
+      "guid": "b31a03f750ab5167bb257fdfee18df6b",
+      "clips": [
+        "Archer_Walk"
+      ],
+      "A_ge128": {
+        "count": 991,
+        "minRGBA": [
+          0,
+          42,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          123,
+          246,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1765,
+        "minRGBA": [
+          0,
+          37,
+          0,
+          7
+        ],
+        "maxRGBA": [
+          123,
+          247,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0030.png",
+      "guid": "b33ea940155852d0b2b6ab27788b301e",
+      "clips": [
+        "Archer_Fall"
+      ],
+      "A_ge128": {
+        "count": 886,
+        "minRGBA": [
+          4,
+          44,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          124,
+          249,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1594,
+        "minRGBA": [
+          0,
+          34,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          124,
+          249,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0020.png",
+      "guid": "b82a8994e545517fa72545ec89fbb1d1",
+      "clips": [
+        "Archer_Run"
+      ],
+      "A_ge128": {
+        "count": 960,
+        "minRGBA": [
+          6,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          123,
+          247,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1716,
+        "minRGBA": [
+          3,
+          34,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          123,
+          247,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0016.png",
+      "guid": "b9cc52edf12850b0a64f1ad4153eaa1a",
+      "clips": [
+        "Archer_Run",
+        "Archer_Walk"
+      ],
+      "A_ge128": {
+        "count": 958,
+        "minRGBA": [
+          7,
+          42,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          123,
+          245,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1731,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          125,
+          247,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0025.png",
+      "guid": "be27de547b9e533295b7ec3fe577ece9",
+      "clips": [
+        "Archer_Ragdoll"
+      ],
+      "A_ge128": {
+        "count": 1100,
+        "minRGBA": [
+          4,
+          42,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          124,
+          254,
+          6,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1952,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          131,
+          254,
+          8,
+          255
+        ],
+        "r_ge128": 8,
+        "r_gt128": 5,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0005.png",
+      "guid": "c77dc59817055e828225135954074549",
+      "clips": [
+        "Archer_Idle"
+      ],
+      "A_ge128": {
+        "count": 1058,
+        "minRGBA": [
+          4,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          250,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1855,
+        "minRGBA": [
+          4,
+          34,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          124,
+          250,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0034.png",
+      "guid": "cab4c78db7165c9eb4d32628a8f067e9",
+      "clips": [
+        "Archer_Sit"
+      ],
+      "A_ge128": {
+        "count": 741,
+        "minRGBA": [
+          0,
+          44,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          118,
+          246,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1410,
+        "minRGBA": [
+          0,
+          39,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          122,
+          246,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0003.png",
+      "guid": "e4288e36fda358439415ee22f0fdbc4f",
+      "clips": [
+        "Archer_Idle"
+      ],
+      "A_ge128": {
+        "count": 1057,
+        "minRGBA": [
+          10,
+          42,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          249,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1879,
+        "minRGBA": [
+          3,
+          40,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          121,
+          249,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0027.png",
+      "guid": "ee3d5b29d2db5c53adc2c1750122011e",
+      "clips": [
+        "Archer_Ragdoll"
+      ],
+      "A_ge128": {
+        "count": 906,
+        "minRGBA": [
+          0,
+          43,
+          0,
+          129
+        ],
+        "maxRGBA": [
+          130,
+          255,
+          8,
+          255
+        ],
+        "r_ge128": 1,
+        "r_gt128": 1,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1667,
+        "minRGBA": [
+          0,
+          39,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          131,
+          255,
+          16,
+          255
+        ],
+        "r_ge128": 3,
+        "r_gt128": 3,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0040.png",
+      "guid": "ee76bb61145d577c91cf3feae54c055e",
+      "clips": [
+        "Archer_Rise"
+      ],
+      "A_ge128": {
+        "count": 760,
+        "minRGBA": [
+          1,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          123,
+          252,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1415,
+        "minRGBA": [
+          0,
+          37,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          125,
+          255,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0026.png",
+      "guid": "ef4c30b257d25547aaf40755f49c13da",
+      "clips": [
+        "Archer_Ragdoll"
+      ],
+      "A_ge128": {
+        "count": 972,
+        "minRGBA": [
+          4,
+          42,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          126,
+          252,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1777,
+        "minRGBA": [
+          0,
+          34,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          126,
+          255,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Archer",
+      "frame": "Archer0035.png",
+      "guid": "fa35589d004a5b41bdd453c07b08001f",
+      "clips": [
+        "Archer_Sit"
+      ],
+      "A_ge128": {
+        "count": 760,
+        "minRGBA": [
+          4,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          247,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1412,
+        "minRGBA": [
+          0,
+          33,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          124,
+          251,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0019.png",
+      "guid": "03ceedf69ae55c94a927fe9ffbaa1a32",
+      "clips": [
+        "Spearman_Run"
+      ],
+      "A_ge128": {
+        "count": 907,
+        "minRGBA": [
+          4,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          246,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1682,
+        "minRGBA": [
+          4,
+          34,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          123,
+          249,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0038.png",
+      "guid": "046cf42ddcd2520f81a1ccbb077e6cf0",
+      "clips": [
+        "Archer_Rise"
+      ],
+      "A_ge128": {
+        "count": 762,
+        "minRGBA": [
+          6,
+          42,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          117,
+          251,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1385,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          117,
+          251,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0023.png",
+      "guid": "170be222befb52d48d1a015c71c750c8",
+      "clips": [
+        "Spearman_Run"
+      ],
+      "A_ge128": {
+        "count": 907,
+        "minRGBA": [
+          7,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          123,
+          245,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1633,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          3
+        ],
+        "maxRGBA": [
+          125,
+          247,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0014.png",
+      "guid": "17a3eba8ea785fe0a396d89e64dc7a4e",
+      "clips": [
+        "Spearman_Walk"
+      ],
+      "A_ge128": {
+        "count": 995,
+        "minRGBA": [
+          7,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          123,
+          245,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1771,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          125,
+          247,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0017.png",
+      "guid": "2590983b9dd757419024019f16e97fea",
+      "clips": [
+        "Spearman_Run",
+        "Spearman_Walk"
+      ],
+      "A_ge128": {
+        "count": 995,
+        "minRGBA": [
+          8,
+          40,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          248,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1768,
+        "minRGBA": [
+          0,
+          34,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          125,
+          249,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0029.png",
+      "guid": "2f145142a9af59e69511ec61ba80bad1",
+      "clips": [
+        "Archer_Fall"
+      ],
+      "A_ge128": {
+        "count": 988,
+        "minRGBA": [
+          4,
+          40,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          128,
+          252,
+          8,
+          255
+        ],
+        "r_ge128": 1,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1810,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          128,
+          252,
+          17,
+          255
+        ],
+        "r_ge128": 1,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0041.png",
+      "guid": "30c245af0b165c4a910b327455ee97ed",
+      "clips": [
+        "Archer_Rise"
+      ],
+      "A_ge128": {
+        "count": 841,
+        "minRGBA": [
+          3,
+          42,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          251,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1531,
+        "minRGBA": [
+          2,
+          37,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          125,
+          253,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0031.png",
+      "guid": "3185d4dcc41e5e16925f3cda6d9cfdb9",
+      "clips": [
+        "Archer_Fall"
+      ],
+      "A_ge128": {
+        "count": 754,
+        "minRGBA": [
+          6,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          122,
+          250,
+          6,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1427,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          122,
+          255,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0036.png",
+      "guid": "320b612a36655007b322502a9b3c8cf9",
+      "clips": [
+        "Archer_Sit"
+      ],
+      "A_ge128": {
+        "count": 750,
+        "minRGBA": [
+          4,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          249,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1401,
+        "minRGBA": [
+          0,
+          33,
+          0,
+          9
+        ],
+        "maxRGBA": [
+          125,
+          255,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0022.png",
+      "guid": "32c56400a411566e8a051054433de481",
+      "clips": [
+        "Spearman_Run"
+      ],
+      "A_ge128": {
+        "count": 927,
+        "minRGBA": [
+          8,
+          41,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          246,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1651,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          6
+        ],
+        "maxRGBA": [
+          125,
+          247,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0004.png",
+      "guid": "3c5b89e170bd58dabf7728ba894e0ea0",
+      "clips": [
+        "Spearman_Idle"
+      ],
+      "A_ge128": {
+        "count": 1068,
+        "minRGBA": [
+          8,
+          42,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          247,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1910,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          10
+        ],
+        "maxRGBA": [
+          125,
+          249,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0044.png",
+      "guid": "40b0e806f3de5cc8b86a8d5ef76276fd",
+      "clips": [
+        "Archer_Rise"
+      ],
+      "A_ge128": {
+        "count": 1042,
+        "minRGBA": [
+          6,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          123,
+          247,
+          16,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1845,
+        "minRGBA": [
+          3,
+          34,
+          0,
+          4
+        ],
+        "maxRGBA": [
+          123,
+          247,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0015.png",
+      "guid": "4620c3d9977e5537829656f2b6b96005",
+      "clips": [
+        "Spearman_Walk"
+      ],
+      "A_ge128": {
+        "count": 1038,
+        "minRGBA": [
+          4,
+          41,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          122,
+          247,
+          6,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1797,
+        "minRGBA": [
+          0,
+          34,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          125,
+          249,
+          6,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0043.png",
+      "guid": "54d9c7a20ce753058fe6036466573280",
+      "clips": [
+        "Archer_Rise"
+      ],
+      "A_ge128": {
+        "count": 1001,
+        "minRGBA": [
+          4,
+          41,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          128,
+          250,
+          5,
+          255
+        ],
+        "r_ge128": 1,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1774,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          128,
+          253,
+          8,
+          255
+        ],
+        "r_ge128": 1,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0033.png",
+      "guid": "666eb5962aa955bca616c223bf9c00f5",
+      "clips": [
+        "Archer_Fall"
+      ],
+      "A_ge128": {
+        "count": 755,
+        "minRGBA": [
+          3,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          118,
+          245,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1387,
+        "minRGBA": [
+          0,
+          37,
+          0,
+          15
+        ],
+        "maxRGBA": [
+          122,
+          245,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0012.png",
+      "guid": "68504c6351d058e2a3e8f29fd166846d",
+      "clips": [
+        "Spearman_Walk"
+      ],
+      "A_ge128": {
+        "count": 1045,
+        "minRGBA": [
+          4,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          248,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1806,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          4
+        ],
+        "maxRGBA": [
+          123,
+          248,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0039.png",
+      "guid": "6979621d548b56c5b82c0fd280179231",
+      "clips": [
+        "Archer_Rise"
+      ],
+      "A_ge128": {
+        "count": 768,
+        "minRGBA": [
+          4,
+          41,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          254,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1405,
+        "minRGBA": [
+          0,
+          41,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          125,
+          255,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0042.png",
+      "guid": "6d3811cf551557db862f3a25930c6840",
+      "clips": [
+        "Archer_Rise"
+      ],
+      "A_ge128": {
+        "count": 887,
+        "minRGBA": [
+          2,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          249,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1609,
+        "minRGBA": [
+          0,
+          34,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          123,
+          252,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0032.png",
+      "guid": "783c132f48195f19b014cc4a0d50319b",
+      "clips": [
+        "Archer_Fall"
+      ],
+      "A_ge128": {
+        "count": 765,
+        "minRGBA": [
+          2,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          253,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1398,
+        "minRGBA": [
+          0,
+          30,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          131,
+          255,
+          23,
+          255
+        ],
+        "r_ge128": 1,
+        "r_gt128": 1,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0021.png",
+      "guid": "853a6f0d3a3f5977997893a2845a61d4",
+      "clips": [
+        "Spearman_Run"
+      ],
+      "A_ge128": {
+        "count": 950,
+        "minRGBA": [
+          8,
+          40,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          243,
+          16,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1709,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          124,
+          247,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0037.png",
+      "guid": "91a574641329552889ca099f8c78658d",
+      "clips": [
+        "Archer_Rise"
+      ],
+      "A_ge128": {
+        "count": 734,
+        "minRGBA": [
+          7,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          118,
+          241,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1389,
+        "minRGBA": [
+          4,
+          33,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          122,
+          245,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0011.png",
+      "guid": "9dc694d54a09563b98f42d82d4902875",
+      "clips": [
+        "Spearman_Walk"
+      ],
+      "A_ge128": {
+        "count": 1077,
+        "minRGBA": [
+          8,
+          31,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          247,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1850,
+        "minRGBA": [
+          0,
+          31,
+          0,
+          3
+        ],
+        "maxRGBA": [
+          127,
+          247,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0002.png",
+      "guid": "a25b55992df756d3bed3c2077c2a1f02",
+      "clips": [
+        "Spearman_Idle"
+      ],
+      "A_ge128": {
+        "count": 1048,
+        "minRGBA": [
+          4,
+          34,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          248,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1844,
+        "minRGBA": [
+          0,
+          34,
+          0,
+          5
+        ],
+        "maxRGBA": [
+          123,
+          248,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0018.png",
+      "guid": "a400712f7e3e5e61b55e342b199caa04",
+      "clips": [
+        "Spearman_Run",
+        "Spearman_Walk"
+      ],
+      "A_ge128": {
+        "count": 962,
+        "minRGBA": [
+          4,
+          37,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          122,
+          247,
+          6,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1702,
+        "minRGBA": [
+          0,
+          37,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          127,
+          249,
+          6,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0028.png",
+      "guid": "b004c5966fb8522b933f37521893c6d0",
+      "clips": [
+        "Spearman_Death"
+      ],
+      "A_ge128": {
+        "count": 915,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          124,
+          253,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1606,
+        "minRGBA": [
+          0,
+          37,
+          0,
+          12
+        ],
+        "maxRGBA": [
+          131,
+          253,
+          17,
+          255
+        ],
+        "r_ge128": 3,
+        "r_gt128": 3,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0013.png",
+      "guid": "b31a03f750ab5167bb257fdfee18df6b",
+      "clips": [
+        "Spearman_Walk"
+      ],
+      "A_ge128": {
+        "count": 991,
+        "minRGBA": [
+          0,
+          42,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          123,
+          246,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1765,
+        "minRGBA": [
+          0,
+          37,
+          0,
+          7
+        ],
+        "maxRGBA": [
+          123,
+          247,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0030.png",
+      "guid": "b33ea940155852d0b2b6ab27788b301e",
+      "clips": [
+        "Archer_Fall"
+      ],
+      "A_ge128": {
+        "count": 886,
+        "minRGBA": [
+          4,
+          44,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          124,
+          249,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1594,
+        "minRGBA": [
+          0,
+          34,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          124,
+          249,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0020.png",
+      "guid": "b82a8994e545517fa72545ec89fbb1d1",
+      "clips": [
+        "Spearman_Run"
+      ],
+      "A_ge128": {
+        "count": 960,
+        "minRGBA": [
+          6,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          123,
+          247,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1716,
+        "minRGBA": [
+          3,
+          34,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          123,
+          247,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0016.png",
+      "guid": "b9cc52edf12850b0a64f1ad4153eaa1a",
+      "clips": [
+        "Spearman_Run",
+        "Spearman_Walk"
+      ],
+      "A_ge128": {
+        "count": 958,
+        "minRGBA": [
+          7,
+          42,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          123,
+          245,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1731,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          125,
+          247,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0025.png",
+      "guid": "be27de547b9e533295b7ec3fe577ece9",
+      "clips": [
+        "Spearman_Death"
+      ],
+      "A_ge128": {
+        "count": 1100,
+        "minRGBA": [
+          4,
+          42,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          124,
+          254,
+          6,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1952,
+        "minRGBA": [
+          0,
+          40,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          131,
+          254,
+          8,
+          255
+        ],
+        "r_ge128": 8,
+        "r_gt128": 5,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0005.png",
+      "guid": "c77dc59817055e828225135954074549",
+      "clips": [
+        "Spearman_Idle"
+      ],
+      "A_ge128": {
+        "count": 1058,
+        "minRGBA": [
+          4,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          250,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1855,
+        "minRGBA": [
+          4,
+          34,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          124,
+          250,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0034.png",
+      "guid": "cab4c78db7165c9eb4d32628a8f067e9",
+      "clips": [
+        "Archer_Sit"
+      ],
+      "A_ge128": {
+        "count": 741,
+        "minRGBA": [
+          0,
+          44,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          118,
+          246,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1410,
+        "minRGBA": [
+          0,
+          39,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          122,
+          246,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0003.png",
+      "guid": "e4288e36fda358439415ee22f0fdbc4f",
+      "clips": [
+        "Spearman_Idle"
+      ],
+      "A_ge128": {
+        "count": 1057,
+        "minRGBA": [
+          10,
+          42,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          249,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1879,
+        "minRGBA": [
+          3,
+          40,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          121,
+          249,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0027.png",
+      "guid": "ee3d5b29d2db5c53adc2c1750122011e",
+      "clips": [
+        "Spearman_Death"
+      ],
+      "A_ge128": {
+        "count": 906,
+        "minRGBA": [
+          0,
+          43,
+          0,
+          129
+        ],
+        "maxRGBA": [
+          130,
+          255,
+          8,
+          255
+        ],
+        "r_ge128": 1,
+        "r_gt128": 1,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1667,
+        "minRGBA": [
+          0,
+          39,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          131,
+          255,
+          16,
+          255
+        ],
+        "r_ge128": 3,
+        "r_gt128": 3,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0040.png",
+      "guid": "ee76bb61145d577c91cf3feae54c055e",
+      "clips": [
+        "Archer_Rise"
+      ],
+      "A_ge128": {
+        "count": 760,
+        "minRGBA": [
+          1,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          123,
+          252,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1415,
+        "minRGBA": [
+          0,
+          37,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          125,
+          255,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0026.png",
+      "guid": "ef4c30b257d25547aaf40755f49c13da",
+      "clips": [
+        "Spearman_Death"
+      ],
+      "A_ge128": {
+        "count": 972,
+        "minRGBA": [
+          4,
+          42,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          126,
+          252,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1777,
+        "minRGBA": [
+          0,
+          34,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          126,
+          255,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Spear",
+      "frame": "Archer0035.png",
+      "guid": "fa35589d004a5b41bdd453c07b08001f",
+      "clips": [
+        "Archer_Sit"
+      ],
+      "A_ge128": {
+        "count": 760,
+        "minRGBA": [
+          4,
+          43,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          247,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1412,
+        "minRGBA": [
+          0,
+          33,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          124,
+          251,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0030.png",
+      "guid": "032be148acc85ad09a8e587bdf59354b",
+      "clips": [
+        "Onehanded_Attack",
+        "Onehanded_Clash"
+      ],
+      "A_ge128": {
+        "count": 1083,
+        "minRGBA": [
+          8,
+          8,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          245,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1897,
+        "minRGBA": [
+          6,
+          8,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          127,
+          246,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Swordsman0033.png",
+      "guid": "079be82e6e745219b5cdc0517a0c12b1",
+      "clips": [
+        "Onehanded_Clash"
+      ],
+      "A_ge128": {
+        "count": 1307,
+        "minRGBA": [
+          4,
+          11,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          124,
+          246,
+          10,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2398,
+        "minRGBA": [
+          0,
+          3,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          124,
+          249,
+          10,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0063.png",
+      "guid": "0970b78f19d653a3be723a81241882b3",
+      "clips": [
+        "Onehanded_Plunge_Attack"
+      ],
+      "A_ge128": {
+        "count": 1208,
+        "minRGBA": [
+          3,
+          0,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          128,
+          251,
+          13,
+          255
+        ],
+        "r_ge128": 1,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2170,
+        "minRGBA": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          128,
+          255,
+          17,
+          255
+        ],
+        "r_ge128": 1,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0039.png",
+      "guid": "0d28f9b8c4b85f258332f0d81405213e",
+      "clips": [
+        "Onehanded_Fall"
+      ],
+      "A_ge128": {
+        "count": 1172,
+        "minRGBA": [
+          2,
+          6,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          122,
+          252,
+          11,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2138,
+        "minRGBA": [
+          0,
+          6,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          126,
+          255,
+          11,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0065.png",
+      "guid": "0f10a748e03d5e45bd1acf25515c4a17",
+      "clips": [
+        "Onehanded_Plunge_Attack"
+      ],
+      "A_ge128": {
+        "count": 1217,
+        "minRGBA": [
+          0,
+          6,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          122,
+          249,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2082,
+        "minRGBA": [
+          0,
+          6,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          125,
+          251,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0033.png",
+      "guid": "18de8e0375e658519c89c23df8029131",
+      "clips": [
+        "Onehanded_Attack"
+      ],
+      "A_ge128": {
+        "count": 1316,
+        "minRGBA": [
+          8,
+          10,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          123,
+          249,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2413,
+        "minRGBA": [
+          0,
+          6,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          125,
+          251,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0027.png",
+      "guid": "1bbee600bd9552848b013fc782e9c259",
+      "clips": [
+        "Onehanded_Ragdoll"
+      ],
+      "A_ge128": {
+        "count": 1020,
+        "minRGBA": [
+          3,
+          12,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          251,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1859,
+        "minRGBA": [
+          0,
+          6,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          126,
+          255,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0052.png",
+      "guid": "21068fe234cc54499466c9dac2865e44",
+      "clips": [
+        "Onehanded_Rise"
+      ],
+      "A_ge128": {
+        "count": 1085,
+        "minRGBA": [
+          4,
+          13,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          122,
+          251,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1938,
+        "minRGBA": [
+          0,
+          3,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          123,
+          255,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0021.png",
+      "guid": "236b15938c0055158af3094e89a53bc5",
+      "clips": [
+        "Onehanded_Run"
+      ],
+      "A_ge128": {
+        "count": 1182,
+        "minRGBA": [
+          8,
+          13,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          123,
+          251,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2065,
+        "minRGBA": [
+          8,
+          8,
+          0,
+          5
+        ],
+        "maxRGBA": [
+          125,
+          251,
+          29,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0045.png",
+      "guid": "294dd32beee9555b8153a29cffd0fb25",
+      "clips": [
+        "Onehanded_Sit"
+      ],
+      "A_ge128": {
+        "count": 931,
+        "minRGBA": [
+          0,
+          12,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          130,
+          253,
+          8,
+          255
+        ],
+        "r_ge128": 1,
+        "r_gt128": 1,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1598,
+        "minRGBA": [
+          0,
+          12,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          130,
+          253,
+          8,
+          255
+        ],
+        "r_ge128": 1,
+        "r_gt128": 1,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0016.png",
+      "guid": "2a3640d609875638afe58d865234a2e1",
+      "clips": [
+        "Onehanded_Run"
+      ],
+      "A_ge128": {
+        "count": 1153,
+        "minRGBA": [
+          10,
+          14,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          251,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2008,
+        "minRGBA": [
+          8,
+          0,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          125,
+          251,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0048.png",
+      "guid": "31ba09e5dbd65e099816d71119ab1e15",
+      "clips": [
+        "Onehanded_Rise"
+      ],
+      "A_ge128": {
+        "count": 960,
+        "minRGBA": [
+          4,
+          8,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          127,
+          252,
+          24,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1637,
+        "minRGBA": [
+          0,
+          8,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          127,
+          253,
+          24,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0061.png",
+      "guid": "3c4a69a7cc5850948cc2cefcc7e83377",
+      "clips": [
+        "Onehanded_Plunge_Attack"
+      ],
+      "A_ge128": {
+        "count": 1274,
+        "minRGBA": [
+          0,
+          0,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          122,
+          252,
+          255,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2354,
+        "minRGBA": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          124,
+          252,
+          255,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0041.png",
+      "guid": "3f646ab952f451c3ac5150af9be2e25e",
+      "clips": [
+        "Onehanded_Fall",
+        "Onehanded_Parry"
+      ],
+      "A_ge128": {
+        "count": 890,
+        "minRGBA": [
+          9,
+          12,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          124,
+          249,
+          16,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1722,
+        "minRGBA": [
+          4,
+          7,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          127,
+          252,
+          16,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0057.png",
+      "guid": "4092ed1d3543522ea091e68f87e6170e",
+      "clips": [
+        "Onehanded_Plunge_Jump"
+      ],
+      "A_ge128": {
+        "count": 999,
+        "minRGBA": [
+          4,
+          10,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          251,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1724,
+        "minRGBA": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          124,
+          253,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0035.png",
+      "guid": "44d37427862754248251ba9f6aad1791",
+      "clips": [
+        "Onehanded_Attack"
+      ],
+      "A_ge128": {
+        "count": 1303,
+        "minRGBA": [
+          3,
+          0,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          251,
+          255,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2504,
+        "minRGBA": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          122,
+          251,
+          255,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0012.png",
+      "guid": "49d2d9bc072651a8881fe35f6b36e5e3",
+      "clips": [
+        "Onehanded_Walk"
+      ],
+      "A_ge128": {
+        "count": 1221,
+        "minRGBA": [
+          5,
+          11,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          248,
+          6,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2070,
+        "minRGBA": [
+          0,
+          10,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          123,
+          248,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0036.png",
+      "guid": "518ed4ea051f5ddba74e83965fb86395",
+      "clips": [
+        "Onehanded_Attack"
+      ],
+      "A_ge128": {
+        "count": 1194,
+        "minRGBA": [
+          6,
+          12,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          119,
+          247,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2203,
+        "minRGBA": [
+          0,
+          6,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          126,
+          249,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0007.png",
+      "guid": "5797ed21d7795b8cb928a6647a82b03a",
+      "clips": [
+        "Onehanded_Walk"
+      ],
+      "A_ge128": {
+        "count": 1164,
+        "minRGBA": [
+          0,
+          12,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          122,
+          245,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2033,
+        "minRGBA": [
+          0,
+          0,
+          0,
+          4
+        ],
+        "maxRGBA": [
+          126,
+          247,
+          29,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0026.png",
+      "guid": "5b79f9c90e5c50ff93c1258c78f095f7",
+      "clips": [
+        "Onehanded_Ragdoll"
+      ],
+      "A_ge128": {
+        "count": 1130,
+        "minRGBA": [
+          1,
+          6,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          130,
+          251,
+          17,
+          255
+        ],
+        "r_ge128": 2,
+        "r_gt128": 2,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1981,
+        "minRGBA": [
+          0,
+          6,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          130,
+          255,
+          29,
+          255
+        ],
+        "r_ge128": 2,
+        "r_gt128": 2,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0025.png",
+      "guid": "5fa581da13dd534591b38d2fd26c655b",
+      "clips": [
+        "Onehanded_Ragdoll"
+      ],
+      "A_ge128": {
+        "count": 1253,
+        "minRGBA": [
+          0,
+          11,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          124,
+          252,
+          11,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2220,
+        "minRGBA": [
+          0,
+          6,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          128,
+          255,
+          17,
+          255
+        ],
+        "r_ge128": 1,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0010.png",
+      "guid": "635df8e1e07e58db80ebdc2eb6c4f4c5",
+      "clips": [
+        "Onehanded_Walk"
+      ],
+      "A_ge128": {
+        "count": 1209,
+        "minRGBA": [
+          0,
+          13,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          123,
+          248,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2069,
+        "minRGBA": [
+          0,
+          11,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          124,
+          248,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0060.png",
+      "guid": "70b5b52fcd9758c98a35d027eb853db8",
+      "clips": [
+        "Onehanded_Plunge_Attack"
+      ],
+      "A_ge128": {
+        "count": 1825,
+        "minRGBA": [
+          0,
+          0,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          251,
+          255,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2760,
+        "minRGBA": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          125,
+          255,
+          255,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0051.png",
+      "guid": "798b612f246c505da584f8a90b328d0a",
+      "clips": [
+        "Onehanded_Rise"
+      ],
+      "A_ge128": {
+        "count": 1029,
+        "minRGBA": [
+          2,
+          12,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          122,
+          251,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1857,
+        "minRGBA": [
+          1,
+          6,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          123,
+          255,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0037.png",
+      "guid": "7add1ea6462d5798a74f22a1fbf3556b",
+      "clips": [
+        "Onehanded_Attack"
+      ],
+      "A_ge128": {
+        "count": 1198,
+        "minRGBA": [
+          4,
+          11,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          248,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2098,
+        "minRGBA": [
+          1,
+          10,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          121,
+          250,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0022.png",
+      "guid": "7be8af18116b58a9947ad32cf793a1d1",
+      "clips": [
+        "Onehanded_Run"
+      ],
+      "A_ge128": {
+        "count": 1153,
+        "minRGBA": [
+          8,
+          11,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          130,
+          251,
+          9,
+          255
+        ],
+        "r_ge128": 2,
+        "r_gt128": 1,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1977,
+        "minRGBA": [
+          8,
+          0,
+          0,
+          3
+        ],
+        "maxRGBA": [
+          130,
+          251,
+          9,
+          255
+        ],
+        "r_ge128": 6,
+        "r_gt128": 1,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0009.png",
+      "guid": "7ea8547bbb23544782382cb9e198ad96",
+      "clips": [
+        "Onehanded_Walk"
+      ],
+      "A_ge128": {
+        "count": 1174,
+        "minRGBA": [
+          2,
+          11,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          248,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2013,
+        "minRGBA": [
+          0,
+          3,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          125,
+          248,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0058.png",
+      "guid": "89eb0c79f70a5c6eb60af40e41f2bf4f",
+      "clips": [
+        "Onehanded_Plunge_Jump"
+      ],
+      "A_ge128": {
+        "count": 1016,
+        "minRGBA": [
+          0,
+          11,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          120,
+          251,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1981,
+        "minRGBA": [
+          0,
+          8,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          126,
+          255,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0018.png",
+      "guid": "8eb175f823af5a3d8426ff82b6c2adcb",
+      "clips": [
+        "Onehanded_Run"
+      ],
+      "A_ge128": {
+        "count": 1173,
+        "minRGBA": [
+          8,
+          13,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          251,
+          11,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2029,
+        "minRGBA": [
+          6,
+          9,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          125,
+          251,
+          11,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0013.png",
+      "guid": "983bc3d0989f5a628b5461d4e4908680",
+      "clips": [
+        "Onehanded_Walk"
+      ],
+      "A_ge128": {
+        "count": 1178,
+        "minRGBA": [
+          6,
+          6,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          118,
+          245,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2026,
+        "minRGBA": [
+          0,
+          3,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          122,
+          247,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0054.png",
+      "guid": "9f0c755a6f72505cb9902f71afb94da5",
+      "clips": [
+        "Onehanded_Rise"
+      ],
+      "A_ge128": {
+        "count": 1225,
+        "minRGBA": [
+          0,
+          11,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          248,
+          16,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2063,
+        "minRGBA": [
+          0,
+          3,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          125,
+          248,
+          16,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0017.png",
+      "guid": "a1d7364291915fc9b1424f21e5878746",
+      "clips": [
+        "Onehanded_Run"
+      ],
+      "A_ge128": {
+        "count": 1177,
+        "minRGBA": [
+          0,
+          12,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          124,
+          249,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2054,
+        "minRGBA": [
+          0,
+          10,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          125,
+          251,
+          16,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0056.png",
+      "guid": "a605bea8e5ad5f22bac35c25d3d3faa5",
+      "clips": [
+        "Onehanded_Plunge_Jump"
+      ],
+      "A_ge128": {
+        "count": 1122,
+        "minRGBA": [
+          0,
+          8,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          250,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1876,
+        "minRGBA": [
+          0,
+          7,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          125,
+          253,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0011.png",
+      "guid": "a8b1afa3181d5cfda201dbbc4dc6beb2",
+      "clips": [
+        "Onehanded_Walk"
+      ],
+      "A_ge128": {
+        "count": 1214,
+        "minRGBA": [
+          4,
+          9,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          122,
+          246,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2128,
+        "minRGBA": [
+          0,
+          9,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          162,
+          246,
+          60,
+          255
+        ],
+        "r_ge128": 1,
+        "r_gt128": 1,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0053.png",
+      "guid": "aa9dd5ebc2bc55f99cd6ee13552792f8",
+      "clips": [
+        "Onehanded_Rise"
+      ],
+      "A_ge128": {
+        "count": 1183,
+        "minRGBA": [
+          5,
+          14,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          122,
+          253,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2026,
+        "minRGBA": [
+          1,
+          11,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          122,
+          253,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0019.png",
+      "guid": "ab1a8c084e7350daaaacfc0b2e7fb4df",
+      "clips": [
+        "Onehanded_Run"
+      ],
+      "A_ge128": {
+        "count": 1151,
+        "minRGBA": [
+          8,
+          13,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          249,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2029,
+        "minRGBA": [
+          8,
+          10,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          125,
+          252,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0034.png",
+      "guid": "ac6ce28fa924507ab241003b3556ab73",
+      "clips": [
+        "Onehanded_Attack",
+        "Onehanded_Clash"
+      ],
+      "A_ge128": {
+        "count": 2030,
+        "minRGBA": [
+          11,
+          0,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          249,
+          255,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 3051,
+        "minRGBA": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          125,
+          252,
+          255,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0055.png",
+      "guid": "ac9b6ac11f7c533f9b7023f25d7610bf",
+      "clips": [
+        "Onehanded_Plunge_Jump"
+      ],
+      "A_ge128": {
+        "count": 1192,
+        "minRGBA": [
+          8,
+          8,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          249,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2095,
+        "minRGBA": [
+          8,
+          3,
+          0,
+          3
+        ],
+        "maxRGBA": [
+          125,
+          252,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0028.png",
+      "guid": "ad14eab8adfb5ebfa25f81e0d485684a",
+      "clips": [
+        "Onehanded_Ragdoll"
+      ],
+      "A_ge128": {
+        "count": 989,
+        "minRGBA": [
+          0,
+          0,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          252,
+          11,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1764,
+        "minRGBA": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          125,
+          255,
+          11,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0043.png",
+      "guid": "ae1afbebe588557384a9c73ecf16b941",
+      "clips": [
+        "Onehanded_Fall",
+        "Onehanded_Sit"
+      ],
+      "A_ge128": {
+        "count": 943,
+        "minRGBA": [
+          3,
+          13,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          245,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1687,
+        "minRGBA": [
+          3,
+          0,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          125,
+          247,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0020.png",
+      "guid": "b9365f4ff0ac5df69780956fb469e5dd",
+      "clips": [
+        "Onehanded_Run"
+      ],
+      "A_ge128": {
+        "count": 1200,
+        "minRGBA": [
+          10,
+          13,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          251,
+          6,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2105,
+        "minRGBA": [
+          8,
+          11,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          125,
+          251,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0042.png",
+      "guid": "bb7234631b78570289da4e9d6d4040c9",
+      "clips": [
+        "Onehanded_Fall",
+        "Onehanded_Parry"
+      ],
+      "A_ge128": {
+        "count": 898,
+        "minRGBA": [
+          3,
+          0,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          251,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1524,
+        "minRGBA": [
+          2,
+          0,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          125,
+          255,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0059.png",
+      "guid": "bd56bc45f54f5125b9c4d745edae48a4",
+      "clips": [
+        "Onehanded_Plunge_Jump"
+      ],
+      "A_ge128": {
+        "count": 1199,
+        "minRGBA": [
+          0,
+          12,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          123,
+          251,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2199,
+        "minRGBA": [
+          0,
+          0,
+          0,
+          5
+        ],
+        "maxRGBA": [
+          125,
+          253,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0064.png",
+      "guid": "c66d6a484e6959b9b19c96a6a4aa980f",
+      "clips": [
+        "Onehanded_Plunge_Attack"
+      ],
+      "A_ge128": {
+        "count": 1246,
+        "minRGBA": [
+          3,
+          12,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          123,
+          252,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2245,
+        "minRGBA": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          123,
+          253,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0049.png",
+      "guid": "c8a8e1ccd08e590c81911cf59989388b",
+      "clips": [
+        "Onehanded_Rise"
+      ],
+      "A_ge128": {
+        "count": 942,
+        "minRGBA": [
+          3,
+          6,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          252,
+          6,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1600,
+        "minRGBA": [
+          0,
+          6,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          125,
+          252,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0050.png",
+      "guid": "d8b3d7e57b2a5bda9533f668d5002c04",
+      "clips": [
+        "Onehanded_Rise"
+      ],
+      "A_ge128": {
+        "count": 948,
+        "minRGBA": [
+          4,
+          8,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          250,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1729,
+        "minRGBA": [
+          4,
+          0,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          125,
+          251,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0032.png",
+      "guid": "db7c9a15dfae5986864fc00e8e7e0513",
+      "clips": [
+        "Onehanded_Attack"
+      ],
+      "A_ge128": {
+        "count": 1235,
+        "minRGBA": [
+          8,
+          12,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          248,
+          8,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2196,
+        "minRGBA": [
+          0,
+          0,
+          0,
+          3
+        ],
+        "maxRGBA": [
+          125,
+          248,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0008.png",
+      "guid": "dccbfda2ba2154038f112224c5b6513e",
+      "clips": [
+        "Onehanded_Walk"
+      ],
+      "A_ge128": {
+        "count": 1168,
+        "minRGBA": [
+          6,
+          6,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          121,
+          245,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2021,
+        "minRGBA": [
+          0,
+          6,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          145,
+          247,
+          60,
+          255
+        ],
+        "r_ge128": 1,
+        "r_gt128": 1,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0014.png",
+      "guid": "e181156567e85763ad66ac42f1c85d8a",
+      "clips": [
+        "Onehanded_Walk"
+      ],
+      "A_ge128": {
+        "count": 1167,
+        "minRGBA": [
+          0,
+          12,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          122,
+          245,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2025,
+        "minRGBA": [
+          0,
+          6,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          122,
+          247,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0062.png",
+      "guid": "e64cbdfc711c5884ba020bda5c2b9ca7",
+      "clips": [
+        "Onehanded_Plunge_Attack"
+      ],
+      "A_ge128": {
+        "count": 1088,
+        "minRGBA": [
+          1,
+          11,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          252,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1906,
+        "minRGBA": [
+          0,
+          7,
+          0,
+          4
+        ],
+        "maxRGBA": [
+          125,
+          255,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0023.png",
+      "guid": "e83456b15b09549db216edf85fb150de",
+      "clips": [
+        "Onehanded_Run"
+      ],
+      "A_ge128": {
+        "count": 1098,
+        "minRGBA": [
+          6,
+          12,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          123,
+          251,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1909,
+        "minRGBA": [
+          6,
+          8,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          125,
+          251,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0047.png",
+      "guid": "eacd523feb845df48c1c7becaa4196a4",
+      "clips": [
+        "Onehanded_Rise"
+      ],
+      "A_ge128": {
+        "count": 924,
+        "minRGBA": [
+          8,
+          6,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          125,
+          243,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1668,
+        "minRGBA": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          125,
+          247,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Swordsman0032.png",
+      "guid": "f23e2e2a664052d4a89dbfe51af55be6",
+      "clips": [
+        "Onehanded_Clash"
+      ],
+      "A_ge128": {
+        "count": 1226,
+        "minRGBA": [
+          4,
+          9,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          124,
+          248,
+          9,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2238,
+        "minRGBA": [
+          0,
+          3,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          125,
+          249,
+          13,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0040.png",
+      "guid": "f6f022952d5f5db59db5fdb0626dbdf1",
+      "clips": [
+        "Onehanded_Fall",
+        "Onehanded_Parry"
+      ],
+      "A_ge128": {
+        "count": 932,
+        "minRGBA": [
+          0,
+          8,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          130,
+          253,
+          17,
+          255
+        ],
+        "r_ge128": 2,
+        "r_gt128": 1,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1821,
+        "minRGBA": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          130,
+          253,
+          17,
+          255
+        ],
+        "r_ge128": 2,
+        "r_gt128": 1,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0002.png",
+      "guid": "f99089ab522f55e8a399a0496e17bd73",
+      "clips": [
+        "Onehanded_Rise"
+      ],
+      "A_ge128": {
+        "count": 1229,
+        "minRGBA": [
+          8,
+          13,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          122,
+          251,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2082,
+        "minRGBA": [
+          0,
+          3,
+          0,
+          10
+        ],
+        "maxRGBA": [
+          122,
+          251,
+          17,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0044.png",
+      "guid": "fb3efd86fa6f58be813196f2ba2aa748",
+      "clips": [
+        "Onehanded_Sit"
+      ],
+      "A_ge128": {
+        "count": 945,
+        "minRGBA": [
+          3,
+          9,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          123,
+          252,
+          25,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 1637,
+        "minRGBA": [
+          3,
+          8,
+          0,
+          2
+        ],
+        "maxRGBA": [
+          123,
+          255,
+          25,
+          255
+        ],
+        "r_ge128": 0,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    },
+    {
+      "role": "English_Militia",
+      "frame": "Onehanded0031.png",
+      "guid": "fdbe87b7276b5eefb3e433a361d18b79",
+      "clips": [
+        "Onehanded_Attack",
+        "Onehanded_Clash"
+      ],
+      "A_ge128": {
+        "count": 1194,
+        "minRGBA": [
+          0,
+          8,
+          0,
+          128
+        ],
+        "maxRGBA": [
+          128,
+          248,
+          10,
+          255
+        ],
+        "r_ge128": 1,
+        "r_gt128": 0,
+        "r_ge192": 0
+      },
+      "A_gt0": {
+        "count": 2099,
+        "minRGBA": [
+          0,
+          6,
+          0,
+          1
+        ],
+        "maxRGBA": [
+          128,
+          249,
+          11,
+          255
+        ],
+        "r_ge128": 1,
+        "r_gt128": 0,
+        "r_ge192": 0
+      }
+    }
+  ]
+}

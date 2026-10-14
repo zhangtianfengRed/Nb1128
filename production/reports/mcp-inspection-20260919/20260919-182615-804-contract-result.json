@@ -1,0 +1,232 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1789813575740,
+  "result": {
+    "_meta": {
+      "fastmcp": {
+        "wrap_result": true
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Test job status retrieved.\",\"error\":null,\"data\":{\"job_id\":\"c26c532212c742f4914ae8f4d9247910\",\"status\":\"succeeded\",\"mode\":\"EditMode\",\"started_unix_ms\":1789813566485,\"finished_unix_ms\":1789813570089,\"last_update_unix_ms\":1789813570089,\"progress\":{\"completed\":19,\"total\":173,\"current_test_full_name\":null,\"current_test_started_unix_ms\":1789813569846,\"last_finished_test_full_name\":\"WeChatXiaobingAdsDataNexusContractTests.XiaobingConfig_UsesDedicatedIdentityAdsAndDataSource\",\"last_finished_unix_ms\":1789813569846,\"stuck_suspected\":false,\"editor_is_focused\":true,\"blocked_reason\":null,\"failures_so_far\":[],\"failures_capped\":false},\"error\":null,\"result\":{\"mode\":\"EditMode\",\"summary\":{\"total\":19,\"passed\":19,\"failed\":0,\"skipped\":0,\"durationSeconds\":2.9519361,\"resultState\":\"Passed\"},\"results\":[{\"name\":\"AutoTrack_IsOptedInPerProduct(\\\"Xiaobing\\\",True)\",\"fullName\":\"DataNexusAutoTrackTests.AutoTrack_IsOptedInPerProduct(\\\"Xiaobing\\\",True)\",\"state\":\"Passed\",\"durationSeconds\":0.0084228,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"AutoTrack_IsOptedInPerProduct(\\\"Cuipi\\\",True)\",\"fullName\":\"DataNexusAutoTrackTests.AutoTrack_IsOptedInPerProduct(\\\"Cuipi\\\",True)\",\"state\":\"Passed\",\"durationSeconds\":0.0006303,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"AutoTrack_IsOptedInPerProduct(\\\"Bubu\\\",True)\",\"fullName\":\"DataNexusAutoTrackTests.AutoTrack_IsOptedInPerProduct(\\\"Bubu\\\",True)\",\"state\":\"Passed\",\"durationSeconds\":0.0004522,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"AutoTrack_IsOptedInPerProduct(\\\"Tianqiong\\\",True)\",\"fullName\":\"DataNexusAutoTrackTests.AutoTrack_IsOptedInPerProduct(\\\"Tianqiong\\\",True)\",\"state\":\"Passed\",\"durationSeconds\":0.0003889,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"AutoTrack_IsOptedInPerProduct(\\\"Gongcheng\\\",True)\",\"fullName\":\"DataNexusAutoTrackTests.AutoTrack_IsOptedInPerProduct(\\\"Gongcheng\\\",True)\",\"state\":\"Passed\",\"durationSeconds\":0.0004183,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"AutoTrack_IsOptedInPerProduct(\\\"Xbgj\\\",True)\",\"fullName\":\"DataNexusAutoTrackTests.AutoTrack_IsOptedInPerProduct(\\\"Xbgj\\\",True)\",\"state\":\"Passed\",\"durationSeconds\":0.000381,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"InjectedFlag_UsesBuildOptionAndReplacesStaleMode(False)\",\"fullName\":\"DataNexusAutoTrackTests.InjectedFlag_UsesBuildOptionAndReplacesStaleMode(False)\",\"state\":\"Passed\",\"durationSeconds\":0.621328,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"InjectedFlag_UsesBuildOptionAndReplacesStaleMode(True)\",\"fullName\":\"DataNexusAutoTrackTests.InjectedFlag_UsesBuildOptionAndReplacesStaleMode(True)\",\"state\":\"Passed\",\"durationSeconds\":0.618033,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"Branding_IsNaoOnly_AndCoversBothOldIconAndName(True)\",\"fullName\":\"NaoSidebarBrandingContractTests.Branding_IsNaoOnly_AndCoversBothOldIconAndName(True)\",\"state\":\"Passed\",\"durationSeconds\":0.0080219,\"message\":null,\"stackTrace\":null,\"output\":\"The character used for Underline is not available in font asset [NaoSidebarName SDF].\\r\\nThe character used for Underline is not available in font asset [NaoSidebarName SDF].\\r\\n\"},{\"name\":\"Branding_IsNaoOnly_AndCoversBothOldIconAndName(False)\",\"fullName\":\"NaoSidebarBrandingContractTests.Branding_IsNaoOnly_AndCoversBothOldIconAndName(False)\",\"state\":\"Passed\",\"durationSeconds\":0.0008566,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"PlatformGate_FailsClosedOutsideDouyin\",\"fullName\":\"NaoSidebarBrandingContractTests.PlatformGate_FailsClosedOutsideDouyin\",\"state\":\"Passed\",\"durationSeconds\":0.0001021,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"Prefab_ReferencesApprovedIconWithBoundedTextureMemory\",\"fullName\":\"NaoSidebarBrandingContractTests.Prefab_ReferencesApprovedIconWithBoundedTextureMemory\",\"state\":\"Passed\",\"durationSeconds\":0.0016216,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"XbgjConfig_HasOwnAdsDataNexusAndNoBorrowedUmeng\",\"fullName\":\"WeChatXbgjVariantContractTests.XbgjConfig_HasOwnAdsDataNexusAndNoBorrowedUmeng\",\"state\":\"Passed\",\"durationSeconds\":0.0006868,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"DataNexusInjection_MissingOrInvalidSecretFailsClosed\",\"fullName\":\"WeChatXiaobingAdsDataNexusContractTests.DataNexusInjection_MissingOrInvalidSecretFailsClosed\",\"state\":\"Passed\",\"durationSeconds\":0.0001812,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"DataNexusInjection_ReplacesStaleTaggedBlock\",\"fullName\":\"WeChatXiaobingAdsDataNexusContractTests.DataNexusInjection_ReplacesStaleTaggedBlock\",\"state\":\"Passed\",\"durationSeconds\":0.3084073,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"DataNexusInjection_UsesNumericPerBuildIdAndEnvironmentSecret\",\"fullName\":\"WeChatXiaobingAdsDataNexusContractTests.DataNexusInjection_UsesNumericPerBuildIdAndEnvironmentSecret\",\"state\":\"Passed\",\"durationSeconds\":0.000539,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"NativeAdId_IsPlumbedButNotAutoShownOrReclassified\",\"fullName\":\"WeChatXiaobingAdsDataNexusContractTests.NativeAdId_IsPlumbedButNotAutoShownOrReclassified\",\"state\":\"Passed\",\"durationSeconds\":0.0010388,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"SourceAssetsAndDocs_DoNotContainPlaintextDataNexusSecretLiteral\",\"fullName\":\"WeChatXiaobingAdsDataNexusContractTests.SourceAssetsAndDocs_DoNotContainPlaintextDataNexusSecretLiteral\",\"state\":\"Passed\",\"durationSeconds\":1.3499645,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"XiaobingConfig_UsesDedicatedIdentityAdsAndDataSource\",\"fullName\":\"WeChatXiaobingAdsDataNexusContractTests.XiaobingConfig_UsesDedicatedIdentityAdsAndDataSource\",\"state\":\"Passed\",\"durationSeconds\":0.0003502,\"message\":null,\"stackTrace\":null,\"output\":\"\"}]}},\"hint\":null}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "success": true,
+        "message": "Test job status retrieved.",
+        "error": null,
+        "data": {
+          "job_id": "c26c532212c742f4914ae8f4d9247910",
+          "status": "succeeded",
+          "mode": "EditMode",
+          "started_unix_ms": 1789813566485,
+          "finished_unix_ms": 1789813570089,
+          "last_update_unix_ms": 1789813570089,
+          "progress": {
+            "completed": 19,
+            "total": 173,
+            "current_test_full_name": null,
+            "current_test_started_unix_ms": 1789813569846,
+            "last_finished_test_full_name": "WeChatXiaobingAdsDataNexusContractTests.XiaobingConfig_UsesDedicatedIdentityAdsAndDataSource",
+            "last_finished_unix_ms": 1789813569846,
+            "stuck_suspected": false,
+            "editor_is_focused": true,
+            "blocked_reason": null,
+            "failures_so_far": [],
+            "failures_capped": false
+          },
+          "error": null,
+          "result": {
+            "mode": "EditMode",
+            "summary": {
+              "total": 19,
+              "passed": 19,
+              "failed": 0,
+              "skipped": 0,
+              "durationSeconds": 2.9519361,
+              "resultState": "Passed"
+            },
+            "results": [
+              {
+                "name": "AutoTrack_IsOptedInPerProduct(\"Xiaobing\",True)",
+                "fullName": "DataNexusAutoTrackTests.AutoTrack_IsOptedInPerProduct(\"Xiaobing\",True)",
+                "state": "Passed",
+                "durationSeconds": 0.0084228,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "AutoTrack_IsOptedInPerProduct(\"Cuipi\",True)",
+                "fullName": "DataNexusAutoTrackTests.AutoTrack_IsOptedInPerProduct(\"Cuipi\",True)",
+                "state": "Passed",
+                "durationSeconds": 0.0006303,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "AutoTrack_IsOptedInPerProduct(\"Bubu\",True)",
+                "fullName": "DataNexusAutoTrackTests.AutoTrack_IsOptedInPerProduct(\"Bubu\",True)",
+                "state": "Passed",
+                "durationSeconds": 0.0004522,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "AutoTrack_IsOptedInPerProduct(\"Tianqiong\",True)",
+                "fullName": "DataNexusAutoTrackTests.AutoTrack_IsOptedInPerProduct(\"Tianqiong\",True)",
+                "state": "Passed",
+                "durationSeconds": 0.0003889,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "AutoTrack_IsOptedInPerProduct(\"Gongcheng\",True)",
+                "fullName": "DataNexusAutoTrackTests.AutoTrack_IsOptedInPerProduct(\"Gongcheng\",True)",
+                "state": "Passed",
+                "durationSeconds": 0.0004183,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "AutoTrack_IsOptedInPerProduct(\"Xbgj\",True)",
+                "fullName": "DataNexusAutoTrackTests.AutoTrack_IsOptedInPerProduct(\"Xbgj\",True)",
+                "state": "Passed",
+                "durationSeconds": 0.000381,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "InjectedFlag_UsesBuildOptionAndReplacesStaleMode(False)",
+                "fullName": "DataNexusAutoTrackTests.InjectedFlag_UsesBuildOptionAndReplacesStaleMode(False)",
+                "state": "Passed",
+                "durationSeconds": 0.621328,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "InjectedFlag_UsesBuildOptionAndReplacesStaleMode(True)",
+                "fullName": "DataNexusAutoTrackTests.InjectedFlag_UsesBuildOptionAndReplacesStaleMode(True)",
+                "state": "Passed",
+                "durationSeconds": 0.618033,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "Branding_IsNaoOnly_AndCoversBothOldIconAndName(True)",
+                "fullName": "NaoSidebarBrandingContractTests.Branding_IsNaoOnly_AndCoversBothOldIconAndName(True)",
+                "state": "Passed",
+                "durationSeconds": 0.0080219,
+                "message": null,
+                "stackTrace": null,
+                "output": "The character used for Underline is not available in font asset [NaoSidebarName SDF].\r\nThe character used for Underline is not available in font asset [NaoSidebarName SDF].\r\n"
+              },
+              {
+                "name": "Branding_IsNaoOnly_AndCoversBothOldIconAndName(False)",
+                "fullName": "NaoSidebarBrandingContractTests.Branding_IsNaoOnly_AndCoversBothOldIconAndName(False)",
+                "state": "Passed",
+                "durationSeconds": 0.0008566,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "PlatformGate_FailsClosedOutsideDouyin",
+                "fullName": "NaoSidebarBrandingContractTests.PlatformGate_FailsClosedOutsideDouyin",
+                "state": "Passed",
+                "durationSeconds": 0.0001021,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "Prefab_ReferencesApprovedIconWithBoundedTextureMemory",
+                "fullName": "NaoSidebarBrandingContractTests.Prefab_ReferencesApprovedIconWithBoundedTextureMemory",
+                "state": "Passed",
+                "durationSeconds": 0.0016216,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "XbgjConfig_HasOwnAdsDataNexusAndNoBorrowedUmeng",
+                "fullName": "WeChatXbgjVariantContractTests.XbgjConfig_HasOwnAdsDataNexusAndNoBorrowedUmeng",
+                "state": "Passed",
+                "durationSeconds": 0.0006868,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "DataNexusInjection_MissingOrInvalidSecretFailsClosed",
+                "fullName": "WeChatXiaobingAdsDataNexusContractTests.DataNexusInjection_MissingOrInvalidSecretFailsClosed",
+                "state": "Passed",
+                "durationSeconds": 0.0001812,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "DataNexusInjection_ReplacesStaleTaggedBlock",
+                "fullName": "WeChatXiaobingAdsDataNexusContractTests.DataNexusInjection_ReplacesStaleTaggedBlock",
+                "state": "Passed",
+                "durationSeconds": 0.3084073,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "DataNexusInjection_UsesNumericPerBuildIdAndEnvironmentSecret",
+                "fullName": "WeChatXiaobingAdsDataNexusContractTests.DataNexusInjection_UsesNumericPerBuildIdAndEnvironmentSecret",
+                "state": "Passed",
+                "durationSeconds": 0.000539,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "NativeAdId_IsPlumbedButNotAutoShownOrReclassified",
+                "fullName": "WeChatXiaobingAdsDataNexusContractTests.NativeAdId_IsPlumbedButNotAutoShownOrReclassified",
+                "state": "Passed",
+                "durationSeconds": 0.0010388,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "SourceAssetsAndDocs_DoNotContainPlaintextDataNexusSecretLiteral",
+                "fullName": "WeChatXiaobingAdsDataNexusContractTests.SourceAssetsAndDocs_DoNotContainPlaintextDataNexusSecretLiteral",
+                "state": "Passed",
+                "durationSeconds": 1.3499645,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "XiaobingConfig_UsesDedicatedIdentityAdsAndDataSource",
+                "fullName": "WeChatXiaobingAdsDataNexusContractTests.XiaobingConfig_UsesDedicatedIdentityAdsAndDataSource",
+                "state": "Passed",
+                "durationSeconds": 0.0003502,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              }
+            ]
+          }
+        },
+        "hint": null
+      }
+    },
+    "isError": false
+  }
+}

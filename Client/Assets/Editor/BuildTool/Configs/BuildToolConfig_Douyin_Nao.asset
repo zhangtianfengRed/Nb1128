@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75559b8b510b2714f93204feb6b4bd1a, type: 3}
+  m_Name: BuildToolConfig_Douyin_Nao
+  m_EditorClassIdentifier: 
+  buildVersion: 0.0.6
+  isDebug: 0
+  targetPlatform: Douyin
+  cdnProvider: Aliyun
+  addressablesLoadMode: Remote
+  outputRoot: BuildOutputNao
+  addressablesBuildPath: BuildArtifactsNao/ServerData
+  addressablesBuildMode: CleanBuild
+  contentMode: Full
+  previousContentStatePath: 
+  archiveContentStateFile: 0
+  addressablesPersistRemoteProfile: 1
+  cdnBaseUrl: https://numberbattle.redtianfeng.xyz/naozigenbushang2026
+  cdnAutoPrefixByVersion: 1
+  cdnPrefixPattern: v{version}/{platform}_Nao
+  cdnPrefix: 
+  cdnLocalFolder: 
+  cdnUseMd5: 1
+  aliyunEndpoint: oss-cn-beijing.aliyuncs.com
+  aliyunBucket: numberbattle
+  tencentCosRegion: 
+  tencentCosBucket: 
+  tencentCosAppId: 
+  tencentCosIsHttps: 1
+  tencentCosEndpointSuffix: 
+  tencentCosHost: 
+  appId: ttd651a0ec4837399007
+  buildDesc: "\u8111\u5B50\u8DDF\u4E0D\u4E0A \u72EC\u7ACB\u6296\u97F3\u5F00\u53D1\u7248"
+  devtoolsPath: 
+  douyinProjectOutputDir: DouyinProjNao
+  douyinIdeCliCommand: tmg
+  douyinUploadChannel: 8
+  douyinDebugSymbolMode: 1
+  douyinProfiling: 0
+  douyinDevelopmentBuild: 0
+  douyinConnectProfiler: 0
+  douyinAllowDebugging: 0
+  douyinDeepProfiling: 0
+  douyinBrotliCompression: -1
+  douyinBuildOptionsOverride: -1
+  wechatProjectOutputDir: 
+  wechatAppId: 
+  wechatMemorySizeMb: 0
+  wechatPrivateKeyPath: 
+  wechatRobot: 0
+  wechatUploadVersion: 
+  wechatUploadDesc: 
+  tencentAdsUserActionSetId: 
+  tencentAdsSecretEnvVarName: DATANEXUS_SECRET_KEY
+  tencentAdsAutoTrack: 0
+  douyinRewardedAdId: 23gkg8gnki3n4bxtok
+  douyinInterstitialAdId: 
+  douyinBannerAdId: 
+  wechatRewardedAdId: 
+  wechatInterstitialAdId: 
+  wechatBannerAdId: 
+  wechatNativeAdId: 
+  steps: Init,PerfPreprocess,AddressablesBuild,PlayerBuild,PostProcess
+  uploadToPlatform: 0
+  stripTtfReferenceFromStaticTmpFonts: 1
+  stripPlatformUiNodes: 1
+  staticTmpFontsToStripTtf:
+  - {fileID: 11400000, guid: 3907cd4913d8ad74cae576dedae0b7a1, type: 2}
+  resourcesOnly: 0
+  autoInstallDeps: 0

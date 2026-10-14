@@ -1,0 +1,486 @@
+{
+"skeleton": {
+	"hash": "1Rn3IK/lrFA",
+	"spine": "4.2.43",
+	"x": -114.34,
+	"y": -11.84,
+	"width": 190.74,
+	"height": 128.26,
+	"images": "../",
+	"audio": "../../../%%【源文件】兵敌rogue牌地图/音频/"
+},
+"bones": [
+	{ "name": "root", "scaleX": -1.7, "scaleY": 1.7 },
+	{ "name": "bone", "parent": "root", "length": 18.94, "rotation": 88.11, "x": -0.46, "y": 13.47 },
+	{ "name": "bone2", "parent": "bone", "length": 18.72, "rotation": 3.16, "x": 18.94 },
+	{ "name": "bone3", "parent": "bone", "length": 14.55, "rotation": -173.03, "x": 18.18, "y": 13.61 },
+	{ "name": "bone4", "parent": "root", "length": 9.5, "rotation": -91.94, "x": -6.22, "y": 11.96 },
+	{ "name": "bone5", "parent": "root", "length": 10.31, "rotation": -90.9, "x": 4.24, "y": 12.12 },
+	{ "name": "bone6", "parent": "root", "length": 26.24, "x": -2.04, "y": 17.83 },
+	{
+		"name": "bone7",
+		"parent": "root",
+		"length": 19.71,
+		"rotation": 85.31,
+		"x": 16.66,
+		"y": 10.7,
+		"scaleY": 0.8
+	},
+	{ "name": "bone8", "parent": "root", "length": 14.25, "rotation": -0.6, "x": -10.58, "y": 0.77 }
+],
+"slots": [
+	{ "name": "影子", "bone": "bone8", "attachment": "影子" },
+	{ "name": "脚", "bone": "bone5", "attachment": "脚" },
+	{ "name": "脚2", "bone": "bone4", "attachment": "脚" },
+	{ "name": "身体", "bone": "bone", "attachment": "身体" },
+	{ "name": "头", "bone": "bone2", "attachment": "头" },
+	{ "name": "盾牌2", "bone": "bone7", "attachment": "盾牌" },
+	{ "name": "铩", "bone": "bone6", "attachment": "铩" },
+	{ "name": "手 拷贝", "bone": "bone3", "attachment": "手 拷贝" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"头": {
+				"头": {
+					"x": 15.7,
+					"y": 0.02,
+					"scaleX": 0.6,
+					"scaleY": 0.6,
+					"rotation": -91.27,
+					"width": 50,
+					"height": 68
+				}
+			},
+			"影子": {
+				"影子": {
+					"x": 11.19,
+					"y": -0.72,
+					"scaleX": 0.6,
+					"scaleY": 0.6,
+					"rotation": 0.6,
+					"width": 53,
+					"height": 23
+				}
+			},
+			"手 拷贝": {
+				"手 拷贝": {
+					"x": 7.56,
+					"y": -0.84,
+					"scaleX": 0.6,
+					"scaleY": 0.6,
+					"rotation": 84.92,
+					"width": 31,
+					"height": 44
+				}
+			},
+			"盾牌2": {
+				"盾牌": {
+					"x": 9.79,
+					"y": -6.43,
+					"scaleX": 0.6,
+					"scaleY": 0.6,
+					"rotation": -85.31,
+					"width": 71,
+					"height": 71
+				}
+			},
+			"脚": {
+				"脚": {
+					"x": 5.22,
+					"y": 0.74,
+					"scaleX": 0.6,
+					"scaleY": 0.6,
+					"rotation": 90.9,
+					"width": 22,
+					"height": 32
+				}
+			},
+			"脚2": {
+				"脚": {
+					"x": 5.03,
+					"y": 1.15,
+					"scaleX": 0.6,
+					"scaleY": 0.6,
+					"rotation": 91.94,
+					"width": 22,
+					"height": 32
+				}
+			},
+			"身体": {
+				"身体": {
+					"x": 10.57,
+					"y": 1.83,
+					"scaleX": 0.6,
+					"scaleY": 0.6,
+					"rotation": -88.11,
+					"width": 39,
+					"height": 52
+				}
+			},
+			"铩": {
+				"铩": { "x": 13.2, "y": -1.35, "scaleX": 0.6, "scaleY": 0.6, "width": 187, "height": 14 }
+			}
+		}
+	}
+],
+"events": {
+	"blade": {},
+	"die1": { "audio": "die1.MP3" },
+	"jab": { "audio": "jab.MP3" }
+},
+"animations": {
+	"atk": {
+		"bones": {
+			"bone": {
+				"translate": [
+					{ "time": 0.3333 },
+					{ "time": 0.5, "x": 6.89, "y": -1.77, "curve": "stepped" },
+					{ "time": 0.6667, "x": 6.89, "y": -1.77 },
+					{ "time": 0.7, "x": 3.6, "y": -1.66 },
+					{ "time": 0.8333, "x": 8.84, "y": -1.83, "curve": "stepped" },
+					{ "time": 1.1667, "x": 8.84, "y": -1.83 },
+					{ "time": 1.5 }
+				]
+			},
+			"bone2": {
+				"translate": [
+					{ "x": -1.78, "y": -1.43, "curve": "stepped" },
+					{ "time": 0.1667, "x": -1.78, "y": -1.43 },
+					{ "time": 0.6333 },
+					{ "time": 0.7333, "x": -0.14, "y": 5.29 },
+					{ "time": 0.8333, "x": -1.51, "y": -3.54, "curve": "stepped" },
+					{ "time": 1.1667, "x": -1.51, "y": -3.54 },
+					{ "time": 1.5, "x": -1.78, "y": -1.43 }
+				]
+			},
+			"bone3": {
+				"rotate": [
+					{ "time": 0.6667 },
+					{ "time": 0.7667, "value": -71.58 },
+					{ "time": 0.8333, "value": 43.35, "curve": "stepped" },
+					{ "time": 1.1667, "value": 43.35 },
+					{ "time": 1.5 }
+				],
+				"translate": [
+					{ "time": 0.6667 },
+					{ "time": 0.8333, "x": -0.76, "y": -5.72, "curve": "stepped" },
+					{ "time": 1.1667, "x": -0.76, "y": -5.72 },
+					{ "time": 1.5 }
+				]
+			},
+			"bone4": {
+				"rotate": [
+					{ "time": 0.1667 },
+					{ "time": 0.3333, "value": -17.38, "curve": "stepped" },
+					{ "time": 1.3333, "value": -17.38 },
+					{ "time": 1.5 }
+				],
+				"translate": [
+					{ "time": 0.1667 },
+					{ "time": 0.3333, "x": 3.02, "y": -0.79 },
+					{ "time": 0.5, "x": 5.86, "y": -0.79, "curve": "stepped" },
+					{ "time": 1.1667, "x": 5.86, "y": -0.79 },
+					{ "time": 1.5 }
+				]
+			},
+			"bone5": {
+				"translate": [
+					{ "time": 0.3667 },
+					{ "time": 0.5333, "x": 9.77, "y": -0.16, "curve": "stepped" },
+					{ "time": 0.7667, "x": 9.77, "y": -0.16 },
+					{ "time": 0.9667, "x": 15.68, "y": -0.25, "curve": "stepped" },
+					{ "time": 1.2333, "x": 15.68, "y": -0.25 },
+					{ "time": 1.3333, "x": 9.77, "y": -0.16 },
+					{ "time": 1.5 }
+				]
+			},
+			"bone6": {
+				"translate": [
+					{ "time": 0.3 },
+					{ "time": 0.6667, "x": 8.63, "y": -1.82 },
+					{ "time": 0.7667, "x": -6.9, "y": 4.44 },
+					{ "time": 0.8333, "x": 28, "y": 2.2, "curve": "stepped" },
+					{ "time": 1.1667, "x": 28, "y": 2.2 },
+					{ "time": 1.5 }
+				]
+			},
+			"bone7": {
+				"translate": [
+					{ "x": -5.88, "y": 0.84, "curve": "stepped" },
+					{ "time": 0.3, "x": -5.88, "y": 0.84 },
+					{ "time": 0.3667, "x": -0.88, "y": 4.2 },
+					{ "time": 0.5, "x": 6.61, "y": 1.1, "curve": "stepped" },
+					{ "time": 0.8333, "x": 6.61, "y": 1.1 },
+					{ "time": 0.9667, "x": 11.25, "y": 1.38, "curve": "stepped" },
+					{ "time": 1.1667, "x": 11.25, "y": 1.38 },
+					{ "time": 1.3333, "x": -5.88, "y": 0.84 }
+				]
+			},
+			"bone8": {
+				"translate": [
+					{ "time": 0.1667 },
+					{ "time": 0.5, "x": 3.61, "y": -0.04, "curve": "stepped" },
+					{ "time": 1.1667, "x": 3.61, "y": -0.04 },
+					{ "time": 1.5 }
+				],
+				"scale": [
+					{ "time": 0.1667 },
+					{ "time": 0.5, "x": 1.236, "curve": "stepped" },
+					{ "time": 1.1667, "x": 1.236 },
+					{ "time": 1.5 }
+				]
+			}
+		},
+		"events": [
+			{ "time": 0.8, "name": "jab" },
+			{ "time": 0.8333, "name": "blade" }
+		]
+	},
+	"charge": {
+		"bones": {
+			"bone": {
+				"rotate": [
+					{ "value": -14.72 }
+				],
+				"translate": [
+					{ "x": -0.32, "y": -1.85 },
+					{ "time": 0.1, "x": 0.65 },
+					{ "time": 0.2, "x": -0.65, "y": -2.18 }
+				]
+			},
+			"bone2": {
+				"rotate": [
+					{ "value": 18.73 },
+					{ "time": 0.1, "value": 12.5 },
+					{ "time": 0.2, "value": 18.73 }
+				],
+				"translate": [
+					{ "x": 0.38, "y": -3.63 }
+				]
+			},
+			"bone3": {
+				"rotate": [
+					{ "value": 54.34 }
+				],
+				"translate": [
+					{ "x": -1.25, "y": 0.39 },
+					{ "time": 0.1, "x": -2.1, "y": -0.11 },
+					{ "time": 0.2, "x": -1.25, "y": 0.39 }
+				]
+			},
+			"bone5": {
+				"rotate": [
+					{ "value": -16.96 }
+				],
+				"translate": [
+					{ "x": 4.05, "y": 3.86 },
+					{ "time": 0.1, "y": -0.58 },
+					{ "time": 0.2, "x": 4.05, "y": 3.86 }
+				]
+			},
+			"bone4": {
+				"rotate": [
+					{ "value": -18.65 }
+				],
+				"translate": [
+					{ "x": -1.16, "y": -0.97 },
+					{ "time": 0.1, "x": 8.36, "y": 4.19 },
+					{ "time": 0.2, "x": -1.16, "y": -0.97 }
+				]
+			},
+			"bone7": {
+				"rotate": [
+					{ "value": 2.56 }
+				],
+				"translate": [
+					{ "x": 5.23, "y": 0.03 },
+					{ "time": 0.1, "x": 5.02, "y": 2.81 },
+					{ "time": 0.2, "x": 5.23, "y": 0.03 }
+				]
+			},
+			"bone6": {
+				"translate": [
+					{ "x": 11.8, "y": 4.05 },
+					{ "time": 0.1, "x": 12.62, "y": 5.48 },
+					{ "time": 0.2, "x": 11.8, "y": 4.05 }
+				]
+			},
+			"bone8": {
+				"translate": [
+					{ "x": 1.04, "y": -0.01 }
+				]
+			}
+		}
+	},
+	"die": {
+		"bones": {
+			"bone3": {
+				"translate": [
+					{ "time": 0.3667 },
+					{ "time": 0.7, "x": -2.72, "y": -4.66 }
+				]
+			},
+			"bone": {
+				"rotate": [
+					{ "time": 0.5 },
+					{ "time": 0.7, "value": -63.55 }
+				],
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": 13.06, "y": -5.29, "curve": "stepped" },
+					{ "time": 0.8667, "x": 13.06, "y": -5.29 }
+				]
+			},
+			"bone2": {
+				"rotate": [
+					{},
+					{ "time": 0.1667, "value": 21.88 },
+					{ "time": 0.3333, "value": -44.97 },
+					{ "time": 0.4, "value": -24.34 },
+					{ "time": 0.5, "value": -44.97 }
+				],
+				"translate": [
+					{ "time": 0.1667 },
+					{ "time": 0.3333, "x": -3.01, "y": 0.89 }
+				]
+			},
+			"bone4": {
+				"rotate": [
+					{},
+					{ "time": 0.1667, "value": -89.06 }
+				],
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": 17.1, "y": -4.35 }
+				]
+			},
+			"bone5": {
+				"rotate": [
+					{},
+					{ "time": 0.1667, "value": -89.06 }
+				],
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": 17.1, "y": -4.35 }
+				]
+			},
+			"bone6": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": 8.93, "y": -5.95 },
+					{ "time": 0.3333, "x": 8.93, "y": -19.59 },
+					{ "time": 0.4, "x": 8.93, "y": -15.69 },
+					{ "time": 0.5, "x": 8.93, "y": -19.59 }
+				]
+			},
+			"bone7": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": 9.18, "y": -5.7, "curve": "stepped" },
+					{ "time": 0.5, "x": 9.18, "y": -5.7 },
+					{ "time": 0.7, "x": 37.4, "y": -5.7 }
+				]
+			},
+			"bone8": {
+				"translate": [
+					{},
+					{ "time": 0.1667, "x": 13.07, "y": -0.14 }
+				]
+			}
+		},
+		"events": [
+			{ "name": "die1" }
+		]
+	},
+	"go": {
+		"bones": {
+			"bone": {
+				"translate": [
+					{},
+					{ "time": 0.3333, "x": 0.04, "y": 1.31 },
+					{ "time": 0.5 }
+				]
+			},
+			"bone4": {
+				"translate": [
+					{ "time": 0.1 },
+					{ "time": 0.1667, "x": 0.34, "y": 9.94 },
+					{ "time": 0.2333 }
+				]
+			},
+			"bone5": {
+				"translate": [
+					{ "x": 0.13, "y": 8.24 },
+					{ "time": 0.0667, "curve": "stepped" },
+					{ "time": 0.4333 },
+					{ "time": 0.5, "x": 0.13, "y": 8.24 }
+				]
+			},
+			"bone6": {
+				"rotate": [
+					{ "value": -19.56 }
+				],
+				"translate": [
+					{ "x": -6.85 },
+					{ "time": 0.3333, "x": -6.85, "y": 1.96 },
+					{ "time": 0.5, "x": -6.85 }
+				]
+			},
+			"bone7": {
+				"translate": [
+					{ "x": -2.44, "y": 1.08 },
+					{ "time": 0.3, "x": -5.26, "y": 4.73 },
+					{ "time": 0.5, "x": -2.44, "y": 1.08 }
+				]
+			}
+		}
+	},
+	"idle": {
+		"bones": {
+			"bone7": {
+				"translate": [
+					{ "x": -3.38, "y": -1.61 },
+					{ "time": 0.3333, "x": -3.12, "y": 1.52 },
+					{ "time": 0.6667, "x": -3.38, "y": -1.61 }
+				]
+			},
+			"bone": {
+				"translate": [
+					{},
+					{ "time": 0.3333, "x": 0.04, "y": 1.29 },
+					{ "time": 0.6667 }
+				]
+			},
+			"bone2": {
+				"translate": [
+					{},
+					{ "time": 0.3333, "x": 0.71, "y": 0.04 },
+					{ "time": 0.6667 }
+				]
+			},
+			"bone3": {
+				"rotate": [
+					{ "value": 22.64 },
+					{ "time": 0.4333, "value": 27.65 },
+					{ "time": 0.6667, "value": 22.64 }
+				],
+				"translate": [
+					{ "x": 0.5, "y": 1.24 }
+				]
+			},
+			"bone6": {
+				"rotate": [
+					{ "value": -25.56 }
+				],
+				"translate": [
+					{ "x": -3.6, "y": 2.76 },
+					{ "time": 0.4, "x": -2.83, "y": 5.09 },
+					{ "time": 0.6667, "x": -3.6, "y": 2.76 }
+				]
+			}
+		}
+	}
+}
+}

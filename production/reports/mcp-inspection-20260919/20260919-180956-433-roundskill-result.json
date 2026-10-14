@@ -1,0 +1,223 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1789812596362,
+  "result": {
+    "_meta": {
+      "fastmcp": {
+        "wrap_result": true
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Test job status retrieved.\",\"error\":null,\"data\":{\"job_id\":\"ccf7ba1743564dca8dfea98b08261b61\",\"status\":\"succeeded\",\"mode\":\"EditMode\",\"started_unix_ms\":1789812586460,\"finished_unix_ms\":1789812587309,\"last_update_unix_ms\":1789812587309,\"progress\":{\"completed\":18,\"total\":173,\"current_test_full_name\":null,\"current_test_started_unix_ms\":1789812587066,\"last_finished_test_full_name\":\"RoundSkillRefreshTests.ViewCannotAutoConfirmOrSelectDuringAdOrAfterContextReplacement\",\"last_finished_unix_ms\":1789812587066,\"stuck_suspected\":false,\"editor_is_focused\":false,\"blocked_reason\":null,\"failures_so_far\":[],\"failures_capped\":false},\"error\":null,\"result\":{\"mode\":\"EditMode\",\"summary\":{\"total\":18,\"passed\":18,\"failed\":0,\"skipped\":0,\"durationSeconds\":0.2196613,\"resultState\":\"Passed\"},\"results\":[{\"name\":\"CancelledAndUnavailableAdsHaveDistinctRetryPrompts\",\"fullName\":\"RoundSkillRefreshTests.CancelledAndUnavailableAdsHaveDistinctRetryPrompts\",\"state\":\"Passed\",\"durationSeconds\":0.0012199,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"CancelledVideosKeepActualChoicesAndCountThenCompletedRetryConsumesExactlyOnce\",\"fullName\":\"RoundSkillRefreshTests.CancelledVideosKeepActualChoicesAndCountThenCompletedRetryConsumesExactlyOnce\",\"state\":\"Passed\",\"durationSeconds\":0.003463,\"message\":null,\"stackTrace\":null,\"output\":\"[WXAdWrapper] 初始化微信广告SDK\\r\\n\"},{\"name\":\"CancellingFallbackInvalidatesLoadWithoutShowingOrRewarding\",\"fullName\":\"RoundSkillRefreshTests.CancellingFallbackInvalidatesLoadWithoutShowingOrRewarding\",\"state\":\"Passed\",\"durationSeconds\":0.0005761,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"DuplicateAndLateCallbacksCannotCompleteAnotherRefresh\",\"fullName\":\"RoundSkillRefreshTests.DuplicateAndLateCallbacksCannotCompleteAnotherRefresh\",\"state\":\"Passed\",\"durationSeconds\":0.0002247,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"EarlyCloseAndCancelledCallbacksNeverRefresh\",\"fullName\":\"RoundSkillRefreshTests.EarlyCloseAndCancelledCallbacksNeverRefresh\",\"state\":\"Passed\",\"durationSeconds\":0.0003424,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"EmptyGenerationKeepsOriginalOptionsAndAllowance\",\"fullName\":\"RoundSkillRefreshTests.EmptyGenerationKeepsOriginalOptionsAndAllowance\",\"state\":\"Passed\",\"durationSeconds\":0.0001924,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"FailedViewRequestFinishesOnceKeepsChoicesAndCancelInvalidatesLateCallback\",\"fullName\":\"RoundSkillRefreshTests.FailedViewRequestFinishesOnceKeepsChoicesAndCancelInvalidatesLateCallback\",\"state\":\"Passed\",\"durationSeconds\":0.0006507,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"GlobalErrorBeforeShowFailureDoesNotCancelFallbackOrRecursivelyLoad\",\"fullName\":\"RoundSkillRefreshTests.GlobalErrorBeforeShowFailureDoesNotCancelFallbackOrRecursivelyLoad\",\"state\":\"Passed\",\"durationSeconds\":0.0004147,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"OldContextCannotMutateNewSession\",\"fullName\":\"RoundSkillRefreshTests.OldContextCannotMutateNewSession\",\"state\":\"Passed\",\"durationSeconds\":0.0001996,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ResumeWithoutBackgroundFramesStillExcludesWholeAd\",\"fullName\":\"RoundSkillRefreshTests.ResumeWithoutBackgroundFramesStillExcludesWholeAd\",\"state\":\"Passed\",\"durationSeconds\":0.0006492,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"RetryShowFailureOrPlaybackErrorFinishesExactlyOnce(False)\",\"fullName\":\"RoundSkillRefreshTests.RetryShowFailureOrPlaybackErrorFinishesExactlyOnce(False)\",\"state\":\"Passed\",\"durationSeconds\":0.0005224,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"RetryShowFailureOrPlaybackErrorFinishesExactlyOnce(True)\",\"fullName\":\"RoundSkillRefreshTests.RetryShowFailureOrPlaybackErrorFinishesExactlyOnce(True)\",\"state\":\"Passed\",\"durationSeconds\":0.0000937,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ThirdFailedVideoKeepsChoicesAndCountThenRetrySucceeds\",\"fullName\":\"RoundSkillRefreshTests.ThirdFailedVideoKeepsChoicesAndCountThenRetrySucceeds\",\"state\":\"Passed\",\"durationSeconds\":0.0005375,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ThreeSuccessfulRefreshesKeepChoicesAndFourthDoesNotConsume\",\"fullName\":\"RoundSkillRefreshTests.ThreeSuccessfulRefreshesKeepChoicesAndFourthDoesNotConsume\",\"state\":\"Passed\",\"durationSeconds\":0.000275,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ThreeThirtySecondAdsDoNotConsumeChoiceTime\",\"fullName\":\"RoundSkillRefreshTests.ThreeThirtySecondAdsDoNotConsumeChoiceTime\",\"state\":\"Passed\",\"durationSeconds\":0.0002591,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ThreeVideoRequestsEachShowAndOnlyCompletedCloseRefreshesChoices\",\"fullName\":\"RoundSkillRefreshTests.ThreeVideoRequestsEachShowAndOnlyCompletedCloseRefreshesChoices\",\"state\":\"Passed\",\"durationSeconds\":0.0005167,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"TicketRoutingAndProductionSdkBindingSourceContract\",\"fullName\":\"RoundSkillRefreshTests.TicketRoutingAndProductionSdkBindingSourceContract\",\"state\":\"Passed\",\"durationSeconds\":0.0022141,\"message\":null,\"stackTrace\":null,\"output\":\"\"},{\"name\":\"ViewCannotAutoConfirmOrSelectDuringAdOrAfterContextReplacement\",\"fullName\":\"RoundSkillRefreshTests.ViewCannotAutoConfirmOrSelectDuringAdOrAfterContextReplacement\",\"state\":\"Passed\",\"durationSeconds\":0.0009619,\"message\":null,\"stackTrace\":null,\"output\":\"\"}]}},\"hint\":null}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "success": true,
+        "message": "Test job status retrieved.",
+        "error": null,
+        "data": {
+          "job_id": "ccf7ba1743564dca8dfea98b08261b61",
+          "status": "succeeded",
+          "mode": "EditMode",
+          "started_unix_ms": 1789812586460,
+          "finished_unix_ms": 1789812587309,
+          "last_update_unix_ms": 1789812587309,
+          "progress": {
+            "completed": 18,
+            "total": 173,
+            "current_test_full_name": null,
+            "current_test_started_unix_ms": 1789812587066,
+            "last_finished_test_full_name": "RoundSkillRefreshTests.ViewCannotAutoConfirmOrSelectDuringAdOrAfterContextReplacement",
+            "last_finished_unix_ms": 1789812587066,
+            "stuck_suspected": false,
+            "editor_is_focused": false,
+            "blocked_reason": null,
+            "failures_so_far": [],
+            "failures_capped": false
+          },
+          "error": null,
+          "result": {
+            "mode": "EditMode",
+            "summary": {
+              "total": 18,
+              "passed": 18,
+              "failed": 0,
+              "skipped": 0,
+              "durationSeconds": 0.2196613,
+              "resultState": "Passed"
+            },
+            "results": [
+              {
+                "name": "CancelledAndUnavailableAdsHaveDistinctRetryPrompts",
+                "fullName": "RoundSkillRefreshTests.CancelledAndUnavailableAdsHaveDistinctRetryPrompts",
+                "state": "Passed",
+                "durationSeconds": 0.0012199,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "CancelledVideosKeepActualChoicesAndCountThenCompletedRetryConsumesExactlyOnce",
+                "fullName": "RoundSkillRefreshTests.CancelledVideosKeepActualChoicesAndCountThenCompletedRetryConsumesExactlyOnce",
+                "state": "Passed",
+                "durationSeconds": 0.003463,
+                "message": null,
+                "stackTrace": null,
+                "output": "[WXAdWrapper] 初始化微信广告SDK\r\n"
+              },
+              {
+                "name": "CancellingFallbackInvalidatesLoadWithoutShowingOrRewarding",
+                "fullName": "RoundSkillRefreshTests.CancellingFallbackInvalidatesLoadWithoutShowingOrRewarding",
+                "state": "Passed",
+                "durationSeconds": 0.0005761,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "DuplicateAndLateCallbacksCannotCompleteAnotherRefresh",
+                "fullName": "RoundSkillRefreshTests.DuplicateAndLateCallbacksCannotCompleteAnotherRefresh",
+                "state": "Passed",
+                "durationSeconds": 0.0002247,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "EarlyCloseAndCancelledCallbacksNeverRefresh",
+                "fullName": "RoundSkillRefreshTests.EarlyCloseAndCancelledCallbacksNeverRefresh",
+                "state": "Passed",
+                "durationSeconds": 0.0003424,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "EmptyGenerationKeepsOriginalOptionsAndAllowance",
+                "fullName": "RoundSkillRefreshTests.EmptyGenerationKeepsOriginalOptionsAndAllowance",
+                "state": "Passed",
+                "durationSeconds": 0.0001924,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "FailedViewRequestFinishesOnceKeepsChoicesAndCancelInvalidatesLateCallback",
+                "fullName": "RoundSkillRefreshTests.FailedViewRequestFinishesOnceKeepsChoicesAndCancelInvalidatesLateCallback",
+                "state": "Passed",
+                "durationSeconds": 0.0006507,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "GlobalErrorBeforeShowFailureDoesNotCancelFallbackOrRecursivelyLoad",
+                "fullName": "RoundSkillRefreshTests.GlobalErrorBeforeShowFailureDoesNotCancelFallbackOrRecursivelyLoad",
+                "state": "Passed",
+                "durationSeconds": 0.0004147,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "OldContextCannotMutateNewSession",
+                "fullName": "RoundSkillRefreshTests.OldContextCannotMutateNewSession",
+                "state": "Passed",
+                "durationSeconds": 0.0001996,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ResumeWithoutBackgroundFramesStillExcludesWholeAd",
+                "fullName": "RoundSkillRefreshTests.ResumeWithoutBackgroundFramesStillExcludesWholeAd",
+                "state": "Passed",
+                "durationSeconds": 0.0006492,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "RetryShowFailureOrPlaybackErrorFinishesExactlyOnce(False)",
+                "fullName": "RoundSkillRefreshTests.RetryShowFailureOrPlaybackErrorFinishesExactlyOnce(False)",
+                "state": "Passed",
+                "durationSeconds": 0.0005224,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "RetryShowFailureOrPlaybackErrorFinishesExactlyOnce(True)",
+                "fullName": "RoundSkillRefreshTests.RetryShowFailureOrPlaybackErrorFinishesExactlyOnce(True)",
+                "state": "Passed",
+                "durationSeconds": 9.37E-05,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ThirdFailedVideoKeepsChoicesAndCountThenRetrySucceeds",
+                "fullName": "RoundSkillRefreshTests.ThirdFailedVideoKeepsChoicesAndCountThenRetrySucceeds",
+                "state": "Passed",
+                "durationSeconds": 0.0005375,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ThreeSuccessfulRefreshesKeepChoicesAndFourthDoesNotConsume",
+                "fullName": "RoundSkillRefreshTests.ThreeSuccessfulRefreshesKeepChoicesAndFourthDoesNotConsume",
+                "state": "Passed",
+                "durationSeconds": 0.000275,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ThreeThirtySecondAdsDoNotConsumeChoiceTime",
+                "fullName": "RoundSkillRefreshTests.ThreeThirtySecondAdsDoNotConsumeChoiceTime",
+                "state": "Passed",
+                "durationSeconds": 0.0002591,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ThreeVideoRequestsEachShowAndOnlyCompletedCloseRefreshesChoices",
+                "fullName": "RoundSkillRefreshTests.ThreeVideoRequestsEachShowAndOnlyCompletedCloseRefreshesChoices",
+                "state": "Passed",
+                "durationSeconds": 0.0005167,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "TicketRoutingAndProductionSdkBindingSourceContract",
+                "fullName": "RoundSkillRefreshTests.TicketRoutingAndProductionSdkBindingSourceContract",
+                "state": "Passed",
+                "durationSeconds": 0.0022141,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ViewCannotAutoConfirmOrSelectDuringAdOrAfterContextReplacement",
+                "fullName": "RoundSkillRefreshTests.ViewCannotAutoConfirmOrSelectDuringAdOrAfterContextReplacement",
+                "state": "Passed",
+                "durationSeconds": 0.0009619,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              }
+            ]
+          }
+        },
+        "hint": null
+      }
+    },
+    "isError": false
+  }
+}
