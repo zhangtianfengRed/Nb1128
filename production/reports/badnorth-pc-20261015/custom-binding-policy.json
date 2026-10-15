@@ -1,0 +1,627 @@
+{
+  "records": [
+    {
+      "clip": "Archer_Shoot_Draw",
+      "attribute": "aimInterpolator",
+      "path": "",
+      "script": "{fileID: 11500000, guid: b464b7a00d2fcdfea6578426f2e1259a, type: 3}",
+      "recipientOccurrences": 3,
+      "policy": "restored: original Archery visual interpolation -> BadNorthPcVisualMotion.aimInterpolator",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 1\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.6666667\n        value: 1\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: aimInterpolator\n    path:\n    classID: 114\n    script: {fileID: 11500000, guid: b464b7a00d2fcdfea6578426f2e1259a, type: 3}\n"
+    },
+    {
+      "clip": "Archer_Shoot_Idle",
+      "attribute": "aimInterpolator",
+      "path": "",
+      "script": "{fileID: 11500000, guid: b464b7a00d2fcdfea6578426f2e1259a, type: 3}",
+      "recipientOccurrences": 3,
+      "policy": "restored: original Archery visual interpolation -> BadNorthPcVisualMotion.aimInterpolator",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: aimInterpolator\n    path:\n    classID: 114\n    script: {fileID: 11500000, guid: b464b7a00d2fcdfea6578426f2e1259a, type: 3}\n"
+    },
+    {
+      "clip": "Archer_Shoot_Shoot",
+      "attribute": "aimInterpolator",
+      "path": "",
+      "script": "{fileID: 11500000, guid: b464b7a00d2fcdfea6578426f2e1259a, type: 3}",
+      "recipientOccurrences": 3,
+      "policy": "restored: original Archery visual interpolation -> BadNorthPcVisualMotion.aimInterpolator",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 1\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.25\n        value: 1\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: aimInterpolator\n    path:\n    classID: 114\n    script: {fileID: 11500000, guid: b464b7a00d2fcdfea6578426f2e1259a, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Congratulations",
+      "attribute": "_fraction",
+      "path": "Survived/Flairs/Thin",
+      "script": "{fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0.5\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 5.733333\n        value: 0.5\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 5.9333334\n        value: 0.278\n        inSlope: -1.1099987\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _fraction\n    path: Survived/Flairs/Thin\n    classID: 114\n    script: {fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Congratulations",
+      "attribute": "m_Color.a",
+      "path": "BackFlair",
+      "script": "{fileID: 11500000, guid: 4e192fb2144b6eca9a97a9126289fc05, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0.16666667\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.33333334\n        value: 1\n        inSlope: -1.0728835E-06\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 5.8166666\n        value: 1\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 5.9333334\n        value: 0\n        inSlope: -8.571419\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: m_Color.a\n    path: BackFlair\n    classID: 114\n    script: {fileID: 11500000, guid: 4e192fb2144b6eca9a97a9126289fc05, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Congratulations",
+      "attribute": "_fraction",
+      "path": "Congratulations/MidFlair",
+      "script": "{fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0.16666667\n        value: 0.82\n        inSlope: 0\n        outSlope: -5.437213\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.41666666\n        value: 0.5\n        inSlope: 4.2882112E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _fraction\n    path: Congratulations/MidFlair\n    classID: 114\n    script: {fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Congratulations",
+      "attribute": "_fraction",
+      "path": "Congratulations/FrontFlair",
+      "script": "{fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0.16666667\n        value: 0.338\n        inSlope: 0\n        outSlope: 1.6185848\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.41666666\n        value: 0.5\n        inSlope: 9.839718E-08\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 5.733333\n        value: 0.5\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 5.9333334\n        value: 0.338\n        inSlope: -0.8099988\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _fraction\n    path: Congratulations/FrontFlair\n    classID: 114\n    script: {fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Congratulations",
+      "attribute": "_fraction",
+      "path": "BackFlair",
+      "script": "{fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0.16666667\n        value: 0.823\n        inSlope: 0\n        outSlope: -5.4847407\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.41666666\n        value: 0.5\n        inSlope: -1.000316E-06\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _fraction\n    path: BackFlair\n    classID: 114\n    script: {fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Congratulations",
+      "attribute": "_tiling",
+      "path": "BackFlair",
+      "script": "{fileID: 11500000, guid: 4e192fb2144b6eca9a97a9126289fc05, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0.16666667\n        value: 0.054420173\n        inSlope: 0\n        outSlope: 5.0964704\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.41666666\n        value: 0.39\n        inSlope: -6.0433297E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 1.4\n        value: 0.39\n        inSlope: 0\n        outSlope: 1.6265364\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 1.65\n        value: 0.50413543\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _tiling\n    path: BackFlair\n    classID: 114\n    script: {fileID: 11500000, guid: 4e192fb2144b6eca9a97a9126289fc05, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Congratulations",
+      "attribute": "_centerY",
+      "path": "BackFlair",
+      "script": "{fileID: 11500000, guid: 0c5c97c89740a4df1852342f92d9dd2a, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 1.4\n        value: 0\n        inSlope: 0\n        outSlope: 2.758911\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 1.65\n        value: 0.33241948\n        inSlope: -2.3841858E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 3.5333333\n        value: 0.33241948\n        inSlope: 0\n        outSlope: 11.88453\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 3.7833333\n        value: 0.82\n        inSlope: -1.9073486E-06\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 5.733333\n        value: 0.82\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 5.9\n        value: 0.15718389\n        inSlope: -2.1478083\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _centerY\n    path: BackFlair\n    classID: 114\n    script: {fileID: 11500000, guid: 0c5c97c89740a4df1852342f92d9dd2a, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Congratulations",
+      "attribute": "_centerX",
+      "path": "BackFlair",
+      "script": "{fileID: 11500000, guid: 0c5c97c89740a4df1852342f92d9dd2a, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 1.4\n        value: 0\n        inSlope: 0\n        outSlope: 2.6082346\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 1.65\n        value: 0.13008818\n        inSlope: 1.1920929E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 3.5333333\n        value: 0.13008818\n        inSlope: 0\n        outSlope: 3.6666403\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 3.7833333\n        value: 0.21\n        inSlope: -9.536743E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _centerX\n    path: BackFlair\n    classID: 114\n    script: {fileID: 11500000, guid: 0c5c97c89740a4df1852342f92d9dd2a, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Congratulations",
+      "attribute": "_centerX",
+      "path": "Congratulations/MidFlair",
+      "script": "{fileID: 11500000, guid: 0c5c97c89740a4df1852342f92d9dd2a, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 5.733333\n        value: 0.066\n        inSlope: 0\n        outSlope: -3.4698029\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 5.9333334\n        value: -1.4413403\n        inSlope: -7.5366864\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _centerX\n    path: Congratulations/MidFlair\n    classID: 114\n    script: {fileID: 11500000, guid: 0c5c97c89740a4df1852342f92d9dd2a, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Congratulations",
+      "attribute": "_sidesX",
+      "path": "Congratulations/MidFlair",
+      "script": "{fileID: 11500000, guid: 0c5c97c89740a4df1852342f92d9dd2a, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 5.733333\n        value: 0\n        inSlope: 0\n        outSlope: 1.6137542\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 5.7833333\n        value: -0.00095014274\n        inSlope: -0.01900286\n        outSlope: -0.019002829\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 5.9333334\n        value: -0.31434348\n        inSlope: -2.0892878\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _sidesX\n    path: Congratulations/MidFlair\n    classID: 114\n    script: {fileID: 11500000, guid: 0c5c97c89740a4df1852342f92d9dd2a, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Congratulations",
+      "attribute": "_center",
+      "path": "BackFlair",
+      "script": "{fileID: 11500000, guid: 0c5c97c89740a4df1852342f92d9dd2a, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 5.733333\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 5.9333334\n        value: -7.109258\n        inSlope: -35.546234\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _center\n    path: BackFlair\n    classID: 114\n    script: {fileID: 11500000, guid: 0c5c97c89740a4df1852342f92d9dd2a, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Defeat",
+      "attribute": "_fraction",
+      "path": "BackgroundFlair",
+      "script": "{fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0.5\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.16666667\n        value: 0.648\n        inSlope: -1.5878676E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.41666666\n        value: 0.5\n        inSlope: 2.6702834E-08\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 2.9166667\n        value: 0.5\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 3.0833333\n        value: 0.147\n        inSlope: -6.752349E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _fraction\n    path: BackgroundFlair\n    classID: 114\n    script: {fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Defeat",
+      "attribute": "_fraction",
+      "path": "Flair",
+      "script": "{fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0.5\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 2.9166667\n        value: 0.5\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 3.0833333\n        value: 0.33\n        inSlope: -1.1445737E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _fraction\n    path: Flair\n    classID: 114\n    script: {fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_General_Appear",
+      "attribute": "_fraction",
+      "path": "Flairs/Thick",
+      "script": "{fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0.083333336\n        value: 0.921\n        inSlope: 0\n        outSlope: -1.8386093\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.5833333\n        value: 0.5\n        inSlope: -3.165521E-08\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _fraction\n    path: Flairs/Thick\n    classID: 114\n    script: {fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_General_Appear",
+      "attribute": "_fraction",
+      "path": "Flairs/Thin",
+      "script": "{fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0.083333336\n        value: 0.923\n        inSlope: 0\n        outSlope: -1.8893073\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.5833333\n        value: 0.5\n        inSlope: -7.289881E-08\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _fraction\n    path: Flairs/Thin\n    classID: 114\n    script: {fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_General_Appear",
+      "attribute": "_fraction",
+      "path": "path_0x4E7D26B3_jmLrrLN",
+      "script": "{fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0.083333336\n        value: 0.858\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.5833333\n        value: 0.5\n        inSlope: 2.8479096E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _fraction\n    path: path_0x4E7D26B3_jmLrrLN\n    classID: 114\n    script: {fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_General_Disappear",
+      "attribute": "_fraction",
+      "path": "Flairs/Thick",
+      "script": "{fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0.5\n        inSlope: 0\n        outSlope: -0.24101996\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.85\n        value: 0\n        inSlope: -0.62818336\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _fraction\n    path: Flairs/Thick\n    classID: 114\n    script: {fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_General_Disappear",
+      "attribute": "_fraction",
+      "path": "Flairs/Thin",
+      "script": "{fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0.5\n        inSlope: 0\n        outSlope: -0.016711581\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.36666667\n        value: 0\n        inSlope: -1.8140155\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _fraction\n    path: Flairs/Thin\n    classID: 114\n    script: {fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_General_Lost",
+      "attribute": "m_Color.a",
+      "path": "Content/Cross",
+      "script": "{fileID: -765806418, guid: f5f67c52d1564df4a8936ccd202a3bd8, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0.5833333\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.6666667\n        value: 1\n        inSlope: -3.8146507E-06\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: m_Color.a\n    path: Content/Cross\n    classID: 114\n    script: {fileID: -765806418, guid: f5f67c52d1564df4a8936ccd202a3bd8, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_VeryHardUnlocked",
+      "attribute": "_center",
+      "path": "Flairs/Thin",
+      "script": "{fileID: 11500000, guid: 0c5c97c89740a4df1852342f92d9dd2a, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 1.6333333\n        value: 0\n        inSlope: 0\n        outSlope: -4.1140323\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 1.8666667\n        value: -1.0710999\n        inSlope: -2.3638875\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _center\n    path: Flairs/Thin\n    classID: 114\n    script: {fileID: 11500000, guid: 0c5c97c89740a4df1852342f92d9dd2a, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_VeryHardUnlocked",
+      "attribute": "m_Color.a",
+      "path": "Flairs/Thin",
+      "script": "{fileID: 11500000, guid: 4e192fb2144b6eca9a97a9126289fc05, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0.05\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.16666667\n        value: 1\n        inSlope: -4.3697062E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 1.6666666\n        value: 1\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 1.8833333\n        value: 0\n        inSlope: -5.6551005E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: m_Color.a\n    path: Flairs/Thin\n    classID: 114\n    script: {fileID: 11500000, guid: 4e192fb2144b6eca9a97a9126289fc05, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_VeryHardUnlocked",
+      "attribute": "_fraction",
+      "path": "Flairs/Thin",
+      "script": "{fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0.05\n        value: 0.84435916\n        inSlope: 0\n        outSlope: -2.1620383\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.33333334\n        value: 0.5\n        inSlope: -4.6785527E-08\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _fraction\n    path: Flairs/Thin\n    classID: 114\n    script: {fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Win",
+      "attribute": "m_Color.a",
+      "path": "MidAnim/CoinFlairContainer/CoinFlair",
+      "script": "{fileID: 11500000, guid: 4e192fb2144b6eca9a97a9126289fc05, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.33333334\n        value: 1\n        inSlope: -5.3644175E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 4.0333333\n        value: 1\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 4.133333\n        value: 0\n        inSlope: -1.0682784E-06\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: m_Color.a\n    path: MidAnim/CoinFlairContainer/CoinFlair\n    classID: 114\n    script: {fileID: 11500000, guid: 4e192fb2144b6eca9a97a9126289fc05, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Win",
+      "attribute": "_fraction",
+      "path": "MidAnim/CoinFlairContainer/CoinFlair",
+      "script": "{fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0.4\n        inSlope: 0\n        outSlope: 0.7137249\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.18333334\n        value: 0.5\n        inSlope: -4.4763677E-08\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 4.0333333\n        value: 0.5\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 4.4333334\n        value: 0.27994788\n        inSlope: -3.5744213E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _fraction\n    path: MidAnim/CoinFlairContainer/CoinFlair\n    classID: 114\n    script: {fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Win",
+      "attribute": "_fraction",
+      "path": "EnemyLineup/Content/Bounds/Flair",
+      "script": "{fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0.5\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 4.016667\n        value: 0.5\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 4.2\n        value: 0\n        inSlope: -1.0788713E-06\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _fraction\n    path: EnemyLineup/Content/Bounds/Flair\n    classID: 114\n    script: {fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Win",
+      "attribute": "_center",
+      "path": "MidAnim/BackgroundFlair",
+      "script": "{fileID: 11500000, guid: 0c5c97c89740a4df1852342f92d9dd2a, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0.54\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 4.0333333\n        value: 0.54\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 4.1666665\n        value: -0.66\n        inSlope: -11.390155\n        outSlope: -11.390154\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 4.266667\n        value: -2.0380354\n        inSlope: -13.780296\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _center\n    path: MidAnim/BackgroundFlair\n    classID: 114\n    script: {fileID: 11500000, guid: 0c5c97c89740a4df1852342f92d9dd2a, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Win",
+      "attribute": "_corners",
+      "path": "MidAnim/BackgroundFlair",
+      "script": "{fileID: 11500000, guid: 0c5c97c89740a4df1852342f92d9dd2a, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: -0.21\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 4.0333333\n        value: -0.21\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 4.1666665\n        value: 0.23\n        inSlope: 1.9736993\n        outSlope: 1.9736998\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 4.266667\n        value: 0.2947399\n        inSlope: 0.647397\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _corners\n    path: MidAnim/BackgroundFlair\n    classID: 114\n    script: {fileID: 11500000, guid: 0c5c97c89740a4df1852342f92d9dd2a, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Win",
+      "attribute": "_centerX",
+      "path": "MidAnim/Header/Flair",
+      "script": "{fileID: 11500000, guid: 0c5c97c89740a4df1852342f92d9dd2a, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0.11\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 4.0333333\n        value: 0.11\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 4.1666665\n        value: -0.53\n        inSlope: -9.859361\n        outSlope: -9.859361\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 4.25\n        value: -2.026195\n        inSlope: -17.954311\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _centerX\n    path: MidAnim/Header/Flair\n    classID: 114\n    script: {fileID: 11500000, guid: 0c5c97c89740a4df1852342f92d9dd2a, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Win",
+      "attribute": "_sidesX",
+      "path": "MidAnim/Header/Flair",
+      "script": "{fileID: 11500000, guid: 0c5c97c89740a4df1852342f92d9dd2a, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 4.0333333\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 4.1666665\n        value: 0.15334225\n        inSlope: 1.7206168E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 4.25\n        value: -0.10725142\n        inSlope: -2.8984468\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _sidesX\n    path: MidAnim/Header/Flair\n    classID: 114\n    script: {fileID: 11500000, guid: 0c5c97c89740a4df1852342f92d9dd2a, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Win",
+      "attribute": "m_Color.a",
+      "path": "MidAnim/Header/Flair",
+      "script": "{fileID: 11500000, guid: 4e192fb2144b6eca9a97a9126289fc05, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 1\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 4.05\n        value: 1\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 4.25\n        value: 0\n        inSlope: -5.341392E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: m_Color.a\n    path: MidAnim/Header/Flair\n    classID: 114\n    script: {fileID: 11500000, guid: 4e192fb2144b6eca9a97a9126289fc05, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Win",
+      "attribute": "m_Color.a",
+      "path": "MidAnim/BackgroundFlair",
+      "script": "{fileID: 11500000, guid: 4e192fb2144b6eca9a97a9126289fc05, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0.6666667\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.78333336\n        value: 1\n        inSlope: -2.0791392E-06\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 4.016667\n        value: 1\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 4.266667\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: m_Color.a\n    path: MidAnim/BackgroundFlair\n    classID: 114\n    script: {fileID: 11500000, guid: 4e192fb2144b6eca9a97a9126289fc05, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Win",
+      "attribute": "_fraction",
+      "path": "MidAnim/BackgroundFlair",
+      "script": "{fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0.6666667\n        value: 0.72090137\n        inSlope: 0\n        outSlope: -2.7480159\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.98333335\n        value: 0.5\n        inSlope: -2.06079E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _fraction\n    path: MidAnim/BackgroundFlair\n    classID: 114\n    script: {fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}\n"
+    },
+    {
+      "clip": "EndOfLevel_Win",
+      "attribute": "_fraction",
+      "path": "MidAnim/Header/Flair",
+      "script": "{fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0.6666667\n        value: 0.632\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 1.0666667\n        value: 0.5\n        inSlope: 6.258488E-08\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _fraction\n    path: MidAnim/Header/Flair\n    classID: 114\n    script: {fileID: 11500000, guid: 5fa12e47617e992df4ef4cc964b39719, type: 3}\n"
+    },
+    {
+      "clip": "EnemyLineupIcon_Drop",
+      "attribute": "m_EffectDistance.x",
+      "path": "Seen",
+      "script": "{fileID: 1573420865, guid: f5f67c52d1564df4a8936ccd202a3bd8, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 2\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.05\n        value: 1\n        inSlope: 6.6709517E-06\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: m_EffectDistance.x\n    path: Seen\n    classID: 114\n    script: {fileID: 1573420865, guid: f5f67c52d1564df4a8936ccd202a3bd8, type: 3}\n"
+    },
+    {
+      "clip": "EnemyLineupIcon_Drop",
+      "attribute": "m_EffectDistance.y",
+      "path": "Seen",
+      "script": "{fileID: 1573420865, guid: f5f67c52d1564df4a8936ccd202a3bd8, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: -5\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.05\n        value: -2\n        inSlope: -4.8160507E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: m_EffectDistance.y\n    path: Seen\n    classID: 114\n    script: {fileID: 1573420865, guid: f5f67c52d1564df4a8936ccd202a3bd8, type: 3}\n"
+    },
+    {
+      "clip": "EnemyLineupIcon_Drop",
+      "attribute": "m_EffectColor.a",
+      "path": "Seen",
+      "script": "{fileID: 1573420865, guid: f5f67c52d1564df4a8936ccd202a3bd8, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0.203\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.05\n        value: 0.453\n        inSlope: -1.6677379E-06\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: m_EffectColor.a\n    path: Seen\n    classID: 114\n    script: {fileID: 1573420865, guid: f5f67c52d1564df4a8936ccd202a3bd8, type: 3}\n"
+    },
+    {
+      "clip": "EnemyLineupIcon_Drop",
+      "attribute": "m_Color.a",
+      "path": "Text",
+      "script": "{fileID: 708705254, guid: f5f67c52d1564df4a8936ccd202a3bd8, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0.016666668\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.05\n        value: 0.8\n        inSlope: -9.229183E-06\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.083333336\n        value: 0.7\n        inSlope: -1.0957322E-06\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: m_Color.a\n    path: Text\n    classID: 114\n    script: {fileID: 708705254, guid: f5f67c52d1564df4a8936ccd202a3bd8, type: 3}\n"
+    },
+    {
+      "clip": "FloatingIcon_Appear",
+      "attribute": "_radial",
+      "path": "Height/Rotate/Scale/IconCanvas/MaskedSprite",
+      "script": "{fileID: 11500000, guid: fca3c0ceff815afe1185fa7b247e55ac, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0.48333332\n        value: 0\n        inSlope: 0\n        outSlope: 2.3863666\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.71666664\n        value: 1\n        inSlope: 2.1566067\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _radial\n    path: Height/Rotate/Scale/IconCanvas/MaskedSprite\n    classID: 114\n    script: {fileID: 11500000, guid: fca3c0ceff815afe1185fa7b247e55ac, type: 3}\n"
+    },
+    {
+      "clip": "FloatingIcon_Appear",
+      "attribute": "shaderSettings.brightness",
+      "path": "Height/Rotate/Scale/IconCanvas/MaskedSprite",
+      "script": "{fileID: 11500000, guid: fca3c0ceff815afe1185fa7b247e55ac, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 1.1\n        value: 1\n        inSlope: 0\n        outSlope: 30.000029\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 1.1666666\n        value: 3\n        inSlope: 30.000029\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: shaderSettings.brightness\n    path: Height/Rotate/Scale/IconCanvas/MaskedSprite\n    classID: 114\n    script: {fileID: 11500000, guid: fca3c0ceff815afe1185fa7b247e55ac, type: 3}\n"
+    },
+    {
+      "clip": "Level_Hover",
+      "attribute": "m_Color.b",
+      "path": "MapScale/Map",
+      "script": "{fileID: -765806418, guid: f5f67c52d1564df4a8936ccd202a3bd8, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.16666667\n        value: 1\n        inSlope: -1.0728835E-06\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: m_Color.b\n    path: MapScale/Map\n    classID: 114\n    script: {fileID: -765806418, guid: f5f67c52d1564df4a8936ccd202a3bd8, type: 3}\n"
+    },
+    {
+      "clip": "Level_Hover",
+      "attribute": "m_Color.a",
+      "path": "MapScale/HoverScale/HoverFlair",
+      "script": "{fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.083333336\n        value: 1\n        inSlope: -2.145767E-06\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: m_Color.a\n    path: MapScale/HoverScale/HoverFlair\n    classID: 114\n    script: {fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}\n"
+    },
+    {
+      "clip": "Level_Playable",
+      "attribute": "m_Color.r",
+      "path": "MapScale/HoverScale/HoverFlair",
+      "script": "{fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0.78676474\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.16666667\n        value: 1\n        inSlope: 4.0700633E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: m_Color.r\n    path: MapScale/HoverScale/HoverFlair\n    classID: 114\n    script: {fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}\n"
+    },
+    {
+      "clip": "Level_Playable",
+      "attribute": "m_Color.g",
+      "path": "MapScale/HoverScale/HoverFlair",
+      "script": "{fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0.78676474\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.16666667\n        value: 0.778499\n        inSlope: 8.868169E-09\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: m_Color.g\n    path: MapScale/HoverScale/HoverFlair\n    classID: 114\n    script: {fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}\n"
+    },
+    {
+      "clip": "Level_Playable",
+      "attribute": "m_Color.b",
+      "path": "MapScale/HoverScale/HoverFlair",
+      "script": "{fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0.78676474\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.16666667\n        value: 0.38235295\n        inSlope: 4.3388673E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: m_Color.b\n    path: MapScale/HoverScale/HoverFlair\n    classID: 114\n    script: {fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}\n"
+    },
+    {
+      "clip": "Level_Unlock_End",
+      "attribute": "_fade",
+      "path": "MapScale/UnlockFlair",
+      "script": "{fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.6\n        value: 0.6787567\n        inSlope: 1.3082956E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _fade\n    path: MapScale/UnlockFlair\n    classID: 114\n    script: {fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}\n"
+    },
+    {
+      "clip": "Level_Unlock_Start",
+      "attribute": "m_Color.a",
+      "path": "MapScale/UnlockFlair",
+      "script": "{fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0\n        inSlope: 0\n        outSlope: 12.296632\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.083333336\n        value: 0.9745061\n        inSlope: -4.0445232E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.33333334\n        value: 0.63980055\n        inSlope: 7.1623725E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: m_Color.a\n    path: MapScale/UnlockFlair\n    classID: 114\n    script: {fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}\n"
+    },
+    {
+      "clip": "Level_Won",
+      "attribute": "_progress",
+      "path": "MapScale/WinFlair2",
+      "script": "{fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0\n        inSlope: 0\n        outSlope: 1.8181818\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.55\n        value: 1\n        inSlope: -1.2186932E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _progress\n    path: MapScale/WinFlair2\n    classID: 114\n    script: {fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}\n"
+    },
+    {
+      "clip": "Level_Won",
+      "attribute": "_progress",
+      "path": "MapScale/WinFlair1",
+      "script": "{fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0\n        inSlope: 0\n        outSlope: 4.9065294\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.16666667\n        value: 0.8177549\n        inSlope: 1.0086955\n        outSlope: 1.008697\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.55\n        value: 1\n        inSlope: -4.4629314E-08\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _progress\n    path: MapScale/WinFlair1\n    classID: 114\n    script: {fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}\n"
+    },
+    {
+      "clip": "Level_Won",
+      "attribute": "_progress",
+      "path": "MapScale/WinFlair0",
+      "script": "{fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0\n        inSlope: 0\n        outSlope: 1.8181818\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.55\n        value: 1\n        inSlope: -1.2186932E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _progress\n    path: MapScale/WinFlair0\n    classID: 114\n    script: {fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}\n"
+    },
+    {
+      "clip": "Level_Won",
+      "attribute": "_fade",
+      "path": "MapScale/WinFlair2",
+      "script": "{fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0.31666666\n        value: 0\n        inSlope: 0\n        outSlope: 4.285714\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.55\n        value: 1\n        inSlope: -2.3952128E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _fade\n    path: MapScale/WinFlair2\n    classID: 114\n    script: {fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}\n"
+    },
+    {
+      "clip": "Level_Won",
+      "attribute": "_fade",
+      "path": "MapScale/WinFlair1",
+      "script": "{fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 1.1\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 1.8\n        value: 1\n        inSlope: 1.4285715\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _fade\n    path: MapScale/WinFlair1\n    classID: 114\n    script: {fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}\n"
+    },
+    {
+      "clip": "Level_Won",
+      "attribute": "_fade",
+      "path": "MapScale/WinFlair0",
+      "script": "{fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 1.1\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 1.8\n        value: 1\n        inSlope: -3.2580593E-07\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _fade\n    path: MapScale/WinFlair0\n    classID: 114\n    script: {fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}\n"
+    },
+    {
+      "clip": "Longship_Dragon_Land",
+      "attribute": "script_0xDDA0FD2C_omWOkrJ",
+      "path": "",
+      "script": "{fileID: 11500000, guid: 59221143e01691b3e0f92b0c1c51b279, type: 3}",
+      "recipientOccurrences": 3,
+      "policy": "source-only unresolved legacy Longship property: actual source script identified, no matching current source field CRC; effect not recovered, do not classify as proven AI",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 1\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.68333334\n        value: 1\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: script_0xDDA0FD2C_omWOkrJ\n    path:\n    classID: 114\n    script: {fileID: 11500000, guid: 59221143e01691b3e0f92b0c1c51b279, type: 3}\n"
+    },
+    {
+      "clip": "Longship_Tiny_Land",
+      "attribute": "script_0xDDA0FD2C_omWOkrJ",
+      "path": "",
+      "script": "{fileID: 11500000, guid: 59221143e01691b3e0f92b0c1c51b279, type: 3}",
+      "recipientOccurrences": 1,
+      "policy": "source-only unresolved legacy Longship property: actual source script identified, no matching current source field CRC; effect not recovered, do not classify as proven AI",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 1\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.6666667\n        value: 1\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: script_0xDDA0FD2C_omWOkrJ\n    path:\n    classID: 114\n    script: {fileID: 11500000, guid: 59221143e01691b3e0f92b0c1c51b279, type: 3}\n"
+    },
+    {
+      "clip": "Onehanded_Attack",
+      "attribute": "script_0x44B45920_hIViNSJ",
+      "path": "",
+      "script": "{fileID: 0}",
+      "recipientOccurrences": 3,
+      "policy": "source-only: original binary GenericBinding script pointer is null(0/0); no original target consumer to restore",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0\n        inSlope: 0\n        outSlope: Infinity\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.33333334\n        value: 1\n        inSlope: 0\n        outSlope: Infinity\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.41666666\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: script_0x44B45920_hIViNSJ\n    path:\n    classID: 114\n    script: {fileID: 0}\n"
+    },
+    {
+      "clip": "Onehanded_Parry",
+      "attribute": "script_0x25E98C51_uVQkvwL",
+      "path": "",
+      "script": "{fileID: 0}",
+      "recipientOccurrences": 3,
+      "policy": "excluded gameplay: CRC matches parryAnim; original Shield.ModifyAttack damage/audio semantics; this Onehanded source binding additionally has null script pointer",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0\n        inSlope: 0\n        outSlope: Infinity\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.083333336\n        value: 1\n        inSlope: 0\n        outSlope: Infinity\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.36666667\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: script_0x25E98C51_uVQkvwL\n    path:\n    classID: 114\n    script: {fileID: 0}\n"
+    },
+    {
+      "clip": "SlotFlair_Flair",
+      "attribute": "_progress",
+      "path": "Flair2",
+      "script": "{fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0\n        inSlope: 0\n        outSlope: 3.4720695\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.45\n        value: 0.8658685\n        inSlope: 0.64383066\n        outSlope: 0.6438312\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.8333333\n        value: 1\n        inSlope: -4.6400583E-08\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _progress\n    path: Flair2\n    classID: 114\n    script: {fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}\n"
+    },
+    {
+      "clip": "SlotFlair_Flair",
+      "attribute": "_progress",
+      "path": "Flair1",
+      "script": "{fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0\n        inSlope: 0\n        outSlope: 3.3092556\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.36666667\n        value: 0.8658685\n        inSlope: 0.64383096\n        outSlope: 0.6438312\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.8333333\n        value: 1\n        inSlope: 6.7366294E-08\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _progress\n    path: Flair1\n    classID: 114\n    script: {fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}\n"
+    },
+    {
+      "clip": "SlotFlair_Flair",
+      "attribute": "_progress",
+      "path": "Flair0",
+      "script": "{fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0\n        inSlope: 0\n        outSlope: 3.3124578\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.25\n        value: 0.8658685\n        inSlope: 0.6438303\n        outSlope: 0.6438312\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.8333333\n        value: 1\n        inSlope: 7.888025E-08\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _progress\n    path: Flair0\n    classID: 114\n    script: {fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}\n"
+    },
+    {
+      "clip": "SlotFlair_Flair",
+      "attribute": "_fade",
+      "path": "Flair0",
+      "script": "{fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 1.1833333\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 1.7\n        value: 0.66456044\n        inSlope: 0.9999999\n        outSlope: 0.9999999\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 2.1833334\n        value: 1\n        inSlope: 2.0479936E-09\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _fade\n    path: Flair0\n    classID: 114\n    script: {fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}\n"
+    },
+    {
+      "clip": "SlotFlair_Flair",
+      "attribute": "_fade",
+      "path": "Flair1",
+      "script": "{fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 1.2333333\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 1.7666667\n        value: 0.66456044\n        inSlope: 1.0000001\n        outSlope: 1\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 2.2333333\n        value: 1\n        inSlope: -2.5621633E-08\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _fade\n    path: Flair1\n    classID: 114\n    script: {fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}\n"
+    },
+    {
+      "clip": "SlotFlair_Flair",
+      "attribute": "_fade",
+      "path": "Flair2",
+      "script": "{fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}",
+      "recipientOccurrences": 0,
+      "policy": "source-only non-roster UI/script binding; raw retained, original program runtime not imported",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 1.2833333\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 1.8333334\n        value: 0.66456044\n        inSlope: 1.0000005\n        outSlope: 1\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 2.2833333\n        value: 1\n        inSlope: 4.490673E-08\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: _fade\n    path: Flair2\n    classID: 114\n    script: {fileID: 11500000, guid: c9633197366d6e20b5ed141b6d30ce49, type: 3}\n"
+    },
+    {
+      "clip": "Swordsman_Attack",
+      "attribute": "script_0x44B45920_hIViNSJ",
+      "path": "",
+      "script": "{fileID: 0}",
+      "recipientOccurrences": 5,
+      "policy": "source-only: original binary GenericBinding script pointer is null(0/0); no original target consumer to restore",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0\n        inSlope: 0\n        outSlope: Infinity\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.25\n        value: 1\n        inSlope: 0\n        outSlope: Infinity\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.5\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: script_0x44B45920_hIViNSJ\n    path:\n    classID: 114\n    script: {fileID: 0}\n"
+    },
+    {
+      "clip": "Swordsman_Clash",
+      "attribute": "script_0x44B45920_hIViNSJ",
+      "path": "",
+      "script": "{fileID: 0}",
+      "recipientOccurrences": 6,
+      "policy": "source-only: original binary GenericBinding script pointer is null(0/0); no original target consumer to restore",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0.21666667\n        value: 1\n        inSlope: 0\n        outSlope: Infinity\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.33333334\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: script_0x44B45920_hIViNSJ\n    path:\n    classID: 114\n    script: {fileID: 0}\n"
+    },
+    {
+      "clip": "Swordsman_Parry",
+      "attribute": "parryAnim",
+      "path": "",
+      "script": "{fileID: 11500000, guid: 469225882f8afda107138d1e79013514, type: 3}",
+      "recipientOccurrences": 6,
+      "policy": "excluded gameplay: original Shield.ModifyAttack parry damage/audio; current battle gameplay preserved",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0\n        inSlope: 0\n        outSlope: Infinity\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.11666667\n        value: 1\n        inSlope: 0\n        outSlope: Infinity\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.48333332\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: parryAnim\n    path:\n    classID: 114\n    script: {fileID: 11500000, guid: 469225882f8afda107138d1e79013514, type: 3}\n"
+    },
+    {
+      "clip": "Twohanded_Attack",
+      "attribute": "script_0x44B45920_hIViNSJ",
+      "path": "",
+      "script": "{fileID: 0}",
+      "recipientOccurrences": 1,
+      "policy": "source-only: original binary GenericBinding script pointer is null(0/0); no original target consumer to restore",
+      "sourceCurve": "  - curve:\n      serializedVersion: 2\n      m_Curve:\n      - serializedVersion: 3\n        time: 0\n        value: 0\n        inSlope: 0\n        outSlope: Infinity\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.33333334\n        value: 1\n        inSlope: 0\n        outSlope: Infinity\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      - serializedVersion: 3\n        time: 0.41666666\n        value: 0\n        inSlope: 0\n        outSlope: 0\n        tangentMode: 1\n        weightedMode: 0\n        inWeight: 0.33333334\n        outWeight: 0.33333334\n      m_PreInfinity: 2\n      m_PostInfinity: 2\n      m_RotationOrder: 4\n    attribute: script_0x44B45920_hIViNSJ\n    path:\n    classID: 114\n    script: {fileID: 0}\n"
+    }
+  ],
+  "sourceCurveCount": 69,
+  "recipientCurveCount": 37
+}

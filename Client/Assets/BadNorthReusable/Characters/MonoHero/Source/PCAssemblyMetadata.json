@@ -1,0 +1,162 @@
+{
+  "source": "D:\\BadNorth_PC_Extract\\raw-export\\ExportedProject\\Assets\\GameObject\\MonoHero.prefab",
+  "sourceSha256": "23ad964354e650ea1694f3ac677ef125715f185b3acec644dc749111b2ed2b2f",
+  "preservedHierarchy": true,
+  "originalComponents": [
+    {
+      "fileID": 114694121525821480,
+      "gameObject": "1709254077376921",
+      "yaml": "--- !u!114 &114694121525821480\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 368e0c05d9a38ada4a6e26c9a13ca8bd, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  bannerSpriteGen: {fileID: 114806657225351454}\n  agentSpriteMinionGen: {fileID: 114208575754630950}\n  agentSpriteHeroGen: {fileID: 114264357844037074}\n  iconHead: {fileID: 114571878917323452}\n  iconBackground: {fileID: 114518489005915545}\n  traitSpriteBanner: {fileID: 212194081240383615}\n  traitSpriteIcon: {fileID: 212344419225485095}\n  traitInverter: {fileID: 212855482821919830}\n  colors:\n  - key: Hair\n    color: {r: 0, g: 0, b: 0, a: 0}\n    gradient:\n      serializedVersion: 2\n      key0: {r: 0.89705884, g: 0.41932493, b: 0.31001297, a: 1}\n      key1: {r: 0.78676474, g: 0.46535617, b: 0.3471021, a: 1}\n      key2: {r: 0.30147058, g: 0.251283, b: 0.21280275, a: 0}\n      key3: {r: 0.75, g: 0.6392495, b: 0.44117647, a: 0}\n      key4: {r: 0.6397059, g: 0.5739187, b: 0.45626083, a: 0}\n      key5: {r: 0.6838235, g: 0.6838235, b: 0.6838235, a: 0}\n      key6: {r: 0.19117647, g: 0.17624687, b: 0.16025087, a: 0}\n      key7: {r: 0.27205884, g: 0.21356343, b: 0.19204153, a: 0}\n      ctime0: 3283\n      ctime1: 10481\n      ctime2: 20582\n      ctime3: 29421\n      ctime4: 44574\n      ctime5: 46973\n      ctime6: 50130\n      ctime7: 65535\n      atime0: 0\n      atime1: 65535\n      atime2: 0\n      atime3: 0\n      atime4: 0\n      atime5: 0\n      atime6: 0\n      atime7: 0\n      m_Mode: 0\n      m_NumColorKeys: 8\n      m_NumAlphaKeys: 2\n  - key: Skin\n    color: {r: 0, g: 0, b: 0, a: 0}\n    gradient:\n      serializedVersion: 2\n      key0: {r: 1, g: 1, b: 1, a: 1}\n      key1: {r: 1, g: 0.94451696, b: 0.92517304, a: 1}\n      key2: {r: 1, g: 0.9167343, b: 0.8878677, a: 0}\n      key3: {r: 0.9117647, g: 0.81929356, b: 0.77768165, a: 0}\n      key4: {r: 1, g: 0.94411767, b: 0.8602941, a: 0}\n      key5: {r: 0.9852941, g: 0.9363291, b: 0.8838668, a: 0}\n      key6: {r: 0, g: 0, b: 0, a: 0}\n      key7: {r: 0, g: 0, b: 0, a: 0}\n      ctime0: 7576\n      ctime1: 19698\n      ctime2: 32831\n      ctime3: 34977\n      ctime4: 37376\n      ctime5: 56065\n      ctime6: 0\n      ctime7: 0\n      atime0: 0\n      atime1: 65535\n      atime2: 0\n      atime3: 0\n      atime4: 0\n      atime5: 0\n      atime6: 0\n      atime7: 0\n      m_Mode: 0\n      m_NumColorKeys: 6\n      m_NumAlphaKeys: 2\n  - key: Maille\n    color: {r: 0, g: 0, b: 0, a: 0}\n    gradient:\n      serializedVersion: 2\n      key0: {r: 0.19215687, g: 0.39215687, b: 0.5058824, a: 1}\n      key1: {r: 0.19215687, g: 0.39215687, b: 0.5058824, a: 1}\n      key2: {r: 0.19215685, g: 0.28830278, b: 0.5058824, a: 0}\n      key3: {r: 1, g: 0.2794118, b: 0.2794118, a: 0}\n      key4: {r: 1, g: 0.2794118, b: 0.2794118, a: 0}\n      key5: {r: 1, g: 0.2794118, b: 0.2794118, a: 0}\n      key6: {r: 1, g: 0.2794118, b: 0.2794118, a: 0}\n      key7: {r: 0, g: 0, b: 0, a: 0}\n      ctime0: 0\n      ctime1: 65535\n      ctime2: 65535\n      ctime3: 65535\n      ctime4: 65535\n      ctime5: 65535\n      ctime6: 65535\n      ctime7: 0\n      atime0: 0\n      atime1: 65535\n      atime2: 0\n      atime3: 0\n      atime4: 0\n      atime5: 0\n      atime6: 0\n      atime7: 0\n      m_Mode: 0\n      m_NumColorKeys: 2\n      m_NumAlphaKeys: 2\n  - key: Padding\n    color: {r: 0, g: 0, b: 0, a: 0}\n    gradient:\n      serializedVersion: 2\n      key0: {r: 0.99264705, g: 0.99264705, b: 0.99264705, a: 1}\n      key1: {r: 0.6764706, g: 0.6221334, b: 0.5869377, a: 1}\n      key2: {r: 0.375, g: 0.29832655, b: 0.2757353, a: 0}\n      key3: {r: 1, g: 0.2794118, b: 0.2794118, a: 0}\n      key4: {r: 1, g: 0.2794118, b: 0.2794118, a: 0}\n      key5: {r: 1, g: 0.2794118, b: 0.2794118, a: 0}\n      key6: {r: 1, g: 0.2794118, b: 0.2794118, a: 0}\n      key7: {r: 0, g: 0, b: 0, a: 0}\n      ctime0: 0\n      ctime1: 32704\n      ctime2: 65535\n      ctime3: 65535\n      ctime4: 65535\n      ctime5: 65535\n      ctime6: 65535\n      ctime7: 0\n      atime0: 0\n      atime1: 65535\n      atime2: 0\n      atime3: 0\n      atime4: 0\n      atime5: 0\n      atime6: 0\n      atime7: 0\n      m_Mode: 0\n      m_NumColorKeys: 3\n      m_NumAlphaKeys: 2\n  - key: RedNose\n    color: {r: 0, g: 0, b: 0, a: 0}\n    gradient:\n      serializedVersion: 2\n      key0: {r: 0.99264705, g: 0.99264705, b: 0.99264705, a: 0.34117648}\n      key1: {r: 1, g: 1, b: 1, a: 0.9896879}\n      key2: {r: 0.375, g: 0.29832655, b: 0.2757353, a: 1}\n      key3: {r: 1, g: 0.2794118, b: 0.2794118, a: 0}\n      key4: {r: 1, g: 0.2794118, b: 0.2794118, a: 0}\n      key5: {r: 1, g: 0.2794118, b: 0.2794118, a: 0}\n      key6: {r: 1, g: 0.2794118, b: 0.2794118, a: 0}\n      key7: {r: 0, g: 0, b: 0, a: 0}\n      ctime0: 0\n      ctime1: 65535\n      ctime2: 65535\n      ctime3: 65535\n      ctime4: 65535\n      ctime5: 65535\n      ctime6: 65535\n      ctime7: 0\n      atime0: 0\n      atime1: 50382\n      atime2: 55938\n      atime3: 0\n      atime4: 0\n      atime5: 0\n      atime6: 0\n      atime7: 0\n      m_Mode: 0\n      m_NumColorKeys: 2\n      m_NumAlphaKeys: 2\n  - key: Guilded\n    color: {r: 0, g: 0, b: 0, a: 0}\n    gradient:\n      serializedVersion: 2\n      key0: {r: 1, g: 0.93529415, b: 0.5735294, a: 1}\n      key1: {r: 1, g: 0.7834686, b: 0.5514706, a: 1}\n      key2: {r: 1, g: 0.94117653, b: 0.78676474, a: 1}\n      key3: {r: 1, g: 0.94117653, b: 0.78676474, a: 0}\n      key4: {r: 1, g: 0.2794118, b: 0.2794118, a: 0}\n      key5: {r: 1, g: 0.2794118, b: 0.2794118, a: 0}\n      key6: {r: 1, g: 0.2794118, b: 0.2794118, a: 0}\n      key7: {r: 0, g: 0, b: 0, a: 0}\n      ctime0: 0\n      ctime1: 65535\n      ctime2: 50509\n      ctime3: 52150\n      ctime4: 65535\n      ctime5: 65535\n      ctime6: 65535\n      ctime7: 0\n      atime0: 0\n      atime1: 65535\n      atime2: 55938\n      atime3: 0\n      atime4: 0\n      atime5: 0\n      atime6: 0\n      atime7: 0\n      m_Mode: 0\n      m_NumColorKeys: 2\n      m_NumAlphaKeys: 2\n  - key: Leather\n    color: {r: 0, g: 0, b: 0, a: 0}\n    gradient:\n      serializedVersion: 2\n      key0: {r: 0.2352941, g: 0.14483392, b: 0.124567464, a: 1}\n      key1: {r: 0.44117647, g: 0.21292582, b: 0.19139273, a: 1}\n      key2: {r: 0.43529412, g: 0.27450982, b: 0.20784314, a: 1}\n      key3: {r: 0.625, g: 0.4785751, b: 0.3216912, a: 0}\n      key4: {r: 1, g: 0.2794118, b: 0.2794118, a: 0}\n      key5: {r: 1, g: 0.2794118, b: 0.2794118, a: 0}\n      key6: {r: 1, g: 0.2794118, b: 0.2794118, a: 0}\n      key7: {r: 0, g: 0, b: 0, a: 0}\n      ctime0: 0\n      ctime1: 16668\n      ctime2: 43311\n      ctime3: 65535\n      ctime4: 65535\n      ctime5: 65535\n      ctime6: 65535\n      ctime7: 0\n      atime0: 0\n      atime1: 65535\n      atime2: 55938\n      atime3: 0\n      atime4: 0\n      atime5: 0\n      atime6: 0\n      atime7: 0\n      m_Mode: 0\n      m_NumColorKeys: 4\n      m_NumAlphaKeys: 2\n  - key: Graying\n    color: {r: 0, g: 0, b: 0, a: 0}\n    gradient:\n      serializedVersion: 2\n      key0: {r: 0.9044118, g: 0.9044118, b: 0.9044118, a: 0}\n      key1: {r: 0.61764705, g: 0.61764705, b: 0.61764705, a: 0.9490196}\n      key2: {r: 0.75735295, g: 0.75735295, b: 0.75735295, a: 0.9411765}\n      key3: {r: 0.75735295, g: 0.75735295, b: 0.75735295, a: 0}\n      key4: {r: 1, g: 0.2794118, b: 0.2794118, a: 0}\n      key5: {r: 1, g: 0.2794118, b: 0.2794118, a: 0}\n      key6: {r: 1, g: 0.2794118, b: 0.2794118, a: 0}\n      key7: {r: 0, g: 0, b: 0, a: 0}\n      ctime0: 32326\n      ctime1: 41165\n      ctime2: 40912\n      ctime3: 40912\n      ctime4: 65535\n      ctime5: 65535\n      ctime6: 65535\n      ctime7: 0\n      atime0: 30179\n      atime1: 31947\n      atime2: 41796\n      atime3: 43690\n      atime4: 0\n      atime5: 0\n      atime6: 0\n      atime7: 0\n      m_Mode: 0\n      m_NumColorKeys: 2\n      m_NumAlphaKeys: 4\n  levelColors:\n  - key: Steel\n    color: {r: 0, g: 0, b: 0, a: 0}\n    color0: {r: 0.684, g: 0.684, b: 0.684, a: 1}\n    color1: {r: 0.72794116, g: 0.72794116, b: 0.72794116, a: 1}\n    color2: {r: 0.7794118, g: 0.7794118, b: 0.7794118, a: 1}\n    color3: {r: 0.7529412, g: 0.7529412, b: 0.7529412, a: 1}\n    multiplier: 1.1\n  - key: Gold\n    color: {r: 0, g: 0, b: 0, a: 0}\n    color0: {r: 0.707, g: 0.707, b: 0.707, a: 1}\n    color1: {r: 0.778, g: 0.778, b: 0.778, a: 1}\n    color2: {r: 0.97794116, g: 0.97794116, b: 0.97794116, a: 1}\n    color3: {r: 1, g: 0.8636916, b: 0.6911765, a: 1}\n    multiplier: 1.1\n  simpleColors: []\n  seed: 0\n  defaultMinionPrefab: {fileID: 114587765826080250, guid: d8fdab26185404343ae20bd7026d3d19, type: 2}\n  agentContainer: {fileID: 4320256170494724}\n"
+    },
+    {
+      "fileID": 114672306508523268,
+      "gameObject": "1884547391421755",
+      "yaml": "--- !u!114 &114672306508523268\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1884547391421755}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: ddbe4a7f44ce1338344b99c95de13673, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  material: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}\n"
+    },
+    {
+      "fileID": 114900271049623953,
+      "gameObject": "1243736805655561",
+      "yaml": "--- !u!114 &114900271049623953\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1243736805655561}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: b20fe07b46120494e146b1cc7e42426e, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  uniqueSeed: 0\n  normX: 0\n  normY: 0\n  fittedX: 0\n  fittedY: 0\n  sameSideX: 0\n  sameSideY: 0\n"
+    },
+    {
+      "fileID": 114518489005915545,
+      "gameObject": "1061268324235159",
+      "yaml": "--- !u!114 &114518489005915545\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1061268324235159}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: cec2ffcb12c266ca7ef119fb94610e95, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  size: {x: 300, y: 300}\n  pivot: {x: 0.5, y: 0.5}\n  border: {x: 0, y: 0, z: 0, w: 0}\n  pixelsPerUnit: 100\n  padding: 2\n  snapping: 1\n  blitShaders: []\n  innerRect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 0\n    height: 0\n  outerRect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 0\n    height: 0\n  _sprite: {fileID: 0}\n"
+    },
+    {
+      "fileID": 114967328832014496,
+      "gameObject": "1587765826080250",
+      "yaml": "--- !u!114 &114967328832014496\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1587765826080250}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 976684bb6ee453deeb80b7d7d027b910, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  key: Banner\n  deadMode: 1\n"
+    },
+    {
+      "fileID": 114107629493147155,
+      "gameObject": "1044625135789424",
+      "yaml": "--- !u!114 &114107629493147155\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1044625135789424}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: c6aa3f4855f1c7260fb882c1584c7b92, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  uniqueSeed: 0\n  flipX: 0\n  flipY: 0\n  randomOffset: {x: 0.5, y: 0.01}\n  randomRotation: 0\n  randomScale: 0.1\n  normalizationMode: 0\n  scaleAxis: 0\n"
+    },
+    {
+      "fileID": 114632746491512912,
+      "gameObject": "1589667821646929",
+      "yaml": "--- !u!114 &114632746491512912\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1589667821646929}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: e47a893b584a6a04973c44fcd6d9f9f1, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  key: Alive\n"
+    },
+    {
+      "fileID": 114726790013014859,
+      "gameObject": "1372920208702427",
+      "yaml": "--- !u!114 &114726790013014859\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1372920208702427}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: b92164895c10f185e289be6ec5094e55, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  reference: {fileID: 4217368724061974}\n  count: 6\n  width: 4.52\n  offset: -1.5\n  extraCount: 0\n"
+    },
+    {
+      "fileID": 114801075752484240,
+      "gameObject": "1025901758691103",
+      "yaml": "--- !u!114 &114801075752484240\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1025901758691103}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 976684bb6ee453deeb80b7d7d027b910, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  key: Banner\n  deadMode: 1\n"
+    },
+    {
+      "fileID": 114000955326284023,
+      "gameObject": "1025901758691103",
+      "yaml": "--- !u!114 &114000955326284023\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1025901758691103}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 03fa8610cf185fe41ffa3912ef4c9ac3, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n"
+    },
+    {
+      "fileID": 114571718729274231,
+      "gameObject": "1985305603660343",
+      "yaml": "--- !u!114 &114571718729274231\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1985305603660343}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: b92164895c10f185e289be6ec5094e55, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  reference: {fileID: 4217368724061974}\n  count: 6\n  width: 4.52\n  offset: -1.5\n  extraCount: 0\n"
+    },
+    {
+      "fileID": 114045458335737618,
+      "gameObject": "1705390221481576",
+      "yaml": "--- !u!114 &114045458335737618\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1705390221481576}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 976684bb6ee453deeb80b7d7d027b910, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  key: Banner\n  deadMode: 1\n"
+    },
+    {
+      "fileID": 114722951815217645,
+      "gameObject": "1705390221481576",
+      "yaml": "--- !u!114 &114722951815217645\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1705390221481576}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 03fa8610cf185fe41ffa3912ef4c9ac3, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n"
+    },
+    {
+      "fileID": 114215879266689626,
+      "gameObject": "1977153420339851",
+      "yaml": "--- !u!114 &114215879266689626\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1977153420339851}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: e47a893b584a6a04973c44fcd6d9f9f1, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  key: Dead\n"
+    },
+    {
+      "fileID": 114043919389829319,
+      "gameObject": "1336590748365959",
+      "yaml": "--- !u!114 &114043919389829319\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1336590748365959}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: b92164895c10f185e289be6ec5094e55, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  reference: {fileID: 4808113985169905}\n  count: 6\n  width: 4.52\n  offset: -1.5\n  extraCount: 0\n"
+    },
+    {
+      "fileID": 114026196548002408,
+      "gameObject": "1256069497284392",
+      "yaml": "--- !u!114 &114026196548002408\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1256069497284392}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 976684bb6ee453deeb80b7d7d027b910, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  key: Banner\n  deadMode: 1\n"
+    },
+    {
+      "fileID": 114572839542275309,
+      "gameObject": "1256069497284392",
+      "yaml": "--- !u!114 &114572839542275309\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1256069497284392}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 03fa8610cf185fe41ffa3912ef4c9ac3, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n"
+    },
+    {
+      "fileID": 114384403120170545,
+      "gameObject": "1161607090078389",
+      "yaml": "--- !u!114 &114384403120170545\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1161607090078389}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: b92164895c10f185e289be6ec5094e55, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  reference: {fileID: 4808113985169905}\n  count: 6\n  width: 4.52\n  offset: -1.5\n  extraCount: 0\n"
+    },
+    {
+      "fileID": 114693062532245359,
+      "gameObject": "1002669891404536",
+      "yaml": "--- !u!114 &114693062532245359\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1002669891404536}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 976684bb6ee453deeb80b7d7d027b910, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  key: Banner\n  deadMode: 1\n"
+    },
+    {
+      "fileID": 114630643969539439,
+      "gameObject": "1002669891404536",
+      "yaml": "--- !u!114 &114630643969539439\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1002669891404536}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 03fa8610cf185fe41ffa3912ef4c9ac3, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n"
+    },
+    {
+      "fileID": 114009931292380359,
+      "gameObject": "1470112387431263",
+      "yaml": "--- !u!114 &114009931292380359\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1470112387431263}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 03fa8610cf185fe41ffa3912ef4c9ac3, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n"
+    },
+    {
+      "fileID": 114829625606037309,
+      "gameObject": "1313026266067498",
+      "yaml": "--- !u!114 &114829625606037309\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1313026266067498}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: e47a893b584a6a04973c44fcd6d9f9f1, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  key: Dead\n"
+    },
+    {
+      "fileID": 114574190619683098,
+      "gameObject": "1313026266067498",
+      "yaml": "--- !u!114 &114574190619683098\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1313026266067498}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: c6aa3f4855f1c7260fb882c1584c7b92, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  uniqueSeed: 0\n  flipX: 0\n  flipY: 0\n  randomOffset: {x: 0, y: 0.1}\n  randomRotation: 0\n  randomScale: 0.1\n  normalizationMode: 0\n  scaleAxis: 0\n"
+    },
+    {
+      "fileID": 114571878917323452,
+      "gameObject": "1621510681728303",
+      "yaml": "--- !u!114 &114571878917323452\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1621510681728303}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: cec2ffcb12c266ca7ef119fb94610e95, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  size: {x: 500, y: 500}\n  pivot: {x: 0.5, y: 0.08}\n  border: {x: 0, y: 0, z: 0, w: 0}\n  pixelsPerUnit: 100\n  padding: 2\n  snapping: 1\n  blitShaders: []\n  innerRect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 0\n    height: 0\n  outerRect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 0\n    height: 0\n  _sprite: {fileID: 0}\n"
+    },
+    {
+      "fileID": 114651560128206891,
+      "gameObject": "1632457200066912",
+      "yaml": "--- !u!114 &114651560128206891\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1632457200066912}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: b20fe07b46120494e146b1cc7e42426e, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  uniqueSeed: 0\n  normX: 0\n  normY: 0\n  fittedX: 0\n  fittedY: 0\n  sameSideX: 0\n  sameSideY: 0\n"
+    },
+    {
+      "fileID": 114208575754630950,
+      "gameObject": "1634108722742392",
+      "yaml": "--- !u!114 &114208575754630950\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1634108722742392}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: cec2ffcb12c266ca7ef119fb94610e95, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  size: {x: 64, y: 126}\n  pivot: {x: 0.5, y: 0.5}\n  border: {x: 0, y: 0, z: 0, w: 0}\n  pixelsPerUnit: 100\n  padding: 2\n  snapping: 8\n  blitShaders:\n  - {fileID: 4800000, guid: 1711f387a920647438c847996feceeac, type: 3}\n  innerRect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 0\n    height: 0\n  outerRect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 0\n    height: 0\n  _sprite: {fileID: 0}\n"
+    },
+    {
+      "fileID": 114976365255789935,
+      "gameObject": "1302127217294661",
+      "yaml": "--- !u!114 &114976365255789935\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1302127217294661}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: b20fe07b46120494e146b1cc7e42426e, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  uniqueSeed: 0\n  normX: 0\n  normY: 0\n  fittedX: 0\n  fittedY: 0\n  sameSideX: 0\n  sameSideY: 0\n"
+    },
+    {
+      "fileID": 114264357844037074,
+      "gameObject": "1969106005120503",
+      "yaml": "--- !u!114 &114264357844037074\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1969106005120503}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: cec2ffcb12c266ca7ef119fb94610e95, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  size: {x: 64, y: 126}\n  pivot: {x: 0.5, y: 0.5}\n  border: {x: 0, y: 0, z: 0, w: 0}\n  pixelsPerUnit: 100\n  padding: 2\n  snapping: 8\n  blitShaders:\n  - {fileID: 4800000, guid: 1711f387a920647438c847996feceeac, type: 3}\n  innerRect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 0\n    height: 0\n  outerRect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 0\n    height: 0\n  _sprite: {fileID: 0}\n"
+    },
+    {
+      "fileID": 114703931505913403,
+      "gameObject": "1642988549198181",
+      "yaml": "--- !u!114 &114703931505913403\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1642988549198181}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: b20fe07b46120494e146b1cc7e42426e, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  uniqueSeed: 0\n  normX: 0\n  normY: 0\n  fittedX: 0\n  fittedY: 0\n  sameSideX: 0\n  sameSideY: 0\n"
+    },
+    {
+      "fileID": 114806657225351454,
+      "gameObject": "1946936116752871",
+      "yaml": "--- !u!114 &114806657225351454\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1946936116752871}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: cec2ffcb12c266ca7ef119fb94610e95, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  size: {x: 200, y: 100}\n  pivot: {x: 0.5, y: 0.5}\n  border: {x: 8, y: 8, z: 8, w: 8}\n  pixelsPerUnit: 150\n  padding: 4\n  snapping: 1\n  blitShaders:\n  - {fileID: 4800000, guid: 1711f387a920647438c847996feceeac, type: 3}\n  innerRect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 0\n    height: 0\n  outerRect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 0\n    height: 0\n  _sprite: {fileID: 0}\n"
+    },
+    {
+      "fileID": 114085275382694935,
+      "gameObject": "1711914853252429",
+      "yaml": "--- !u!114 &114085275382694935\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1711914853252429}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: b20fe07b46120494e146b1cc7e42426e, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  uniqueSeed: 0\n  normX: 0\n  normY: 0\n  fittedX: 0\n  fittedY: 0\n  sameSideX: 0\n  sameSideY: 0\n"
+    }
+  ]
+}

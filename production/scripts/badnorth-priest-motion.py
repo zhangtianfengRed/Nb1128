@@ -6,6 +6,9 @@ scale, so the staff never inherits the sleeve's texture scale or leaves the hand
 import math
 
 MODEL = None
+FEEL_PERIOD = .6666667
+FEEL_SCALES = [1.0, 1.008, .995, 1.004]
+FEEL_X = [0, .0007, -.0005, .0002]
 
 
 def configure(parts, rectangles, scales, pivots):
@@ -14,15 +17,21 @@ def configure(parts, rectangles, scales, pivots):
     def add(name, parent, position=(0, 0, 0), scale=1, part=None):
         nodes[name] = {'parent': parent, 'position': list(position), 'scale': scale, 'part': part}
     add('Rig', None)
-    add('Body', 'Rig')
+    add('BodyFeel', 'Rig')
+    add('Body', 'BodyFeel')
     add('Torso', 'Body', (0, .005, 0), scales['Torso'], 'Torso')
     add('Neck', 'Body', (0, .285, 0))
     add('Head', 'Neck', scale=scales['Head'], part='Head')
-    # The robe texture already contains round shoulders. These joints meet their
-    # LOWER silhouette edge; the sleeve's upper cut edge pivots at the joint.
-    add('ShoulderLeft', 'Body', (-.074, .190, 0))
+    # Static sockets bury the sleeve's pointed upper root INTO the robe's round
+    # shoulder. Animated joints have zero local offset; rest placement remains
+    # editable without position keys overwriting the user's socket adjustment.
+    add('ShoulderSocketLeft', 'Body', (-.078, .255, 0))
+    nodes['ShoulderSocketLeft']['staticBind'] = True
+    add('ShoulderLeft', 'ShoulderSocketLeft')
     add('ArmLeft', 'ShoulderLeft', scale=scales['ArmLeft'], part='ArmLeft')
-    add('ShoulderRight', 'Body', (.093, .222, 0))
+    add('ShoulderSocketRight', 'Body', (.086, .278, 0))
+    nodes['ShoulderSocketRight']['staticBind'] = True
+    add('ShoulderRight', 'ShoulderSocketRight')
     add('ArmRight', 'ShoulderRight', scale=scales['ArmRight'], part='ArmRight')
     x, y, width, height = rectangles['ArmRight']
     # Actual hand center on approved atlas. Convert through the sleeve sprite's
@@ -167,6 +176,28 @@ def pose(action, t, length):
             if node['part']:
                 state[name]['alpha'] = 0 if node['part'] == 'HealSigil' else envelope(t, [(0, 1), (.48, 1), (.8, 0)])
     return state
+
+
+def feel_pose(action, t):
+    # Native sprite poses change ~6 times/second; this is a shared cutout-cluster
+    # approximation, not material noise or per-limb random movement.
+    if action == 'Death' or (action == 'Hit' and t >= .25):
+        return {'position': [0, 0, 0], 'rotation': [0, 0, 0, 1], 'scale': [1, 1, 1]}
+    phase = (t + (.5 if action == 'Heal' else 0)) % FEEL_PERIOD
+    index = 0 if phase >= .65 else min(3, int((phase + 1e-9) / (1 / 6)))
+    return {'position': [FEEL_X[index], 0, 0], 'rotation': [0, 0, 0, 1], 'scale': [FEEL_SCALES[index]] * 3}
+
+
+def feel_keyframes(action, length):
+    offset = .5 if action == 'Heal' else 0
+    times = {0., length}
+    for cycle in range(-1, 4):
+        for change in (0, 1/6, 1/3, .5, .65):
+            t=cycle*FEEL_PERIOD + change - offset
+            if 0<t<length:times.add(t)
+    if action == 'Hit':times.add(.25)
+    if action == 'Death':times={0.,length}
+    return [(t, feel_pose(action, t))for t in sorted(times)]
 
 
 def keyframes(action, length):

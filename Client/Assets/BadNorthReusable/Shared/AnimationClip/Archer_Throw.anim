@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!74 &7400000
 AnimationClip:
-  serializedVersion: 7
+  serializedVersion: 6
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -38,7 +38,7 @@ AnimationClip:
       - serializedVersion: 3
         time: 0.6666667
         value: {x: 15.245001, y: -12.295001, z: 15.102001}
-        inSlope: {x: -3.1550528E-05, y: -2.0494113E-05, z: -2.2675911E-05}
+        inSlope: {x: -3.155052E-05, y: -4.083917E-05, z: -2.3308514E-06}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 1
         weightedMode: 0
@@ -56,7 +56,7 @@ AnimationClip:
         time: 0
         value: {x: 0, y: 0, z: 0.173}
         inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: -Infinity, y: -Infinity, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 1
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
@@ -64,8 +64,8 @@ AnimationClip:
       - serializedVersion: 3
         time: 0.083333336
         value: {x: 0, y: 0, z: 0.1851}
-        inSlope: {x: 0, y: 0, z: -2.5963807E-08}
-        outSlope: {x: -Infinity, y: -Infinity, z: 0}
+        inSlope: {x: 0, y: 0, z: 5.350906E-08}
+        outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 1
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
@@ -74,7 +74,7 @@ AnimationClip:
         time: 0.25
         value: {x: 0, y: 0, z: 0.173}
         inSlope: {x: 0, y: 0, z: -0.060239993}
-        outSlope: {x: -Infinity, y: -Infinity, z: -0.06024002}
+        outSlope: {x: 0, y: 0, z: -0.06024002}
         tangentMode: 1
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
@@ -91,7 +91,7 @@ AnimationClip:
       - serializedVersion: 3
         time: 0.6666667
         value: {x: -0.008, y: -0.022, z: 0.109}
-        inSlope: {x: 3.4332274E-08, y: 9.441376E-08, z: 1.245419E-07}
+        inSlope: {x: 1.4464054E-08, y: 1.4940868E-08, z: -3.440387E-08}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 1
         weightedMode: 0
@@ -109,7 +109,7 @@ AnimationClip:
         time: 0
         value: {x: 1, y: 0.55550283, z: 1.731163}
         inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: -Infinity, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 1
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
@@ -117,8 +117,8 @@ AnimationClip:
       - serializedVersion: 3
         time: 0.083333336
         value: {x: 1, y: 1.0548527, z: 0.7473293}
-        inSlope: {x: 0, y: -1.0714887E-06, z: 2.1110782E-06}
-        outSlope: {x: -Infinity, y: 0, z: 0}
+        inSlope: {x: 0, y: 1.471643E-06, z: 2.111078E-06}
+        outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 1
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
@@ -127,7 +127,7 @@ AnimationClip:
         time: 0.25
         value: {x: 1, y: 1, z: 1}
         inSlope: {x: 0, y: 1.2952042E-07, z: -5.002397E-07}
-        outSlope: {x: -Infinity, y: -Infinity, z: -Infinity}
+        outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 1
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
@@ -161,8 +161,6 @@ AnimationClip:
       typeID: 4
       customType: 0
       isPPtrCurve: 0
-      isIntCurve: 0
-      isSerializeReferenceCurve: 0
     - serializedVersion: 2
       path: 1213808268
       attribute: 4
@@ -170,8 +168,6 @@ AnimationClip:
       typeID: 4
       customType: 4
       isPPtrCurve: 0
-      isIntCurve: 0
-      isSerializeReferenceCurve: 0
     - serializedVersion: 2
       path: 1213808268
       attribute: 3
@@ -179,8 +175,6 @@ AnimationClip:
       typeID: 4
       customType: 0
       isPPtrCurve: 0
-      isIntCurve: 0
-      isSerializeReferenceCurve: 0
     pptrCurveMapping: []
   m_AnimationClipSettings:
     serializedVersion: 2

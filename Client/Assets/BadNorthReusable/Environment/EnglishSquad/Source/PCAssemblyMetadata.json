@@ -1,0 +1,47 @@
+{
+  "source": "D:\\BadNorth_PC_Extract\\raw-export\\ExportedProject\\Assets\\GameObject\\EnglishSquad.prefab",
+  "sourceSha256": "e8cf4dbcf3682e26582409112f4111df012f5986cc262cacaefea24b9d567dc8",
+  "preservedHierarchy": true,
+  "originalComponents": [
+    {
+      "fileID": 114099118695303065,
+      "gameObject": "1709254077376921",
+      "yaml": "--- !u!114 &114099118695303065\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 7316c08a543d24690a3b04fb1da5b2b0, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  faction: {fileID: 0}\n  level: 0\n  stateRoot:\n    updateHash: 4\n  agents: []\n  livingAgents: []\n  bounds:\n    m_Center: {x: 0, y: 0, z: 0}\n    m_Extent: {x: 0, y: 0, z: 0}\n  averageDirection: {x: 0, y: 0, z: 0}\n  pather: {fileID: 114589667821646929}\n  navSpotOccupant: {fileID: 0}\n  upgradeManager: {fileID: 114002669891404536}\n  squadTemplate: {fileID: 0}\n  hero:\n    id: 0\n    nameTerm:\n    hue: 0\n    propertyBank:\n      tags: []\n      ranges: []\n      probability: 1\n    deathLevelId: 0\n    recruited: 0\n    _alive: 0\n    _coins: 0\n    classUpgrade:\n      level: 0\n    itemUpgrade:\n      level: 0\n    skillUpgrade:\n      level: 0\n    traitUpgrade:\n      level: 0\n    maxUsesPerTurn: 0\n    timesUsedThisTurn: 0\n    discount: 0\n    discountType: 0\n  maxCount: 9\n  standard: {fileID: 0}\n  idealHeroDist: 0.5\n"
+    },
+    {
+      "fileID": 114243736805655561,
+      "gameObject": "1709254077376921",
+      "yaml": "--- !u!114 &114243736805655561\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 62a351b8b8b5ceaef5a92091c01500d4, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  threats: []\n"
+    },
+    {
+      "fileID": 114061268324235159,
+      "gameObject": "1709254077376921",
+      "yaml": "--- !u!114 &114061268324235159\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 7b583600931e8e8e9152df04638d82a3, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n"
+    },
+    {
+      "fileID": 114709867586078768,
+      "gameObject": "1730242686860875",
+      "yaml": "--- !u!114 &114709867586078768\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1730242686860875}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: e0498559bd62a58b988ee1a81b779ab9, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  pathEnd: {fileID: 1724804207875695}\n  path: {fileID: 1618682377417806}\n"
+    },
+    {
+      "fileID": 114044625135789424,
+      "gameObject": "1730242686860875",
+      "yaml": "--- !u!114 &114044625135789424\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1730242686860875}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: f709d86de7c82ef46455e14cea2b46cc, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n"
+    },
+    {
+      "fileID": 114589667821646929,
+      "gameObject": "1730242686860875",
+      "yaml": "--- !u!114 &114589667821646929\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1730242686860875}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: a2c4d2868f8bab5d8a26630119812512, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  agentComponents: []\n"
+    },
+    {
+      "fileID": 114372920208702427,
+      "gameObject": "1730242686860875",
+      "yaml": "--- !u!114 &114372920208702427\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1730242686860875}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 1802f15aa93ddbc98ae9733f4505932e, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  agentComponents: []\n  arrived: 0\n"
+    },
+    {
+      "fileID": 114002669891404536,
+      "gameObject": "1703437598541787",
+      "yaml": "--- !u!114 &114002669891404536\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1703437598541787}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 5aab945aaad72bc314d87cb4aee93a23, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n"
+    }
+  ]
+}

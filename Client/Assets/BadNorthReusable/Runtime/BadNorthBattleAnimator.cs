@@ -13,6 +13,7 @@ namespace BadNorthReusable
         BadNorthCharacter character;
         Animator controller;
         Transform aimer;
+        BadNorthPcVisualMotion pcMotion;
         Transform arrowNock;
         GameObject heldArrow;
         string family;
@@ -38,6 +39,7 @@ namespace BadNorthReusable
                 : Has("Twohanded_Idle") ? "Twohanded" : Has("Onehanded_Attack") ? "Onehanded" : "Swordsman";
             aimer = transform.Find("BounceAnim/SpearAim");
             if (!aimer) aimer = transform.Find("BounceAnim/BowAimer");
+            pcMotion = GetComponent<BadNorthPcVisualMotion>();
             arrowNock = family == "Archer" ? transform.Find("BounceAnim/BowAimer/ArrowAnim") : null;
             var held = arrowNock ? arrowNock.Find("BattleHeldArrow") : null;
             heldArrow = held ? held.gameObject : null;
@@ -154,7 +156,8 @@ namespace BadNorthReusable
             // battle camera when aiming vertically instead of rolling it edge-on.
             Vector3 aimUp = family == "Priest" ? new Vector3(-local.y, local.x, 0f)
                 : Mathf.Abs(Vector3.Dot(local.normalized, Vector3.up)) > .99f ? Vector3.back : Vector3.up;
-            aimer.localRotation = Quaternion.LookRotation(local, aimUp);
+            aimer.localRotation = pcMotion && family == "Archer"
+                ? pcMotion.ResolveLocalAim(local, aimUp) : Quaternion.LookRotation(local, aimUp);
         }
 
         public bool TryGetShotOrigin(out Vector3 origin)

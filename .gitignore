@@ -42,6 +42,9 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+# Local asset-migration snapshots; keep manifests and validation reports.
+/production/reports/badnorth-pc-20261015/target-baseline/
+/production/reports/badnorth-priest-20261015/**/baseline/
 .venv/
 venv/
 

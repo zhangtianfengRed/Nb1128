@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!43 &4300000
 Mesh:
-  serializedVersion: 12
+  serializedVersion: 9
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -27,9 +27,6 @@ Mesh:
   m_BindPose: []
   m_BoneNameHashes:
   m_RootBoneNameHash: 0
-  m_BonesAABB: []
-  m_VariableBoneCountWeights:
-    m_Data:
   m_MeshCompression: 0
   m_IsReadable: 1
   m_KeepVertices: 1
@@ -37,7 +34,7 @@ Mesh:
   m_IndexFormat: 0
   m_IndexBuffer: 000001000200000002000300000003000400000004000500050004000600060004000700070008000600070009000800060008000a000b0006000a000b000a000c000a0008000d000e000f0010000e0011000f0010000f0012001300140015001600170018001600180019001a00170016001a0016001b001c001d001e001c001f001d001f0020001d0021001f001c00210022001f0021002300220021001c00240024001c00250026002700280029002700260029002a0027002b002a0029002c002a002b002d002e002f002d002f0030002f002e00310032002e002d00320033002e0031002e0033003400330032003400320035003600330034003100330036003700310036003700360038003600390038003400390036003a00310037003a002f0031003b002f003a0034003c003900
   m_VertexData:
-    serializedVersion: 3
+    serializedVersion: 2
     m_VertexCount: 61
     m_Channels:
     - stream: 0
@@ -154,25 +151,12 @@ Mesh:
     m_Center: {x: 0.16237926, y: 0, z: -0.0736084}
     m_Extent: {x: 0.33762074, y: 0.5, z: 0.4263916}
   m_MeshUsageFlags: 0
-  m_CookingOptions: 30
   m_BakedConvexCollisionMesh:
   m_BakedTriangleCollisionMesh:
   m_MeshMetrics[0]: 1
   m_MeshMetrics[1]: 1
-  m_MeshOptimizationFlags: -1
+  m_MeshOptimized: 1
   m_StreamData:
-    serializedVersion: 2
     offset: 0
     size: 0
     path:
-  m_MeshLodInfo:
-    serializedVersion: 2
-    m_LodSelectionCurve:
-      m_LodSlope: 0
-      m_LodBias: 0
-    m_NumLevels: 1
-    m_SubMeshes:
-    - serializedVersion: 2
-      m_Levels:
-      - m_IndexStart: 0
-        m_IndexCount: 0

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
@@ -21,6 +22,10 @@ namespace BadNorthReusable.Editor
         [Serializable] class BindingMap { public BindingMapEntry[] paths; }
         [Serializable] class BindingMapEntry { public string source; public string target; }
         static Manifest sourceManifest;
+        [Serializable] class PcCatalog { public PcEntry[] characters; }
+        [Serializable] class PcEntry { public string name; public string prefab; public PcAction[] animations; }
+        [Serializable] class PcAction { public string name; public string path; public int layer; public string state; }
+        static PcCatalog pcCatalog;
         static readonly Dictionary<string, string> ResolvedPaths = new Dictionary<string, string>();
         static bool batchRun;
 
@@ -47,6 +52,7 @@ namespace BadNorthReusable.Editor
                 AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
                 string manifestPath = Root + "/Editor/AnimationSources.json";
                 sourceManifest = File.Exists(manifestPath) ? JsonUtility.FromJson<Manifest>(File.ReadAllText(manifestPath)) : null;
+                pcCatalog = File.Exists(Root + "/PCCharacterCatalog.json") ? JsonUtility.FromJson<PcCatalog>(File.ReadAllText(Root + "/PCCharacterCatalog.json")) : null;
                 ResolvedPaths.Clear();
                 string bindingMapPath = Root + "/AnimationPathMap.json";
                 if (File.Exists(bindingMapPath))
@@ -76,6 +82,21 @@ namespace BadNorthReusable.Editor
                         if (path == Root + "/Characters/Priest/Prefabs/Priest.prefab")
                         {
                             RegisterAuthoredPriest(go, path);
+                            chars.Add(path);
+                            continue;
+                        }
+                        var pcEntry = pcCatalog != null && pcCatalog.characters != null ? pcCatalog.characters.FirstOrDefault(c => Root + "/" + c.prefab == path) : null;
+                        if (pcEntry != null)
+                        {
+                            RegisterPreparedPc(go, path, pcEntry);
+                            chars.Add(path);
+                            continue;
+                        }
+                        if (path.StartsWith(Root + "/GeneratedHeroes/", StringComparison.Ordinal) && path.EndsWith("_Animated.prefab", StringComparison.Ordinal))
+                        {
+                            var generated = go.GetComponent<BadNorthCharacter>();
+                            if (!generated || !generated.animator || !generated.animator.runtimeAnimatorController) throw new InvalidOperationException(path + ": generated hero is not animated");
+                            ClipPaths[path] = GetControllerClips(generated.animator.runtimeAnimatorController).Select(AssetDatabase.GetAssetPath).ToArray();
                             chars.Add(path);
                             continue;
                         }
@@ -199,6 +220,63 @@ namespace BadNorthReusable.Editor
                         throw new InvalidOperationException(path + ": authored Priest requires an ordinary RGBA transparent material");
             ClipPaths[path] = clips.Select(AssetDatabase.GetAssetPath).ToArray();
             Notes.Add(go.name + ": preserved authored RGBA rig and " + clips.Length + " authored actions; canonical APK adaptation skipped");
+        }
+
+        static void RegisterPreparedPc(GameObject go, string path, PcEntry entry)
+        {
+            var helper = go.GetComponent<BadNorthCharacter>();
+            if (!helper || !helper.animator || !helper.animator.runtimeAnimatorController) throw new InvalidOperationException(path + ": prepared PC controller missing");
+            foreach (var action in entry.animations)
+            {
+                if (!AssetDatabase.LoadAssetAtPath<AnimationClip>(Root + "/" + action.path)) throw new InvalidOperationException(path + ": PC clip missing " + action.name);
+                var controller = helper.animator.runtimeAnimatorController as AnimatorController;
+                if (!helper.actions.Contains(action.name) || !controller || action.layer >= controller.layers.Length || !controller.layers[action.layer].stateMachine.states.Any(s => s.state.name == action.name)) throw new InvalidOperationException(path + ": PC action registration missing " + action.name);
+            }
+            ClipPaths[path] = entry.animations.Select(a => Root + "/" + a.path).ToArray();
+            Notes.Add(go.name + ": preserved prepared PC hierarchy and " + entry.animations.Length + " complete source actions");
+        }
+
+        // Updates only the serialized catalog; does not open a scene or enter Play Mode.
+        // Hero creator calls this after saving an animated prefab.
+        [MenuItem("Tools/Bad North/Refresh Preview Catalog")]
+        public static void RefreshPreviewCatalog()
+        {
+            string scenePath = Root + "/BadNorthPreview.unity";
+            if (!File.Exists(scenePath)) throw new FileNotFoundException(scenePath);
+            var paths = new List<string> { Root + "/Characters/Priest/Prefabs/Priest.prefab" };
+            if (File.Exists(Root + "/PCCharacterCatalog.json"))
+            {
+                var catalog = JsonUtility.FromJson<PcCatalog>(File.ReadAllText(Root + "/PCCharacterCatalog.json"));
+                paths.AddRange(catalog.characters.Select(c => Root + "/" + c.prefab));
+            }
+            if (AssetDatabase.IsValidFolder(Root + "/GeneratedHeroes"))
+                paths.AddRange(AssetDatabase.FindAssets("t:Prefab", new[] { Root + "/GeneratedHeroes" }).Select(AssetDatabase.GUIDToAssetPath)
+                    .Where(p => p.EndsWith("_Animated.prefab", StringComparison.Ordinal)).OrderBy(p => p));
+            var prefabs = paths.Distinct().Select(AssetDatabase.LoadAssetAtPath<GameObject>).ToArray();
+            var loaded = SceneManager.GetSceneByPath(scenePath);
+            if (loaded.IsValid() && loaded.isLoaded)
+            {
+                var viewers = loaded.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<BadNorthPreview>(true)).ToArray();
+                if (viewers.Length != 1) throw new InvalidOperationException(scenePath + ": expected one preview viewer");
+                Undo.RecordObject(viewers[0], "Refresh Bad North preview catalog");
+                viewers[0].prefabs = prefabs;
+                EditorUtility.SetDirty(viewers[0]);
+                EditorSceneManager.MarkSceneDirty(loaded);
+                Debug.Log("Bad North preview catalog updated in the loaded scene. Save the scene to persist alongside your other edits.");
+                return;
+            }
+            string refs = "  prefabs:\n";
+            foreach (string path in paths.Distinct())
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                if (!prefab || !prefab.GetComponent<BadNorthCharacter>()) throw new InvalidOperationException(path + ": preview character missing");
+                string assetGuid; long localId;
+                if (!AssetDatabase.TryGetGUIDAndLocalFileIdentifier(prefab, out assetGuid, out localId)) throw new InvalidOperationException(path + ": prefab identity missing");
+                refs += "  - {fileID: " + localId + ", guid: " + assetGuid + ", type: 3}\n";
+            }
+            string original = File.ReadAllText(scenePath);
+            string changed = Regex.Replace(original, @"(?m)^  prefabs:\r?\n(?:  - \{fileID:[^\r\n]*\}\r?\n)*", refs);
+            if (changed != original) { File.WriteAllText(scenePath, changed); AssetDatabase.ImportAsset(scenePath); }
         }
 
         static void PrepareMaterials(GameObject go, string path)
@@ -473,7 +551,7 @@ namespace BadNorthReusable.Editor
                             if (!node) Failures.Add(path + ": missing animation path " + b.path);
                             else if (b.type != null && b.type != typeof(GameObject) && !node.GetComponent(b.type))
                                 Failures.Add(path + ": animation target has no " + b.type.Name + " component at " + b.path);
-                            if (b.type == typeof(MonoBehaviour) || (b.type != null && typeof(MonoBehaviour).IsAssignableFrom(b.type))) Failures.Add(path + ": original script animation " + b.propertyName);
+                            if (b.type != typeof(BadNorthPcVisualMotion) && (b.type == typeof(MonoBehaviour) || (b.type != null && typeof(MonoBehaviour).IsAssignableFrom(b.type)))) Failures.Add(path + ": unsupported original script animation " + b.propertyName);
                         }
                         clip.SampleAnimation(go, 0f);
                         clip.SampleAnimation(go, clip.length * .5f);
@@ -497,6 +575,7 @@ namespace BadNorthReusable.Editor
 
         static void CreateDemo(List<string> paths)
         {
+            paths = paths.OrderBy(p => p.Contains("/Priest/") ? 0 : 1).ThenBy(p => p).ToList();
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var camera = new GameObject("Preview Camera").AddComponent<Camera>();
             camera.tag = "MainCamera";

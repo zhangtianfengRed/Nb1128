@@ -22,7 +22,7 @@ R = importlib.util.module_from_spec(MOTION_SPEC)
 MOTION_SPEC.loader.exec_module(R)
 DEST = I.SOURCES / 'Priest'
 PARTS = ['Head', 'Torso', 'ArmLeft', 'ArmRight', 'FootLeft', 'FootRight', 'Staff', 'HealSigil']
-ACTIONS = {'Idle': (1.2, True), 'Run': (.6666667, True), 'Walk': (.6666667, True), 'Cast': (.8, False), 'Heal': (.3, False), 'Hit': (.3, False), 'Death': (.8, False)}
+ACTIONS = {'Idle': (.6666667, True), 'Run': (.6666667, True), 'Walk': (.6666667, True), 'Cast': (.8, False), 'Heal': (.3, False), 'Hit': (.3, False), 'Death': (.8, False)}
 WIDTHS = dict(zip(PARTS, [.225, .27, .095, .105, .08, .08, .12, .13]))
 PIVOTS = dict(zip(PARTS, [(.5, .15), (.5, .02), (.42, .98), (.30, .98), (.5, 0), (.5, 0), (.43, .43), (.5, .5)]))
 ORDERS = {'Head': 5, 'Torso': 1, 'ArmLeft': 3, 'ArmRight': 4, 'FootLeft': 0, 'FootRight': 0, 'Staff': 2, 'HealSigil': 20}
@@ -272,7 +272,7 @@ def vector(values):
     return '{' + ', '.join('%s: %s' % (labels[n], number(v)) for n, v in enumerate(values)) + '}'
 
 
-def curve(keys, scalar=False, loop=False):
+def curve(keys, scalar=False, loop=False, stepped=False):
     out = '      serializedVersion: 2\n      m_Curve:\n'
     values = [(value,) if scalar else value for _, value in keys]
     tangents = []
@@ -294,6 +294,7 @@ def curve(keys, scalar=False, loop=False):
         tangents.append(derivative)
     for n, (time, value) in enumerate(keys):
         tangent = number(tangents[n][0]) if scalar else vector(tangents[n])
+        if stepped:tangent='Infinity' if scalar else '{'+', '.join(c+': Infinity'for c in 'xyzw'[:len(value)])+'}'
         weight = '0.33333334' if scalar else vector([.33333334] * len(value))
         out += '''      - serializedVersion: 3
         time: %s
@@ -317,6 +318,8 @@ def animation_assets(scales):
         frames = poses(action, scales)
         rotations, positions, scale_curves, floats, bindings, editors = [], [], [], [], [], []
         for node in R.MODEL['nodes']:
+            if R.MODEL['nodes'][node].get('staticBind'):
+                continue
             path = R.MODEL['paths'][node]
             path_hash = zlib.crc32(path.encode())
             for attr, collection, values in (
@@ -324,8 +327,16 @@ def animation_assets(scales):
                 (2, rotations, [(t, [0, 0, math.sin(math.radians(s[node]['angle']) / 2), math.cos(math.radians(s[node]['angle']) / 2)]) for t, s in frames]),
                 (3, scale_curves, [(t, [s[node]['scale']] * 3) for t, s in frames]),
             ):
-                collection.append('  - curve:\n' + curve(values, loop=looping) + '    path: ' + path + '\n')
+                if node=='BodyFeel':
+                    key={1:'position',2:'rotation',3:'scale'}[attr]
+                    values=[(t,pose[key])for t,pose in R.feel_keyframes(action,length)]
+                collection.append('  - curve:\n' + curve(values, loop=looping, stepped=node=='BodyFeel') + '    path: ' + path + '\n')
                 bindings.append(binding(path_hash, attr, 4))
+                if node=='BodyFeel':
+                    property_name={1:'m_LocalPosition',2:'m_LocalRotation',3:'m_LocalScale'}[attr]
+                    for index,component in enumerate('xyzw'[:len(values[0][1])]):
+                        component_values=[(t,value[index])for t,value in values]
+                        editors.append('  - curve:\n'+curve(component_values,True,stepped=True)+'    attribute: '+property_name+'.'+component+'\n    path: '+path+'\n    classID: 4\n    script: {fileID: 0}\n')
             if R.MODEL['nodes'][node]['part']:
                 values = [(t, s[node]['alpha']) for t, s in frames]
                 alpha_curve = '  - curve:\n' + curve(values, True, loop=looping) + '    attribute: m_Color.a\n    path: ' + path + '\n    classID: 212\n    script: {fileID: 0}\n'
@@ -531,6 +542,11 @@ def main():
     controller_asset()
     prefab_asset(texture, scales, mats)
     policy = {'origin': 'new authored ordinary RGBA Priest, not an extracted APK asset', 'atlasSha256': I.digest(texture.read_bytes()), 'grid': {'columns': 4, 'rows': 2, 'slotNamesTopToBottom': PARTS, 'topBoundaries': [0, 384, 832, 1152, 1536], 'bottomBoundaries': [0, 384, 768, 1152, 1536]}, 'spriteRectPolicy': 'metadata bounds alpha>=16 plus 2 pixels padding; atlas pixels unchanged', 'spriteRectsBottomOrigin': rectangles, 'partScales': scales, 'partSortingOrders': ORDERS, 'materials': [{'guid': guid(mats[0]), 'allowedRendererOrders': sorted({ORDERS[p] for p in PARTS if p != 'Staff'})}, {'guid': guid(mats[1]), 'allowedRendererOrders': [ORDERS['Staff']]}], 'rigVersion': 2, 'bonePaths': R.MODEL['paths'], 'partVisualPaths': {node['part']: R.MODEL['paths'][name] for name, node in R.MODEL['nodes'].items() if node['part']}, 'semanticAnchors': {'rightHandAtlasPixel': R.MODEL['handPixel'], 'staffGripLocal': [0, 0, 0], 'handGripPath': R.MODEL['paths']['HandGrip'], 'staffGripPath': R.MODEL['paths']['Staff'], 'shoulderLeftPath': R.MODEL['paths']['ShoulderLeft'], 'shoulderRightPath': R.MODEL['paths']['ShoulderRight'], 'neckPath': R.MODEL['paths']['Neck'], 'floorY': -.065}, 'castDuration': .8, 'castRelease': .5, 'healDuration': .3}
+    policy['connectionRevision'] = 1
+    policy['staticBindPaths'] = {name: R.MODEL['paths'][name] for name in ('ShoulderSocketLeft', 'ShoulderSocketRight')}
+    policy['socketBindPositions'] = {name: R.MODEL['nodes'][name]['position'] for name in policy['staticBindPaths']}
+    policy['connectionPolicy'] = 'Static shoulder sockets bury pointed sleeve roots into rounded shoulder; clips animate only child joints, never socket bind offsets.'
+    policy['nativeIdleFeel']={'path':R.MODEL['paths']['BodyFeel'],'period':R.FEEL_PERIOD,'updatesHz':6,'scales':R.FEEL_SCALES,'offsetsX':R.FEEL_X,'rotationDegrees':0,'translationY':0,'healPhaseOffset':.5,'hitResetTime':.25,'deathEnabled':False,'origin':'authored common-cluster stepped approximation of original whole-body sprite frame changes; not shader time/noise'}
     save(DEST / 'Source/PriestAuthoring.json', json.dumps(policy, ensure_ascii=False, indent=2) + '\n', 'TextScriptImporter')
     readme = DEST / 'README.md'
     if readme.exists():

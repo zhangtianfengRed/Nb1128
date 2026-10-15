@@ -123,31 +123,34 @@
   "rigVersion": 2,
   "bonePaths": {
     "Rig": "Rig",
-    "Body": "Rig/Body",
-    "Torso": "Rig/Body/Torso",
-    "Neck": "Rig/Body/Neck",
-    "Head": "Rig/Body/Neck/Head",
-    "ShoulderLeft": "Rig/Body/ShoulderLeft",
-    "ArmLeft": "Rig/Body/ShoulderLeft/ArmLeft",
-    "ShoulderRight": "Rig/Body/ShoulderRight",
-    "ArmRight": "Rig/Body/ShoulderRight/ArmRight",
-    "HandGrip": "Rig/Body/ShoulderRight/HandGrip",
-    "Staff": "Rig/Body/ShoulderRight/HandGrip/Staff",
-    "StaffVisual": "Rig/Body/ShoulderRight/HandGrip/Staff/StaffVisual",
-    "StaffTip": "Rig/Body/ShoulderRight/HandGrip/Staff/StaffTip",
-    "HealSigil": "Rig/Body/ShoulderRight/HandGrip/Staff/StaffTip/HealSigil",
+    "BodyFeel": "Rig/BodyFeel",
+    "Body": "Rig/BodyFeel/Body",
+    "Torso": "Rig/BodyFeel/Body/Torso",
+    "Neck": "Rig/BodyFeel/Body/Neck",
+    "Head": "Rig/BodyFeel/Body/Neck/Head",
+    "ShoulderSocketLeft": "Rig/BodyFeel/Body/ShoulderSocketLeft",
+    "ShoulderLeft": "Rig/BodyFeel/Body/ShoulderSocketLeft/ShoulderLeft",
+    "ArmLeft": "Rig/BodyFeel/Body/ShoulderSocketLeft/ShoulderLeft/ArmLeft",
+    "ShoulderSocketRight": "Rig/BodyFeel/Body/ShoulderSocketRight",
+    "ShoulderRight": "Rig/BodyFeel/Body/ShoulderSocketRight/ShoulderRight",
+    "ArmRight": "Rig/BodyFeel/Body/ShoulderSocketRight/ShoulderRight/ArmRight",
+    "HandGrip": "Rig/BodyFeel/Body/ShoulderSocketRight/ShoulderRight/HandGrip",
+    "Staff": "Rig/BodyFeel/Body/ShoulderSocketRight/ShoulderRight/HandGrip/Staff",
+    "StaffVisual": "Rig/BodyFeel/Body/ShoulderSocketRight/ShoulderRight/HandGrip/Staff/StaffVisual",
+    "StaffTip": "Rig/BodyFeel/Body/ShoulderSocketRight/ShoulderRight/HandGrip/Staff/StaffTip",
+    "HealSigil": "Rig/BodyFeel/Body/ShoulderSocketRight/ShoulderRight/HandGrip/Staff/StaffTip/HealSigil",
     "FootLeft": "Rig/FootLeft",
     "FootLeftVisual": "Rig/FootLeft/FootLeftVisual",
     "FootRight": "Rig/FootRight",
     "FootRightVisual": "Rig/FootRight/FootRightVisual"
   },
   "partVisualPaths": {
-    "Torso": "Rig/Body/Torso",
-    "Head": "Rig/Body/Neck/Head",
-    "ArmLeft": "Rig/Body/ShoulderLeft/ArmLeft",
-    "ArmRight": "Rig/Body/ShoulderRight/ArmRight",
-    "Staff": "Rig/Body/ShoulderRight/HandGrip/Staff/StaffVisual",
-    "HealSigil": "Rig/Body/ShoulderRight/HandGrip/Staff/StaffTip/HealSigil",
+    "Torso": "Rig/BodyFeel/Body/Torso",
+    "Head": "Rig/BodyFeel/Body/Neck/Head",
+    "ArmLeft": "Rig/BodyFeel/Body/ShoulderSocketLeft/ShoulderLeft/ArmLeft",
+    "ArmRight": "Rig/BodyFeel/Body/ShoulderSocketRight/ShoulderRight/ArmRight",
+    "Staff": "Rig/BodyFeel/Body/ShoulderSocketRight/ShoulderRight/HandGrip/Staff/StaffVisual",
+    "HealSigil": "Rig/BodyFeel/Body/ShoulderSocketRight/ShoulderRight/HandGrip/Staff/StaffTip/HealSigil",
     "FootLeft": "Rig/FootLeft/FootLeftVisual",
     "FootRight": "Rig/FootRight/FootRightVisual"
   },
@@ -161,14 +164,55 @@
       0,
       0
     ],
-    "handGripPath": "Rig/Body/ShoulderRight/HandGrip",
-    "staffGripPath": "Rig/Body/ShoulderRight/HandGrip/Staff",
-    "shoulderLeftPath": "Rig/Body/ShoulderLeft",
-    "shoulderRightPath": "Rig/Body/ShoulderRight",
-    "neckPath": "Rig/Body/Neck",
+    "handGripPath": "Rig/BodyFeel/Body/ShoulderSocketRight/ShoulderRight/HandGrip",
+    "staffGripPath": "Rig/BodyFeel/Body/ShoulderSocketRight/ShoulderRight/HandGrip/Staff",
+    "shoulderLeftPath": "Rig/BodyFeel/Body/ShoulderSocketLeft/ShoulderLeft",
+    "shoulderRightPath": "Rig/BodyFeel/Body/ShoulderSocketRight/ShoulderRight",
+    "neckPath": "Rig/BodyFeel/Body/Neck",
     "floorY": -0.065
   },
   "castDuration": 0.8,
   "castRelease": 0.5,
-  "healDuration": 0.3
+  "healDuration": 0.3,
+  "connectionRevision": 1,
+  "staticBindPaths": {
+    "ShoulderSocketLeft": "Rig/BodyFeel/Body/ShoulderSocketLeft",
+    "ShoulderSocketRight": "Rig/BodyFeel/Body/ShoulderSocketRight"
+  },
+  "socketBindPositions": {
+    "ShoulderSocketLeft": [
+      -0.078,
+      0.255,
+      0
+    ],
+    "ShoulderSocketRight": [
+      0.086,
+      0.278,
+      0
+    ]
+  },
+  "connectionPolicy": "Static shoulder sockets bury pointed sleeve roots into rounded shoulder; clips animate only child joints, never socket bind offsets.",
+  "nativeIdleFeel": {
+    "path": "Rig/BodyFeel",
+    "period": 0.6666667,
+    "updatesHz": 6,
+    "scales": [
+      1.0,
+      1.008,
+      0.995,
+      1.004
+    ],
+    "offsetsX": [
+      0,
+      0.0007,
+      -0.0005,
+      0.0002
+    ],
+    "rotationDegrees": 0,
+    "translationY": 0,
+    "healPhaseOffset": 0.5,
+    "hitResetTime": 0.25,
+    "deathEnabled": false,
+    "origin": "authored common-cluster stepped approximation of original whole-body sprite frame changes; not shader time/noise"
+  }
 }

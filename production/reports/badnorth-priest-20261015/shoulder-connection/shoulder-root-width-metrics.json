@@ -1,0 +1,206 @@
+{
+  "patches": {
+    "ArmLeft": [
+      902,
+      194,
+      1042,
+      270
+    ],
+    "ArmRight": [
+      1277,
+      185,
+      1387,
+      260
+    ]
+  },
+  "caps": {
+    "ArmLeft": [
+      477,
+      141,
+      558,
+      229
+    ],
+    "ArmRight": [
+      693,
+      117,
+      745,
+      212
+    ]
+  },
+  "depthRows": 12,
+  "measure": "max across sleeve-root row windows of min contiguous cream-root/circular-cap overlap width; units world-local; excludes hand, blue cuff, torso robe",
+  "results": {
+    "before": {
+      "Idle": {
+        "ArmLeft": {
+          "minBroadWhiteRootWidth": 0.0,
+          "maxBroadWhiteRootWidth": 0.0,
+          "minimumTime": 0.0
+        },
+        "ArmRight": {
+          "minBroadWhiteRootWidth": 0.0,
+          "maxBroadWhiteRootWidth": 0.0,
+          "minimumTime": 0.0
+        }
+      },
+      "Run": {
+        "ArmLeft": {
+          "minBroadWhiteRootWidth": 0.0,
+          "maxBroadWhiteRootWidth": 0.0,
+          "minimumTime": 0.0
+        },
+        "ArmRight": {
+          "minBroadWhiteRootWidth": 0.0,
+          "maxBroadWhiteRootWidth": 0.0009589041015625002,
+          "minimumTime": 0.0
+        }
+      },
+      "Walk": {
+        "ArmLeft": {
+          "minBroadWhiteRootWidth": 0.0,
+          "maxBroadWhiteRootWidth": 0.0,
+          "minimumTime": 0.0
+        },
+        "ArmRight": {
+          "minBroadWhiteRootWidth": 0.0,
+          "maxBroadWhiteRootWidth": 0.0,
+          "minimumTime": 0.0
+        }
+      },
+      "Cast": {
+        "ArmLeft": {
+          "minBroadWhiteRootWidth": 0.0,
+          "maxBroadWhiteRootWidth": 0.0,
+          "minimumTime": 0.0
+        },
+        "ArmRight": {
+          "minBroadWhiteRootWidth": 0.0,
+          "maxBroadWhiteRootWidth": 0.00239726025390625,
+          "minimumTime": 0.0
+        }
+      },
+      "Heal": {
+        "ArmLeft": {
+          "minBroadWhiteRootWidth": 0.0,
+          "maxBroadWhiteRootWidth": 0.0,
+          "minimumTime": 0.0
+        },
+        "ArmRight": {
+          "minBroadWhiteRootWidth": 0.0,
+          "maxBroadWhiteRootWidth": 0.0,
+          "minimumTime": 0.0
+        }
+      },
+      "Hit": {
+        "ArmLeft": {
+          "minBroadWhiteRootWidth": 0.0,
+          "maxBroadWhiteRootWidth": 0.0,
+          "minimumTime": 0.0
+        },
+        "ArmRight": {
+          "minBroadWhiteRootWidth": 0.0,
+          "maxBroadWhiteRootWidth": 0.0,
+          "minimumTime": 0.0
+        }
+      },
+      "Death": {
+        "ArmLeft": {
+          "minBroadWhiteRootWidth": 0.0,
+          "maxBroadWhiteRootWidth": 0.0,
+          "minimumTime": 0.0
+        },
+        "ArmRight": {
+          "minBroadWhiteRootWidth": 0.0,
+          "maxBroadWhiteRootWidth": 0.0,
+          "minimumTime": 0.0
+        }
+      }
+    },
+    "after": {
+      "Idle": {
+        "ArmLeft": {
+          "minBroadWhiteRootWidth": 0.03846341500976561,
+          "maxBroadWhiteRootWidth": 0.03846341500976563,
+          "minimumTime": 0.58
+        },
+        "ArmRight": {
+          "minBroadWhiteRootWidth": 0.03595890380859375,
+          "maxBroadWhiteRootWidth": 0.03595890380859375,
+          "minimumTime": 0.0
+        }
+      },
+      "Run": {
+        "ArmLeft": {
+          "minBroadWhiteRootWidth": 0.03753658573242187,
+          "maxBroadWhiteRootWidth": 0.03985365892578126,
+          "minimumTime": 0.42777779916666664
+        },
+        "ArmRight": {
+          "minBroadWhiteRootWidth": 0.035479451757812495,
+          "maxBroadWhiteRootWidth": 0.03643835585937501,
+          "minimumTime": 0.44444446666666665
+        }
+      },
+      "Walk": {
+        "ArmLeft": {
+          "minBroadWhiteRootWidth": 0.03800000037109374,
+          "maxBroadWhiteRootWidth": 0.039390244287109376,
+          "minimumTime": 0.5222222483333333
+        },
+        "ArmRight": {
+          "minBroadWhiteRootWidth": 0.03595890380859374,
+          "maxBroadWhiteRootWidth": 0.03643835585937501,
+          "minimumTime": 0.005555555833333333
+        }
+      },
+      "Cast": {
+        "ArmLeft": {
+          "minBroadWhiteRootWidth": 0.025487805126953124,
+          "maxBroadWhiteRootWidth": 0.03846341500976563,
+          "minimumTime": 0.4733333333333334
+        },
+        "ArmRight": {
+          "minBroadWhiteRootWidth": 0.02541095869140625,
+          "maxBroadWhiteRootWidth": 0.036438355859375,
+          "minimumTime": 0.48000000000000004
+        }
+      },
+      "Heal": {
+        "ArmLeft": {
+          "minBroadWhiteRootWidth": 0.02548780512695312,
+          "maxBroadWhiteRootWidth": 0.03846341500976563,
+          "minimumTime": 0.005
+        },
+        "ArmRight": {
+          "minBroadWhiteRootWidth": 0.027328766894531245,
+          "maxBroadWhiteRootWidth": 0.035958903808593755,
+          "minimumTime": 0.005
+        }
+      },
+      "Hit": {
+        "ArmLeft": {
+          "minBroadWhiteRootWidth": 0.03707317109374999,
+          "maxBroadWhiteRootWidth": 0.03846341500976563,
+          "minimumTime": 0.0825
+        },
+        "ArmRight": {
+          "minBroadWhiteRootWidth": 0.03499999970703124,
+          "maxBroadWhiteRootWidth": 0.036438355859375,
+          "minimumTime": 0.0875
+        }
+      },
+      "Death": {
+        "ArmLeft": {
+          "minBroadWhiteRootWidth": 0.03846341500976561,
+          "maxBroadWhiteRootWidth": 0.038463415009765634,
+          "minimumTime": 0.3066666666666667
+        },
+        "ArmRight": {
+          "minBroadWhiteRootWidth": 0.03595890380859374,
+          "maxBroadWhiteRootWidth": 0.035958903808593755,
+          "minimumTime": 0.04666666666666667
+        }
+      }
+    }
+  }
+}

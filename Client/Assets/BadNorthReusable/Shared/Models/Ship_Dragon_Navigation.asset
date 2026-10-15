@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!43 &4300000
 Mesh:
-  serializedVersion: 12
+  serializedVersion: 9
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -27,17 +27,14 @@ Mesh:
   m_BindPose: []
   m_BoneNameHashes:
   m_RootBoneNameHash: 0
-  m_BonesAABB: []
-  m_VariableBoneCountWeights:
-    m_Data:
   m_MeshCompression: 0
   m_IsReadable: 1
   m_KeepVertices: 1
   m_KeepIndices: 1
   m_IndexFormat: 0
-  m_IndexBuffer: 000001000200000003000100030000000400030004000500050004000600050006000700
+  m_IndexBuffer: 000001000200000002000300010000000400010004000500050004000600050006000700
   m_VertexData:
-    serializedVersion: 3
+    serializedVersion: 2
     m_VertexCount: 8
     m_Channels:
     - stream: 0
@@ -97,7 +94,7 @@ Mesh:
       format: 0
       dimension: 0
     m_DataSize: 320
-    _typelessdata: 00ba2f3eb024f13d00e86e3e0000000002ce7f3f3ff61fbd0000803f0000000000000000000080bf001468bdfda92b3e00472c3f00000000ff5d7e3f24f1e6bd0000803f0000000000000000000080bf0014683dabaa2b3e80472c3f00000000ff5d7e3f25f1e6bd0000803f0000000000000000000080bf00ba2fbea924f13d00e86e3e0000000002ce7f3f28f61fbd0000803f0000000000000000000080bf00ba2f3ea324f13d00e86ebe0000000000ce7f3febf61f3d0000803f0000000000000000000080bf00ba2fbea924f13d00e86ebe0000000000ce7f3f40f71f3d0000803f0000000000000000000080bf0010683d99aa2b3e80472cbf00000000f95d7e3f84f2e63d0000803f0000000000000000000080bf001868bda9aa2b3e80472cbf00000000f95d7e3f83f2e63d0000803f0000000000000000000080bf
+    _typelessdata: 00ba2f3eb024f13d00e86e3e0000000002ce7f3f3ff61fbd0000803f0000000000000000000080bf00ba2fbea924f13d00e86e3e0000000002ce7f3f28f61fbd0000803f0000000000000000000080bf001468bdfda92b3e00472c3f00000000ff5d7e3f24f1e6bd0000803f0000000000000000000080bf0014683dabaa2b3e80472c3f00000000ff5d7e3f25f1e6bd0000803f0000000000000000000080bf00ba2f3ea324f13d00e86ebe0000000000ce7f3febf61f3d0000803f0000000000000000000080bf00ba2fbea924f13d00e86ebe0000000000ce7f3f40f71f3d0000803f0000000000000000000080bf0010683d99aa2b3e80472cbf00000000f95d7e3f84f2e63d0000803f0000000000000000000080bf001868bda9aa2b3e80472cbf00000000f95d7e3f83f2e63d0000803f0000000000000000000080bf
   m_CompressedMesh:
     m_Vertices:
       m_NumItems: 0
@@ -154,25 +151,12 @@ Mesh:
     m_Center: {x: 0, y: 0.14269444, z: 0}
     m_Extent: {x: 0.17160797, y: 0.024948787, z: 0.672966}
   m_MeshUsageFlags: 0
-  m_CookingOptions: 30
   m_BakedConvexCollisionMesh:
   m_BakedTriangleCollisionMesh:
   m_MeshMetrics[0]: 1
   m_MeshMetrics[1]: 1
-  m_MeshOptimizationFlags: -1
+  m_MeshOptimized: 1
   m_StreamData:
-    serializedVersion: 2
     offset: 0
     size: 0
     path:
-  m_MeshLodInfo:
-    serializedVersion: 2
-    m_LodSelectionCurve:
-      m_LodSlope: 0
-      m_LodBias: 0
-    m_NumLevels: 1
-    m_SubMeshes:
-    - serializedVersion: 2
-      m_Levels:
-      - m_IndexStart: 0
-        m_IndexCount: 0

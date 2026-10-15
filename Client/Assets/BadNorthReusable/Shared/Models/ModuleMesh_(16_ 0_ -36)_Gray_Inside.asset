@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!43 &4300000
 Mesh:
-  serializedVersion: 12
+  serializedVersion: 9
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -27,9 +27,6 @@ Mesh:
   m_BindPose: []
   m_BoneNameHashes:
   m_RootBoneNameHash: 0
-  m_BonesAABB: []
-  m_VariableBoneCountWeights:
-    m_Data:
   m_MeshCompression: 0
   m_IsReadable: 1
   m_KeepVertices: 1
@@ -37,7 +34,7 @@ Mesh:
   m_IndexFormat: 0
   m_IndexBuffer: 0000010002000000020003000100040002000100050004000600070008000600080009000a00060009000b000a0009000a000b000c000a000c000d000d000c000e000d000e000f001000110012001200110013001400120013001400150012001600170018001600180019001a001b001c001c001d001a001e001d001c001f0020002100210022001f0021002300220022000e001f0022000f000e002300210006002100240006000a002300060025002600270025002700280029002a002b002a002c002b002b002c002d002e002b002d002f00300031002f0031003200310030003300320031003400290035003600290036002a003700380039003a0038003700390038003b003c0038003a003b0038003c003d003e003f003d003f00400041004200430041004300440045004600470048004500470048004700490046004a00470011004b0013004b004c0013004b004d004c004b004e004d004f00260025004f00500026005100520053005100530054005500560057005500570058002f005500580030002f00580059005a005b0059005b005c005d005e005f005d005f006000
   m_VertexData:
-    serializedVersion: 3
+    serializedVersion: 2
     m_VertexCount: 97
     m_Channels:
     - stream: 0
@@ -154,25 +151,12 @@ Mesh:
     m_Center: {x: 0, y: 0.14442444, z: 0.25}
     m_Extent: {x: 0.5, y: 0.64442444, z: 0.25}
   m_MeshUsageFlags: 0
-  m_CookingOptions: 30
   m_BakedConvexCollisionMesh:
   m_BakedTriangleCollisionMesh:
   m_MeshMetrics[0]: 1
   m_MeshMetrics[1]: 1
-  m_MeshOptimizationFlags: -1
+  m_MeshOptimized: 1
   m_StreamData:
-    serializedVersion: 2
     offset: 0
     size: 0
     path:
-  m_MeshLodInfo:
-    serializedVersion: 2
-    m_LodSelectionCurve:
-      m_LodSlope: 0
-      m_LodBias: 0
-    m_NumLevels: 1
-    m_SubMeshes:
-    - serializedVersion: 2
-      m_Levels:
-      - m_IndexStart: 0
-        m_IndexCount: 0

@@ -15,11 +15,13 @@ SPEC = importlib.util.spec_from_file_location('integration', Path(__file__).with
 I = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(I)
 ROOT = I.SOURCES / 'Priest'
-REPORT = I.ROOT / 'production/reports/badnorth-priest-20261014/restore-part-rig'
+REPORT = I.ROOT / 'production/reports/badnorth-priest-20261015/native-idle-feel'
+SEAM_SPEC=importlib.util.spec_from_file_location('seam',Path(__file__).with_name('badnorth-priest-seam.py'))
+SEAM=importlib.util.module_from_spec(SEAM_SPEC);SEAM_SPEC.loader.exec_module(SEAM)
 
 
 def vec(text):
-    return tuple(float(value) for value in re.findall(r'[xyzw]: ([-+0-9.eE]+)', text))
+    return tuple(float(value) for value in re.findall(r'[xyzw]: ([-+]?Infinity|[-+0-9.eE]+)', text))
 
 
 def compose(a, b):
@@ -87,10 +89,10 @@ class Rig:
             if time<=keys[0][0]:values=keys[0][1]
             elif time>=keys[-1][0]:values=keys[-1][1]
             else:
-                left,right=next((left,right) for left,right in zip(keys,keys[1:]) if left[0]<=time<=right[0])
+                left,right=next((left,right) for left,right in zip(keys,keys[1:]) if left[0]<=time<right[0])
                 span=right[0]-left[0];u=(time-left[0])/span
                 h00=2*u*u*u-3*u*u+1;h10=u*u*u-2*u*u+u;h01=-2*u*u*u+3*u*u;h11=u*u*u-u*u
-                values=tuple(h00*a+h10*span*m+h01*b+h11*span*n for a,m,b,n in zip(left[1],left[3],right[1],right[2]))
+                values=tuple(a if math.isinf(m) or math.isinf(n) else h00*a+h10*span*m+h01*b+h11*span*n for a,m,b,n in zip(left[1],left[3],right[1],right[2]))
             if attribute=='rotation':
                 norm=math.sqrt(sum(value*value for value in values));values=tuple(value/norm for value in values)
             state[path][attribute]=values[0] if attribute=='alpha' else values
@@ -150,12 +152,15 @@ class Rig:
 
 def run(render=True):
     rig=Rig();actions=['Idle','Run','Walk','Cast','Heal','Hit','Death'];samples={};all_bounds=[];metrics={}
+    seam=SEAM.SeamMeasure(rig)
     hand=rig.policy['semanticAnchors']['handGripPath'];staff=rig.policy['semanticAnchors']['staffGripPath']
     floor=rig.policy['semanticAnchors']['floorY']
     for action in actions:
-        clip=rig.clip(action);sampled=[rig.sample(clip,clip['length']*n/60)for n in range(61)];samples[action]=(clip,sampled)
+        clip=rig.clip(action);sampled=[rig.sample(clip,clip['length']*n/120)for n in range(121)];samples[action]=(clip,sampled)
         grips=[];shaft_grips=[];feet=[];lowest=[];face_hits=0;joint_overlaps={'leftShoulder':[],'rightShoulder':[],'neck':[]}
+        root_widths={part:[]for part in SEAM.ROOT_PATCHES}
         for state,matrices in sampled:
+            for part in root_widths:root_widths[part].append(seam.sample(matrices,part))
             all_bounds+=rig.bounds(state,matrices,opaque=False,visible=True)
             actual_hand=rig.sprite_point(matrices,'ArmRight',*rig.policy['semanticAnchors']['rightHandAtlasPixel'])
             actual_grip=point(matrices[hand]);grips.append(math.dist(actual_hand,actual_grip))
@@ -178,10 +183,11 @@ def run(render=True):
                 atlas_x=hx+hpx*hw+local[0]*1024;atlas_y=rig.atlas.height-(hy+hpy*hh+local[1]*1024)
                 if 172<=atlas_x<=320 and 280<=atlas_y<=422:face_hits+=1
         loop_delta=max(abs(a-b)for path in rig.nodes for key in ('position','rotation','scale')for a,b in zip(sampled[0][0][path][key],sampled[-1][0][path][key]))
-        metrics[action]={'sampleCount':61,'duration':clip['length'],'nativeCurveCount':len(clip['curves']),'actualHandToGripMax':max(grips),'actualShaftToHandMax':max(shaft_grips),'supportFootMinY':min(feet),'supportFootMaxY':max(feet),'fullSilhouetteMinY':min(lowest),'faceShaftIntersections':face_hits,'jointOpaqueOverlapMinPixels':{joint:min(values)for joint,values in joint_overlaps.items()},'loopEndpointMaxDelta':loop_delta if clip['loop']else None}
+        metrics[action]={'sampleCount':121,'duration':clip['length'],'nativeCurveCount':len(clip['curves']),'actualHandToGripMax':max(grips),'actualShaftToHandMax':max(shaft_grips),'supportFootMinY':min(feet),'supportFootMaxY':max(feet),'fullSilhouetteMinY':min(lowest),'faceShaftIntersections':face_hits,'jointOpaqueOverlapMinPixels':{joint:min(values)for joint,values in joint_overlaps.items()},'broadCreamSleeveRootWidthMin':{part:min(v)for part,v in root_widths.items()},'loopEndpointMaxDelta':loop_delta if clip['loop']else None}
         assert max(grips)<1e-7 and max(shaft_grips)<.012,(action,'hand grip',metrics[action])
         assert face_hits==0,(action,'shaft crosses face')
         assert all(min(values)>0 for values in joint_overlaps.values()),(action,'opaque joint separation',metrics[action])
+        assert all(min(values)>=.022 for values in root_widths.values()),(action,'sleeve root must overlap round shoulder as a broad face across12rows',metrics[action])
         if action in ('Idle','Run','Walk','Cast','Heal','Hit'):
             assert min(feet)>=floor-.003 and max(feet)<=floor+.004,(action,'support foot',metrics[action])
         if clip['loop']:assert loop_delta<1e-6,(action,'loop mismatch',loop_delta)
@@ -190,9 +196,9 @@ def run(render=True):
     continuity=max(abs(a-b)for path in rig.nodes for a,b in zip(cast[1][path],heal[1][path]))
     assert continuity<1e-7,('Cast/Heal world continuity',continuity)
     metrics['castHealWorldMatrixMaxDelta']=continuity
-    REPORT.mkdir(parents=True,exist_ok=True)
-    (REPORT/'serialized-motion-metrics.json').write_text(json.dumps(metrics,indent=2)+'\n',encoding='utf-8')
     if render:
+        REPORT.mkdir(parents=True,exist_ok=True)
+        (REPORT/'serialized-motion-metrics.json').write_text(json.dumps(metrics,indent=2)+'\n',encoding='utf-8')
         minx,maxx=min(p[0]for p in all_bounds),max(p[0]for p in all_bounds);miny,maxy=min(p[1]for p in all_bounds),max(p[1]for p in all_bounds)
         scale=min(320/(maxx-minx),340/(maxy-miny));camera=(scale,20-minx*scale,35+maxy*scale)
         for action,(clip,frames)in samples.items():
@@ -202,14 +208,14 @@ def run(render=True):
             gif_images[0].save(REPORT/('Priest_'+action+'.gif'),save_all=True,append_images=gif_images[1:],duration=20,loop=0,disposal=2)
             sheet=Image.new('RGB',(360*4,400*4),(29,38,47))
             for n in range(16):
-                index=round(n*60/15);image=images[index].copy();ImageDraw.Draw(image).text((10,10),'%s %.3fs'%(action,index*clip['length']/60),fill='white');sheet.paste(image,(n%4*360,n//4*400))
+                index=round(n*120/15);image=images[index].copy();ImageDraw.Draw(image).text((10,10),'%s %.3fs'%(action,index*clip['length']/120),fill='white');sheet.paste(image,(n%4*360,n//4*400))
             sheet.save(REPORT/('Priest_'+action+'-16-samples.png'))
         images=[]
         for action,count in [('Cast',26),('Heal',16)]:
             length=.5 if action=='Cast'else .3
             for n in range(count):images.append(rig.render(*rig.sample(samples[action][0],length*n/(count-1)),camera))
         images[0].save(REPORT/'Priest_CastThenHeal.gif',save_all=True,append_images=images[1:],duration=20,loop=0,disposal=2)
-    print('PASS: 7 final serialized clips x 61 Hermite/quaternion samples, actual-pixel hand/shaft grip, support soles, face clearance, loop seams and Cast->Heal world continuity. Rendered offline QA is not Unity validation.')
+    print('PASS: 7 final clips x121 serialized Hermite/quaternion samples; broad cream sleeve root >=.022 across12rows on each round shoulder; grip/soles/face/loops/Cast->Heal world continuity. Offline QA is not Unity validation.')
     return metrics
 
 

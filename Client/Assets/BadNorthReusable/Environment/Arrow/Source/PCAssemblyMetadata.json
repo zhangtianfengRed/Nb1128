@@ -1,0 +1,17 @@
+{
+  "source": "D:\\BadNorth_PC_Extract\\raw-export\\ExportedProject\\Assets\\GameObject\\Arrow.prefab",
+  "sourceSha256": "816aa56872bac55f5629b96fa0ab67a5c30a5a3548791655d1f220dca8a13d51",
+  "preservedHierarchy": true,
+  "originalComponents": [
+    {
+      "fileID": 114618682377417806,
+      "gameObject": "1709254077376921",
+      "yaml": "--- !u!114 &114618682377417806\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: f2bf95a28ab5a97fd879618f8b1f07e7, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  initialPoolSize: 64\n  canGrow: 1\n  maxSize: 256\n  attackSettings:\n    damage: 0\n    knockback: 0\n    launchImpulse: 0\n    stun: 0\n  stateRoot:\n    updateHash: 0\n  arrowSmash: {fileID: 114703437598541787, guid: faa803f2bf0fa934bb297e42ed79e4d8, type: 2}\n  arrowSplash: {fileID: 114703437598541787, guid: a62724ae77664054d9c505942fa8c265, type: 2}\n  spriteRenderer: {fileID: 212243736805655561}\n  stampedSprites:\n  - {fileID: 21300146, guid: a78d01e748d0a9e439aed7741acdbb71, type: 3}\n  - {fileID: 21300156, guid: a78d01e748d0a9e439aed7741acdbb71, type: 3}\n  - {fileID: 21300164, guid: a78d01e748d0a9e439aed7741acdbb71, type: 3}\n  attackSound: Sfx/Juice/Arrow\n  bounceSound: Sfx/Juice/ImpactArrowGroundBounce\n  stickSound: Sfx/Juice/ImpactArrowGroundStick\n  stickShieldSound: Sfx/Juice/ImpactArrowShieldStick\n  smashSound: Sfx/Juice/ImpactArrowGroundSmash\n  splashSound: Sfx/Juice/ImpactArrowWater\n"
+    },
+    {
+      "fileID": 114061268324235159,
+      "gameObject": "1730242686860875",
+      "yaml": "--- !u!114 &114061268324235159\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1730242686860875}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 4e6462f522e0232a162be60713f0e87c, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  _spriteRenderer: {fileID: 0}\n  tangentW: 0\n"
+    }
+  ]
+}

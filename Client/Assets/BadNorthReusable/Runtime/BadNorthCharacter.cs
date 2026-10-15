@@ -34,6 +34,9 @@ namespace BadNorthReusable
             // This also restores the companion body/equipment layers before switching.
             animator.Rebind();
             RestoreLayerWeights();
+            // An explicit preview request must enable its selected layer, including
+            // native UI/Highlight layers whose controller default weight is zero.
+            animator.SetLayerWeight(layer, 1f);
             animator.Update(0f);
             animator.Play(hash, layer, 0f);
             animator.Update(0f);

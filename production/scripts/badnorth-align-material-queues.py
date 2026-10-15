@@ -20,6 +20,13 @@ def main():
     args = parser.parse_args()
     manifest = json.loads(integration.MANIFEST.read_text(encoding='utf-8'))
     materials = integration.referenced_visual_materials(manifest['replacedPrefabs'], integration.asset_guid_paths())
+    pc = integration.ASSETS / 'BadNorthReusable/PCCharacterCatalog.json'
+    if pc.exists():
+        assert not args.write, 'PC migration already supplies queue policy; do not rewrite historical repair manifest'
+        for material, record in materials.items():
+            assert int(re.search(rb'm_CustomRenderQueue: (-?\d+)', material.read_bytes())[1]) == 3000, str(material)
+        print('PASS: PC material migration queues 3000; original 13-material repair history preserved; legacy ranks0/10/21 and authored Priest ranks verified by integration.')
+        return
     report = integration.QUEUE_MANIFEST
     existing = json.loads(report.read_text(encoding='utf-8')) if report.exists() else None
     baseline = {e['path']: e for e in existing['materials']} if existing else {}

@@ -1,0 +1,192 @@
+{
+  "source": "D:\\BadNorth_PC_Extract\\raw-export\\ExportedProject\\Assets\\GameObject\\Island.prefab",
+  "sourceSha256": "fee7f3cace48c5647129ad0ddd7a5e9cf95d6a29ce9a746c4eeccf9480a4e63f",
+  "preservedHierarchy": true,
+  "originalComponents": [
+    {
+      "fileID": 114017697238300914,
+      "gameObject": "1709254077376921",
+      "yaml": "--- !u!114 &114017697238300914\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 63a92991169a3a9c705117b7f63f7ce8, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  english: {fileID: 114356319167443197}\n  vikings: {fileID: 114499726237547504}\n  generated: 0\n  hasBeenEnteredBefore: 0\n  size: {x: 8, y: 4, z: 8}\n  levelNode: {fileID: 0}\n  state: 0\n  navManager: {fileID: 114632746491512912}\n  beaches: {fileID: 114581786255902400}\n  painter: {fileID: 114397768327470545}\n  aoBaker: {fileID: 114964469411310401}\n  fog: {fileID: 114808113985169905}\n  navSpotter: {fileID: 114194081240383615}\n  spriter: {fileID: 114085275382694935}\n  moduleContainer: {fileID: 114801075752484240}\n  village: {fileID: 114829625606037309}\n  voxelSpace: {fileID: 114089843903986396}\n  raid: {fileID: 114855482821919830}\n  wind: {fileID: 114393105877652414}\n  savedWave:\n    size: {x: 0, y: 0, z: 0}\n    moduleOffset: {x: 0, y: 0, z: 0}\n    module2World:\n      e00: 0\n      e01: 0\n      e02: 0\n      e03: 0\n      e10: 0\n      e11: 0\n      e12: 0\n      e13: 0\n      e20: 0\n      e21: 0\n      e22: 0\n      e23: 0\n      e30: 0\n      e31: 0\n      e32: 0\n      e33: 0\n    world2Module:\n      e00: 0\n      e01: 0\n      e02: 0\n      e03: 0\n      e10: 0\n      e11: 0\n      e12: 0\n      e13: 0\n      e20: 0\n      e21: 0\n      e22: 0\n      e23: 0\n      e30: 0\n      e31: 0\n      e32: 0\n      e33: 0\n    world2Voxel:\n      e00: 0\n      e01: 0\n      e02: 0\n      e03: 0\n      e10: 0\n      e11: 0\n      e12: 0\n      e13: 0\n      e20: 0\n      e21: 0\n      e22: 0\n      e23: 0\n      e30: 0\n      e31: 0\n      e32: 0\n      e33: 0\n    voxel2world:\n      e00: 0\n      e01: 0\n      e02: 0\n      e03: 0\n      e10: 0\n      e11: 0\n      e12: 0\n      e13: 0\n      e20: 0\n      e21: 0\n      e22: 0\n      e23: 0\n      e30: 0\n      e31: 0\n      e32: 0\n      e33: 0\n  runContainer: {fileID: 0}\n  islandComponents: []\n"
+    },
+    {
+      "fileID": 114733206282342372,
+      "gameObject": "1709254077376921",
+      "yaml": "--- !u!114 &114733206282342372\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: b2b94dfba22adf6bb2a46111ab6def0b, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  maxCount: 512\n  loose: 0\n"
+    },
+    {
+      "fileID": 114089843903986396,
+      "gameObject": "1730242686860875",
+      "yaml": "--- !u!114 &114089843903986396\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1730242686860875}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: a6c22e085689885fdb73587d6f596272, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  additionalSize: {x: 4, y: 2, z: 4}\n  size: {x: 0, y: 0, z: 0}\n  voxelSize: {x: 0, y: 0, z: 0}\n  moduleOffset: {x: 0, y: 0, z: 0}\n  cornerVoxelOffset: {x: 0, y: 0, z: 0}\n  module2World:\n    e00: 0\n    e01: 0\n    e02: 0\n    e03: 0\n    e10: 0\n    e11: 0\n    e12: 0\n    e13: 0\n    e20: 0\n    e21: 0\n    e22: 0\n    e23: 0\n    e30: 0\n    e31: 0\n    e32: 0\n    e33: 0\n  world2Module:\n    e00: 0\n    e01: 0\n    e02: 0\n    e03: 0\n    e10: 0\n    e11: 0\n    e12: 0\n    e13: 0\n    e20: 0\n    e21: 0\n    e22: 0\n    e23: 0\n    e30: 0\n    e31: 0\n    e32: 0\n    e33: 0\n  bounds:\n    m_Center: {x: 0, y: 0, z: 0}\n    m_Extent: {x: 0, y: 0, z: 0}\n  voxelBounds:\n    m_Center: {x: 0, y: 0, z: 0}\n    m_Extent: {x: 0, y: 0, z: 0}\n  world2Voxel:\n    e00: 0\n    e01: 0\n    e02: 0\n    e03: 0\n    e10: 0\n    e11: 0\n    e12: 0\n    e13: 0\n    e20: 0\n    e21: 0\n    e22: 0\n    e23: 0\n    e30: 0\n    e31: 0\n    e32: 0\n    e33: 0\n  voxel2world:\n    e00: 0\n    e01: 0\n    e02: 0\n    e03: 0\n    e10: 0\n    e11: 0\n    e12: 0\n    e13: 0\n    e20: 0\n    e21: 0\n    e22: 0\n    e23: 0\n    e30: 0\n    e31: 0\n    e32: 0\n    e33: 0\n"
+    },
+    {
+      "fileID": 114808113985169905,
+      "gameObject": "1724804207875695",
+      "yaml": "--- !u!114 &114808113985169905\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1724804207875695}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 61a55312fdbdc0d962ea1a4e13b496b2, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  capsuleCollider: {fileID: 136344419225485095}\n  fogParticles: {fileID: 198220653531496868}\n  minRadMultiplier: 0.7\n  maxRadMultiplier: 1.4\n  minRadAdd: 0\n  maxRadAdd: 3\n"
+    },
+    {
+      "fileID": 114967328832014496,
+      "gameObject": "1703437598541787",
+      "yaml": "--- !u!114 &114967328832014496\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1703437598541787}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 81166b2f83e4179fbe6254173fe8318b, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  rules:\n  - text: 'Needs '\n    type: 0\n    states:\n    - {fileID: 0}\n  first: 1\n  active: 1\n"
+    },
+    {
+      "fileID": 114107629493147155,
+      "gameObject": "1099118695303065",
+      "yaml": "--- !u!114 &114107629493147155\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1099118695303065}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 833a73fa78ea934778570352efcb8894, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  colliders: []\n  colliderMaterial: {fileID: 2100000, guid: 6d41ac322cda4494f8148335ecf72a5c, type: 2}\n"
+    },
+    {
+      "fileID": 114632746491512912,
+      "gameObject": "1243736805655561",
+      "yaml": "--- !u!114 &114632746491512912\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1243736805655561}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 858a9b24b1e49de1c1e198a4963d2fa5, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  navigationMesh: {fileID: 114726790013014859}\n  navMaterial: {fileID: 2100000, guid: d6c8064e151491a41bb8883bc061f305, type: 2}\n"
+    },
+    {
+      "fileID": 114726790013014859,
+      "gameObject": "1061268324235159",
+      "yaml": "--- !u!114 &114726790013014859\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1061268324235159}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: e239468199e56adafe2603d8d4a55203, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  island: {fileID: 0}\n  grass: 0.5\n  active: 0\n  bounds:\n    m_Center: {x: 0, y: 0, z: 0}\n    m_Extent: {x: 0, y: 0, z: 0}\n  velocity: {x: 0, y: 0, z: 0}\n  reachRatio: 0\n  triCount: 0\n  vertCount: 0\n  edgeCount: 0\n"
+    },
+    {
+      "fileID": 114436073260064126,
+      "gameObject": "1061268324235159",
+      "yaml": "--- !u!114 &114436073260064126\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1061268324235159}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: a790e3f16a4d284789543e00bcc347ab, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  corpseCount: 128\n  island: 1\n"
+    },
+    {
+      "fileID": 114801075752484240,
+      "gameObject": "1587765826080250",
+      "yaml": "--- !u!114 &114801075752484240\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1587765826080250}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 9b5c6f4100057cb91db7f10e9862a551, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n"
+    },
+    {
+      "fileID": 114397768327470545,
+      "gameObject": "1709867586078768",
+      "yaml": "--- !u!114 &114397768327470545\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709867586078768}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 52345348811c81808099ddf138841a97, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  bounds:\n    m_Center: {x: 0, y: 0, z: 0}\n    m_Extent: {x: 0, y: 0, z: 0}\n  centerOffset: {x: 0, y: 0, z: 0}\n  spriteOffset: {x: 0, y: 0, z: 0}\n  islandSize: {x: 0, y: 0, z: 0}\n"
+    },
+    {
+      "fileID": 114581786255902400,
+      "gameObject": "1044625135789424",
+      "yaml": "--- !u!114 &114581786255902400\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1044625135789424}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 469d024ddd5fa8e730fa19265f02e5f4, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  beaches: []\n  beachLength: 0\n  potentialLength: 0\n"
+    },
+    {
+      "fileID": 114045458335737618,
+      "gameObject": "1589667821646929",
+      "yaml": "--- !u!114 &114045458335737618\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1589667821646929}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 7d87de70ac1e5127421d86e2db133918, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  grassMesh: {fileID: 114924050743934937}\n  cliffMesh: {fileID: 114689364072382846}\n"
+    },
+    {
+      "fileID": 114924050743934937,
+      "gameObject": "1372920208702427",
+      "yaml": "--- !u!114 &114924050743934937\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1372920208702427}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 6c4f258764f414494c580f3b1eb17486, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  srcMaterial: {fileID: 2100000, guid: 6d41ac322cda4494f8148335ecf72a5c, type: 2}\n  overrideMaterial: {fileID: 0}\n  keywords: []\n  processOn: 1\n  cullTriangles: 1\n  tangentMode: 1\n  invertTriangles: 0\n  invertBounds: 0\n  mesh: {fileID: 0}\n  stencil: 2\n"
+    },
+    {
+      "fileID": 114689364072382846,
+      "gameObject": "1025901758691103",
+      "yaml": "--- !u!114 &114689364072382846\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1025901758691103}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 6c4f258764f414494c580f3b1eb17486, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  srcMaterial: {fileID: 2100000, guid: 6d41ac322cda4494f8148335ecf72a5c, type: 2}\n  overrideMaterial: {fileID: 0}\n  keywords:\n  - _CLIFF_ON\n  processOn: 1\n  cullTriangles: 2\n  tangentMode: 1\n  invertTriangles: 0\n  invertBounds: 0\n  mesh: {fileID: 0}\n  stencil: 3\n"
+    },
+    {
+      "fileID": 114743393880019028,
+      "gameObject": "1985305603660343",
+      "yaml": "--- !u!114 &114743393880019028\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1985305603660343}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 6c4f258764f414494c580f3b1eb17486, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  srcMaterial: {fileID: 2100000, guid: 6d41ac322cda4494f8148335ecf72a5c, type: 2}\n  overrideMaterial: {fileID: 0}\n  keywords:\n  - _OUTLINE_ON\n  processOn: 0\n  cullTriangles: 0\n  tangentMode: 2\n  invertTriangles: 1\n  invertBounds: 0\n  mesh: {fileID: 0}\n  stencil: 255\n"
+    },
+    {
+      "fileID": 114026196548002408,
+      "gameObject": "1705390221481576",
+      "yaml": "--- !u!114 &114026196548002408\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1705390221481576}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 6c4f258764f414494c580f3b1eb17486, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  srcMaterial: {fileID: 2100000, guid: 6d41ac322cda4494f8148335ecf72a5c, type: 2}\n  overrideMaterial: {fileID: 0}\n  keywords:\n  - _MIRROR_ON\n  processOn: 0\n  cullTriangles: 0\n  tangentMode: 2\n  invertTriangles: 1\n  invertBounds: 1\n  mesh: {fileID: 0}\n  stencil: 255\n"
+    },
+    {
+      "fileID": 114279359913592680,
+      "gameObject": "1977153420339851",
+      "yaml": "--- !u!114 &114279359913592680\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1977153420339851}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 6c4f258764f414494c580f3b1eb17486, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  srcMaterial: {fileID: 2100000, guid: 94e8ada525120f448b181bde480e5815, type: 2}\n  overrideMaterial: {fileID: 0}\n  keywords: []\n  processOn: 0\n  cullTriangles: 3\n  tangentMode: 1\n  invertTriangles: 0\n  invertBounds: 0\n  mesh: {fileID: 0}\n  stencil: 255\n"
+    },
+    {
+      "fileID": 114149520701623706,
+      "gameObject": "1336590748365959",
+      "yaml": "--- !u!114 &114149520701623706\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1336590748365959}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 6c4f258764f414494c580f3b1eb17486, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  srcMaterial: {fileID: 2100000, guid: c4655603b7e70b94088ad8515e0b2d85, type: 2}\n  overrideMaterial: {fileID: 0}\n  keywords: []\n  processOn: 0\n  cullTriangles: 0\n  tangentMode: 1\n  invertTriangles: 0\n  invertBounds: 0\n  mesh: {fileID: 0}\n  stencil: 255\n"
+    },
+    {
+      "fileID": 114693062532245359,
+      "gameObject": "1256069497284392",
+      "yaml": "--- !u!114 &114693062532245359\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1256069497284392}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 6c4f258764f414494c580f3b1eb17486, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  srcMaterial: {fileID: 2100000, guid: c4655603b7e70b94088ad8515e0b2d85, type: 2}\n  overrideMaterial: {fileID: 0}\n  keywords:\n  - _MIRROR_ON\n  processOn: 0\n  cullTriangles: 0\n  tangentMode: 1\n  invertTriangles: 1\n  invertBounds: 1\n  mesh: {fileID: 0}\n  stencil: 255\n"
+    },
+    {
+      "fileID": 114370222726513266,
+      "gameObject": "1161607090078389",
+      "yaml": "--- !u!114 &114370222726513266\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1161607090078389}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 6c4f258764f414494c580f3b1eb17486, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  srcMaterial: {fileID: 2100000, guid: 94e8ada525120f448b181bde480e5815, type: 2}\n  overrideMaterial: {fileID: 2100000, guid: 62412a82c1035df4d819a4a83322f90d, type: 2}\n  keywords: []\n  processOn: 0\n  cullTriangles: 0\n  tangentMode: 1\n  invertTriangles: 0\n  invertBounds: 0\n  mesh: {fileID: 0}\n  stencil: 0\n"
+    },
+    {
+      "fileID": 114574304967836189,
+      "gameObject": "1161607090078389",
+      "yaml": "--- !u!114 &114574304967836189\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1161607090078389}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 87c181ab4d0f4cda67c3c8e86ae2403c, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n"
+    },
+    {
+      "fileID": 114393105877652414,
+      "gameObject": "1002669891404536",
+      "yaml": "--- !u!114 &114393105877652414\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1002669891404536}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 0b13cf8ad4af5621e997d53cff1bb982, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  windDir: {x: 1, y: 0, z: 0}\n  windTex:\n    texture: {fileID: 0}\n"
+    },
+    {
+      "fileID": 114829625606037309,
+      "gameObject": "1470112387431263",
+      "yaml": "--- !u!114 &114829625606037309\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1470112387431263}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 616d95d276f4d0f673a0e73908adea20, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  houses: []\n  houseCount: 0\n  checkpointHouse: {fileID: 0}\n"
+    },
+    {
+      "fileID": 114552309709192268,
+      "gameObject": "1313026266067498",
+      "yaml": "--- !u!114 &114552309709192268\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1313026266067498}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: bf7f7fac3890bae15ff250fbb34512cd, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n"
+    },
+    {
+      "fileID": 114534704304255049,
+      "gameObject": "1621510681728303",
+      "yaml": "--- !u!114 &114534704304255049\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1621510681728303}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 8eded990141ce682229b71fcaef40975, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n"
+    },
+    {
+      "fileID": 114964469411310401,
+      "gameObject": "1632457200066912",
+      "yaml": "--- !u!114 &114964469411310401\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1632457200066912}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 0477317e3d9681fda4c65122882a1e9d, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  loops: 0\n  radius: 5\n  bakerLoops: 10\n  textureAO:\n    texture: {fileID: 0}\n  textureNormal:\n    texture: {fileID: 0}\n"
+    },
+    {
+      "fileID": 114356319167443197,
+      "gameObject": "1302127217294661",
+      "yaml": "--- !u!114 &114356319167443197\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1302127217294661}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 78062cbc371a7fbff780ef48d9211614, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  bloodStainSound:\n    _name: Sfx/English/Blood\n  allSquads: []\n  livingSquads: []\n  agents: []\n  enemy: {fileID: 114499726237547504}\n  color: {r: 0.3508867, g: 0.7179647, b: 0.86764705, a: 1}\n  presenceObj: {fileID: 114699617135816954}\n  side: 0\n"
+    },
+    {
+      "fileID": 114699617135816954,
+      "gameObject": "1969106005120503",
+      "yaml": "--- !u!114 &114699617135816954\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1969106005120503}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: e56e2f51c597468911bbc4ca6f47044c, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  color: {r: 0.60294116, g: 0.81926984, b: 1, a: 1}\n"
+    },
+    {
+      "fileID": 114499726237547504,
+      "gameObject": "1642988549198181",
+      "yaml": "--- !u!114 &114499726237547504\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1642988549198181}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 78062cbc371a7fbff780ef48d9211614, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  bloodStainSound:\n    _name: Sfx/English/Blood\n  allSquads: []\n  livingSquads: []\n  agents: []\n  enemy: {fileID: 114356319167443197}\n  color: {r: 0.9852941, g: 0.7669505, b: 0.29703718, a: 1}\n  presenceObj: {fileID: 114703931505913403}\n  side: 1\n"
+    },
+    {
+      "fileID": 114703931505913403,
+      "gameObject": "1946936116752871",
+      "yaml": "--- !u!114 &114703931505913403\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1946936116752871}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: e56e2f51c597468911bbc4ca6f47044c, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  color: {r: 1, g: 0.829716, b: 0.46323532, a: 1}\n"
+    },
+    {
+      "fileID": 114806657225351454,
+      "gameObject": "1711914853252429",
+      "yaml": "--- !u!114 &114806657225351454\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1711914853252429}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: ea2e5568282854b40bd4439d042e1dec, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  colliders: []\n  colliderCount: 0\n"
+    },
+    {
+      "fileID": 114085275382694935,
+      "gameObject": "1918264173551851",
+      "yaml": "--- !u!114 &114085275382694935\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1918264173551851}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 498f2ae8cba4bbb722dec6c372b0ee78, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n"
+    },
+    {
+      "fileID": 114194081240383615,
+      "gameObject": "1587397909062814",
+      "yaml": "--- !u!114 &114194081240383615\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1587397909062814}\n  m_Enabled: 0\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: b1cd9ac95f6e43c0ce5c8e19b5044ba3, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  navSpotPrefab: {fileID: 114618682377417806, guid: af3e822c0391c954cb0a79656a9ea277, type: 2}\n  highlightTex:\n    texture: {fileID: 0}\n  meshPrefab: {fileID: 4300000, guid: 607368a8e9ac79a488b6932daf35a97d, type: 2}\n  navSpots: []\n"
+    },
+    {
+      "fileID": 114770005084341472,
+      "gameObject": "1875609422105747",
+      "yaml": "--- !u!114 &114770005084341472\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1875609422105747}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 45fc0d66d96d59ddfd23a89301e0f48e, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  rendTex: {fileID: 0}\n  shader: {fileID: 4800000, guid: 84113f2a24ed76c4b8f44f068610acb6, type: 3}\n  blitShader: {fileID: 4800000, guid: dc2f3d46ec34bec4eb5deebb4f59d498, type: 3}\n"
+    },
+    {
+      "fileID": 114855482821919830,
+      "gameObject": "1371939378208658",
+      "yaml": "--- !u!114 &114855482821919830\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1371939378208658}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: addd1475745d08457ac68037c278a69f, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  landingContainer: {fileID: 0}\n  waves: []\n"
+    },
+    {
+      "fileID": 114150646884989824,
+      "gameObject": "1694121525821480",
+      "yaml": "--- !u!114 &114150646884989824\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1694121525821480}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 17b2d454d476a542698da48773b3ab85, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  cliffTex: {fileID: 0}\n  darkProbability: 0\n  cliffColor0: 0.7\n  cliffColor1: 0.35\n  cliffRangeMin: 0.4\n  cliffRangeMax: 0.6\n"
+    }
+  ]
+}

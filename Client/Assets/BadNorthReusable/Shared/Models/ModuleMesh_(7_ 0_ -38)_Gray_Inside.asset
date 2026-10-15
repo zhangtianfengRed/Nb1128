@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!43 &4300000
 Mesh:
-  serializedVersion: 12
+  serializedVersion: 9
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -27,9 +27,6 @@ Mesh:
   m_BindPose: []
   m_BoneNameHashes:
   m_RootBoneNameHash: 0
-  m_BonesAABB: []
-  m_VariableBoneCountWeights:
-    m_Data:
   m_MeshCompression: 0
   m_IsReadable: 1
   m_KeepVertices: 1
@@ -37,7 +34,7 @@ Mesh:
   m_IndexFormat: 0
   m_IndexBuffer: 00000100020003000400050003000500060004000300070007000300080009000a000b000a0009000c0009000b000d000d000b000e000f0010001100100012001100110012001300130012001400150016001700180016001500180019001600170016001a001a001b001c001d001e001f00200021002200200022002300240025002600010024002600000024000100270028002900270029002a002a0029002b002c00280027002c0027002d0027002e002d002e0027002a002f002d002e002e002a003000310030002a0031002a002b0032003000310033003400350033003500360033003600370037003800330038003900330037003a0038003a003b0038003b003c0038003c003d003800030038003d003e00380003003f0038003e0003004000080041004200430041004300440041004500420041004600450047004400430047004800440049004800470049004a00480048004b0044004c004d004e004f004d004c004c004e00500051004d004f00520051004f00530054005500560054005300550054005700580059005a005b0058005a005b005c0058005d005e005f0060005d005f005e0061005f00620063006400650062006400650066006200
   m_VertexData:
-    serializedVersion: 3
+    serializedVersion: 2
     m_VertexCount: 103
     m_Channels:
     - stream: 0
@@ -154,25 +151,12 @@ Mesh:
     m_Center: {x: 0.15029144, y: 0.75, z: 0}
     m_Extent: {x: 0.34970856, y: 0.75, z: 0.5}
   m_MeshUsageFlags: 0
-  m_CookingOptions: 30
   m_BakedConvexCollisionMesh:
   m_BakedTriangleCollisionMesh:
   m_MeshMetrics[0]: 1
   m_MeshMetrics[1]: 1
-  m_MeshOptimizationFlags: -1
+  m_MeshOptimized: 1
   m_StreamData:
-    serializedVersion: 2
     offset: 0
     size: 0
     path:
-  m_MeshLodInfo:
-    serializedVersion: 2
-    m_LodSelectionCurve:
-      m_LodSlope: 0
-      m_LodBias: 0
-    m_NumLevels: 1
-    m_SubMeshes:
-    - serializedVersion: 2
-      m_Levels:
-      - m_IndexStart: 0
-        m_IndexCount: 0

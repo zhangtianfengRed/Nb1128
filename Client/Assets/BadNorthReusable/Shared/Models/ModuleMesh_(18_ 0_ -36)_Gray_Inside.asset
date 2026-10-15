@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!43 &4300000
 Mesh:
-  serializedVersion: 12
+  serializedVersion: 9
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -27,9 +27,6 @@ Mesh:
   m_BindPose: []
   m_BoneNameHashes:
   m_RootBoneNameHash: 0
-  m_BonesAABB: []
-  m_VariableBoneCountWeights:
-    m_Data:
   m_MeshCompression: 0
   m_IsReadable: 1
   m_KeepVertices: 1
@@ -37,7 +34,7 @@ Mesh:
   m_IndexFormat: 0
   m_IndexBuffer: 000001000200020001000300020003000400030005000400040005000600050007000600050008000700050009000800040006000a000a0006000b000a000b000c000a000d0004000a000e000d000e000f000d000e0010000f000f001000110012000f0011001100000012001000130011000b00110013000b0013000c0000000200120014001500160014001700150017001800150019001a001b001b001a001c001b001c001d001c001e001d001d001e001f00200019001b0021001d001f00220023002400220024002500260022002500260025002700280029002a0028002a002b0029002c002a0029002d002c002e002f00300030002f0031003200300031003200330030003400350036003700350034003800370034003800340039003a003b003c003c003d003a003e003d003c003f00400041003f004100420043004400450046004400430045004400470048004400460047004400480049004a004b004b004a004c004c004a004d004d004a004e004e004a0049002f004f0031004f00500031004f00510050004f0052005100350037005300370054005300540055005300540056005500570040003f0057005800400059005a005b0059005b005c005d005e005f005d005f006000610062006300610063006400
   m_VertexData:
-    serializedVersion: 3
+    serializedVersion: 2
     m_VertexCount: 101
     m_Channels:
     - stream: 0
@@ -154,25 +151,12 @@ Mesh:
     m_Center: {x: 0, y: 0.14442444, z: 0.25}
     m_Extent: {x: 0.5, y: 0.64442444, z: 0.25}
   m_MeshUsageFlags: 0
-  m_CookingOptions: 30
   m_BakedConvexCollisionMesh:
   m_BakedTriangleCollisionMesh:
   m_MeshMetrics[0]: 1
   m_MeshMetrics[1]: 1
-  m_MeshOptimizationFlags: -1
+  m_MeshOptimized: 1
   m_StreamData:
-    serializedVersion: 2
     offset: 0
     size: 0
     path:
-  m_MeshLodInfo:
-    serializedVersion: 2
-    m_LodSelectionCurve:
-      m_LodSlope: 0
-      m_LodBias: 0
-    m_NumLevels: 1
-    m_SubMeshes:
-    - serializedVersion: 2
-      m_Levels:
-      - m_IndexStart: 0
-        m_IndexCount: 0

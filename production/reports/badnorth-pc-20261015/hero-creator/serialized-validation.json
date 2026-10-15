@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "counts": {
+    "PC_Hero_Example_Animated.prefab": {
+      "nodes": 10,
+      "sprites": 2
+    },
+    "PC_Hero_Example_Portrait.prefab": {
+      "nodes": 249,
+      "sprites": 117
+    }
+  },
+  "errors": [],
+  "checks": [
+    "all generated asset GUIDs resolve",
+    "all generated prefab local references resolve",
+    "animated prefab exact PC hierarchy/controller/action identity except name/material",
+    "lookup texture and offset",
+    "all 1132 typed metadata paths/names and color targets match final libraries"
+  ],
+  "notRun": [
+    "Unity compilation",
+    "EditorWindow preview/save/reload",
+    "Unity playmode animation visual acceptance"
+  ]
+}

@@ -1,0 +1,466 @@
+fileFormatVersion: 2
+guid: c6a62894c6315f17b681c7bef98f2747
+timeCreated: 1792043263
+licenseType: Free
+TextureImporter:
+  serializedVersion: 9
+  fileIDToRecycleName:
+    21300000: UI_Buttons_Filled_Border
+    21300002: UI_Buttons_Filled_NoBorder
+    21300004: UI_Buttons_Dashed_White
+    21300006: UI_Lines_Dashed
+    21300008: UI_Campaign_DistanceField_Circle
+    21300010: UI_Campaign_DistanceField_Boat
+  externalObjects: {}
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 4
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 140
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  platformSettings:
+  - serializedVersion: 2
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: UI_Buttons_Filled_Border
+      rect:
+        serializedVersion: 2
+        x: 256.0761
+        y: 0
+        width: 30.92388
+        height: 30.957092
+      alignment: 9
+      pivot: {x: 0.4826005, y: 0.5168444}
+      border: {x: 12.92388, y: 14, z: 14, w: 12.957092}
+      outline:
+      - - {x: -14.53806, y: -15.478546}
+        - {x: -15.53806, y: -11.478546}
+        - {x: -15.53806, y: 15.521454}
+        - {x: 15.46194, y: 15.521454}
+        - {x: 15.46194, y: -15.478546}
+      physicsShape:
+      - - {x: -15.53806, y: 13.521454}
+        - {x: -15.53806, y: -14.478546}
+        - {x: 10.46194, y: -14.478546}
+        - {x: 14.46194, y: -13.478546}
+        - {x: 14.46194, y: 10.521454}
+        - {x: 10.46194, y: 15.521454}
+        - {x: -11.53806, y: 15.521454}
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcc460b4c52543b6bc96442dd64097d7
+      vertices:
+      - {x: 31.46194, y: 30.478546}
+      - {x: 1.4619398, y: -0.52145386}
+      - {x: 31.46194, y: -0.52145386}
+      - {x: 0.4619398, y: 30.478546}
+      - {x: 0.4619398, y: 3.4785461}
+      indices: 040000000300000001000000000000000100000003000000020000000100000000000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Buttons_Filled_NoBorder
+      rect:
+        serializedVersion: 2
+        x: 102.076126
+        y: 199
+        width: 30.92388
+        height: 30.957092
+      alignment: 9
+      pivot: {x: 0.48260042, y: 0.5168444}
+      border: {x: 12.923878, y: 14, z: 14.000002, w: 12.957092}
+      outline:
+      - - {x: -14.538062, y: -15.478546}
+        - {x: -15.538062, y: -11.478546}
+        - {x: -15.538062, y: 15.521454}
+        - {x: 15.461938, y: 15.521454}
+        - {x: 15.461938, y: -15.478546}
+      physicsShape:
+      - - {x: -15.538062, y: 13.521454}
+        - {x: -15.538062, y: -14.478546}
+        - {x: 10.461938, y: -14.478546}
+        - {x: 14.461938, y: -13.478546}
+        - {x: 14.461938, y: 10.521454}
+        - {x: 10.461938, y: 15.521454}
+        - {x: -11.538062, y: 15.521454}
+      tessellationDetail: 0
+      bones: []
+      spriteID: edc5460e045b4a5da59b079d3e8b64ec
+      vertices:
+      - {x: 31.46194, y: 30.478546}
+      - {x: 1.4619398, y: -0.52145386}
+      - {x: 31.46194, y: -0.52145386}
+      - {x: 0.4619398, y: 30.478546}
+      - {x: 0.4619398, y: 3.4785461}
+      indices: 040000000300000001000000000000000100000003000000020000000100000000000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Buttons_Dashed_White
+      rect:
+        serializedVersion: 2
+        x: 0.07611847
+        y: 94.07612
+        width: 61.847755
+        height: 61.847755
+      alignment: 9
+      pivot: {x: 0.50000006, y: 0.50000006}
+      border: {x: 14.923882, y: 14.923882, z: 14.923874, w: 13.923874}
+      outline:
+      - - {x: 31.000004, y: -30.999996}
+        - {x: -29.999996, y: -30.999996}
+        - {x: -30.999996, y: -29.999996}
+        - {x: -30.999996, y: 31.000004}
+        - {x: 31.000004, y: 31.000004}
+      physicsShape:
+      - - {x: -25.999996, y: -19.999996}
+        - {x: -28.999996, y: -19.999996}
+        - {x: -30.999996, y: -21.999996}
+        - {x: -30.999996, y: -27.999996}
+        - {x: -27.999996, y: -30.999996}
+        - {x: -23.999996, y: -30.999996}
+        - {x: -21.999996, y: -28.999996}
+        - {x: -21.999996, y: -25.999996}
+      - - {x: -21.999996, y: -26.999996}
+        - {x: -21.999996, y: -28.999996}
+        - {x: -19.999996, y: -30.999996}
+        - {x: -17.999998, y: -30.999996}
+        - {x: -14.999996, y: -27.999996}
+        - {x: -15.999996, y: -24.999996}
+        - {x: -19.999996, y: -24.999996}
+      - - {x: -11.999996, y: -24.999996}
+        - {x: -14.999996, y: -27.999996}
+        - {x: -13.999996, y: -30.999996}
+        - {x: -5.999996, y: -30.999996}
+        - {x: -3.9999962, y: -28.999996}
+        - {x: -3.9999962, y: -26.999996}
+        - {x: -5.999996, y: -24.999996}
+      - - {x: -2.9999962, y: -26.999996}
+        - {x: -2.9999962, y: -28.999996}
+        - {x: -0.9999962, y: -30.999996}
+        - {x: 7.000004, y: -30.999996}
+        - {x: 10.000004, y: -27.999996}
+        - {x: 9.000005, y: -24.999996}
+        - {x: -0.9999962, y: -24.999996}
+      - - {x: 10.000004, y: -30.999996}
+        - {x: 19.000004, y: -30.999996}
+        - {x: 19.000004, y: -24.999996}
+        - {x: 11.000004, y: -24.999996}
+        - {x: 10.000004, y: -26.999996}
+      - - {x: 21.000004, y: -19.999996}
+        - {x: 19.000004, y: -20.999996}
+        - {x: 19.000004, y: -30.999996}
+        - {x: 29.000004, y: -30.999996}
+        - {x: 31.000004, y: -27.999996}
+        - {x: 31.000004, y: -19.999996}
+      - - {x: -30.999996, y: -11.999996}
+        - {x: -30.999996, y: -19.999996}
+        - {x: -26.999996, y: -19.999996}
+        - {x: -24.999996, y: -18.999996}
+        - {x: -24.999996, y: -12.999996}
+        - {x: -26.999996, y: -11.999996}
+      - - {x: 25.000004, y: -1.9999962}
+        - {x: 25.000004, y: -17.999998}
+        - {x: 26.000004, y: -19.999996}
+        - {x: 29.000004, y: -19.999996}
+        - {x: 31.000004, y: -18.999996}
+        - {x: 31.000004, y: -2.9999962}
+        - {x: 30.000004, y: -1.9999962}
+      - - {x: -30.999996, y: -2.9999962}
+        - {x: -30.999996, y: -11.999996}
+        - {x: -26.999996, y: -11.999996}
+        - {x: -24.999996, y: -9.999996}
+        - {x: -24.999996, y: -4.999996}
+        - {x: -26.999996, y: -2.9999962}
+      - - {x: -30.999996, y: 8.000004}
+        - {x: -30.999996, y: -2.9999962}
+        - {x: -25.999996, y: -2.9999962}
+        - {x: -24.999996, y: -0.9999962}
+        - {x: -24.999996, y: 8.000004}
+      - - {x: 25.000004, y: 11.000004}
+        - {x: 25.000004, y: 2.0000038}
+        - {x: 27.000004, y: 3.8146973E-06}
+        - {x: 29.000004, y: 3.8146973E-06}
+        - {x: 31.000004, y: 2.0000038}
+        - {x: 31.000004, y: 9.000005}
+        - {x: 28.000004, y: 12.000004}
+      - - {x: -30.999996, y: 21.000004}
+        - {x: -30.999996, y: 9.000005}
+        - {x: -26.999996, y: 9.000005}
+        - {x: -24.999996, y: 10.000004}
+        - {x: -24.999996, y: 21.000004}
+      - - {x: 27.000004, y: 22.000004}
+        - {x: 25.000004, y: 20.000004}
+        - {x: 25.000004, y: 14.000004}
+        - {x: 27.000004, y: 12.000004}
+        - {x: 29.000004, y: 12.000004}
+        - {x: 31.000004, y: 14.000004}
+        - {x: 31.000004, y: 20.000004}
+        - {x: 29.000004, y: 22.000004}
+      - - {x: -28.999996, y: 31.000004}
+        - {x: -30.999996, y: 27.000004}
+        - {x: -30.999996, y: 22.000004}
+        - {x: -17.999998, y: 22.000004}
+        - {x: -4.999996, y: 25.000004}
+        - {x: -4.999996, y: 29.000004}
+        - {x: -6.999996, y: 31.000004}
+      - - {x: 18.000006, y: 31.000004}
+        - {x: 17.000004, y: 30.000004}
+        - {x: 17.000004, y: 25.000004}
+        - {x: 23.000004, y: 22.000004}
+        - {x: 31.000004, y: 22.000004}
+        - {x: 31.000004, y: 30.000004}
+        - {x: 29.000004, y: 31.000004}
+      - - {x: -2.9999962, y: 31.000004}
+        - {x: -4.999996, y: 29.000004}
+        - {x: -4.999996, y: 27.000004}
+        - {x: -2.9999962, y: 25.000004}
+        - {x: 4.000004, y: 25.000004}
+        - {x: 6.000004, y: 27.000004}
+        - {x: 6.000004, y: 29.000004}
+        - {x: 4.000004, y: 31.000004}
+      - - {x: 9.000005, y: 31.000004}
+        - {x: 7.000004, y: 29.000004}
+        - {x: 7.000004, y: 27.000004}
+        - {x: 9.000005, y: 25.000004}
+        - {x: 15.000004, y: 25.000004}
+        - {x: 17.000004, y: 27.000004}
+        - {x: 17.000004, y: 29.000004}
+        - {x: 15.000004, y: 31.000004}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e511525e7714e37af873d52e526d1f7
+      vertices:
+      - {x: 61.923878, y: 61.923878}
+      - {x: 54.923878, y: 54.923878}
+      - {x: 61.923878, y: -0.076122284}
+      - {x: 7.9238777, y: 53.923878}
+      - {x: 0.9238777, y: -0.076122284}
+      - {x: 7.9238777, y: 7.9238777}
+      - {x: -0.076122284, y: 61.923878}
+      - {x: -0.076122284, y: 0.9238777}
+      - {x: 52.923878, y: 7.9238777}
+      indices: 040000000500000002000000080000000200000005000000010000000200000008000000070000000600000004000000030000000400000006000000000000000300000006000000050000000400000003000000010000000300000000000000020000000100000000000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Lines_Dashed
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 101
+        width: 93
+        height: 14
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline:
+      - - {x: -46.5, y: -7}
+        - {x: -46.5, y: 7}
+        - {x: 46.5, y: 7}
+        - {x: 46.5, y: -7}
+      physicsShape:
+      - - {x: -46.5, y: 3}
+        - {x: -46.5, y: -3}
+        - {x: -39.5, y: -3}
+        - {x: -37.5, y: -1}
+        - {x: -37.5, y: 1}
+        - {x: -39.5, y: 3}
+      - - {x: -37.5, y: 3}
+        - {x: -37.5, y: -1}
+        - {x: -36.5, y: -3}
+        - {x: -29.5, y: -3}
+        - {x: -27.5, y: -1}
+        - {x: -27.5, y: 3}
+      - - {x: -27.5, y: 1}
+        - {x: -27.5, y: -3}
+        - {x: -15.5, y: -3}
+        - {x: -15.5, y: 1}
+        - {x: -17.5, y: 3}
+        - {x: -25.5, y: 3}
+      - - {x: -14.5, y: 3}
+        - {x: -15.5, y: 1}
+        - {x: -15.5, y: -1}
+        - {x: -13.5, y: -3}
+        - {x: -2.5, y: -3}
+        - {x: -2.5, y: 3}
+      - - {x: -1.5, y: 3}
+        - {x: -2.5, y: 2}
+        - {x: -2.5, y: -3}
+        - {x: 46.5, y: -3}
+        - {x: 46.5, y: 3}
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5a41d1b73094291bceb734f7b093c34
+      vertices:
+      - {x: 0, y: 14}
+      - {x: 93, y: 14}
+      - {x: 0, y: 0}
+      - {x: 93, y: 0}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Campaign_DistanceField_Circle
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 66
+        width: 62
+        height: 62
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline:
+      - - {x: -31, y: -31}
+        - {x: -31, y: 31}
+        - {x: 31, y: 31}
+        - {x: 31, y: -31}
+      physicsShape:
+      - - {x: -20, y: 31}
+        - {x: -31, y: 20}
+        - {x: -31, y: -20}
+        - {x: -30, y: -24}
+        - {x: -18, y: -31}
+        - {x: 26, y: -31}
+        - {x: 31, y: -14}
+        - {x: 31, y: 21}
+        - {x: 19, y: 31}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79a0ce8041f744b89d04c987c77c7d68
+      vertices:
+      - {x: 0, y: 62}
+      - {x: 62, y: 62}
+      - {x: 0, y: 0}
+      - {x: 62, y: 0}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_Campaign_DistanceField_Boat
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 0
+        width: 62
+        height: 62
+      alignment: 9
+      pivot: {x: 0.49999973, y: 0.18017778}
+      border: {x: 14, y: 14, z: 14, w: 14}
+      outline:
+      - - {x: -31.000002, y: -30.999998}
+        - {x: -31.000002, y: 31.000002}
+        - {x: 30.999998, y: 31.000002}
+        - {x: 30.999998, y: -30.999998}
+      physicsShape:
+      - - {x: 24.999998, y: 28.000002}
+        - {x: -26.000002, y: 28.000002}
+        - {x: -28.000002, y: 26.000002}
+        - {x: -28.000002, y: -21.999998}
+        - {x: -27.000002, y: -27.999998}
+        - {x: 24.999998, y: -27.999998}
+        - {x: 27.999998, y: -25.999998}
+        - {x: 27.999998, y: 24.000002}
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2fca793aa0d4676b5291cc564328d2c
+      vertices:
+      - {x: 1.5258789E-05, y: 81.82898}
+      - {x: 62.000015, y: 81.82898}
+      - {x: 1.5258789E-05, y: 19.82898}
+      - {x: 62.000015, y: 19.82898}
+      indices: 000000000100000002000000020000000100000003000000
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID:
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+  spritePackingTag:
+  output:
+    textureImportInstructions:
+      compressedFormat: 0
+      uncompressedFormat: 0
+      desiredFormat: 0
+      usageMode: 0
+      colorSpace: 0
+      androidETC2FallbackFormat: 0
+      width: 0
+      height: 0
+      compressionQuality: 0
+      androidETC2FallbackDownscale: 0
+    sourceTextureInformation:
+      width: 0
+      height: 0
+      doesTextureContainAlpha: 0
+      sourceWasHDR: 0
+    importInspectorWarnings:
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

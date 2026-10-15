@@ -24,6 +24,7 @@ namespace BadNorthReusable
         public bool spearRaised { get; private set; }
         BadNorthCharacter character;
         Transform aimer;
+        BadNorthPcVisualMotion pcMotion;
         Coroutine sequence;
         GameObject heldArrow;
         readonly List<GameObject> flyingArrows = new List<GameObject>();
@@ -33,6 +34,7 @@ namespace BadNorthReusable
             character = GetComponent<BadNorthCharacter>();
             aimer = transform.Find("BounceAnim/SpearAim");
             if (!aimer) aimer = transform.Find("BounceAnim/BowAimer");
+            pcMotion = GetComponent<BadNorthPcVisualMotion>();
         }
 
         void Start() { SetSpearRaised(false); }
@@ -48,7 +50,8 @@ namespace BadNorthReusable
             Vector3 direction = spearRaised ? Vector3.up : Direction;
             Vector3 local = aimer.parent ? aimer.parent.InverseTransformDirection(direction) : direction;
             Vector3 up = Mathf.Abs(Vector3.Dot(local.normalized, Vector3.up)) > .99f ? Vector3.back : Vector3.up;
-            aimer.localRotation = Quaternion.LookRotation(local, up);
+            aimer.localRotation = pcMotion && aimer.name == "BowAimer"
+                ? pcMotion.ResolveLocalAim(local, up) : Quaternion.LookRotation(local, up);
         }
 
         public void SetSpearRaised(bool raised)

@@ -1,0 +1,17 @@
+{
+  "source": "D:\\BadNorth_PC_Extract\\raw-export\\ExportedProject\\Assets\\GameObject\\Torch.prefab",
+  "sourceSha256": "cddf069a073cd48ade3f5a816435d52b6626b6ddd6eab3db0c9b37ac43baa4ff",
+  "preservedHierarchy": true,
+  "originalComponents": [
+    {
+      "fileID": 114884547391421755,
+      "gameObject": "1709254077376921",
+      "yaml": "--- !u!114 &114884547391421755\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 1b96eefb1222d8968e22af7e645e202b, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  initialPoolSize: 16\n  canGrow: 0\n  maxSize: 256\n  projectileGravityScale: 1.1\n  rotationSpeed: 600\n  throwSound: Sfx/Torch/Throw\n  impactParticle: {fileID: 114618682377417806, guid: cac672c34aa0c5e46bf85223c44e38df, type: 2}\n  impactAudioID: Sfx/Torch/Explode\n  cameraShake: 0.25\n"
+    },
+    {
+      "fileID": 114099118695303065,
+      "gameObject": "1709254077376921",
+      "yaml": "--- !u!114 &114099118695303065\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: a1f4be48a5115c1a17594c92ff3a4f99, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  projectilePeakHeight: 0.6\n  projectilePeakError: 0\n  peakMeasuredFrom: 2\n"
+    }
+  ]
+}

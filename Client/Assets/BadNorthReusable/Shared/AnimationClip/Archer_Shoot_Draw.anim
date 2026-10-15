@@ -2,7 +2,7 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!74 &7400000
 AnimationClip:
-  serializedVersion: 7
+  serializedVersion: 6
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -80,7 +80,7 @@ AnimationClip:
       - serializedVersion: 3
         time: 0.33333334
         value: {x: 0.033, y: 0.053, z: 0.32971397}
-        inSlope: {x: -1.7702579E-08, y: -2.8431398E-08, z: -4.546841E-07}
+        inSlope: {x: 2.2033854E-08, y: -1.07904256E-07, z: 1.8109881E-07}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 1
         weightedMode: 0
@@ -88,9 +88,9 @@ AnimationClip:
         outWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
       - serializedVersion: 3
         time: 0.5
-        value: {x: -8.002475E-09, y: 0.023, z: 0.26271397}
-        inSlope: {x: -7.081033E-08, y: -0.047999993, z: -0.29999995}
-        outSlope: {x: -Infinity, y: -0.04800003, z: -0.29999998}
+        value: {x: 0, y: 0.023, z: 0.26271397}
+        inSlope: {x: -7.081032E-08, y: -0.04800007, z: -0.29999995}
+        outSlope: {x: 0, y: -0.04800003, z: -0.29999998}
         tangentMode: 1
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
@@ -98,7 +98,7 @@ AnimationClip:
       - serializedVersion: 3
         time: 0.6666667
         value: {x: 0, y: 0.019, z: 0.22971398}
-        inSlope: {x: 0, y: 3.8594035E-09, z: 3.9050924E-08}
+        inSlope: {x: 0, y: -1.1076318E-09, z: -1.9272794E-09}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 1
         weightedMode: 0
@@ -141,7 +141,7 @@ AnimationClip:
         time: 0
         value: {x: 1, y: 1, z: 1}
         inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: -Infinity, y: -Infinity, z: -Infinity}
+        outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 1
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
@@ -150,7 +150,7 @@ AnimationClip:
         time: 0.16666667
         value: {x: 1, y: 1, z: 1}
         inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: -Infinity, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 1
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
@@ -158,8 +158,8 @@ AnimationClip:
       - serializedVersion: 3
         time: 0.41666666
         value: {x: 1, y: 0.72142214, z: 1.4582386}
-        inSlope: {x: 0, y: -0.8889939, z: 1.4623262}
-        outSlope: {x: -Infinity, y: -0.88899434, z: 1.462326}
+        inSlope: {x: 0, y: -0.88899416, z: 1.4623259}
+        outSlope: {x: 0, y: -0.88899434, z: 1.462326}
         tangentMode: 1
         weightedMode: 0
         inWeight: {x: 0.33333334, y: 0.33333334, z: 0.33333334}
@@ -192,7 +192,7 @@ AnimationClip:
       - serializedVersion: 3
         time: 0.16666667
         value: {x: 1, y: 1, z: 1}
-        inSlope: {x: -3.4407103E-06, y: -3.4407103E-06, z: -3.4407103E-06}
+        inSlope: {x: -8.975786E-07, y: -8.975786E-07, z: -8.975786E-07}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 1
         weightedMode: 0
@@ -202,7 +202,35 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     path: BounceAnim/BowAimer/ArrowAnim
-  m_FloatCurves: []
+  m_FloatCurves:
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 1
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.6666667
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 1
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    attribute: aimInterpolator
+    path:
+    classID: 114
+    script: {fileID: 11500000, guid: 7b70f6fd270c5e9d8ee76d965d8be4dd, type: 3}
   m_PPtrCurves: []
   m_SampleRate: 60
   m_WrapMode: 0
@@ -218,8 +246,6 @@ AnimationClip:
       typeID: 4
       customType: 0
       isPPtrCurve: 0
-      isIntCurve: 0
-      isSerializeReferenceCurve: 0
     - serializedVersion: 2
       path: 724550372
       attribute: 4
@@ -227,8 +253,6 @@ AnimationClip:
       typeID: 4
       customType: 4
       isPPtrCurve: 0
-      isIntCurve: 0
-      isSerializeReferenceCurve: 0
     - serializedVersion: 2
       path: 1213808268
       attribute: 3
@@ -236,8 +260,6 @@ AnimationClip:
       typeID: 4
       customType: 0
       isPPtrCurve: 0
-      isIntCurve: 0
-      isSerializeReferenceCurve: 0
     - serializedVersion: 2
       path: 724550372
       attribute: 3
@@ -245,8 +267,6 @@ AnimationClip:
       typeID: 4
       customType: 0
       isPPtrCurve: 0
-      isIntCurve: 0
-      isSerializeReferenceCurve: 0
     - serializedVersion: 2
       path: 1213808268
       attribute: 1
@@ -254,8 +274,6 @@ AnimationClip:
       typeID: 4
       customType: 0
       isPPtrCurve: 0
-      isIntCurve: 0
-      isSerializeReferenceCurve: 0
     - serializedVersion: 2
       path: 1213808268
       attribute: 4
@@ -263,8 +281,13 @@ AnimationClip:
       typeID: 4
       customType: 4
       isPPtrCurve: 0
-      isIntCurve: 0
-      isSerializeReferenceCurve: 0
+    - serializedVersion: 2
+      path: 0
+      attribute: 705548388
+      script: {fileID: 11500000, guid: 7b70f6fd270c5e9d8ee76d965d8be4dd, type: 3}
+      typeID: 114
+      customType: 0
+      isPPtrCurve: 0
     pptrCurveMapping: []
   m_AnimationClipSettings:
     serializedVersion: 2

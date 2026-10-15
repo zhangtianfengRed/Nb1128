@@ -2,25 +2,20 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!21 &2100000
 Material:
-  serializedVersion: 8
+  serializedVersion: 6
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Longship
   m_Shader: {fileID: 4800000, guid: fac34c9db8bb5e988d96f1dd7916610a, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords:
-  - _EMISSION
+  m_ShaderKeywords: _EMISSION
   m_LightmapFlags: 1
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: 2020
   stringTagMap: {}
   disabledShaderPasses: []
-  m_LockedProperties:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -28,7 +23,6 @@ Material:
         m_Texture: {fileID: 2800000, guid: 22998155427f5a4f985b9d5e5ae12224, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    m_Ints: {}
     m_Floats:
       _BumpScale: 1
       _Clip: 0
@@ -56,5 +50,3 @@ Material:
       _Color: {r: 0.31617647, g: 0.2920624, b: 0.27897924, a: 1}
       _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
       _HighlightColor: {r: 0.43241784, g: 0.8417476, b: 0.9485294, a: 1}
-  m_BuildTextureStacks: []
-  m_AllowLocking: 0
