@@ -1,0 +1,134 @@
+[
+  {
+    "sourcePrefab": "English_Archer.prefab",
+    "sourceComponentID": 114808113985169905,
+    "gameObject": "Bow",
+    "component": "LevelMesh",
+    "selectionRule": "max(0,level-1)",
+    "references": [
+      {
+        "fileID": 4300000,
+        "guid": "eb5be0dec793a014db3bbad32b5207d6",
+        "type": 2,
+        "target": "Client/Assets/BadNorthReusable/Shared/Models/Archer_Bow_Short_1.asset",
+        "targetGuid": "ccfb18a0c13e565f9e9c1cd4b3ed0750",
+        "targetFileID": 4300000
+      },
+      {
+        "fileID": 4300000,
+        "guid": "4ec5d3c459d8370458e4fc4500d13b7c",
+        "type": 2,
+        "target": "Client/Assets/BadNorthReusable/Shared/Models/Archer_Bow_Short_2.asset",
+        "targetGuid": "ea36dc6631bb50daaa8c54c0134721af",
+        "targetFileID": 4300000
+      },
+      {
+        "fileID": 4300000,
+        "guid": "878ad021165515249abc8f54d5fe3609",
+        "type": 2,
+        "target": "Client/Assets/BadNorthReusable/Shared/Models/Archer_Bow_Short_3.asset",
+        "targetGuid": "08c8a62aacbd519cbe1dadfa4ae7c219",
+        "targetFileID": 4300000
+      }
+    ]
+  },
+  {
+    "sourcePrefab": "English_Spear.prefab",
+    "sourceComponentID": 114217368724061974,
+    "gameObject": "Spear_0",
+    "component": "LevelSprite",
+    "selectionRule": "max(0,level-1)",
+    "references": [
+      {
+        "fileID": 21300128,
+        "guid": "a78d01e748d0a9e439aed7741acdbb71",
+        "type": 3,
+        "target": "Client/Assets/BadNorthReusable/Shared/RebuiltSprites/Spear_0.png",
+        "targetGuid": "cd9677335f115eab99f17c1a538d273c",
+        "targetFileID": 21300000
+      },
+      {
+        "fileID": 21300144,
+        "guid": "a78d01e748d0a9e439aed7741acdbb71",
+        "type": 3,
+        "target": "Client/Assets/BadNorthReusable/Shared/RebuiltSprites/Spear_1.png",
+        "targetGuid": "924cb06ce8315edea4ed981d2e1e14a2",
+        "targetFileID": 21300000
+      },
+      {
+        "fileID": 21300154,
+        "guid": "a78d01e748d0a9e439aed7741acdbb71",
+        "type": 3,
+        "target": "Client/Assets/BadNorthReusable/Shared/RebuiltSprites/Spear_2.png",
+        "targetGuid": "fdac56abb52c5bdab3f45f2cdb527225",
+        "targetFileID": 21300000
+      }
+    ]
+  },
+  {
+    "sourcePrefab": "English_Standard.prefab",
+    "sourceComponentID": 114632746491512912,
+    "gameObject": "Flagpole",
+    "component": "LevelSprite",
+    "selectionRule": "max(0,level-1)",
+    "references": [
+      {
+        "fileID": 21300140,
+        "guid": "a78d01e748d0a9e439aed7741acdbb71",
+        "type": 3,
+        "target": "Client/Assets/BadNorthReusable/Shared/RebuiltSprites/Flagpole_0.png",
+        "targetGuid": "1cd2ce3472fe54889d66605f29eefbbf",
+        "targetFileID": 21300000
+      },
+      {
+        "fileID": 21300150,
+        "guid": "a78d01e748d0a9e439aed7741acdbb71",
+        "type": 3,
+        "target": "Client/Assets/BadNorthReusable/Shared/RebuiltSprites/Flagpole_1.png",
+        "targetGuid": "ba8885dfa1ba5215b5265ea7dd1e7bd0",
+        "targetFileID": 21300000
+      },
+      {
+        "fileID": 21300160,
+        "guid": "a78d01e748d0a9e439aed7741acdbb71",
+        "type": 3,
+        "target": "Client/Assets/BadNorthReusable/Shared/RebuiltSprites/Flagpole_2.png",
+        "targetGuid": "e70ac5f9f0e15a22b1718339c1ce5ba8",
+        "targetFileID": 21300000
+      }
+    ]
+  },
+  {
+    "sourcePrefab": "English_SwordShield.prefab",
+    "sourceComponentID": 114808113985169905,
+    "gameObject": "Shield",
+    "component": "LevelMesh",
+    "selectionRule": "max(0,level-1)",
+    "references": [
+      {
+        "fileID": 4300000,
+        "guid": "39338cdae5132c64b97e19e937965f80",
+        "type": 2,
+        "target": "Client/Assets/BadNorthReusable/Shared/Models/Weapons_Shield_1.asset",
+        "targetGuid": "708c56fbbddc50008361528e595b1be3",
+        "targetFileID": 4300000
+      },
+      {
+        "fileID": 4300000,
+        "guid": "38396352f03c80c4b8b51a23ef903064",
+        "type": 2,
+        "target": "Client/Assets/BadNorthReusable/Shared/Models/Weapons_Shield_2.asset",
+        "targetGuid": "4ba558d6a47a58c9a025f08734b1927b",
+        "targetFileID": 4300000
+      },
+      {
+        "fileID": 4300000,
+        "guid": "48d621e5182e9aa409250c552d97ac69",
+        "type": 2,
+        "target": "Client/Assets/BadNorthReusable/Shared/Models/Weapons_Shield_3.asset",
+        "targetGuid": "57045687aaf2572da9931485a821cced",
+        "targetFileID": 4300000
+      }
+    ]
+  }
+]

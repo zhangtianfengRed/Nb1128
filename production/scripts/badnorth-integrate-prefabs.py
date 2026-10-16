@@ -112,10 +112,10 @@ def wrapper(docs):
     return keep, body, points, digest(preserved.encode())
 
 
-def source_visual(name, body, used):
-    docs = documents((SOURCES / name / 'Prefabs' / (name + '.prefab')).read_text(encoding='utf-8-sig'))
+def source_visual(name, body, used, source_path=None):
+    docs = documents((source_path or SOURCES / name / 'Prefabs' / (name + '.prefab')).read_text(encoding='utf-8-sig'))
     names = gameobjects(docs)
-    root_go = names[name]
+    root_go = names[name] if source_path is None else next(reference(doc, 'm_GameObject') for kind, doc in docs.values() if kind == 4 and reference(doc, 'm_Father') == 0)
     root_transform = transform(docs, root_go)
     remove = {i for i, (kind, doc) in docs.items() if kind == 114 and any('guid: ' + guid in doc for guid in (PREVIEW, ADAPTER))}
     docs = {i: pair for i, pair in docs.items() if i not in remove}
@@ -130,7 +130,13 @@ def source_visual(name, body, used):
             doc = set_scalar(doc, 'm_Father', '{fileID: %s}' % body)
             doc = set_scalar(doc, 'm_LocalPosition', '{x: 0, y: 0, z: 0}')
             doc = set_scalar(doc, 'm_LocalRotation', '{x: 0, y: 0, z: 0, w: 1}')
-            doc = set_scalar(doc, 'm_LocalScale', '{x: 2.5, y: 2.5, z: 2.5}')
+            if source_path is None:
+                scale = '{x: 2.5, y: 2.5, z: 2.5}'
+            else:
+                values = dict(re.findall(r'([xyz]): ([\d.eE+-]+)', scalar(doc, 'm_LocalScale')))
+                assert set(values) == {'x', 'y', 'z'}
+                scale = '{' + ', '.join(axis + ': ' + format(float(values[axis]) * 2.5, '.9g') for axis in ('x', 'y', 'z')) + '}'
+            doc = set_scalar(doc, 'm_LocalScale', scale)
             doc = set_scalar(doc, 'm_LocalEulerAnglesHint', '{x: 0, y: 0, z: 0}')
         if kind == 114 and 'guid: ' + CHARACTER in doc:
             doc = set_scalar(doc, 'playDefaultOnEnable', '0')

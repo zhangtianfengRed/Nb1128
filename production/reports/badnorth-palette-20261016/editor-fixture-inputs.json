@@ -1,0 +1,1479 @@
+{
+  "schemaVersion": 1,
+  "note": "Read-only fixture inputs/specifications; not claims of executed Unity validation. Region keys are selected from actual backend output at test time; no invented semantic IDs.",
+  "native": [
+    {
+      "id": "native-English_Archer",
+      "prefab": "Assets/BadNorthReusable/Characters/English_Archer/Prefabs/English_Archer.prefab",
+      "controller": "Assets/BadNorthReusable/Characters/English_Archer/Prefabs/English_Archer_Preview.controller",
+      "animations": [
+        {
+          "name": "Archer_Death",
+          "path": "Characters/English_Archer/Animations/Archer_Death.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Death"
+        },
+        {
+          "name": "Archer_Fall",
+          "path": "Characters/English_Archer/Animations/Archer_Fall.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Fall"
+        },
+        {
+          "name": "Archer_Idle",
+          "path": "Characters/English_Archer/Animations/Archer_Idle.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Idle"
+        },
+        {
+          "name": "Archer_Ragdoll",
+          "path": "Characters/English_Archer/Animations/Archer_Ragdoll.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Ragdoll"
+        },
+        {
+          "name": "Archer_Rise",
+          "path": "Characters/English_Archer/Animations/Archer_Rise.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Rise"
+        },
+        {
+          "name": "Archer_Run",
+          "path": "Characters/English_Archer/Animations/Archer_Run.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Run"
+        },
+        {
+          "name": "Archer_Shoot_Draw",
+          "path": "Characters/English_Archer/Animations/Archer_Shoot_Draw.anim",
+          "layer": 1,
+          "state": "Shoot.Archer_Shoot_Draw"
+        },
+        {
+          "name": "Archer_Shoot_Idle",
+          "path": "Characters/English_Archer/Animations/Archer_Shoot_Idle.anim",
+          "layer": 1,
+          "state": "Shoot.Archer_Shoot_Idle"
+        },
+        {
+          "name": "Archer_Shoot_Shoot",
+          "path": "Characters/English_Archer/Animations/Archer_Shoot_Shoot.anim",
+          "layer": 1,
+          "state": "Shoot.Archer_Shoot_Shoot"
+        },
+        {
+          "name": "Archer_Sit",
+          "path": "Characters/English_Archer/Animations/Archer_Sit.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Sit"
+        },
+        {
+          "name": "Archer_Throw",
+          "path": "Characters/English_Archer/Animations/Archer_Throw.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Throw"
+        },
+        {
+          "name": "Archer_Walk",
+          "path": "Characters/English_Archer/Animations/Archer_Walk.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Walk"
+        }
+      ],
+      "checks": [
+        "default-no-choice-exact-source",
+        "all-clips-source-uv-coverage",
+        "all-white-removes-original-hue",
+        "single-body-region-does-not-recolor-neighbors",
+        "single-equipment-region-when-present",
+        "alpha-and-sdf-unchanged",
+        "stable-keys-on-repeat"
+      ]
+    },
+    {
+      "id": "native-English_Militia",
+      "prefab": "Assets/BadNorthReusable/Characters/English_Militia/Prefabs/English_Militia.prefab",
+      "controller": "Assets/BadNorthReusable/Characters/English_Militia/Prefabs/English_Militia_Preview.controller",
+      "animations": [
+        {
+          "name": "Onehanded_Attack",
+          "path": "Characters/English_Militia/Animations/Onehanded_Attack.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Attack"
+        },
+        {
+          "name": "Onehanded_Clash",
+          "path": "Characters/English_Militia/Animations/Onehanded_Clash.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Clash"
+        },
+        {
+          "name": "Onehanded_Death",
+          "path": "Characters/English_Militia/Animations/Onehanded_Death.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Death"
+        },
+        {
+          "name": "Onehanded_Fall",
+          "path": "Characters/English_Militia/Animations/Onehanded_Fall.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Fall"
+        },
+        {
+          "name": "Onehanded_Idle",
+          "path": "Characters/English_Militia/Animations/Onehanded_Idle.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Idle"
+        },
+        {
+          "name": "Onehanded_Parry",
+          "path": "Characters/English_Militia/Animations/Onehanded_Parry.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Parry"
+        },
+        {
+          "name": "Onehanded_Plunge_Attack",
+          "path": "Characters/English_Militia/Animations/Onehanded_Plunge_Attack.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Plunge_Attack"
+        },
+        {
+          "name": "Onehanded_Plunge_Jump",
+          "path": "Characters/English_Militia/Animations/Onehanded_Plunge_Jump.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Plunge_Jump"
+        },
+        {
+          "name": "Onehanded_Ragdoll",
+          "path": "Characters/English_Militia/Animations/Onehanded_Ragdoll.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Ragdoll"
+        },
+        {
+          "name": "Onehanded_Rise",
+          "path": "Characters/English_Militia/Animations/Onehanded_Rise.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Rise"
+        },
+        {
+          "name": "Onehanded_Run",
+          "path": "Characters/English_Militia/Animations/Onehanded_Run.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Run"
+        },
+        {
+          "name": "Onehanded_Sit",
+          "path": "Characters/English_Militia/Animations/Onehanded_Sit.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Sit"
+        },
+        {
+          "name": "Onehanded_Throw",
+          "path": "Characters/English_Militia/Animations/Onehanded_Throw.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Throw"
+        },
+        {
+          "name": "Onehanded_Walk",
+          "path": "Characters/English_Militia/Animations/Onehanded_Walk.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Walk"
+        }
+      ],
+      "checks": [
+        "default-no-choice-exact-source",
+        "all-clips-source-uv-coverage",
+        "all-white-removes-original-hue",
+        "single-body-region-does-not-recolor-neighbors",
+        "single-equipment-region-when-present",
+        "alpha-and-sdf-unchanged",
+        "stable-keys-on-repeat"
+      ]
+    },
+    {
+      "id": "native-English_Spear",
+      "prefab": "Assets/BadNorthReusable/Characters/English_Spear/Prefabs/English_Spear.prefab",
+      "controller": "Assets/BadNorthReusable/Characters/English_Spear/Prefabs/English_Spear_Preview.controller",
+      "animations": [
+        {
+          "name": "Archer_Fall",
+          "path": "Characters/English_Spear/Animations/Archer_Fall.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Fall"
+        },
+        {
+          "name": "Archer_Rise",
+          "path": "Characters/English_Spear/Animations/Archer_Rise.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Rise"
+        },
+        {
+          "name": "Archer_Sit",
+          "path": "Characters/English_Spear/Animations/Archer_Sit.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Sit"
+        },
+        {
+          "name": "Spearman_Attack",
+          "path": "Characters/English_Spear/Animations/Spearman_Attack.anim",
+          "layer": 0,
+          "state": "Base Layer.Spearman_Attack"
+        },
+        {
+          "name": "Spearman_Death",
+          "path": "Characters/English_Spear/Animations/Spearman_Death.anim",
+          "layer": 0,
+          "state": "Base Layer.Spearman_Death"
+        },
+        {
+          "name": "Spearman_Idle",
+          "path": "Characters/English_Spear/Animations/Spearman_Idle.anim",
+          "layer": 0,
+          "state": "Base Layer.Spearman_Idle"
+        },
+        {
+          "name": "Spearman_Ragdoll",
+          "path": "Characters/English_Spear/Animations/Spearman_Ragdoll.anim",
+          "layer": 0,
+          "state": "Base Layer.Spearman_Ragdoll"
+        },
+        {
+          "name": "Spearman_Run",
+          "path": "Characters/English_Spear/Animations/Spearman_Run.anim",
+          "layer": 0,
+          "state": "Base Layer.Spearman_Run"
+        },
+        {
+          "name": "Spearman_Spear_Forward_0",
+          "path": "Characters/English_Spear/Animations/Spearman_Spear_Forward_0.anim",
+          "layer": 2,
+          "state": "Forwardness.Spearman_Spear_Forward_0"
+        },
+        {
+          "name": "Spearman_Spear_Forward_1",
+          "path": "Characters/English_Spear/Animations/Spearman_Spear_Forward_1.anim",
+          "layer": 2,
+          "state": "Forwardness.Spearman_Spear_Forward_1"
+        },
+        {
+          "name": "Spearman_Spear_Forward_Idle",
+          "path": "Characters/English_Spear/Animations/Spearman_Spear_Forward_Idle.anim",
+          "layer": 2,
+          "state": "Forwardness.Spearman_Spear_Forward_Idle"
+        },
+        {
+          "name": "Spearman_Spear_Upward_Down",
+          "path": "Characters/English_Spear/Animations/Spearman_Spear_Upward_Down.anim",
+          "layer": 1,
+          "state": "Spear.Spearman_Spear_Upward_Down"
+        },
+        {
+          "name": "Spearman_Spear_Upward_Idle",
+          "path": "Characters/English_Spear/Animations/Spearman_Spear_Upward_Idle.anim",
+          "layer": 1,
+          "state": "Spear.Spearman_Spear_Upward_Idle"
+        },
+        {
+          "name": "Spearman_Spear_Upward_Up",
+          "path": "Characters/English_Spear/Animations/Spearman_Spear_Upward_Up.anim",
+          "layer": 1,
+          "state": "Spear.Spearman_Spear_Upward_Up"
+        },
+        {
+          "name": "Spearman_Walk",
+          "path": "Characters/English_Spear/Animations/Spearman_Walk.anim",
+          "layer": 0,
+          "state": "Base Layer.Spearman_Walk"
+        }
+      ],
+      "checks": [
+        "default-no-choice-exact-source",
+        "all-clips-source-uv-coverage",
+        "all-white-removes-original-hue",
+        "single-body-region-does-not-recolor-neighbors",
+        "single-equipment-region-when-present",
+        "alpha-and-sdf-unchanged",
+        "stable-keys-on-repeat"
+      ]
+    },
+    {
+      "id": "native-English_Standard",
+      "prefab": "Assets/BadNorthReusable/Characters/English_Standard/Prefabs/English_Standard.prefab",
+      "controller": "Assets/BadNorthReusable/Characters/English_Standard/Prefabs/English_Standard_Preview.controller",
+      "animations": [
+        {
+          "name": "Hero_Warhammer_Jump",
+          "path": "Characters/English_Standard/Animations/Hero_Warhammer_Jump.anim",
+          "layer": 0,
+          "state": "Base Layer.Hero_Warhammer_Jump"
+        },
+        {
+          "name": "Swordsman_Attack",
+          "path": "Characters/English_Standard/Animations/Swordsman_Attack.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Attack"
+        },
+        {
+          "name": "Swordsman_Clash",
+          "path": "Characters/English_Standard/Animations/Swordsman_Clash.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Clash"
+        },
+        {
+          "name": "Swordsman_Death",
+          "path": "Characters/English_Standard/Animations/Swordsman_Death.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Death"
+        },
+        {
+          "name": "Swordsman_Fall",
+          "path": "Characters/English_Standard/Animations/Swordsman_Fall.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Fall"
+        },
+        {
+          "name": "Swordsman_Idle",
+          "path": "Characters/English_Standard/Animations/Swordsman_Idle.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Idle"
+        },
+        {
+          "name": "Swordsman_Parry",
+          "path": "Characters/English_Standard/Animations/Swordsman_Parry.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Parry"
+        },
+        {
+          "name": "Swordsman_Plunge_Attack",
+          "path": "Characters/English_Standard/Animations/Swordsman_Plunge_Attack.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Plunge_Attack"
+        },
+        {
+          "name": "Swordsman_Plunge_Jump",
+          "path": "Characters/English_Standard/Animations/Swordsman_Plunge_Jump.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Plunge_Jump"
+        },
+        {
+          "name": "Swordsman_Ragdoll",
+          "path": "Characters/English_Standard/Animations/Swordsman_Ragdoll.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Ragdoll"
+        },
+        {
+          "name": "Swordsman_Rise",
+          "path": "Characters/English_Standard/Animations/Swordsman_Rise.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Rise"
+        },
+        {
+          "name": "Swordsman_Run",
+          "path": "Characters/English_Standard/Animations/Swordsman_Run.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Run"
+        },
+        {
+          "name": "Swordsman_Shield_Stand_Fwd",
+          "path": "Characters/English_Standard/Animations/Swordsman_Shield_Stand_Fwd.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Shield_Stand_Fwd"
+        },
+        {
+          "name": "Swordsman_Shield_Stand_Up",
+          "path": "Characters/English_Standard/Animations/Swordsman_Shield_Stand_Up.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Shield_Stand_Up"
+        },
+        {
+          "name": "Swordsman_Shield_Walk_Fwd",
+          "path": "Characters/English_Standard/Animations/Swordsman_Shield_Walk_Fwd.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Shield_Walk_Fwd"
+        },
+        {
+          "name": "Swordsman_Shield_Walk_Up",
+          "path": "Characters/English_Standard/Animations/Swordsman_Shield_Walk_Up.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Shield_Walk_Up"
+        },
+        {
+          "name": "Swordsman_Sit",
+          "path": "Characters/English_Standard/Animations/Swordsman_Sit.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Sit"
+        },
+        {
+          "name": "Swordsman_Throw",
+          "path": "Characters/English_Standard/Animations/Swordsman_Throw.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Throw"
+        },
+        {
+          "name": "Swordsman_Walk",
+          "path": "Characters/English_Standard/Animations/Swordsman_Walk.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Walk"
+        }
+      ],
+      "checks": [
+        "default-no-choice-exact-source",
+        "all-clips-source-uv-coverage",
+        "all-white-removes-original-hue",
+        "single-body-region-does-not-recolor-neighbors",
+        "single-equipment-region-when-present",
+        "alpha-and-sdf-unchanged",
+        "stable-keys-on-repeat"
+      ]
+    },
+    {
+      "id": "native-English_SwordShield",
+      "prefab": "Assets/BadNorthReusable/Characters/English_SwordShield/Prefabs/English_SwordShield.prefab",
+      "controller": "Assets/BadNorthReusable/Characters/English_SwordShield/Prefabs/English_SwordShield_Preview.controller",
+      "animations": [
+        {
+          "name": "Hero_Warhammer_Jump",
+          "path": "Characters/English_SwordShield/Animations/Hero_Warhammer_Jump.anim",
+          "layer": 0,
+          "state": "Base Layer.Hero_Warhammer_Jump"
+        },
+        {
+          "name": "Swordsman_Attack",
+          "path": "Characters/English_SwordShield/Animations/Swordsman_Attack.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Attack"
+        },
+        {
+          "name": "Swordsman_Clash",
+          "path": "Characters/English_SwordShield/Animations/Swordsman_Clash.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Clash"
+        },
+        {
+          "name": "Swordsman_Death",
+          "path": "Characters/English_SwordShield/Animations/Swordsman_Death.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Death"
+        },
+        {
+          "name": "Swordsman_Fall",
+          "path": "Characters/English_SwordShield/Animations/Swordsman_Fall.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Fall"
+        },
+        {
+          "name": "Swordsman_Idle",
+          "path": "Characters/English_SwordShield/Animations/Swordsman_Idle.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Idle"
+        },
+        {
+          "name": "Swordsman_Parry",
+          "path": "Characters/English_SwordShield/Animations/Swordsman_Parry.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Parry"
+        },
+        {
+          "name": "Swordsman_Plunge_Attack",
+          "path": "Characters/English_SwordShield/Animations/Swordsman_Plunge_Attack.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Plunge_Attack"
+        },
+        {
+          "name": "Swordsman_Plunge_Jump",
+          "path": "Characters/English_SwordShield/Animations/Swordsman_Plunge_Jump.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Plunge_Jump"
+        },
+        {
+          "name": "Swordsman_Ragdoll",
+          "path": "Characters/English_SwordShield/Animations/Swordsman_Ragdoll.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Ragdoll"
+        },
+        {
+          "name": "Swordsman_Rise",
+          "path": "Characters/English_SwordShield/Animations/Swordsman_Rise.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Rise"
+        },
+        {
+          "name": "Swordsman_Run",
+          "path": "Characters/English_SwordShield/Animations/Swordsman_Run.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Run"
+        },
+        {
+          "name": "Swordsman_Shield_Stand_Fwd",
+          "path": "Characters/English_SwordShield/Animations/Swordsman_Shield_Stand_Fwd.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Shield_Stand_Fwd"
+        },
+        {
+          "name": "Swordsman_Shield_Stand_Up",
+          "path": "Characters/English_SwordShield/Animations/Swordsman_Shield_Stand_Up.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Shield_Stand_Up"
+        },
+        {
+          "name": "Swordsman_Shield_Walk_Fwd",
+          "path": "Characters/English_SwordShield/Animations/Swordsman_Shield_Walk_Fwd.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Shield_Walk_Fwd"
+        },
+        {
+          "name": "Swordsman_Shield_Walk_Up",
+          "path": "Characters/English_SwordShield/Animations/Swordsman_Shield_Walk_Up.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Shield_Walk_Up"
+        },
+        {
+          "name": "Swordsman_Sit",
+          "path": "Characters/English_SwordShield/Animations/Swordsman_Sit.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Sit"
+        },
+        {
+          "name": "Swordsman_Throw",
+          "path": "Characters/English_SwordShield/Animations/Swordsman_Throw.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Throw"
+        },
+        {
+          "name": "Swordsman_Walk",
+          "path": "Characters/English_SwordShield/Animations/Swordsman_Walk.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Walk"
+        }
+      ],
+      "checks": [
+        "default-no-choice-exact-source",
+        "all-clips-source-uv-coverage",
+        "all-white-removes-original-hue",
+        "single-body-region-does-not-recolor-neighbors",
+        "single-equipment-region-when-present",
+        "alpha-and-sdf-unchanged",
+        "stable-keys-on-repeat"
+      ]
+    },
+    {
+      "id": "native-Viking_Archer",
+      "prefab": "Assets/BadNorthReusable/Characters/Viking_Archer/Prefabs/Viking_Archer.prefab",
+      "controller": "Assets/BadNorthReusable/Characters/Viking_Archer/Prefabs/Viking_Archer_Preview.controller",
+      "animations": [
+        {
+          "name": "Archer_Death",
+          "path": "Characters/Viking_Archer/Animations/Archer_Death.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Death"
+        },
+        {
+          "name": "Archer_Fall",
+          "path": "Characters/Viking_Archer/Animations/Archer_Fall.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Fall"
+        },
+        {
+          "name": "Archer_Idle",
+          "path": "Characters/Viking_Archer/Animations/Archer_Idle.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Idle"
+        },
+        {
+          "name": "Archer_Ragdoll",
+          "path": "Characters/Viking_Archer/Animations/Archer_Ragdoll.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Ragdoll"
+        },
+        {
+          "name": "Archer_Rise",
+          "path": "Characters/Viking_Archer/Animations/Archer_Rise.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Rise"
+        },
+        {
+          "name": "Archer_Run",
+          "path": "Characters/Viking_Archer/Animations/Archer_Run.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Run"
+        },
+        {
+          "name": "Archer_Shoot_Draw",
+          "path": "Characters/Viking_Archer/Animations/Archer_Shoot_Draw.anim",
+          "layer": 1,
+          "state": "Shoot.Archer_Shoot_Draw"
+        },
+        {
+          "name": "Archer_Shoot_Idle",
+          "path": "Characters/Viking_Archer/Animations/Archer_Shoot_Idle.anim",
+          "layer": 1,
+          "state": "Shoot.Archer_Shoot_Idle"
+        },
+        {
+          "name": "Archer_Shoot_Shoot",
+          "path": "Characters/Viking_Archer/Animations/Archer_Shoot_Shoot.anim",
+          "layer": 1,
+          "state": "Shoot.Archer_Shoot_Shoot"
+        },
+        {
+          "name": "Archer_Sit",
+          "path": "Characters/Viking_Archer/Animations/Archer_Sit.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Sit"
+        },
+        {
+          "name": "Archer_Throw",
+          "path": "Characters/Viking_Archer/Animations/Archer_Throw.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Throw"
+        },
+        {
+          "name": "Archer_Walk",
+          "path": "Characters/Viking_Archer/Animations/Archer_Walk.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Walk"
+        }
+      ],
+      "checks": [
+        "default-no-choice-exact-source",
+        "all-clips-source-uv-coverage",
+        "all-white-removes-original-hue",
+        "single-body-region-does-not-recolor-neighbors",
+        "single-equipment-region-when-present",
+        "alpha-and-sdf-unchanged",
+        "stable-keys-on-repeat"
+      ]
+    },
+    {
+      "id": "native-Viking_AxeThrower",
+      "prefab": "Assets/BadNorthReusable/Characters/Viking_AxeThrower/Prefabs/Viking_AxeThrower.prefab",
+      "controller": "Assets/BadNorthReusable/Characters/Viking_AxeThrower/Prefabs/Viking_AxeThrower_Preview.controller",
+      "animations": [
+        {
+          "name": "Hero_Warhammer_Jump",
+          "path": "Characters/Viking_AxeThrower/Animations/Hero_Warhammer_Jump.anim",
+          "layer": 0,
+          "state": "Base Layer.Hero_Warhammer_Jump"
+        },
+        {
+          "name": "Swordsman_Attack",
+          "path": "Characters/Viking_AxeThrower/Animations/Swordsman_Attack.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Attack"
+        },
+        {
+          "name": "Swordsman_Clash",
+          "path": "Characters/Viking_AxeThrower/Animations/Swordsman_Clash.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Clash"
+        },
+        {
+          "name": "Swordsman_Death",
+          "path": "Characters/Viking_AxeThrower/Animations/Swordsman_Death.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Death"
+        },
+        {
+          "name": "Swordsman_Fall",
+          "path": "Characters/Viking_AxeThrower/Animations/Swordsman_Fall.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Fall"
+        },
+        {
+          "name": "Swordsman_Idle",
+          "path": "Characters/Viking_AxeThrower/Animations/Swordsman_Idle.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Idle"
+        },
+        {
+          "name": "Swordsman_Parry",
+          "path": "Characters/Viking_AxeThrower/Animations/Swordsman_Parry.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Parry"
+        },
+        {
+          "name": "Swordsman_Plunge_Attack",
+          "path": "Characters/Viking_AxeThrower/Animations/Swordsman_Plunge_Attack.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Plunge_Attack"
+        },
+        {
+          "name": "Swordsman_Plunge_Jump",
+          "path": "Characters/Viking_AxeThrower/Animations/Swordsman_Plunge_Jump.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Plunge_Jump"
+        },
+        {
+          "name": "Swordsman_Ragdoll",
+          "path": "Characters/Viking_AxeThrower/Animations/Swordsman_Ragdoll.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Ragdoll"
+        },
+        {
+          "name": "Swordsman_Rise",
+          "path": "Characters/Viking_AxeThrower/Animations/Swordsman_Rise.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Rise"
+        },
+        {
+          "name": "Swordsman_Run",
+          "path": "Characters/Viking_AxeThrower/Animations/Swordsman_Run.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Run"
+        },
+        {
+          "name": "Swordsman_Shield_Stand_Fwd",
+          "path": "Characters/Viking_AxeThrower/Animations/Swordsman_Shield_Stand_Fwd.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Shield_Stand_Fwd"
+        },
+        {
+          "name": "Swordsman_Shield_Stand_Up",
+          "path": "Characters/Viking_AxeThrower/Animations/Swordsman_Shield_Stand_Up.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Shield_Stand_Up"
+        },
+        {
+          "name": "Swordsman_Shield_Walk_Fwd",
+          "path": "Characters/Viking_AxeThrower/Animations/Swordsman_Shield_Walk_Fwd.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Shield_Walk_Fwd"
+        },
+        {
+          "name": "Swordsman_Shield_Walk_Up",
+          "path": "Characters/Viking_AxeThrower/Animations/Swordsman_Shield_Walk_Up.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Shield_Walk_Up"
+        },
+        {
+          "name": "Swordsman_Sit",
+          "path": "Characters/Viking_AxeThrower/Animations/Swordsman_Sit.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Sit"
+        },
+        {
+          "name": "Swordsman_Throw",
+          "path": "Characters/Viking_AxeThrower/Animations/Swordsman_Throw.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Throw"
+        },
+        {
+          "name": "Swordsman_Walk",
+          "path": "Characters/Viking_AxeThrower/Animations/Swordsman_Walk.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Walk"
+        }
+      ],
+      "checks": [
+        "default-no-choice-exact-source",
+        "all-clips-source-uv-coverage",
+        "all-white-removes-original-hue",
+        "single-body-region-does-not-recolor-neighbors",
+        "single-equipment-region-when-present",
+        "alpha-and-sdf-unchanged",
+        "stable-keys-on-repeat"
+      ]
+    },
+    {
+      "id": "native-Viking_Berserker",
+      "prefab": "Assets/BadNorthReusable/Characters/Viking_Berserker/Prefabs/Viking_Berserker.prefab",
+      "controller": "Assets/BadNorthReusable/Characters/Viking_Berserker/Prefabs/Viking_Berserker_Preview.controller",
+      "animations": [
+        {
+          "name": "Hero_Warhammer_Jump",
+          "path": "Characters/Viking_Berserker/Animations/Hero_Warhammer_Jump.anim",
+          "layer": 0,
+          "state": "Base Layer.Hero_Warhammer_Jump"
+        },
+        {
+          "name": "Swordsman_Attack",
+          "path": "Characters/Viking_Berserker/Animations/Swordsman_Attack.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Attack"
+        },
+        {
+          "name": "Swordsman_Clash",
+          "path": "Characters/Viking_Berserker/Animations/Swordsman_Clash.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Clash"
+        },
+        {
+          "name": "Swordsman_Death",
+          "path": "Characters/Viking_Berserker/Animations/Swordsman_Death.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Death"
+        },
+        {
+          "name": "Swordsman_Fall",
+          "path": "Characters/Viking_Berserker/Animations/Swordsman_Fall.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Fall"
+        },
+        {
+          "name": "Swordsman_Idle",
+          "path": "Characters/Viking_Berserker/Animations/Swordsman_Idle.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Idle"
+        },
+        {
+          "name": "Swordsman_Parry",
+          "path": "Characters/Viking_Berserker/Animations/Swordsman_Parry.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Parry"
+        },
+        {
+          "name": "Swordsman_Plunge_Attack",
+          "path": "Characters/Viking_Berserker/Animations/Swordsman_Plunge_Attack.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Plunge_Attack"
+        },
+        {
+          "name": "Swordsman_Plunge_Jump",
+          "path": "Characters/Viking_Berserker/Animations/Swordsman_Plunge_Jump.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Plunge_Jump"
+        },
+        {
+          "name": "Swordsman_Ragdoll",
+          "path": "Characters/Viking_Berserker/Animations/Swordsman_Ragdoll.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Ragdoll"
+        },
+        {
+          "name": "Swordsman_Rise",
+          "path": "Characters/Viking_Berserker/Animations/Swordsman_Rise.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Rise"
+        },
+        {
+          "name": "Swordsman_Run",
+          "path": "Characters/Viking_Berserker/Animations/Swordsman_Run.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Run"
+        },
+        {
+          "name": "Swordsman_Shield_Stand_Fwd",
+          "path": "Characters/Viking_Berserker/Animations/Swordsman_Shield_Stand_Fwd.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Shield_Stand_Fwd"
+        },
+        {
+          "name": "Swordsman_Shield_Stand_Up",
+          "path": "Characters/Viking_Berserker/Animations/Swordsman_Shield_Stand_Up.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Shield_Stand_Up"
+        },
+        {
+          "name": "Swordsman_Shield_Walk_Fwd",
+          "path": "Characters/Viking_Berserker/Animations/Swordsman_Shield_Walk_Fwd.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Shield_Walk_Fwd"
+        },
+        {
+          "name": "Swordsman_Shield_Walk_Up",
+          "path": "Characters/Viking_Berserker/Animations/Swordsman_Shield_Walk_Up.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Shield_Walk_Up"
+        },
+        {
+          "name": "Swordsman_Sit",
+          "path": "Characters/Viking_Berserker/Animations/Swordsman_Sit.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Sit"
+        },
+        {
+          "name": "Swordsman_Throw",
+          "path": "Characters/Viking_Berserker/Animations/Swordsman_Throw.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Throw"
+        },
+        {
+          "name": "Swordsman_Walk",
+          "path": "Characters/Viking_Berserker/Animations/Swordsman_Walk.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Walk"
+        }
+      ],
+      "checks": [
+        "default-no-choice-exact-source",
+        "all-clips-source-uv-coverage",
+        "all-white-removes-original-hue",
+        "single-body-region-does-not-recolor-neighbors",
+        "single-equipment-region-when-present",
+        "alpha-and-sdf-unchanged",
+        "stable-keys-on-repeat"
+      ]
+    },
+    {
+      "id": "native-Viking_Sword",
+      "prefab": "Assets/BadNorthReusable/Characters/Viking_Sword/Prefabs/Viking_Sword.prefab",
+      "controller": "Assets/BadNorthReusable/Characters/Viking_Sword/Prefabs/Viking_Sword_Preview.controller",
+      "animations": [
+        {
+          "name": "Onehanded_Attack",
+          "path": "Characters/Viking_Sword/Animations/Onehanded_Attack.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Attack"
+        },
+        {
+          "name": "Onehanded_Clash",
+          "path": "Characters/Viking_Sword/Animations/Onehanded_Clash.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Clash"
+        },
+        {
+          "name": "Onehanded_Death",
+          "path": "Characters/Viking_Sword/Animations/Onehanded_Death.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Death"
+        },
+        {
+          "name": "Onehanded_Fall",
+          "path": "Characters/Viking_Sword/Animations/Onehanded_Fall.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Fall"
+        },
+        {
+          "name": "Onehanded_Idle",
+          "path": "Characters/Viking_Sword/Animations/Onehanded_Idle.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Idle"
+        },
+        {
+          "name": "Onehanded_Parry",
+          "path": "Characters/Viking_Sword/Animations/Onehanded_Parry.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Parry"
+        },
+        {
+          "name": "Onehanded_Plunge_Attack",
+          "path": "Characters/Viking_Sword/Animations/Onehanded_Plunge_Attack.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Plunge_Attack"
+        },
+        {
+          "name": "Onehanded_Plunge_Jump",
+          "path": "Characters/Viking_Sword/Animations/Onehanded_Plunge_Jump.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Plunge_Jump"
+        },
+        {
+          "name": "Onehanded_Ragdoll",
+          "path": "Characters/Viking_Sword/Animations/Onehanded_Ragdoll.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Ragdoll"
+        },
+        {
+          "name": "Onehanded_Rise",
+          "path": "Characters/Viking_Sword/Animations/Onehanded_Rise.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Rise"
+        },
+        {
+          "name": "Onehanded_Run",
+          "path": "Characters/Viking_Sword/Animations/Onehanded_Run.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Run"
+        },
+        {
+          "name": "Onehanded_Sit",
+          "path": "Characters/Viking_Sword/Animations/Onehanded_Sit.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Sit"
+        },
+        {
+          "name": "Onehanded_Throw",
+          "path": "Characters/Viking_Sword/Animations/Onehanded_Throw.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Throw"
+        },
+        {
+          "name": "Onehanded_Walk",
+          "path": "Characters/Viking_Sword/Animations/Onehanded_Walk.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Walk"
+        }
+      ],
+      "checks": [
+        "default-no-choice-exact-source",
+        "all-clips-source-uv-coverage",
+        "all-white-removes-original-hue",
+        "single-body-region-does-not-recolor-neighbors",
+        "single-equipment-region-when-present",
+        "alpha-and-sdf-unchanged",
+        "stable-keys-on-repeat"
+      ]
+    },
+    {
+      "id": "native-Viking_SwordShield",
+      "prefab": "Assets/BadNorthReusable/Characters/Viking_SwordShield/Prefabs/Viking_SwordShield.prefab",
+      "controller": "Assets/BadNorthReusable/Characters/Viking_SwordShield/Prefabs/Viking_SwordShield_Preview.controller",
+      "animations": [
+        {
+          "name": "Hero_Warhammer_Jump",
+          "path": "Characters/Viking_SwordShield/Animations/Hero_Warhammer_Jump.anim",
+          "layer": 0,
+          "state": "Base Layer.Hero_Warhammer_Jump"
+        },
+        {
+          "name": "Swordsman_Attack",
+          "path": "Characters/Viking_SwordShield/Animations/Swordsman_Attack.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Attack"
+        },
+        {
+          "name": "Swordsman_Clash",
+          "path": "Characters/Viking_SwordShield/Animations/Swordsman_Clash.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Clash"
+        },
+        {
+          "name": "Swordsman_Death",
+          "path": "Characters/Viking_SwordShield/Animations/Swordsman_Death.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Death"
+        },
+        {
+          "name": "Swordsman_Fall",
+          "path": "Characters/Viking_SwordShield/Animations/Swordsman_Fall.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Fall"
+        },
+        {
+          "name": "Swordsman_Idle",
+          "path": "Characters/Viking_SwordShield/Animations/Swordsman_Idle.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Idle"
+        },
+        {
+          "name": "Swordsman_Parry",
+          "path": "Characters/Viking_SwordShield/Animations/Swordsman_Parry.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Parry"
+        },
+        {
+          "name": "Swordsman_Plunge_Attack",
+          "path": "Characters/Viking_SwordShield/Animations/Swordsman_Plunge_Attack.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Plunge_Attack"
+        },
+        {
+          "name": "Swordsman_Plunge_Jump",
+          "path": "Characters/Viking_SwordShield/Animations/Swordsman_Plunge_Jump.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Plunge_Jump"
+        },
+        {
+          "name": "Swordsman_Ragdoll",
+          "path": "Characters/Viking_SwordShield/Animations/Swordsman_Ragdoll.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Ragdoll"
+        },
+        {
+          "name": "Swordsman_Rise",
+          "path": "Characters/Viking_SwordShield/Animations/Swordsman_Rise.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Rise"
+        },
+        {
+          "name": "Swordsman_Run",
+          "path": "Characters/Viking_SwordShield/Animations/Swordsman_Run.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Run"
+        },
+        {
+          "name": "Swordsman_Shield_Stand_Fwd",
+          "path": "Characters/Viking_SwordShield/Animations/Swordsman_Shield_Stand_Fwd.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Shield_Stand_Fwd"
+        },
+        {
+          "name": "Swordsman_Shield_Stand_Up",
+          "path": "Characters/Viking_SwordShield/Animations/Swordsman_Shield_Stand_Up.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Shield_Stand_Up"
+        },
+        {
+          "name": "Swordsman_Shield_Walk_Fwd",
+          "path": "Characters/Viking_SwordShield/Animations/Swordsman_Shield_Walk_Fwd.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Shield_Walk_Fwd"
+        },
+        {
+          "name": "Swordsman_Shield_Walk_Up",
+          "path": "Characters/Viking_SwordShield/Animations/Swordsman_Shield_Walk_Up.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Shield_Walk_Up"
+        },
+        {
+          "name": "Swordsman_Sit",
+          "path": "Characters/Viking_SwordShield/Animations/Swordsman_Sit.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Sit"
+        },
+        {
+          "name": "Swordsman_Throw",
+          "path": "Characters/Viking_SwordShield/Animations/Swordsman_Throw.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Throw"
+        },
+        {
+          "name": "Swordsman_Walk",
+          "path": "Characters/Viking_SwordShield/Animations/Swordsman_Walk.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Walk"
+        }
+      ],
+      "checks": [
+        "default-no-choice-exact-source",
+        "all-clips-source-uv-coverage",
+        "all-white-removes-original-hue",
+        "single-body-region-does-not-recolor-neighbors",
+        "single-equipment-region-when-present",
+        "alpha-and-sdf-unchanged",
+        "stable-keys-on-repeat"
+      ]
+    },
+    {
+      "id": "native-Viking_Tank",
+      "prefab": "Assets/BadNorthReusable/Characters/Viking_Tank/Prefabs/Viking_Tank.prefab",
+      "controller": "Assets/BadNorthReusable/Characters/Viking_Tank/Prefabs/Viking_Tank_Preview.controller",
+      "animations": [
+        {
+          "name": "Onehanded_Attack",
+          "path": "Characters/Viking_Tank/Animations/Onehanded_Attack.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Attack"
+        },
+        {
+          "name": "Onehanded_Clash",
+          "path": "Characters/Viking_Tank/Animations/Onehanded_Clash.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Clash"
+        },
+        {
+          "name": "Onehanded_Death",
+          "path": "Characters/Viking_Tank/Animations/Onehanded_Death.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Death"
+        },
+        {
+          "name": "Onehanded_Fall",
+          "path": "Characters/Viking_Tank/Animations/Onehanded_Fall.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Fall"
+        },
+        {
+          "name": "Onehanded_Idle",
+          "path": "Characters/Viking_Tank/Animations/Onehanded_Idle.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Idle"
+        },
+        {
+          "name": "Onehanded_Parry",
+          "path": "Characters/Viking_Tank/Animations/Onehanded_Parry.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Parry"
+        },
+        {
+          "name": "Onehanded_Plunge_Attack",
+          "path": "Characters/Viking_Tank/Animations/Onehanded_Plunge_Attack.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Plunge_Attack"
+        },
+        {
+          "name": "Onehanded_Plunge_Jump",
+          "path": "Characters/Viking_Tank/Animations/Onehanded_Plunge_Jump.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Plunge_Jump"
+        },
+        {
+          "name": "Onehanded_Ragdoll",
+          "path": "Characters/Viking_Tank/Animations/Onehanded_Ragdoll.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Ragdoll"
+        },
+        {
+          "name": "Onehanded_Rise",
+          "path": "Characters/Viking_Tank/Animations/Onehanded_Rise.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Rise"
+        },
+        {
+          "name": "Onehanded_Run",
+          "path": "Characters/Viking_Tank/Animations/Onehanded_Run.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Run"
+        },
+        {
+          "name": "Onehanded_Sit",
+          "path": "Characters/Viking_Tank/Animations/Onehanded_Sit.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Sit"
+        },
+        {
+          "name": "Onehanded_Throw",
+          "path": "Characters/Viking_Tank/Animations/Onehanded_Throw.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Throw"
+        },
+        {
+          "name": "Onehanded_Walk",
+          "path": "Characters/Viking_Tank/Animations/Onehanded_Walk.anim",
+          "layer": 0,
+          "state": "Base Layer.Onehanded_Walk"
+        }
+      ],
+      "checks": [
+        "default-no-choice-exact-source",
+        "all-clips-source-uv-coverage",
+        "all-white-removes-original-hue",
+        "single-body-region-does-not-recolor-neighbors",
+        "single-equipment-region-when-present",
+        "alpha-and-sdf-unchanged",
+        "stable-keys-on-repeat"
+      ]
+    },
+    {
+      "id": "native-Viking_TankArcher",
+      "prefab": "Assets/BadNorthReusable/Characters/Viking_TankArcher/Prefabs/Viking_TankArcher.prefab",
+      "controller": "Assets/BadNorthReusable/Characters/Viking_TankArcher/Prefabs/Viking_TankArcher_Preview.controller",
+      "animations": [
+        {
+          "name": "Archer_Death",
+          "path": "Characters/Viking_TankArcher/Animations/Archer_Death.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Death"
+        },
+        {
+          "name": "Archer_Fall",
+          "path": "Characters/Viking_TankArcher/Animations/Archer_Fall.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Fall"
+        },
+        {
+          "name": "Archer_Idle",
+          "path": "Characters/Viking_TankArcher/Animations/Archer_Idle.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Idle"
+        },
+        {
+          "name": "Archer_Ragdoll",
+          "path": "Characters/Viking_TankArcher/Animations/Archer_Ragdoll.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Ragdoll"
+        },
+        {
+          "name": "Archer_Rise",
+          "path": "Characters/Viking_TankArcher/Animations/Archer_Rise.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Rise"
+        },
+        {
+          "name": "Archer_Run",
+          "path": "Characters/Viking_TankArcher/Animations/Archer_Run.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Run"
+        },
+        {
+          "name": "Archer_Shoot_Draw",
+          "path": "Characters/Viking_TankArcher/Animations/Archer_Shoot_Draw.anim",
+          "layer": 1,
+          "state": "Shoot.Archer_Shoot_Draw"
+        },
+        {
+          "name": "Archer_Shoot_Idle",
+          "path": "Characters/Viking_TankArcher/Animations/Archer_Shoot_Idle.anim",
+          "layer": 1,
+          "state": "Shoot.Archer_Shoot_Idle"
+        },
+        {
+          "name": "Archer_Shoot_Shoot",
+          "path": "Characters/Viking_TankArcher/Animations/Archer_Shoot_Shoot.anim",
+          "layer": 1,
+          "state": "Shoot.Archer_Shoot_Shoot"
+        },
+        {
+          "name": "Archer_Sit",
+          "path": "Characters/Viking_TankArcher/Animations/Archer_Sit.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Sit"
+        },
+        {
+          "name": "Archer_Throw",
+          "path": "Characters/Viking_TankArcher/Animations/Archer_Throw.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Throw"
+        },
+        {
+          "name": "Archer_Walk",
+          "path": "Characters/Viking_TankArcher/Animations/Archer_Walk.anim",
+          "layer": 0,
+          "state": "Base Layer.Archer_Walk"
+        }
+      ],
+      "checks": [
+        "default-no-choice-exact-source",
+        "all-clips-source-uv-coverage",
+        "all-white-removes-original-hue",
+        "single-body-region-does-not-recolor-neighbors",
+        "single-equipment-region-when-present",
+        "alpha-and-sdf-unchanged",
+        "stable-keys-on-repeat"
+      ]
+    },
+    {
+      "id": "native-Viking_Twohanded",
+      "prefab": "Assets/BadNorthReusable/Characters/Viking_Twohanded/Prefabs/Viking_Twohanded.prefab",
+      "controller": "Assets/BadNorthReusable/Characters/Viking_Twohanded/Prefabs/Viking_Twohanded_Preview.controller",
+      "animations": [
+        {
+          "name": "Hero_Warhammer_Jump",
+          "path": "Characters/Viking_Twohanded/Animations/Hero_Warhammer_Jump.anim",
+          "layer": 0,
+          "state": "Base Layer.Hero_Warhammer_Jump"
+        },
+        {
+          "name": "Swordsman_Clash",
+          "path": "Characters/Viking_Twohanded/Animations/Swordsman_Clash.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Clash"
+        },
+        {
+          "name": "Swordsman_Fall",
+          "path": "Characters/Viking_Twohanded/Animations/Swordsman_Fall.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Fall"
+        },
+        {
+          "name": "Swordsman_Parry",
+          "path": "Characters/Viking_Twohanded/Animations/Swordsman_Parry.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Parry"
+        },
+        {
+          "name": "Swordsman_Plunge_Attack",
+          "path": "Characters/Viking_Twohanded/Animations/Swordsman_Plunge_Attack.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Plunge_Attack"
+        },
+        {
+          "name": "Swordsman_Plunge_Jump",
+          "path": "Characters/Viking_Twohanded/Animations/Swordsman_Plunge_Jump.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Plunge_Jump"
+        },
+        {
+          "name": "Swordsman_Rise",
+          "path": "Characters/Viking_Twohanded/Animations/Swordsman_Rise.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Rise"
+        },
+        {
+          "name": "Swordsman_Sit",
+          "path": "Characters/Viking_Twohanded/Animations/Swordsman_Sit.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Sit"
+        },
+        {
+          "name": "Swordsman_Throw",
+          "path": "Characters/Viking_Twohanded/Animations/Swordsman_Throw.anim",
+          "layer": 0,
+          "state": "Base Layer.Swordsman_Throw"
+        },
+        {
+          "name": "Twohanded_Attack",
+          "path": "Characters/Viking_Twohanded/Animations/Twohanded_Attack.anim",
+          "layer": 0,
+          "state": "Base Layer.Twohanded_Attack"
+        },
+        {
+          "name": "Twohanded_Death",
+          "path": "Characters/Viking_Twohanded/Animations/Twohanded_Death.anim",
+          "layer": 0,
+          "state": "Base Layer.Twohanded_Death"
+        },
+        {
+          "name": "Twohanded_Idle",
+          "path": "Characters/Viking_Twohanded/Animations/Twohanded_Idle.anim",
+          "layer": 0,
+          "state": "Base Layer.Twohanded_Idle"
+        },
+        {
+          "name": "Twohanded_Ragdoll",
+          "path": "Characters/Viking_Twohanded/Animations/Twohanded_Ragdoll.anim",
+          "layer": 0,
+          "state": "Base Layer.Twohanded_Ragdoll"
+        },
+        {
+          "name": "Twohanded_Run",
+          "path": "Characters/Viking_Twohanded/Animations/Twohanded_Run.anim",
+          "layer": 0,
+          "state": "Base Layer.Twohanded_Run"
+        },
+        {
+          "name": "Twohanded_Walk",
+          "path": "Characters/Viking_Twohanded/Animations/Twohanded_Walk.anim",
+          "layer": 0,
+          "state": "Base Layer.Twohanded_Walk"
+        }
+      ],
+      "checks": [
+        "default-no-choice-exact-source",
+        "all-clips-source-uv-coverage",
+        "all-white-removes-original-hue",
+        "single-body-region-does-not-recolor-neighbors",
+        "single-equipment-region-when-present",
+        "alpha-and-sdf-unchanged",
+        "stable-keys-on-repeat"
+      ]
+    }
+  ],
+  "custom": [
+    {
+      "id": "composed-hero",
+      "prefab": "Assets/BadNorthReusable/GeneratedHeroes/Variants_Hero_Standard/Variants_Hero_Standard_Animated.prefab",
+      "recipe": "Assets/BadNorthReusable/GeneratedHeroes/Variants_Hero_Standard/Recipe.json",
+      "checks": [
+        "new-v4-empty-default-exact",
+        "source-lookup-temporary-remap-on-save",
+        "edited-lookup-not-overwritten-by-original-Parts",
+        "reload-palette-guid-closure"
+      ]
+    },
+    {
+      "id": "giant-banner-is-separate",
+      "prefab": "Assets/BadNorthReusable/GeneratedHeroes/Variants_Hero_Standard_Giant/Variants_Hero_Standard_Giant_Animated.prefab",
+      "recipe": "Assets/BadNorthReusable/GeneratedHeroes/Variants_Hero_Standard_Giant/Recipe.json",
+      "checks": [
+        "skip-banner-rg-mask-material",
+        "preserve-Giant-and-FlagPole-scale",
+        "flag-independent-color-preserved"
+      ]
+    },
+    {
+      "id": "legacy-colored-v3-conversion",
+      "unitIndex": 1,
+      "recipeVersion": 3,
+      "bodyTint": {
+        "r": 0.45,
+        "g": 0.7,
+        "b": 0.9,
+        "a": 0.65
+      },
+      "equipmentTint": {
+        "r": 0.9,
+        "g": 0.3,
+        "b": 0.5,
+        "a": 0.8
+      },
+      "checks": [
+        "before-explicit-conversion-old-multiply-path",
+        "after-conversion-empty-default-same-effective-rgb-and-alpha",
+        "white-choice-neutralizes-legacy-rgb-tint",
+        "retain-legacy-tint-alpha-not-bake-into-sdf",
+        "save-to-new-directory-only"
+      ]
+    }
+  ]
+}

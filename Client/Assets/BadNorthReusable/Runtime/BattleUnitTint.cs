@@ -27,6 +27,9 @@ namespace BadNorthReusable
             foreach (var renderer in renderers)
             {
                 if (!renderer || renderer.name.ToLowerInvariant().Contains("shadow")) continue;
+                var curated = renderer.GetComponentInParent<BadNorthCuratedVisual>();
+                bool normalEffect = effect.r == 1f && effect.g == 1f && effect.b == 1f && effect.a == 1f;
+                float amount = curated && normalEffect ? Mathf.Clamp01(curated.teamTintStrength) : 1f;
                 var materials = renderer.sharedMaterials;
                 if (renderer is SpriteRenderer)
                 {
@@ -36,7 +39,7 @@ namespace BadNorthReusable
                     // block instead of merging it, so use the renderer overload.
                     renderer.GetPropertyBlock(properties);
                     properties.SetColor(TintId, team * effect);
-                    properties.SetFloat(AmountId, 1f);
+                    properties.SetFloat(AmountId, amount);
                     renderer.SetPropertyBlock(properties);
                     // Remove the indexed override left by the previous tint path
                     // on an instance that survived a script reload/pool reuse.
@@ -50,7 +53,7 @@ namespace BadNorthReusable
                     if (!materials[i] || !materials[i].HasProperty(TintId)) continue;
                     renderer.GetPropertyBlock(properties, i);
                     properties.SetColor(TintId, team * effect);
-                    properties.SetFloat(AmountId, 1f);
+                    properties.SetFloat(AmountId, amount);
                     renderer.SetPropertyBlock(properties, i);
                     properties.Clear();
                 }

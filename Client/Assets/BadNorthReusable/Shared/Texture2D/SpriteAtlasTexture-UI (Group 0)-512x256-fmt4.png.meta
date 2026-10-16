@@ -1,17 +1,27 @@
 fileFormatVersion: 2
 guid: c6a62894c6315f17b681c7bef98f2747
-timeCreated: 1792043263
-licenseType: Free
 TextureImporter:
-  serializedVersion: 9
-  fileIDToRecycleName:
-    21300000: UI_Buttons_Filled_Border
-    21300002: UI_Buttons_Filled_NoBorder
-    21300004: UI_Buttons_Dashed_White
-    21300006: UI_Lines_Dashed
-    21300008: UI_Campaign_DistanceField_Circle
-    21300010: UI_Campaign_DistanceField_Boat
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: UI_Buttons_Filled_Border
+  - first:
+      213: 21300002
+    second: UI_Buttons_Filled_NoBorder
+  - first:
+      213: 21300004
+    second: UI_Buttons_Dashed_White
+  - first:
+      213: 21300006
+    second: UI_Lines_Dashed
+  - first:
+      213: 21300008
+    second: UI_Campaign_DistanceField_Circle
+  - first:
+      213: 21300010
+    second: UI_Campaign_DistanceField_Boat
   externalObjects: {}
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -28,9 +38,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -62,11 +75,17 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  swizzle: 50462976
+  cookieLightType: 1
   platformSettings:
-  - serializedVersion: 2
+  - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -76,7 +95,48 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -108,6 +168,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: bcc460b4c52543b6bc96442dd64097d7
+      internalID: 21300000
       vertices:
       - {x: 31.46194, y: 30.478546}
       - {x: 1.4619398, y: -0.52145386}
@@ -145,6 +206,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: edc5460e045b4a5da59b079d3e8b64ec
+      internalID: 21300002
       vertices:
       - {x: 31.46194, y: 30.478546}
       - {x: 1.4619398, y: -0.52145386}
@@ -238,8 +300,8 @@ TextureImporter:
         - {x: -24.999996, y: 8.000004}
       - - {x: 25.000004, y: 11.000004}
         - {x: 25.000004, y: 2.0000038}
-        - {x: 27.000004, y: 3.8146973E-06}
-        - {x: 29.000004, y: 3.8146973E-06}
+        - {x: 27.000004, y: 0.0000038146973}
+        - {x: 29.000004, y: 0.0000038146973}
         - {x: 31.000004, y: 2.0000038}
         - {x: 31.000004, y: 9.000005}
         - {x: 28.000004, y: 12.000004}
@@ -289,6 +351,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 4e511525e7714e37af873d52e526d1f7
+      internalID: 21300004
       vertices:
       - {x: 61.923878, y: 61.923878}
       - {x: 54.923878, y: 54.923878}
@@ -351,6 +414,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: e5a41d1b73094291bceb734f7b093c34
+      internalID: 21300006
       vertices:
       - {x: 0, y: 14}
       - {x: 93, y: 14}
@@ -388,6 +452,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 79a0ce8041f744b89d04c987c77c7d68
+      internalID: 21300008
       vertices:
       - {x: 0, y: 62}
       - {x: 62, y: 62}
@@ -424,10 +489,11 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: d2fca793aa0d4676b5291cc564328d2c
+      internalID: 21300010
       vertices:
-      - {x: 1.5258789E-05, y: 81.82898}
+      - {x: 0.000015258789, y: 81.82898}
       - {x: 62.000015, y: 81.82898}
-      - {x: 1.5258789E-05, y: 19.82898}
+      - {x: 0.000015258789, y: 19.82898}
       - {x: 62.000015, y: 19.82898}
       indices: 000000000100000002000000020000000100000003000000
       edges: []
@@ -435,32 +501,22 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID:
+    spriteID: 
+    internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
-  spritePackingTag:
-  output:
-    textureImportInstructions:
-      compressedFormat: 0
-      uncompressedFormat: 0
-      desiredFormat: 0
-      usageMode: 0
-      colorSpace: 0
-      androidETC2FallbackFormat: 0
-      width: 0
-      height: 0
-      compressionQuality: 0
-      androidETC2FallbackDownscale: 0
-    sourceTextureInformation:
-      width: 0
-      height: 0
-      doesTextureContainAlpha: 0
-      sourceWasHDR: 0
-    importInspectorWarnings:
+    secondaryTextures: []
+    nameFileIdTable:
+      UI_Buttons_Dashed_White: 21300004
+      UI_Buttons_Filled_Border: 21300000
+      UI_Buttons_Filled_NoBorder: 21300002
+      UI_Campaign_DistanceField_Boat: 21300010
+      UI_Campaign_DistanceField_Circle: 21300008
+      UI_Lines_Dashed: 21300006
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

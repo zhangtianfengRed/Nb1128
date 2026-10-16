@@ -1,69 +1,183 @@
 fileFormatVersion: 2
 guid: 3aedfb03188f585b8dfd4eaef02632a9
-timeCreated: 1792043263
-licenseType: Free
 TextureImporter:
-  serializedVersion: 9
-  fileIDToRecycleName:
-    21300000: UI_RadialFog_0
-    21300002: UI_SaveIcon
-    21300004: ButtonIcon_Switch_L
-    21300006: ButtonIcon_Switch_ZL
-    21300008: UI_RadialFog_1
-    21300010: ButtonIcon_Switch_R
-    21300012: UI_RadialFog_2
-    21300014: ButtonIcon_Switch_RZ
-    21300016: ButtonIcon_Switch_LeftStick
-    21300018: ButtonIcon_Switch_X
-    21300020: ButtonIcon_Switch_A
-    21300022: ButtonIcon_Switch_Y
-    21300024: ButtonIcon_Switch_B
-    21300026: ButtonIcon_Switch_RightStick
-    21300028: ButtonIcon_Switch_Up
-    21300030: ButtonIcon_Switch_Left
-    21300032: ButtonIcon_Switch_Right
-    21300034: ButtonIcon_Switch_Down
-    21300036: ButtonIcon_XBox_LT
-    21300038: ButtonIcon_XBox_LB
-    21300040: ButtonIcon_XBox_RT
-    21300042: ButtonIcon_XBox_RB
-    21300044: ButtonIcon_XBox_LeftStick
-    21300046: ButtonIcon_XBox_X
-    21300048: ButtonIcon_XBox_Y
-    21300050: ButtonIcon_XBox_B
-    21300052: ButtonIcon_XBox_A
-    21300054: ButtonIcon_XBox_Left
-    21300056: ButtonIcon_XBox_Up
-    21300058: ButtonIcon_XBox_Right
-    21300060: ButtonIcon_XBox_Down
-    21300062: ButtonIcon_XBox_RightStick
-    21300064: ButtonIcon_Playstation_L2
-    21300066: ButtonIcon_Playstation_R2
-    21300068: ButtonIcon_Playstation_L1
-    21300070: ButtonIcon_Playstation_R1
-    21300072: ButtonIcon_Playstation_LeftStick
-    21300074: ButtonIcon_Playstation_RightStick
-    21300076: ButtonIcon_Playstation_Left
-    21300078: ButtonIcon_Playstation_Up
-    21300080: ButtonIcon_Playstation_Right
-    21300082: ButtonIcon_Playstation_Down
-    21300084: ButtonIcon_Playstation_Triangle
-    21300086: ButtonIcon_Playstation_Square
-    21300088: ButtonIcon_Playstation_Circle
-    21300090: ButtonIcon_Playstation_Cross
-    21300092: ButtonIcon_Switch_LeftRight
-    21300094: ButtonIcon_Switch_UpDown
-    21300096: ButtonIcon_Playstation_LeftRight
-    21300098: ButtonIcon_Playstation_UpDown
-    21300100: ButtonIcon_XBox_LeftRight
-    21300102: ButtonIcon_XBox_UpDown
-    21300104: UI_CampaignLinks_0
-    21300106: UI_CampaignLinks_1
-    21300108: UI_HouseMapIcon_1
-    21300110: ButtonIcon_Mouse_LMB
-    21300112: ButtonIcon_Mouse_MMB
-    21300114: ButtonIcon_Mouse_RMB
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: UI_RadialFog_0
+  - first:
+      213: 21300002
+    second: UI_SaveIcon
+  - first:
+      213: 21300004
+    second: ButtonIcon_Switch_L
+  - first:
+      213: 21300006
+    second: ButtonIcon_Switch_ZL
+  - first:
+      213: 21300008
+    second: UI_RadialFog_1
+  - first:
+      213: 21300010
+    second: ButtonIcon_Switch_R
+  - first:
+      213: 21300012
+    second: UI_RadialFog_2
+  - first:
+      213: 21300014
+    second: ButtonIcon_Switch_RZ
+  - first:
+      213: 21300016
+    second: ButtonIcon_Switch_LeftStick
+  - first:
+      213: 21300018
+    second: ButtonIcon_Switch_X
+  - first:
+      213: 21300020
+    second: ButtonIcon_Switch_A
+  - first:
+      213: 21300022
+    second: ButtonIcon_Switch_Y
+  - first:
+      213: 21300024
+    second: ButtonIcon_Switch_B
+  - first:
+      213: 21300026
+    second: ButtonIcon_Switch_RightStick
+  - first:
+      213: 21300028
+    second: ButtonIcon_Switch_Up
+  - first:
+      213: 21300030
+    second: ButtonIcon_Switch_Left
+  - first:
+      213: 21300032
+    second: ButtonIcon_Switch_Right
+  - first:
+      213: 21300034
+    second: ButtonIcon_Switch_Down
+  - first:
+      213: 21300036
+    second: ButtonIcon_XBox_LT
+  - first:
+      213: 21300038
+    second: ButtonIcon_XBox_LB
+  - first:
+      213: 21300040
+    second: ButtonIcon_XBox_RT
+  - first:
+      213: 21300042
+    second: ButtonIcon_XBox_RB
+  - first:
+      213: 21300044
+    second: ButtonIcon_XBox_LeftStick
+  - first:
+      213: 21300046
+    second: ButtonIcon_XBox_X
+  - first:
+      213: 21300048
+    second: ButtonIcon_XBox_Y
+  - first:
+      213: 21300050
+    second: ButtonIcon_XBox_B
+  - first:
+      213: 21300052
+    second: ButtonIcon_XBox_A
+  - first:
+      213: 21300054
+    second: ButtonIcon_XBox_Left
+  - first:
+      213: 21300056
+    second: ButtonIcon_XBox_Up
+  - first:
+      213: 21300058
+    second: ButtonIcon_XBox_Right
+  - first:
+      213: 21300060
+    second: ButtonIcon_XBox_Down
+  - first:
+      213: 21300062
+    second: ButtonIcon_XBox_RightStick
+  - first:
+      213: 21300064
+    second: ButtonIcon_Playstation_L2
+  - first:
+      213: 21300066
+    second: ButtonIcon_Playstation_R2
+  - first:
+      213: 21300068
+    second: ButtonIcon_Playstation_L1
+  - first:
+      213: 21300070
+    second: ButtonIcon_Playstation_R1
+  - first:
+      213: 21300072
+    second: ButtonIcon_Playstation_LeftStick
+  - first:
+      213: 21300074
+    second: ButtonIcon_Playstation_RightStick
+  - first:
+      213: 21300076
+    second: ButtonIcon_Playstation_Left
+  - first:
+      213: 21300078
+    second: ButtonIcon_Playstation_Up
+  - first:
+      213: 21300080
+    second: ButtonIcon_Playstation_Right
+  - first:
+      213: 21300082
+    second: ButtonIcon_Playstation_Down
+  - first:
+      213: 21300084
+    second: ButtonIcon_Playstation_Triangle
+  - first:
+      213: 21300086
+    second: ButtonIcon_Playstation_Square
+  - first:
+      213: 21300088
+    second: ButtonIcon_Playstation_Circle
+  - first:
+      213: 21300090
+    second: ButtonIcon_Playstation_Cross
+  - first:
+      213: 21300092
+    second: ButtonIcon_Switch_LeftRight
+  - first:
+      213: 21300094
+    second: ButtonIcon_Switch_UpDown
+  - first:
+      213: 21300096
+    second: ButtonIcon_Playstation_LeftRight
+  - first:
+      213: 21300098
+    second: ButtonIcon_Playstation_UpDown
+  - first:
+      213: 21300100
+    second: ButtonIcon_XBox_LeftRight
+  - first:
+      213: 21300102
+    second: ButtonIcon_XBox_UpDown
+  - first:
+      213: 21300104
+    second: UI_CampaignLinks_0
+  - first:
+      213: 21300106
+    second: UI_CampaignLinks_1
+  - first:
+      213: 21300108
+    second: UI_HouseMapIcon_1
+  - first:
+      213: 21300110
+    second: ButtonIcon_Mouse_LMB
+  - first:
+      213: 21300112
+    second: ButtonIcon_Mouse_MMB
+  - first:
+      213: 21300114
+    second: ButtonIcon_Mouse_RMB
   externalObjects: {}
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -80,9 +194,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -114,11 +231,17 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  swizzle: 50462976
+  cookieLightType: 1
   platformSettings:
-  - serializedVersion: 2
+  - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -128,7 +251,48 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -152,6 +316,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: bf6c9facb73f46cbae03f62a0223a32b
+      internalID: 21300000
       vertices:
       - {x: 126, y: 126}
       - {x: 69, y: 72}
@@ -294,6 +459,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: fc1f8ecf1db94bc79ace54f0b6c744ba
+      internalID: 21300002
       vertices:
       - {x: 36.96517, y: 118.94049}
       - {x: 31.965172, y: 106.94049}
@@ -388,6 +554,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 684e477945e345fe948efa639c617f16
+      internalID: 21300004
       vertices:
       - {x: 95, y: 46.973248}
       - {x: 96, y: 3.9732475}
@@ -434,6 +601,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 60109438aee14953b3ae0ae9b30ceb99
+      internalID: 21300006
       vertices:
       - {x: 95, y: 59}
       - {x: 96, y: 1}
@@ -467,6 +635,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 60564d33580c4ef09ab3d3c801873dca
+      internalID: 21300008
       vertices:
       - {x: 0, y: 126}
       - {x: 126, y: 0}
@@ -503,6 +672,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 0ee2844b975444729df05959774bf597
+      internalID: 21300010
       vertices:
       - {x: 96, y: 45.973248}
       - {x: 91, y: -0.026752472}
@@ -533,6 +703,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 300c96277f78484787f424978bf11f89
+      internalID: 21300012
       vertices:
       - {x: 0, y: 64}
       - {x: 126, y: 0}
@@ -571,6 +742,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 9c9c1e405a9444e8a825181b2793a2fd
+      internalID: 21300014
       vertices:
       - {x: 61, y: 64}
       - {x: 96, y: 0}
@@ -619,6 +791,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 13fbfc0123fa4ddba1a3de9eebeb7ab0
+      internalID: 21300016
       vertices:
       - {x: 59.986626, y: 63.986626}
       - {x: 63.986626, y: 15.986624}
@@ -670,6 +843,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 7c2a9678a57f4cb99987fd4901ba50b0
+      internalID: 21300018
       vertices:
       - {x: 53, y: 63}
       - {x: 64, y: 8}
@@ -722,6 +896,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 70c5a0faedef4105980c2a557b7eb55f
+      internalID: 21300020
       vertices:
       - {x: 53, y: 63}
       - {x: 64, y: 8}
@@ -774,6 +949,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 8ea4c1713aee4b398725ee9d143ab6c9
+      internalID: 21300022
       vertices:
       - {x: 53, y: 63}
       - {x: 64, y: 8}
@@ -826,6 +1002,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: dd7daf4cc030417d94a8d06c41c78c92
+      internalID: 21300024
       vertices:
       - {x: 53, y: 63}
       - {x: 64, y: 8}
@@ -877,6 +1054,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 2a66a321cd0f4b7a8d4c49295d578124
+      internalID: 21300026
       vertices:
       - {x: 56.986626, y: 63.986626}
       - {x: 63.986626, y: 7.986624}
@@ -928,6 +1106,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: ec29fd9d300244c1b84245e1290d4b6b
+      internalID: 21300028
       vertices:
       - {x: 53, y: 63}
       - {x: 64, y: 8}
@@ -980,6 +1159,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: caa0fd2691c642bcb0f44c82774438bd
+      internalID: 21300030
       vertices:
       - {x: 53, y: 63}
       - {x: 64, y: 8}
@@ -1032,6 +1212,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: f4ffda0bf97e43ea98dadb9dc59c2473
+      internalID: 21300032
       vertices:
       - {x: 53, y: 63}
       - {x: 64, y: 8}
@@ -1084,6 +1265,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 99b6b20f5b2547a4b28e63aa3a3c09bb
+      internalID: 21300034
       vertices:
       - {x: 53, y: 63}
       - {x: 64, y: 8}
@@ -1125,6 +1307,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: b11648c37a5d4898b5a28505e10cc205
+      internalID: 21300036
       vertices:
       - {x: 10.948563, y: 64}
       - {x: 63.948563, y: 0}
@@ -1167,6 +1350,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: a83ad3167e5d45af8e00d10e6ba14452
+      internalID: 21300038
       vertices:
       - {x: 91, y: 45.93628}
       - {x: 96, y: 15.936281}
@@ -1211,6 +1395,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 988063fbb1a345b1baa1bedc07216cbd
+      internalID: 21300040
       vertices:
       - {x: 63.923878, y: 43}
       - {x: 62.923878, y: 0}
@@ -1257,6 +1442,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 3080d72e49f2494fa7dfb10bf20651ec
+      internalID: 21300042
       vertices:
       - {x: 91, y: 45.93628}
       - {x: 96, y: 12.936281}
@@ -1308,6 +1494,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: bdaac553c0b24401b2bbd306966ecbfb
+      internalID: 21300044
       vertices:
       - {x: 59.986626, y: 63.986626}
       - {x: 63.986626, y: 15.986624}
@@ -1359,6 +1546,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: c3a2dc04f1494b1f8ddbe03fed585568
+      internalID: 21300046
       vertices:
       - {x: 53, y: 63}
       - {x: 64, y: 8}
@@ -1411,6 +1599,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 899412982da840408c04f7fbda9698a2
+      internalID: 21300048
       vertices:
       - {x: 53, y: 63}
       - {x: 64, y: 8}
@@ -1463,6 +1652,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 0f7e05add7c74141acafdb6ec949603e
+      internalID: 21300050
       vertices:
       - {x: 53, y: 63}
       - {x: 64, y: 8}
@@ -1515,6 +1705,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: c9e2f2e063cc4cd8b9dee8b6da6a3f5a
+      internalID: 21300052
       vertices:
       - {x: 53, y: 63}
       - {x: 64, y: 8}
@@ -1561,6 +1752,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: fcd4664ad43c4809927c32023cc1dff2
+      internalID: 21300054
       vertices:
       - {x: 62, y: 64}
       - {x: 64, y: 8}
@@ -1607,6 +1799,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 27f85c506f3b49c48ce4d202d83be579
+      internalID: 21300056
       vertices:
       - {x: 62, y: 64}
       - {x: 64, y: 8}
@@ -1653,6 +1846,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 8711103f655b4ffdbae0f7f16be1b27c
+      internalID: 21300058
       vertices:
       - {x: 62, y: 64}
       - {x: 64, y: 8}
@@ -1699,6 +1893,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 2a53e0a18a7046ff9154ed240614c3ea
+      internalID: 21300060
       vertices:
       - {x: 62, y: 64}
       - {x: 64, y: 8}
@@ -1750,6 +1945,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: f327ffa0baeb49a390d8d90501ef533d
+      internalID: 21300062
       vertices:
       - {x: 56.986626, y: 63.986626}
       - {x: 63.986626, y: 7.986624}
@@ -1786,6 +1982,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 01ac53d2335643b483c9288bc300bccd
+      internalID: 21300064
       vertices:
       - {x: 0, y: 64}
       - {x: 64, y: 0}
@@ -1818,6 +2015,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 341aecb904e542e6b011b2ac9d831962
+      internalID: 21300066
       vertices:
       - {x: 0, y: 64}
       - {x: 64, y: 0}
@@ -1856,6 +2054,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 15064bdebf4447939d3ff4dcaaae583d
+      internalID: 21300068
       vertices:
       - {x: 72, y: 51.923878}
       - {x: 76, y: 3.9238777}
@@ -1898,6 +2097,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: c89f3b808ec24b8eab19c0f1cda56945
+      internalID: 21300070
       vertices:
       - {x: 72, y: 51.923878}
       - {x: 76, y: 3.9238777}
@@ -1948,6 +2148,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: c4f393aaea504677bfbe4d397aad0686
+      internalID: 21300072
       vertices:
       - {x: 59.986626, y: 63.986626}
       - {x: 63.986626, y: 15.986624}
@@ -1998,6 +2199,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 636dda7e10a6448885488550a7d312cf
+      internalID: 21300074
       vertices:
       - {x: 56.986626, y: 63.986626}
       - {x: 63.986626, y: 7.986624}
@@ -2064,6 +2266,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: d389437972e647ba8d6c526ddf821c43
+      internalID: 21300076
       vertices:
       - {x: 62, y: 64}
       - {x: 64, y: 8}
@@ -2135,6 +2338,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 07af6cc50996497eaa2c1fc0ef30c4b5
+      internalID: 21300078
       vertices:
       - {x: 62, y: 64}
       - {x: 64, y: 8}
@@ -2206,6 +2410,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: cb3b389fea214358973768a7fa54ef64
+      internalID: 21300080
       vertices:
       - {x: 62, y: 64}
       - {x: 64, y: 8}
@@ -2277,6 +2482,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 4f0b782c7c5e496785aec6601685277a
+      internalID: 21300082
       vertices:
       - {x: 62, y: 64}
       - {x: 64, y: 8}
@@ -2333,6 +2539,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: f90c5f5056684d21a17e1fad5fb9106e
+      internalID: 21300084
       vertices:
       - {x: 53, y: 63}
       - {x: 64, y: 8}
@@ -2385,6 +2592,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: fecc7447bd79415db02c4a6eb4e5cec6
+      internalID: 21300086
       vertices:
       - {x: 53, y: 63}
       - {x: 64, y: 8}
@@ -2437,6 +2645,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 2cca3a86fc7c48adb7ffd7f1ead36ab5
+      internalID: 21300088
       vertices:
       - {x: 53, y: 63}
       - {x: 64, y: 8}
@@ -2489,6 +2698,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 1aff9593eceb4226b864f76cc5827def
+      internalID: 21300090
       vertices:
       - {x: 53, y: 63}
       - {x: 64, y: 8}
@@ -2560,6 +2770,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 8162ee4ecddc40c0960d028c9ce1f76a
+      internalID: 21300092
       vertices:
       - {x: 27, y: 28}
       - {x: 28, y: 27}
@@ -2646,6 +2857,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: dd2030dc7ed340728c6b7df5fffbaf6c
+      internalID: 21300094
       vertices:
       - {x: 27, y: 28}
       - {x: 28, y: 27}
@@ -2728,6 +2940,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: aec75d0f69fb4279989ba244905385e8
+      internalID: 21300096
       vertices:
       - {x: 62, y: 64}
       - {x: 64, y: 8}
@@ -2799,6 +3012,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 40f9ce6a85e342cea96c5ff61e284a8f
+      internalID: 21300098
       vertices:
       - {x: 62, y: 64}
       - {x: 64, y: 8}
@@ -2849,6 +3063,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: d9747d4b203d4c67a25073a75df9c018
+      internalID: 21300100
       vertices:
       - {x: 62, y: 64}
       - {x: 64, y: 8}
@@ -2895,6 +3110,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 5ce38993f52141b5aa1028aa038e057e
+      internalID: 21300102
       vertices:
       - {x: 62, y: 64}
       - {x: 64, y: 8}
@@ -2935,6 +3151,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 4d9f538bba074216b8742113df8f777f
+      internalID: 21300104
       vertices:
       - {x: 0, y: 21}
       - {x: 220, y: 21}
@@ -2967,6 +3184,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: f452920a1e0941398b5727a0567bbd26
+      internalID: 21300106
       vertices:
       - {x: 0, y: 33}
       - {x: 31, y: 33}
@@ -2999,6 +3217,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: d01f8f738e224e9bbf0c8881730bd9ad
+      internalID: 21300108
       vertices:
       - {x: 0, y: 12}
       - {x: 12, y: 12}
@@ -3041,6 +3260,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 4b5093c5664544258b55ec8fa8cb5231
+      internalID: 21300110
       vertices:
       - {x: 48.923878, y: 64}
       - {x: 43.923878, y: 0}
@@ -3086,6 +3306,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 5af744bd025b4101b57ccee35978693e
+      internalID: 21300112
       vertices:
       - {x: 48.923878, y: 64}
       - {x: 43.923878, y: 0}
@@ -3131,6 +3352,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: d4b7a08ef2194c08824121ba85169e61
+      internalID: 21300114
       vertices:
       - {x: 48.923878, y: 64}
       - {x: 43.923878, y: 0}
@@ -3145,32 +3367,74 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID:
+    spriteID: 
+    internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
-  spritePackingTag:
-  output:
-    textureImportInstructions:
-      compressedFormat: 0
-      uncompressedFormat: 0
-      desiredFormat: 0
-      usageMode: 0
-      colorSpace: 0
-      androidETC2FallbackFormat: 0
-      width: 0
-      height: 0
-      compressionQuality: 0
-      androidETC2FallbackDownscale: 0
-    sourceTextureInformation:
-      width: 0
-      height: 0
-      doesTextureContainAlpha: 0
-      sourceWasHDR: 0
-    importInspectorWarnings:
+    secondaryTextures: []
+    nameFileIdTable:
+      ButtonIcon_Mouse_LMB: 21300110
+      ButtonIcon_Mouse_MMB: 21300112
+      ButtonIcon_Mouse_RMB: 21300114
+      ButtonIcon_Playstation_Circle: 21300088
+      ButtonIcon_Playstation_Cross: 21300090
+      ButtonIcon_Playstation_Down: 21300082
+      ButtonIcon_Playstation_L1: 21300068
+      ButtonIcon_Playstation_L2: 21300064
+      ButtonIcon_Playstation_Left: 21300076
+      ButtonIcon_Playstation_LeftRight: 21300096
+      ButtonIcon_Playstation_LeftStick: 21300072
+      ButtonIcon_Playstation_R1: 21300070
+      ButtonIcon_Playstation_R2: 21300066
+      ButtonIcon_Playstation_Right: 21300080
+      ButtonIcon_Playstation_RightStick: 21300074
+      ButtonIcon_Playstation_Square: 21300086
+      ButtonIcon_Playstation_Triangle: 21300084
+      ButtonIcon_Playstation_Up: 21300078
+      ButtonIcon_Playstation_UpDown: 21300098
+      ButtonIcon_Switch_A: 21300020
+      ButtonIcon_Switch_B: 21300024
+      ButtonIcon_Switch_Down: 21300034
+      ButtonIcon_Switch_L: 21300004
+      ButtonIcon_Switch_Left: 21300030
+      ButtonIcon_Switch_LeftRight: 21300092
+      ButtonIcon_Switch_LeftStick: 21300016
+      ButtonIcon_Switch_R: 21300010
+      ButtonIcon_Switch_RZ: 21300014
+      ButtonIcon_Switch_Right: 21300032
+      ButtonIcon_Switch_RightStick: 21300026
+      ButtonIcon_Switch_Up: 21300028
+      ButtonIcon_Switch_UpDown: 21300094
+      ButtonIcon_Switch_X: 21300018
+      ButtonIcon_Switch_Y: 21300022
+      ButtonIcon_Switch_ZL: 21300006
+      ButtonIcon_XBox_A: 21300052
+      ButtonIcon_XBox_B: 21300050
+      ButtonIcon_XBox_Down: 21300060
+      ButtonIcon_XBox_LB: 21300038
+      ButtonIcon_XBox_LT: 21300036
+      ButtonIcon_XBox_Left: 21300054
+      ButtonIcon_XBox_LeftRight: 21300100
+      ButtonIcon_XBox_LeftStick: 21300044
+      ButtonIcon_XBox_RB: 21300042
+      ButtonIcon_XBox_RT: 21300040
+      ButtonIcon_XBox_Right: 21300058
+      ButtonIcon_XBox_RightStick: 21300062
+      ButtonIcon_XBox_Up: 21300056
+      ButtonIcon_XBox_UpDown: 21300102
+      ButtonIcon_XBox_X: 21300046
+      ButtonIcon_XBox_Y: 21300048
+      UI_CampaignLinks_0: 21300104
+      UI_CampaignLinks_1: 21300106
+      UI_HouseMapIcon_1: 21300108
+      UI_RadialFog_0: 21300000
+      UI_RadialFog_1: 21300008
+      UI_RadialFog_2: 21300012
+      UI_SaveIcon: 21300002
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

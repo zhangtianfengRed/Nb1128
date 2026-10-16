@@ -5,7 +5,7 @@
 - `Characters`：13 个 PC 兵种及项目自制 Priest；每个 PC 角色包含源外观 Prefab、独立 Animations、可逐动作播放的 Preview controller。源 controller 引用的63种不同角色动作全部保留，13角色共203动作条目。
 - `Ships`：4船，每船6动作，包含原两种材质UI曲线；UI绑定提升至根Animator的独立层，避免子Animator覆盖。portable Longship shader已实际消费_Offset（轻微抬升）、_Highlight（选择色）、_Highlight1（白色高亮）；原编译shader无法从Dummy导出恢复，这些效果为有据参数范围内的可移植近似，不保证像素等价。
 - `CharacterParts`、`Characters/MonoHero`：真实静态组合工作台/模板，不冒称原有动画角色。原脚本组件数据保存在各目录 `Source/PCAssemblyMetadata.json`，层级与兄弟顺序保留。
-- `GeneratedHeroes`：创作器保存的可用英雄和配套肖像；生成的 `_Animated.prefab` 加入现有浏览场景。具体可选项及原游戏组合规则见创作器说明。
+- `GeneratedHeroes`：角色组装器保存的完整动画角色；生成的 `_Animated.prefab` 加入现有浏览场景。旧头像文件保留，新工具不生成头像。菜单 `Tools → Bad North → 角色组装器`，用法和支持范围见该目录 README。
 - `Shared/RebuiltSprites`：1043个PC原精灵，保原画布/pivot/PPU/透明下编码RGB；Windows大小写重名使用源identity后缀，不合并不同Sprite。
 - `PCCharacterCatalog.json`、`PCAssemblyCatalog.json`、`PCImportSourceManifest.json`：可用角色动作、组合模板及来源映射。
 

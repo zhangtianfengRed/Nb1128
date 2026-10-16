@@ -1,22 +1,42 @@
 fileFormatVersion: 2
 guid: 09d1540d648e54728e8bcfb5170fe1d1
-timeCreated: 1792043263
-licenseType: Free
 TextureImporter:
-  serializedVersion: 9
-  fileIDToRecycleName:
-    21300000: BadNorthLogo_Title_0_B
-    21300002: BadNorthLogo_Title_1_A
-    21300004: BadNorthLogo_Title_2_D
-    21300006: BadNorthLogo_Title_3_Skull
-    21300008: BadNorthLogo_Title_4_N
-    21300010: BadNorthLogo_Title_5_O
-    21300012: BadNorthLogo_Title_6_R
-    21300014: BadNorthLogo_Title_7_T
-    21300016: BadNorthLogo_Title_8_H
-    21300018: NextTurnIcon
-    21300020: BadNorthLogo_Title_Full
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: BadNorthLogo_Title_0_B
+  - first:
+      213: 21300002
+    second: BadNorthLogo_Title_1_A
+  - first:
+      213: 21300004
+    second: BadNorthLogo_Title_2_D
+  - first:
+      213: 21300006
+    second: BadNorthLogo_Title_3_Skull
+  - first:
+      213: 21300008
+    second: BadNorthLogo_Title_4_N
+  - first:
+      213: 21300010
+    second: BadNorthLogo_Title_5_O
+  - first:
+      213: 21300012
+    second: BadNorthLogo_Title_6_R
+  - first:
+      213: 21300014
+    second: BadNorthLogo_Title_7_T
+  - first:
+      213: 21300016
+    second: BadNorthLogo_Title_8_H
+  - first:
+      213: 21300018
+    second: NextTurnIcon
+  - first:
+      213: 21300020
+    second: BadNorthLogo_Title_Full
   externalObjects: {}
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -33,9 +53,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -67,11 +90,17 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  swizzle: 50462976
+  cookieLightType: 1
   platformSettings:
-  - serializedVersion: 2
+  - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -81,7 +110,48 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -139,6 +209,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 9f81cc915de046dd9bc799fffc0ef08d
+      internalID: 21300000
       vertices:
       - {x: 42.923878, y: 165.43207}
       - {x: 30.923878, y: 63.432076}
@@ -215,6 +286,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 2a34474f55d54292b88b6704956ab7ee
+      internalID: 21300002
       vertices:
       - {x: 51.97203, y: 109.44856}
       - {x: 52.97203, y: 106.44856}
@@ -286,6 +358,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 9eb9712bbfb74e00b9343716eadd18d0
+      internalID: 21300004
       vertices:
       - {x: 29.948566, y: 43.448563}
       - {x: 28.948566, y: 42.448563}
@@ -365,6 +438,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: f3c4a31c8df844bda4530958bf2ea982
+      internalID: 21300006
       vertices:
       - {x: 41.423874, y: 154.42387}
       - {x: 13.423874, y: 110.423874}
@@ -426,6 +500,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 1c5fbf0a5acf401ba07b00550559bbb5
+      internalID: 21300008
       vertices:
       - {x: 100.923874, y: 157.94856}
       - {x: 99.923874, y: 7.9485626}
@@ -509,6 +584,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 3febb352ff664da39d47274694e0b4f7
+      internalID: 21300010
       vertices:
       - {x: 73.93628, y: 93.94856}
       - {x: 61.93628, y: 70.94856}
@@ -595,6 +671,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: d80423b96bd9438fab051756040ef1bf
+      internalID: 21300012
       vertices:
       - {x: 25.423878, y: 132.44049}
       - {x: 24.423878, y: 133.44049}
@@ -659,6 +736,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 5e282acf8bcc4c8ab507db088fdcdddc
+      internalID: 21300014
       vertices:
       - {x: 72.94856, y: 157.42387}
       - {x: 87.94856, y: 50.423874}
@@ -723,6 +801,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 53ad7089894a4e068b004ae3b1ec05c6
+      internalID: 21300016
       vertices:
       - {x: 99.92388, y: 157.43628}
       - {x: 98.923874, y: 6.4362793}
@@ -780,6 +859,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: eda79b80faf94fc596ecccbccffbe1fd
+      internalID: 21300018
       vertices:
       - {x: 83.98017, y: 56.92388}
       - {x: 77.98017, y: -0.07611847}
@@ -1031,6 +1111,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 9bb7bf6ec50642b28eadd9f9324673ae
+      internalID: 21300020
       vertices:
       - {x: 634.4239, y: 57.809895}
       - {x: 632.4239, y: 28.809895}
@@ -1121,32 +1202,27 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID:
+    spriteID: 
+    internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
-  spritePackingTag:
-  output:
-    textureImportInstructions:
-      compressedFormat: 0
-      uncompressedFormat: 0
-      desiredFormat: 0
-      usageMode: 0
-      colorSpace: 0
-      androidETC2FallbackFormat: 0
-      width: 0
-      height: 0
-      compressionQuality: 0
-      androidETC2FallbackDownscale: 0
-    sourceTextureInformation:
-      width: 0
-      height: 0
-      doesTextureContainAlpha: 0
-      sourceWasHDR: 0
-    importInspectorWarnings:
+    secondaryTextures: []
+    nameFileIdTable:
+      BadNorthLogo_Title_0_B: 21300000
+      BadNorthLogo_Title_1_A: 21300002
+      BadNorthLogo_Title_2_D: 21300004
+      BadNorthLogo_Title_3_Skull: 21300006
+      BadNorthLogo_Title_4_N: 21300008
+      BadNorthLogo_Title_5_O: 21300010
+      BadNorthLogo_Title_6_R: 21300012
+      BadNorthLogo_Title_7_T: 21300014
+      BadNorthLogo_Title_8_H: 21300016
+      BadNorthLogo_Title_Full: 21300020
+      NextTurnIcon: 21300018
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

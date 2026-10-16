@@ -21,7 +21,7 @@ def ref(b,k):return int(re.search(r'fileID: (\d+)',field(b,k)).group(1))
 def vec(s):return {k:float(v) for k,v in re.findall(r'([xyzwrgba]): ([-+\d.eE]+)',s)}
 def under(a,b):return a==b or a.startswith(b+'/')
 COLORS={x['key']:x['value'] for x in CAT['colors']};COLORS.update(Banner=dict(r=.32,g=.47,b=.63,a=1),DimPattern=dict(r=1,g=1,b=1,a=1))
-def prepare(index):
+def prepare(index,helmet='Round',level=2,hero=True,crown=False):
  lib=CAT['libraries'][index]; ds=docs(RAW/'GameObject'/(lib['name']+'.prefab'))
  gs={i:b for i,(k,b) in ds.items() if k==1};ts={i:b for i,(k,b) in ds.items() if k==4};root=next(i for i,b in ts.items() if not ref(b,'m_Father'))
  children={i:[int(x) for x in re.findall(r'^  - \{fileID: (\d+)\}',b,re.M)] for i,b in ts.items()};paths={root:''}
@@ -33,7 +33,9 @@ def prepare(index):
   p=n['path'];tokens=n['tokens']
   if 'Dead' in tokens or 'Blood' in tokens or 'Maybe' in tokens:active[p]=False
   if 'Alive' in tokens:active[p]=True
-  if n['minLevel']>=0:active[p]=n['maxLevel']!=0 and 2>=max(0,n['minLevel']-1) and 2<=n['maxLevel']
+  if n['minLevel']>=0:active[p]=(n['maxLevel']!=0 and level>=max(0,n['minLevel']-1) and level<=n['maxLevel']) if hero else n['minLevel']<=level<=n['maxLevel']
+  if not hero and 'Hero' in tokens:active[p]=crown
+  if crown and 'Maybe' in tokens and '#HasCrown' in tokens:active[p]=True
   if 'Pick' in tokens:
    opts=[x for x in lib['nodes'] if x['group'] and '/'.join(x['path'].split('/')[:-1])==p]
    for j,x in enumerate(opts):active[x['path']]=j==0
@@ -50,11 +52,11 @@ def prepare(index):
    if p and '/' not in p:active[p]=p==selected
   m,z,sz=local[selected];m=m.copy();m[:2,2]=0;local[selected]=(m,0,sz)
  else:
-  body=next(n['path'] for n in lib['nodes'] if 'Body' in n['tokens']);old=next(n['path'] for n in lib['nodes'] if 'Helmet' in n['tokens'] and '#Pointy' in n['tokens']);new=next(n['path'] for n in lib['nodes'] if 'Helmet' in n['tokens'] and '#Round' in n['tokens'])
+  body=next(n['path'] for n in lib['nodes'] if 'Body' in n['tokens']);old=next(n['path'] for n in lib['nodes'] if 'Helmet' in n['tokens'] and '#Pointy' in n['tokens']);new=next(n['path'] for n in lib['nodes'] if 'Helmet' in n['tokens'] and '#'+helmet in n['tokens'])
   for p in by_path:
    if p and '/' not in p:active[p]=p==body
   m,z,sz=local[body];m=m.copy();m[:2,2]=0;local[body]=(m,0,sz)
-  parents[new]=parents[old];local[new]=local[old];active[old]=False;active[new]=True
+  if new!=old:parents[new]=parents[old];local[new]=local[old];active[old]=False;active[new]=True
  def world(p):
   m,z,sz=local[p];parent=parents[p]
   if parent is None:return m,z,sz,active[p]

@@ -1,0 +1,2790 @@
+{
+  "mappedRoles": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1009,
+    1010,
+    1017,
+    1018,
+    1019,
+    1020,
+    1021,
+    1022,
+    1023,
+    1024
+  ],
+  "pendingRoles": [
+    {
+      "roleType": 1006,
+      "names": [
+        "法师",
+        "精英法师",
+        "超级法师"
+      ],
+      "description": "法师，兼具减速与范围伤害，并对战士类兵种造成50%额外伤害",
+      "targetTypes": [
+        0
+      ],
+      "attackRange": [
+        3500
+      ],
+      "bulletTypes": [
+        1003
+      ],
+      "bulletLinks": [
+        "Prefab/Fight/FlyOrb/Iceball"
+      ],
+      "spinePaths": [
+        "Assets/sanguo/33xiaohongmao/3301A/skeleton_SkeletonData.asset"
+      ],
+      "skillIds": [
+        300002
+      ],
+      "skills": [
+        {
+          "id": 300002,
+          "name": "IceBall",
+          "chineseName": "寒冰箭",
+          "isBattleShow": "true",
+          "type": 102,
+          "teamId": 0,
+          "groupId": 0,
+          "level": 0,
+          "range": 0,
+          "rarity": 0,
+          "CD": 4000,
+          "para1": 1002003,
+          "para2": 0,
+          "para3": 0,
+          "para4": 0,
+          "para5": 0,
+          "para6": 0,
+          "para7": "",
+          "para8": "",
+          "para9": "",
+          "para10": "",
+          "des": "",
+          "icon": "",
+          "effect": ""
+        }
+      ],
+      "wrappers": [
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_Mage01.prefab",
+          "sha256": "3de5008a778786821483fa95fb220c3f0779ee7efa0d20893a90ec458aea40bd",
+          "metaSha256": "cc72148ac1d1ebe04f3a89a5a50427a7186797dbf604d47b16b3949d5f2944a9",
+          "guid": "edac736a189261b4e8d7d416b71fbab2",
+          "gameObjectNames": [
+            "hitPoint",
+            "hpPoint",
+            "shadow",
+            "SpineAnima",
+            "body",
+            "attPoint",
+            "Blue_Mage01"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "1cc446c9510aecd4192f67ae8e6fa89c",
+            "4ad9d9eb5b4efd74b97253a62039f898",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "a6d878a6aca1a8242b0a9b5712b2da1d",
+            "c25452b8265f3f841b8a85eb48a051ad",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_Mage02.prefab",
+          "sha256": "96cd8a0d0e824c0ca2f4f9ce3ab51775dd415005a11d026a7abe0ff9519b976c",
+          "metaSha256": "562e58fe65318802e32a3c74c5b10a3c623bf5ce37b0510791d57b8237ddd9aa",
+          "guid": "a9c57da7599123d49b5f02ed82b7b1cc",
+          "gameObjectNames": [
+            "hitPoint",
+            "hpPoint",
+            "SpineAnima",
+            "shadow",
+            "body",
+            "attPoint",
+            "Blue_Mage02"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "1cc446c9510aecd4192f67ae8e6fa89c",
+            "4d704652cbe6f3a47846db5e0caf3dde",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "7e633e6f05091db4e81b9ae75f8b9686",
+            "a6d878a6aca1a8242b0a9b5712b2da1d",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_Mage03.prefab",
+          "sha256": "6d91474cc2780e673969b5cbff850998b0180f5f7853b49fcce1350dc99cd2c2",
+          "metaSha256": "722eaa25c54d8b5ed9d37e6a8250f8ed195a60ff2dcec5ee407565d7d5eea720",
+          "guid": "48cdaa062842d9b469046861b118bc6f",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hitPoint",
+            "hpPoint",
+            "shadow",
+            "body",
+            "attPoint",
+            "Blue_Mage03"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "1cc446c9510aecd4192f67ae8e6fa89c",
+            "4a4478f6ee62cf747a4b67d9e4e20518",
+            "4e329e4441bd1654b8f3826af4354de4",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "a6d878a6aca1a8242b0a9b5712b2da1d",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_Mage01.prefab",
+          "sha256": "0c538800f071877fbeddaff2a914aebcf95e0142aa9901c41f777ae0501b5448",
+          "metaSha256": "9f8170fe5041fcfb9f557774e4d402384b0e460232a7d84f17a04d91b6d0e452",
+          "guid": "11276dca71b6fe74295d7143ae35c138",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hitPoint",
+            "hpPoint",
+            "shadow",
+            "body",
+            "attPoint",
+            "Red_Mage01"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "0617653309496514aba34e834cec7f4d",
+            "0d8b0a364665c894a91fe130c444465f",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "b95527507c08e064199e6286e4c90bd0",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "fca13aa43c8046f469b8b6d0f98111fc"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_Mage02.prefab",
+          "sha256": "6b3212f26f48176132d088fdb61c5533373cc9b82e9442a4e6ae81cc0b440545",
+          "metaSha256": "c839564d0bd43ebde06416f839209e4e3550cb3b0998471a9c8dfde8e390c1a9",
+          "guid": "b135f3dec0ce92b4c852d414342eb7bb",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hitPoint",
+            "hpPoint",
+            "shadow",
+            "body",
+            "attPoint",
+            "Red_Mage02"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "0d8b0a364665c894a91fe130c444465f",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "a81770acd3a093c489a14e78f584f600",
+            "b95527507c08e064199e6286e4c90bd0",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "fca13aa43c8046f469b8b6d0f98111fc"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_Mage03.prefab",
+          "sha256": "eaafb4f34790c3b7e11cf5816b1a9a9beab3e0846c4b340f3035ac51a3c71f7b",
+          "metaSha256": "6ee3ab4036db1bf2302a33b96b860f63601e52716364760239238565cb1fb8f9",
+          "guid": "8ae5555f9e2ca9f4bbf33b27654c8736",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hitPoint",
+            "hpPoint",
+            "shadow",
+            "body",
+            "attPoint",
+            "Red_Mage03"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "0d8b0a364665c894a91fe130c444465f",
+            "3b75f4e2c4660584da38dd911a82def3",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "7e633e6f05091db4e81b9ae75f8b9686",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "fca13aa43c8046f469b8b6d0f98111fc"
+          ]
+        }
+      ],
+      "configuredSkeletonJsonExists": true,
+      "skeletonSlots": [
+        {
+          "name": "影子",
+          "attachment": "影子"
+        },
+        {
+          "name": "大臂2",
+          "attachment": "大臂"
+        },
+        {
+          "name": "小臂2",
+          "attachment": "小臂"
+        },
+        {
+          "name": "魔杖",
+          "attachment": "魔杖"
+        },
+        {
+          "name": "下半身",
+          "attachment": "下半身"
+        },
+        {
+          "name": "上半身",
+          "attachment": "上半身"
+        },
+        {
+          "name": "篮子",
+          "attachment": "篮子"
+        },
+        {
+          "name": "大臂",
+          "attachment": "大臂"
+        },
+        {
+          "name": "小臂",
+          "attachment": "小臂"
+        },
+        {
+          "name": "头",
+          "attachment": "头"
+        }
+      ],
+      "skeletonAnimations": [
+        "atk",
+        "die",
+        "go",
+        "idle"
+      ]
+    },
+    {
+      "roleType": 1007,
+      "names": [
+        "精英骑兵",
+        "超级骑兵",
+        "骑兵"
+      ],
+      "description": "骑兵，行动迅疾，对远程类兵种造成50%额外伤害",
+      "targetTypes": [
+        4
+      ],
+      "attackRange": [
+        600
+      ],
+      "bulletTypes": [
+        1005
+      ],
+      "bulletLinks": [
+        "Prefab/Fight/FlyOrb/arrow"
+      ],
+      "spinePaths": [
+        "Assets/sanguo/12qishituan/1203R/skeleton_SkeletonData.asset"
+      ],
+      "skillIds": [],
+      "skills": [],
+      "wrappers": [
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_Knight01.prefab",
+          "sha256": "8da7bb9e10de3078cf22b21e970c45bf4b165c0db65132c38f2b25b3ae082f97",
+          "metaSha256": "cbe96df3a5b427ceec1a6b0ea46befcf2eccfdb260400c14460653c006aedb1a",
+          "guid": "40f0b294c5e95d3449aa7bda01a15e52",
+          "gameObjectNames": [
+            "SpineAnima",
+            "body",
+            "shadow",
+            "attPoint",
+            "Blue_Knight01",
+            "hpPoint",
+            "hitPoint"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "2b888aee2eea0794089278e57b0c2eed",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "ace5eb50d931a064986a0bc55b16687e",
+            "bfc60e311536caa49a45ba0aa8e0aa64",
+            "c9888235d72f6ca45b1c199cba4aa018",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_Knight02.prefab",
+          "sha256": "fa97b814e60590deb1f88838d8d920f44391b3a423b97ca912117b0d1dc6f285",
+          "metaSha256": "d1d1cd7d70a0e0eb19024d403b6fdbbef4b33829f4243f4ca38c9215c17da23a",
+          "guid": "14e6e750206d7d141a2246ee462c93cd",
+          "gameObjectNames": [
+            "SpineAnima",
+            "body",
+            "shadow",
+            "attPoint",
+            "Blue_Knight02",
+            "hpPoint",
+            "hitPoint"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "2b888aee2eea0794089278e57b0c2eed",
+            "5046f16714ebab24bbcc78b5b82c83f1",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "8105259eb2f6c2e44b907bb64e7d6904",
+            "ace5eb50d931a064986a0bc55b16687e",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_Knight03.prefab",
+          "sha256": "52530150004aff0dffc5c014857c3a4122e491d6f9c88655a9d5bfdb7fc544a0",
+          "metaSha256": "79a30e2df9d29992ba5be41faf429a5ea2c56e6f454d3f23e02cd93438357a90",
+          "guid": "5ea91b020c41c1e45afd06def3733a01",
+          "gameObjectNames": [
+            "SpineAnima",
+            "body",
+            "shadow",
+            "attPoint",
+            "Blue_Knight03",
+            "hpPoint",
+            "hitPoint"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "0abecd4886db6e245bf5196b35fe358b",
+            "279d43e2c03fbdd46b0f92879e0dc3b0",
+            "2b888aee2eea0794089278e57b0c2eed",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "ace5eb50d931a064986a0bc55b16687e",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_Knight01.prefab",
+          "sha256": "f9297dce4787c910c60025b68d85dea717f316c545e98b3b66edb1a367715779",
+          "metaSha256": "a56a3b8ca6b82ad76910f8d776aa6c210c32632d2d2a81a3dae201ebef627f7c",
+          "guid": "4c169111d1f1b8842b5ff17e4a58a831",
+          "gameObjectNames": [
+            "body",
+            "shadow",
+            "attPoint",
+            "Red_Knight01",
+            "hpPoint",
+            "hitPoint",
+            "SpineAnima"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "1aa93733373d8994b96f45ed9870d24b",
+            "466086be24ea98c4093123c9f6534832",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "ae823a515ad76a04c8823779ebb178bb",
+            "cb65189a99046984eb119f954030d68c",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_Knight02.prefab",
+          "sha256": "7064bcec774618c6988204be4125a056276f14d2e9b25a6fc575a90b6ecc8cb7",
+          "metaSha256": "60d423bea6d13877d2c8ec82cf6adfab05f72ff1b2e765d54fe66b068598ce72",
+          "guid": "9b99042a936b7e14999873f5ab7d5904",
+          "gameObjectNames": [
+            "body",
+            "shadow",
+            "attPoint",
+            "Red_Knight02",
+            "hpPoint",
+            "SpineAnima",
+            "hitPoint"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "1aa93733373d8994b96f45ed9870d24b",
+            "406b02f5176430b4da67c0ffe140c380",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "cb65189a99046984eb119f954030d68c",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "f7027f29c6c6f6046bc5763408cec9d6"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_Knight03.prefab",
+          "sha256": "58f89d47e9e64443da66cd03d9529a0ff75aa6181b991f3d30b06adefc89c206",
+          "metaSha256": "342fed8ddd26db748228cd9d944e6fd362f62f47286cdf02837d1a846fb115e8",
+          "guid": "d564f8f4361961e40a8740744a40c25f",
+          "gameObjectNames": [
+            "SpineAnima",
+            "body",
+            "shadow",
+            "attPoint",
+            "Red_Knight03",
+            "hpPoint",
+            "hitPoint"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "1aa93733373d8994b96f45ed9870d24b",
+            "4bc36024ca798c246b171add198fce07",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "bd8ec7c75bb1a344ab34de5b457ec9fd",
+            "cb65189a99046984eb119f954030d68c",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        }
+      ],
+      "configuredSkeletonJsonExists": true,
+      "skeletonSlots": [
+        {
+          "name": "影子",
+          "attachment": "影子"
+        },
+        {
+          "name": "盾牌",
+          "attachment": "盾牌"
+        },
+        {
+          "name": "马尾巴",
+          "attachment": "马尾巴"
+        },
+        {
+          "name": "马脚2",
+          "attachment": "马脚"
+        },
+        {
+          "name": "马脚3",
+          "attachment": "马脚"
+        },
+        {
+          "name": "马前腿2",
+          "attachment": "马前腿"
+        },
+        {
+          "name": "马前腿3",
+          "attachment": "马前腿"
+        },
+        {
+          "name": "马脚4",
+          "attachment": "马脚"
+        },
+        {
+          "name": "马脚",
+          "attachment": "马脚"
+        },
+        {
+          "name": "马前腿4",
+          "attachment": "马前腿"
+        },
+        {
+          "name": "马前腿",
+          "attachment": "马前腿"
+        },
+        {
+          "name": "马侧铠",
+          "attachment": "马侧铠"
+        },
+        {
+          "name": "前马铠",
+          "attachment": "前马铠"
+        },
+        {
+          "name": "后马铠",
+          "attachment": "后马铠"
+        },
+        {
+          "name": "脚",
+          "attachment": "脚"
+        },
+        {
+          "name": "身体",
+          "attachment": "身体"
+        },
+        {
+          "name": "头",
+          "attachment": "头"
+        },
+        {
+          "name": "马头铠",
+          "attachment": "马头铠"
+        },
+        {
+          "name": "wp",
+          "attachment": "武器"
+        },
+        {
+          "name": "武器",
+          "attachment": ""
+        },
+        {
+          "name": "手",
+          "attachment": "手"
+        },
+        {
+          "name": "旗帜2",
+          "attachment": "旗帜"
+        },
+        {
+          "name": "旗帜",
+          "attachment": ""
+        }
+      ],
+      "skeletonAnimations": [
+        "atk",
+        "charge",
+        "die",
+        "go",
+        "idle"
+      ]
+    },
+    {
+      "roleType": 1008,
+      "names": [
+        "投石车",
+        "精英投石车",
+        "超级投石车"
+      ],
+      "description": "投石车，装填速度缓慢，但能造成范围伤害，并对战士类兵种造成50%额外伤害",
+      "targetTypes": [
+        0
+      ],
+      "attackRange": [
+        4000
+      ],
+      "bulletTypes": [
+        1001
+      ],
+      "bulletLinks": [
+        "Prefab/Fight/FlyOrb/paodan"
+      ],
+      "spinePaths": [
+        "Assets/sanguo/16toushiji/1601M/skeleton_SkeletonData.asset"
+      ],
+      "skillIds": [],
+      "skills": [],
+      "wrappers": [
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_Pao01.prefab",
+          "sha256": "9469fc1ebbea55822432184a8925fc9a42d494fabebc509cb15227dcdef323fa",
+          "metaSha256": "3b52cc670e00df6f7d37b86db68d8abb634adfa2764b185ed9e870f693dc5d55",
+          "guid": "002e3ee80bb19ed47918447cebfe9857",
+          "gameObjectNames": [
+            "hitPoint",
+            "attPoint",
+            "hpPoint",
+            "shadow",
+            "SpineAnima",
+            "Blue_Pao01",
+            "body"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "45bcb90708978af47bdf09dc8c049eb3",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "75dae30067f9e32458952012cb508c2a",
+            "93baa1d83b0aebe4290eb875aea24dcd",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "e090899978fb7f044835eb02da3c9323"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_Pao02.prefab",
+          "sha256": "97bb908f5cc51173aca31badbdc6a61a6e25e81f7a07ab31bd8c0e9a43582bd6",
+          "metaSha256": "800409a65a47925f336d7ff1d7b287b6c1de945d045b1d45195f0abea6bbc3d0",
+          "guid": "70e8efe6694ee064695601bfc3d23ee8",
+          "gameObjectNames": [
+            "hitPoint",
+            "SpineAnima",
+            "attPoint",
+            "hpPoint",
+            "shadow",
+            "Blue_Pao02",
+            "body"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "4cc31b213588b6c4daa4f27b5f79ed28",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "75dae30067f9e32458952012cb508c2a",
+            "85a7548743daa7740ae97695ec869b24",
+            "93baa1d83b0aebe4290eb875aea24dcd",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_Pao03.prefab",
+          "sha256": "862e73343f5d07d64d11477de15006e98900f5f04a499aa90d3350afbeb9d05c",
+          "metaSha256": "99e41def56fae0602a0cfa05938944f345cc8e1eb1c5b409ad8317f56027284f",
+          "guid": "f1feb475f3e03474386e9c91c1e50bb0",
+          "gameObjectNames": [
+            "hitPoint",
+            "SpineAnima",
+            "attPoint",
+            "hpPoint",
+            "shadow",
+            "Blue_Pao03",
+            "body"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "4cc31b213588b6c4daa4f27b5f79ed28",
+            "5cf92cf3ab0c3e54f8428c366a726238",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "75dae30067f9e32458952012cb508c2a",
+            "93baa1d83b0aebe4290eb875aea24dcd",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_Pao01.prefab",
+          "sha256": "6939a298d551ad15bf4a2d00ca6d1b37ce1b00ded33321d17fdac5f5549404cf",
+          "metaSha256": "116217820b26d10946fcf9f9f4c3e5ff093fb60ad9d98bcff85979485f823b42",
+          "guid": "e5798c57db7ee404ea7c525c05e8050d",
+          "gameObjectNames": [
+            "hitPoint",
+            "SpineAnima",
+            "attPoint",
+            "hpPoint",
+            "shadow",
+            "Red_Pao01",
+            "body"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "446755be2d8e9ab4395cdabd3e4cd983",
+            "4cf961436c31a2c479d6d52be3f03bf1",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "9c4fe0570817ec248bc73ab15dc88996",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "dba795946c2afaa42834ab72859f1af2"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_Pao02.prefab",
+          "sha256": "864cd38b2d9bed2af24479846af2e7f0504aaa697628407adef210b8208070c1",
+          "metaSha256": "776b1d45b94ac7349fb31196605957d0e87e64e03a2c0f797b4521c171aa6ac0",
+          "guid": "b98238f9d41b27143a747a05dfb30ce2",
+          "gameObjectNames": [
+            "hitPoint",
+            "SpineAnima",
+            "attPoint",
+            "hpPoint",
+            "shadow",
+            "Red_Pao02",
+            "body"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "379d337998e632241a03560da62251c4",
+            "4cf961436c31a2c479d6d52be3f03bf1",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "7e768daf3dba061449ff977276a29743",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "dba795946c2afaa42834ab72859f1af2"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_Pao03.prefab",
+          "sha256": "ac3471b84a828e446a4f562ed1e10dcdffe95fe35b13038a41948f2b2d34682b",
+          "metaSha256": "b0a557dbe31cd153a6f9b0d1b063cdf1fc06522767a5c438868e10e4474335ea",
+          "guid": "e1823ce15af9ee7449f950c63a864692",
+          "gameObjectNames": [
+            "hitPoint",
+            "attPoint",
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "Red_Pao03",
+            "body"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "44b5e11bf8437cb459303262a422ed6a",
+            "4cf961436c31a2c479d6d52be3f03bf1",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "7e768daf3dba061449ff977276a29743",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "dba795946c2afaa42834ab72859f1af2"
+          ]
+        }
+      ],
+      "configuredSkeletonJsonExists": true,
+      "skeletonSlots": [
+        {
+          "name": "影子",
+          "attachment": "影子"
+        },
+        {
+          "name": "主干2",
+          "attachment": "主干"
+        },
+        {
+          "name": "绳子",
+          "attachment": "绳子"
+        },
+        {
+          "name": "中干",
+          "attachment": "中干"
+        },
+        {
+          "name": "勺子",
+          "attachment": "勺子"
+        },
+        {
+          "name": "石头",
+          "attachment": "石头"
+        },
+        {
+          "name": "勺子半勺",
+          "attachment": "勺子半勺"
+        },
+        {
+          "name": "主干",
+          "attachment": "主干"
+        },
+        {
+          "name": "机关",
+          "attachment": "机关"
+        },
+        {
+          "name": "轮子后",
+          "attachment": "轮子后"
+        },
+        {
+          "name": "轮子后2",
+          "attachment": "轮子后"
+        },
+        {
+          "name": "轮子",
+          "attachment": "轮子"
+        },
+        {
+          "name": "轮子2",
+          "attachment": "轮子"
+        },
+        {
+          "name": "盾",
+          "attachment": "盾"
+        }
+      ],
+      "skeletonAnimations": [
+        "atk",
+        "die",
+        "go",
+        "idle"
+      ]
+    },
+    {
+      "roleType": 1011,
+      "names": [
+        "精英雅典娜",
+        "超级雅典娜",
+        "雅典娜"
+      ],
+      "description": "龙胆突袭，第三下攻击变成必定暴击伤害",
+      "targetTypes": [
+        0
+      ],
+      "attackRange": [
+        900
+      ],
+      "bulletTypes": [
+        1005
+      ],
+      "bulletLinks": [
+        "Prefab/Fight/FlyOrb/arrow"
+      ],
+      "spinePaths": [
+        "Assets/sanguo/32yadianna/3201L/skeleton_SkeletonData.asset"
+      ],
+      "skillIds": [
+        330001
+      ],
+      "skills": [
+        {
+          "id": 330001,
+          "name": "135",
+          "chineseName": "雅典娜-龙胆突袭",
+          "isBattleShow": "true",
+          "type": 30001,
+          "teamId": 0,
+          "groupId": 0,
+          "level": 0,
+          "range": 0,
+          "rarity": 0,
+          "CD": 0,
+          "para1": 4,
+          "para2": 0,
+          "para3": 0,
+          "para4": 0,
+          "para5": 0,
+          "para6": 0,
+          "para7": "135",
+          "para8": "135",
+          "para9": "135",
+          "para10": "135",
+          "des": "第4次普攻必暴击",
+          "icon": "135",
+          "effect": "135"
+        }
+      ],
+      "wrappers": [
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_zhaoyun01.prefab",
+          "sha256": "e359a3bd0270b534e08c84815912636303cf40448897ef57e0e6cdc30d78b598",
+          "metaSha256": "4501be541f3c999a4a799b9a728f316f3b869fc07cbd2f3b0b089d067ea50b28",
+          "guid": "cf11bbb803430054a95af46128c00f65",
+          "gameObjectNames": [
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "SpineAnima",
+            "attPoint",
+            "Blue_zhaoyun01"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "375abf39f5397314794a507a768ca1e5",
+            "39f2f5ed65fe52e4db9eb609efa07193",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "9a2f45a7918101641afb768511238fad",
+            "b8f4ac1a6196a904e85fcb30fdda01e2",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_zhaoyun02.prefab",
+          "sha256": "e98145db03477839e6edda815490e46c19ef85764f78692e3834c26746d5bda9",
+          "metaSha256": "6e0f6bba9757c358b8dc1ce555a0e0d00ed76183a7faef25decb3c077d3a6c4e",
+          "guid": "a9e724bda758f0b42abf3b288e1aebcf",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Blue_zhaoyun02"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "36255a287fb37d24b8dad2d4756d2a0a",
+            "375abf39f5397314794a507a768ca1e5",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "9a2f45a7918101641afb768511238fad",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "f1b992688f38d4f49a17ca90f6bd8d33"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_zhaoyun03.prefab",
+          "sha256": "90e2c0f00d7d2ec9850b9915e1515bab0da3e6c8f3df5cba24d919a5a3ddb373",
+          "metaSha256": "9bfaa4cb5dc71527d01e7c4d57c1a5bfeff50c7d69aac4ae0f82f37886d132d2",
+          "guid": "4c36b8c6f538e1743ae6aad4011fdc7c",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Blue_zhaoyun03"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "375abf39f5397314794a507a768ca1e5",
+            "56deecd115587544c868f93519896ee7",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "7fbe465a16c3c7a438d42134c988bb94",
+            "9a2f45a7918101641afb768511238fad",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_zhaoyun01.prefab",
+          "sha256": "04e409b255dfd57c1f2d8e9db4b2eba4d1ef0d2109264e9ebff93ea0f3f85993",
+          "metaSha256": "30f7fb889736d2ced9319c2ae6fbea46a3af6f3bcd226ab28af73abc561f29c9",
+          "guid": "d5aaa9b909e94494dbbcdbc59f44b732",
+          "gameObjectNames": [
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "SpineAnima",
+            "body",
+            "attPoint",
+            "Red_zhaoyun01"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "375abf39f5397314794a507a768ca1e5",
+            "40f846e82b886154ea1a523537b1b541",
+            "4b8b51e1386de504682ee4ca63a571c6",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "9a2f45a7918101641afb768511238fad",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_zhaoyun02.prefab",
+          "sha256": "0912794461cfc7f824bfc8370c78752f8035b47eaa64298cd6f38b164cd706ab",
+          "metaSha256": "4958cca78e46c8467e25ee7978747560fda7388c732f1d167c6760228ceef9df",
+          "guid": "baec619b00976ec48815ababa434bc72",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Red_zhaoyun02"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "375abf39f5397314794a507a768ca1e5",
+            "3be66b4dfad635e46aa6234fff1bf5c9",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "9a2f45a7918101641afb768511238fad",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "f5def716c614b1b469dc4c9895cc7a44"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_zhaoyun03.prefab",
+          "sha256": "9eafaaf485521cba7ae5425120d683023d0983b1d772d707fc0cdd09d1e2e73b",
+          "metaSha256": "5e3e08e3026f30d51ee0a36c019b3a2d44fd9d0cf115311af66b69f2738609eb",
+          "guid": "34caba12eb63f93479a2dee73ba3fbc5",
+          "gameObjectNames": [
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "SpineAnima",
+            "body",
+            "attPoint",
+            "Red_zhaoyun03"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "14400fbc07e52384ab2b7e68523df34e",
+            "375abf39f5397314794a507a768ca1e5",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "6f18c9c0d945e8340a9931f1f35f20d9",
+            "9a2f45a7918101641afb768511238fad",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        }
+      ],
+      "configuredSkeletonJsonExists": true,
+      "skeletonSlots": [
+        {
+          "name": "影子",
+          "attachment": "影子"
+        },
+        {
+          "name": "下裙2",
+          "attachment": "下裙"
+        },
+        {
+          "name": "大胳膊2",
+          "attachment": "大胳膊"
+        },
+        {
+          "name": "大腿2",
+          "attachment": "大腿"
+        },
+        {
+          "name": "小腿2",
+          "attachment": "小腿"
+        },
+        {
+          "name": "身",
+          "attachment": "身"
+        },
+        {
+          "name": "大腿",
+          "attachment": "大腿"
+        },
+        {
+          "name": "下裙",
+          "attachment": "下裙"
+        },
+        {
+          "name": "头",
+          "attachment": "头"
+        },
+        {
+          "name": "小腿",
+          "attachment": "小腿"
+        },
+        {
+          "name": "盾牌",
+          "attachment": "盾牌"
+        },
+        {
+          "name": "大胳膊",
+          "attachment": "大胳膊"
+        },
+        {
+          "name": "小胳膊",
+          "attachment": "小胳膊"
+        },
+        {
+          "name": "武器",
+          "attachment": "武器"
+        }
+      ],
+      "skeletonAnimations": [
+        "atk",
+        "die",
+        "go",
+        "idle"
+      ]
+    },
+    {
+      "roleType": 1012,
+      "names": [
+        "关羽",
+        "精英关羽",
+        "超级关羽"
+      ],
+      "description": "武圣庇佑，免疫冰冻、燃烧等一切负面状态，对目标第1下攻击是范围伤害",
+      "targetTypes": [
+        0
+      ],
+      "attackRange": [
+        500
+      ],
+      "bulletTypes": [
+        1005
+      ],
+      "bulletLinks": [
+        "Prefab/Fight/FlyOrb/arrow"
+      ],
+      "spinePaths": [
+        "Assets/sanguo/09shu/0903L/skeleton_SkeletonData.asset"
+      ],
+      "skillIds": [
+        330002
+      ],
+      "skills": [
+        {
+          "id": 330002,
+          "name": "135",
+          "chineseName": "关羽-武圣庇佑",
+          "isBattleShow": "true",
+          "type": 30002,
+          "teamId": 0,
+          "groupId": 0,
+          "level": 0,
+          "range": 0,
+          "rarity": 0,
+          "CD": 0,
+          "para1": 600,
+          "para2": 500,
+          "para3": 1,
+          "para4": 0,
+          "para5": 0,
+          "para6": 0,
+          "para7": "135",
+          "para8": "135",
+          "para9": "135",
+          "para10": "135",
+          "des": "免疫负面；首击范围伤害",
+          "icon": "135",
+          "effect": "135"
+        }
+      ],
+      "wrappers": [
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_guanyu01.prefab",
+          "sha256": "1dde8bea2c47ca834be05684ecd49fb85d4a9534f19185119896df9663820df5",
+          "metaSha256": "5f625e3caa18ab362db7baa7a06fdd71ea5e8323e389f6dce797ac32fdf6de9b",
+          "guid": "d0532fbdf9b9f7c45b1709475b4f9114",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Blue_guanyu01"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "0d12efdb472f44242aa0da14dfe49bb2",
+            "26e62518c7c8d294a9c56ce7c26fc240",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "9fef6a9076aa1684889cb92e3273a7c3",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "f6a3bdf348289af40891e0adbe4ab5e2"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_guanyu02.prefab",
+          "sha256": "3d226eebfd9bbba3bdd1c3c93d8f0d863cf856d324d58237cc24ff2a0f3cee0a",
+          "metaSha256": "8813a21fbd66a0ba1f9e3674884c0651343fa33990fd8aa5a50b6eee8a67a624",
+          "guid": "b1e4ac3590cb78849b19f2d5f9d7bcd6",
+          "gameObjectNames": [
+            "SpineAnima",
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Blue_guanyu02"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "0a7c83b3bbda44a4e85c515d033b2356",
+            "1d703c2bb39f21b4a8870c05524e58c7",
+            "26e62518c7c8d294a9c56ce7c26fc240",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "9fef6a9076aa1684889cb92e3273a7c3",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_guanyu03.prefab",
+          "sha256": "6d2856d32384f5274ebbb8e58e4a058fe3ea5a15f7764564a91500e62ec4d2cf",
+          "metaSha256": "578671541fb6fcb3a03d15966823e040aa886eef040b5b1d683954b89c59f0bb",
+          "guid": "95e155a45c72d8740accc7f6c2ffb322",
+          "gameObjectNames": [
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "SpineAnima",
+            "body",
+            "SpineAnima",
+            "attPoint",
+            "Blue_guanyu03"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "26e62518c7c8d294a9c56ce7c26fc240",
+            "40781039393f2284dabb5f61f0f87b8f",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "9c4e94707c577d740a21555158d6bf28",
+            "9fef6a9076aa1684889cb92e3273a7c3",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_guanyu01.prefab",
+          "sha256": "f804c71c4c0c5503140e2bb970669082272006c917daa9a72314a27ca2246bf7",
+          "metaSha256": "dd9ebd3787de7e88f9f049e8edceabddcdd5969a15cbc1837b286ba0e25550f2",
+          "guid": "90753ab6e4c91d84eb1db58a45346e53",
+          "gameObjectNames": [
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "SpineAnima",
+            "body",
+            "attPoint",
+            "Red_guanyu01"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "26e62518c7c8d294a9c56ce7c26fc240",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "93651cf6118e79c4085239fc63433385",
+            "9fef6a9076aa1684889cb92e3273a7c3",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "dfa6a284d583d834f90a9ef0ba0e082a"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_guanyu02.prefab",
+          "sha256": "2af926c652321ec0ab499508cc995b3c6a0169fa84951a03605c8dbf659fc229",
+          "metaSha256": "b0f4cd7878fc9d319c4909a5646ffc62f0610c26d0dbe479c5d3751a1c362bd4",
+          "guid": "68d8dff5850c28043a4a56b43b816188",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Red_guanyu02"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "26e62518c7c8d294a9c56ce7c26fc240",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "9fef6a9076aa1684889cb92e3273a7c3",
+            "b2563755f49ef884f8f7ab840f326e6a",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "e2e1bde30ca5be048b329f7dadca42ea"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_guanyu03.prefab",
+          "sha256": "42fe8ac4d93a48c5f0cbe8e307a5a7a781a7c8dd15ea8349ef3174eff4d2617e",
+          "metaSha256": "ab699cb52322a7adc36130413250afc1a113668c8de660f63bb0c17ec51692ab",
+          "guid": "df49b62c86b62e648a6694f5e2c7f107",
+          "gameObjectNames": [
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "SpineAnima",
+            "Red_guanyu03"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "26e62518c7c8d294a9c56ce7c26fc240",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "9c4e94707c577d740a21555158d6bf28",
+            "9fef6a9076aa1684889cb92e3273a7c3",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "d34c5dc4d48bb01478af09d2733b979f"
+          ]
+        }
+      ],
+      "configuredSkeletonJsonExists": true,
+      "skeletonSlots": [
+        {
+          "name": "影子",
+          "attachment": "影子"
+        },
+        {
+          "name": "武器",
+          "attachment": "武器"
+        },
+        {
+          "name": "脚",
+          "attachment": "脚"
+        },
+        {
+          "name": "脚2",
+          "attachment": "脚"
+        },
+        {
+          "name": "手2",
+          "attachment": "手"
+        },
+        {
+          "name": "身体",
+          "attachment": "身体"
+        },
+        {
+          "name": "头",
+          "attachment": "头"
+        },
+        {
+          "name": "手",
+          "attachment": "手"
+        }
+      ],
+      "skeletonAnimations": [
+        "atk",
+        "charge",
+        "die",
+        "go",
+        "idle"
+      ]
+    },
+    {
+      "roleType": 1013,
+      "names": [
+        "凯撒",
+        "精英凯撒",
+        "超级凯撒"
+      ],
+      "description": "乱世枭雄，攻击会吸血，每次攻击会提高10%攻击力，最高提高100%",
+      "targetTypes": [
+        0
+      ],
+      "attackRange": [
+        500
+      ],
+      "bulletTypes": [
+        1005
+      ],
+      "bulletLinks": [
+        "Prefab/Fight/FlyOrb/arrow"
+      ],
+      "spinePaths": [
+        "Assets/sanguo/36dajishi/3601L/skeleton_SkeletonData.asset"
+      ],
+      "skillIds": [
+        330003
+      ],
+      "skills": [
+        {
+          "id": 330003,
+          "name": "135",
+          "chineseName": "凯撒-乱世枭雄",
+          "isBattleShow": "true",
+          "type": 30003,
+          "teamId": 0,
+          "groupId": 0,
+          "level": 0,
+          "range": 0,
+          "rarity": 0,
+          "CD": 0,
+          "para1": 100,
+          "para2": 50,
+          "para3": 4,
+          "para4": 0,
+          "para5": 0,
+          "para6": 0,
+          "para7": "135",
+          "para8": "135",
+          "para9": "135",
+          "para10": "135",
+          "des": "吸血；每次攻击叠攻最高100%",
+          "icon": "135",
+          "effect": "135"
+        }
+      ],
+      "wrappers": [
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_caocao01.prefab",
+          "sha256": "9060746af33c67f9d5304ff5b7f9eee653857b111edffec1131e4a365b29eaef",
+          "metaSha256": "1d4068d6d1b87fa4465cbb878f7b8888e697184cff50d93fb036c2d813d997a1",
+          "guid": "d236f64ae59f4f24d86d561eb2f715db",
+          "gameObjectNames": [
+            "hitPoint",
+            "attPoint",
+            "hpPoint",
+            "Blue_caocao01",
+            "SpineAnima",
+            "body",
+            "shadow"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "1d0bba8b4b7a06a4aae6b5f0348a90ff",
+            "649750b8ef6663945923f7f4fc50dd1a",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "8b1c0b2ceb0d05a4a895325063bfe4d7",
+            "ca91ac679f6369a4b897fe724d45a7d7",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_caocao02.prefab",
+          "sha256": "5321cc4aea4fd76867fcb18f6ab70786e1e67dc0e5deb6b43550a2d95158e0fd",
+          "metaSha256": "ecac3235e097de4632920a53d54edd01f071aa765b6a5bca548bd1603f026286",
+          "guid": "5dc81b1c259161f42bda3a5a9670ab29",
+          "gameObjectNames": [
+            "hitPoint",
+            "attPoint",
+            "hpPoint",
+            "Blue_caocao02",
+            "SpineAnima",
+            "body",
+            "shadow"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "2986e78e3833cfb408bf990965290e25",
+            "649750b8ef6663945923f7f4fc50dd1a",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "8b1c0b2ceb0d05a4a895325063bfe4d7",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "d990519872b9379488bb40349b50cfb7"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_caocao03.prefab",
+          "sha256": "97c008e6d65dbb5bd3e2ff649695090414b53fe2cf67c74a72491c25cd2922f2",
+          "metaSha256": "c1f769645e20b9239c4a60ba5685e8d050c769b67f94a3f94a21c2e1b6fbcb74",
+          "guid": "575d7fdf232e8e94d873769e5415526e",
+          "gameObjectNames": [
+            "hitPoint",
+            "attPoint",
+            "hpPoint",
+            "SpineAnima",
+            "Blue_caocao03",
+            "body",
+            "shadow"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "60f8cafc7ff116246ae3cc61d9e2122c",
+            "649750b8ef6663945923f7f4fc50dd1a",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "8b1c0b2ceb0d05a4a895325063bfe4d7",
+            "945dd61fa4e21c14db71fad785c07462",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_caocao01.prefab",
+          "sha256": "844583eaae8219a7e7e4d24061d77047501548c1d666a061d5f9acbb4498666b",
+          "metaSha256": "709f5abc935437977e8cb17bb6845af9505ce3673ff2d2d14038448e85664920",
+          "guid": "b37dcdccd8345ac4c933c05c316e4530",
+          "gameObjectNames": [
+            "hitPoint",
+            "attPoint",
+            "SpineAnima",
+            "hpPoint",
+            "Red_caocao01",
+            "body",
+            "shadow"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "28567a3755115c04494467c4945e6743",
+            "3d19e33baf4d19840a2d799b9dc59cd1",
+            "649750b8ef6663945923f7f4fc50dd1a",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "8b1c0b2ceb0d05a4a895325063bfe4d7",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_caocao02.prefab",
+          "sha256": "50fc8b318c7b15ad7ef0ed90c2ec20f3b19b265ab58fe8fa516b072ba7675327",
+          "metaSha256": "4b654031b98d3d4630078ba4d7d5f9d13eecb7efc2fd21f04ce857a21140d918",
+          "guid": "067d98a7b6020f845a61266663396076",
+          "gameObjectNames": [
+            "hitPoint",
+            "attPoint",
+            "SpineAnima",
+            "hpPoint",
+            "Red_caocao02",
+            "body",
+            "shadow"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "0712ec3508e874044a2dca401f8959e9",
+            "649750b8ef6663945923f7f4fc50dd1a",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "89f9bea9b4f5a064dab9ee6da98ec413",
+            "8b1c0b2ceb0d05a4a895325063bfe4d7",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_caocao03.prefab",
+          "sha256": "12e07e121ee2e20431e033ab9bd29f5d0a37adc8237facb7a2215bd2908d2798",
+          "metaSha256": "68b0b6ab66601595818fed081eb0226bc690ac3285f5a92e26173e2b2b50cdd2",
+          "guid": "f4cb31d2a2e615f4ab4bb4aa9a87e4bb",
+          "gameObjectNames": [
+            "hitPoint",
+            "attPoint",
+            "hpPoint",
+            "Red_caocao03",
+            "body",
+            "shadow",
+            "SpineAnima"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "649750b8ef6663945923f7f4fc50dd1a",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "8b1c0b2ceb0d05a4a895325063bfe4d7",
+            "9bc99a05e56e38b488c6d7615020a262",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "fb3b6a5ddc6119a44984da62356a2a98"
+          ]
+        }
+      ],
+      "configuredSkeletonJsonExists": true,
+      "skeletonSlots": [
+        {
+          "name": "影子",
+          "attachment": "影子"
+        },
+        {
+          "name": "脚2",
+          "attachment": "脚"
+        },
+        {
+          "name": "脚",
+          "attachment": "脚"
+        },
+        {
+          "name": "上臂2",
+          "attachment": "上臂"
+        },
+        {
+          "name": "下臂2",
+          "attachment": "下臂"
+        },
+        {
+          "name": "身体",
+          "attachment": "身体"
+        },
+        {
+          "name": "头",
+          "attachment": "头"
+        },
+        {
+          "name": "武器",
+          "attachment": "武器"
+        },
+        {
+          "name": "上臂",
+          "attachment": "上臂"
+        },
+        {
+          "name": "下臂",
+          "attachment": "下臂"
+        }
+      ],
+      "skeletonAnimations": [
+        "atk",
+        "die",
+        "go",
+        "idle"
+      ]
+    },
+    {
+      "roleType": 1014,
+      "names": [
+        "精英罗宾汉",
+        "罗宾汉",
+        "超级罗宾汉"
+      ],
+      "description": "烽火赤壁，对目标召唤火区域，点燃目标，造成百分比生命伤害",
+      "targetTypes": [
+        0
+      ],
+      "attackRange": [
+        3500
+      ],
+      "bulletTypes": [
+        1003
+      ],
+      "bulletLinks": [
+        "Prefab/Fight/FlyOrb/arrow"
+      ],
+      "spinePaths": [
+        "Assets/sanguo/20jin/2002A/skeleton_SkeletonData.asset"
+      ],
+      "skillIds": [
+        330004
+      ],
+      "skills": [
+        {
+          "id": 330004,
+          "name": "135",
+          "chineseName": "罗宾汉-烽火赤壁",
+          "isBattleShow": "true",
+          "type": 30004,
+          "teamId": 0,
+          "groupId": 0,
+          "level": 0,
+          "range": 0,
+          "rarity": 0,
+          "CD": 8000,
+          "para1": 1101001,
+          "para2": 1000,
+          "para3": 2500,
+          "para4": 500,
+          "para5": 0,
+          "para6": 0,
+          "para7": "Effect/Firewall",
+          "para8": "135",
+          "para9": "135",
+          "para10": "135",
+          "des": "主动释放地面持续火域：持续2.5秒，每0.5秒对区域内敌人刷新燃烧（百分比生命伤害）",
+          "icon": "135",
+          "effect": "135"
+        }
+      ],
+      "wrappers": [
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_zhouyu01.prefab",
+          "sha256": "ffc97f934f9dcb1a3fa314f5c3df9f1c810f2989610b1123a85695363231b1e4",
+          "metaSha256": "9f02fd3d47ba4db240d4bbf62071b4f5b45ceeb14513cbb182cd92be7364c54f",
+          "guid": "b04bf7ee9851516449cfb4c3ac50f15c",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Blue_zhouyu01"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "69fe5132a39e3604bb7d0f16d2a08cc3",
+            "82d363026c6064a46afeb59446721345",
+            "cf0b9ae7c65c65a4da3726dcb07290b3",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "d958a4940b52858469b8e937f5eb3f23"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_zhouyu02.prefab",
+          "sha256": "10ff1d39d1c00adbf6576e15877955483b9e5fd7e934806b3e2d132a24831f42",
+          "metaSha256": "a54affbdbd7ce9f44dfa7e326447ad8147bfd29646d415dcd20825128fd4164f",
+          "guid": "c85dd05223e63094fbe09239df93ae1a",
+          "gameObjectNames": [
+            "hpPoint",
+            "SpineAnima",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Blue_zhouyu02"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "5010aa2b4b6d7bf47b4fa1c536142fb8",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "69fe5132a39e3604bb7d0f16d2a08cc3",
+            "6a69ff94534384145bbd52f8dcd17d6e",
+            "82d363026c6064a46afeb59446721345",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_zhouyu03.prefab",
+          "sha256": "35458ce32fa9d97c4e6f1f645cc140dfe7139e238ecb0f9824940ebe6d624ba1",
+          "metaSha256": "12794d3c1c1fd17f36462fd56625068d24a4b7e9d1de050fbe25046f67e8a7cd",
+          "guid": "0f818c1d1b64e8049b397b0fcbe7e620",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Blue_zhouyu03"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "3b7d6c3c215de554185be2be2d34651d",
+            "555b49178e29a144d9e84fffebd8e759",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "69fe5132a39e3604bb7d0f16d2a08cc3",
+            "82d363026c6064a46afeb59446721345",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_zhouyu01.prefab",
+          "sha256": "f8d04b9bc84c1182186d983b30c9e4ecc02e29d97658e8c1b65b4d9c4c5b3a3b",
+          "metaSha256": "9f3c1424cb71f1fa5dd8c0160bbe860e0c2370cd59a9a4685382a98e13e6d670",
+          "guid": "321700d4cd74aae44b987769115e918d",
+          "gameObjectNames": [
+            "hpPoint",
+            "SpineAnima",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Red_zhouyu01"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "69fe5132a39e3604bb7d0f16d2a08cc3",
+            "82d363026c6064a46afeb59446721345",
+            "b40f54da71f5cf24d929b3de6e1ea6d4",
+            "cf0b9ae7c65c65a4da3726dcb07290b3",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_zhouyu02.prefab",
+          "sha256": "3edc80f99e55a415b6381788574b1f5184b57c221b70895d4fbcabb64c66b207",
+          "metaSha256": "22a8a63883a654208fe2d519f69eedcb291d6a795453f0f13c4b213868f1ea89",
+          "guid": "468d71899bec2624e95eab735c2d9585",
+          "gameObjectNames": [
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "SpineAnima",
+            "attPoint",
+            "Red_zhouyu02"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "2d337140ecf972c4085fcfde59c00f58",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "69fe5132a39e3604bb7d0f16d2a08cc3",
+            "7e7f75e28e2ee21429b4dba786ef2d9e",
+            "82d363026c6064a46afeb59446721345",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_zhouyu03.prefab",
+          "sha256": "3f32b19eef9077bec1e9b18c3f0f5218a322bc3d85bb706443b145ac1640b065",
+          "metaSha256": "874c8be79568fcd37ee6186efbb8a3a3e53295871b3633d3a988f36ec9e050a7",
+          "guid": "305fa305c53bc1546b2d7014d64614e9",
+          "gameObjectNames": [
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "SpineAnima",
+            "body",
+            "attPoint",
+            "Red_zhouyu03"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "2de56e906a918724bbf02d0802a0e174",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "69fe5132a39e3604bb7d0f16d2a08cc3",
+            "82d363026c6064a46afeb59446721345",
+            "af3b1a8a7fa07c5428ffc0f90a14f641",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        }
+      ],
+      "configuredSkeletonJsonExists": true,
+      "skeletonSlots": [
+        {
+          "name": "影子",
+          "attachment": "影子"
+        },
+        {
+          "name": "脚",
+          "attachment": "脚"
+        },
+        {
+          "name": "脚2",
+          "attachment": "脚"
+        },
+        {
+          "name": "箭囊",
+          "attachment": "箭囊"
+        },
+        {
+          "name": "手2",
+          "attachment": "手"
+        },
+        {
+          "name": "身体",
+          "attachment": "身体"
+        },
+        {
+          "name": "头",
+          "attachment": "头"
+        },
+        {
+          "name": "箭",
+          "attachment": "箭"
+        },
+        {
+          "name": "汉弓",
+          "attachment": "汉弓"
+        },
+        {
+          "name": "弓弦",
+          "attachment": "弓弦"
+        },
+        {
+          "name": "手",
+          "attachment": "手"
+        }
+      ],
+      "skeletonAnimations": [
+        "atk",
+        "die",
+        "go",
+        "idle"
+      ]
+    },
+    {
+      "roleType": 1015,
+      "names": [
+        "查理",
+        "精英查理",
+        "超级查理"
+      ],
+      "description": "魔神降世，跳向目标护甲最高的单位，造成范围伤害，攻击是真实伤害",
+      "targetTypes": [
+        0
+      ],
+      "attackRange": [
+        800
+      ],
+      "bulletTypes": [
+        1005
+      ],
+      "bulletLinks": [
+        "Prefab/Fight/FlyOrb/arrow"
+      ],
+      "spinePaths": [
+        "Assets/sanguo/35anlushan/3501L/skeleton_SkeletonData.asset"
+      ],
+      "skillIds": [
+        330005,
+        330007
+      ],
+      "skills": [
+        {
+          "id": 330005,
+          "name": "135",
+          "chineseName": "查理-跳劈",
+          "isBattleShow": "true",
+          "type": 30005,
+          "teamId": 0,
+          "groupId": 0,
+          "level": 0,
+          "range": 0,
+          "rarity": 0,
+          "CD": 8000,
+          "para1": 1000,
+          "para2": 1200,
+          "para3": 0,
+          "para4": 350,
+          "para5": 0,
+          "para6": 80,
+          "para7": "135",
+          "para8": "walk",
+          "para9": "attack",
+          "para10": "135",
+          "des": "查理跳向护甲最高单位并跳劈（真实伤害范围）；para4=跳时长ms, para5=跳高/1000, para6=命中延迟ms, para8=跳动画, para9=劈砍动画",
+          "icon": "135",
+          "effect": "135"
+        },
+        {
+          "id": 330007,
+          "name": "135",
+          "chineseName": "查理-普攻真实伤害",
+          "isBattleShow": "true",
+          "type": 30007,
+          "teamId": 0,
+          "groupId": 0,
+          "level": 0,
+          "range": 0,
+          "rarity": 0,
+          "CD": 0,
+          "para1": 0,
+          "para2": 0,
+          "para3": 0,
+          "para4": 0,
+          "para5": 0,
+          "para6": 0,
+          "para7": "135",
+          "para8": "135",
+          "para9": "135",
+          "para10": "135",
+          "des": "查理开启普攻真实伤害（para1=1则同时忽略免伤avoid）",
+          "icon": "135",
+          "effect": "135"
+        }
+      ],
+      "wrappers": [
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_lvbu01.prefab",
+          "sha256": "371848f2fbe003f54b93ce0355fe404c9d715264ef4a4cdb0f81c1642408e5b1",
+          "metaSha256": "dfa6fa6dca8068993b3ae31d44aebb5a9aaa721041cf619e6bdb868e48068cfe",
+          "guid": "24d9254ef038e5a4c85716c318a3e7cc",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Blue_lvbu01"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "0418a7dc49d52f44bb74630bc22c6b2b",
+            "0461f06d8af4d854ca5199e6e3105dd8",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "84ddb5a586746d3468c0e781781125ea",
+            "a48ce8e0753132e4b9bb83f76ca6a7d2",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_lvbu02.prefab",
+          "sha256": "bd28607a5c3bfd04cedb47c7d6c66d013e2cb5aad34f84a085c45ebae1a277ef",
+          "metaSha256": "29006847c688d966321b0982ab96cdb4a0af802ee2c1d9e5d250a26a18d221b8",
+          "guid": "0e4653be3df694d47ae59a389f3fab63",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Blue_lvbu02"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "600cc183db0f881448a9f0abd504550e",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "802bef701cbe11b418f398ad4548feab",
+            "84ddb5a586746d3468c0e781781125ea",
+            "a48ce8e0753132e4b9bb83f76ca6a7d2",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_lvbu03.prefab",
+          "sha256": "0bd1ad47d06d225fc504ae2cc83ad3875288b4ece98087abbb185d47671ca4ac",
+          "metaSha256": "ea5161a4efd6969c8deaf3a954b53b2de01fd057ff1f9875867ea27ed36112b6",
+          "guid": "7cda510e471cad044ab41acaf1aed667",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Blue_lvbu03"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "2af805f53912b7f479ff07996fdc7e25",
+            "50945931203483a4db685ba227664205",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "84ddb5a586746d3468c0e781781125ea",
+            "a48ce8e0753132e4b9bb83f76ca6a7d2",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_lvbu01.prefab",
+          "sha256": "2b134de6663096474270b6c82b1a4522ebfda4b9616d2d701e0458d52b0dd6d3",
+          "metaSha256": "80701aa4161d1332f3cc3df23d49058e589fc03430647ab29d2563e1e962c0a3",
+          "guid": "2e1738dff494fb84183b90d4d14dd2ba",
+          "gameObjectNames": [
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "SpineAnima",
+            "body",
+            "attPoint",
+            "Red_lvbu01"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "514333103c64656488800296953d17a0",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "8487c4feed5a91c478fa5c8caa9dd667",
+            "84ddb5a586746d3468c0e781781125ea",
+            "a48ce8e0753132e4b9bb83f76ca6a7d2",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_lvbu02.prefab",
+          "sha256": "85d9c0d7cbeb40d231e938b6a7f9f0ccb8d02c1ac804d1d21cce9b6bda797885",
+          "metaSha256": "9093bf0fbdaf9636d382ca4e45919143080ef0d5d015210cde2b1c35b0e1d4fa",
+          "guid": "789533db26aed8b4e93c4cd2ae1d01ca",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Red_lvbu02"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "1ce3bf0dad22ce746bb87be1f7438d78",
+            "2ce13dfbe11a763429e9373103e9a414",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "84ddb5a586746d3468c0e781781125ea",
+            "a48ce8e0753132e4b9bb83f76ca6a7d2",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_lvbu03.prefab",
+          "sha256": "e1b3bd2ecd1634029d6f070985294d48f6846df0565287cff8d9050fe6f7ffa3",
+          "metaSha256": "0e5a16cdd9894a4643f1b40bdb12fce33431cdeb72046dae071d31073265ab7d",
+          "guid": "ab0ee5c5879c7fb44a3e79af1f33be99",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Red_lvbu03"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "104c835ca4da5ef4aa44e7c9186c870d",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "7bc7ddc7a16913e4c9efed6c53b20e6e",
+            "84ddb5a586746d3468c0e781781125ea",
+            "a48ce8e0753132e4b9bb83f76ca6a7d2",
+            "d247ba06193faa74d9335f5481b2b56c"
+          ]
+        }
+      ],
+      "configuredSkeletonJsonExists": true,
+      "skeletonSlots": [
+        {
+          "name": "影子",
+          "attachment": "影子"
+        },
+        {
+          "name": "脚2",
+          "attachment": "脚"
+        },
+        {
+          "name": "脚",
+          "attachment": "脚"
+        },
+        {
+          "name": "上臂2",
+          "attachment": "上臂"
+        },
+        {
+          "name": "下臂2",
+          "attachment": "下臂"
+        },
+        {
+          "name": "身体",
+          "attachment": "身体"
+        },
+        {
+          "name": "头",
+          "attachment": "头"
+        },
+        {
+          "name": "武器",
+          "attachment": "武器"
+        },
+        {
+          "name": "上臂",
+          "attachment": "上臂"
+        },
+        {
+          "name": "下臂",
+          "attachment": "下臂"
+        }
+      ],
+      "skeletonAnimations": [
+        "atk",
+        "die",
+        "go",
+        "idle"
+      ]
+    },
+    {
+      "roleType": 1016,
+      "names": [
+        "精英贾诩",
+        "贾诩",
+        "超级贾诩"
+      ],
+      "description": "毒计安天下，攻击附带毒素伤害，毒素会降低敌方护甲，并且是单位回血和治疗降低50%",
+      "targetTypes": [
+        0
+      ],
+      "attackRange": [
+        3500
+      ],
+      "bulletTypes": [
+        1003
+      ],
+      "bulletLinks": [
+        "Prefab/Fight/FlyOrb/arrow"
+      ],
+      "spinePaths": [
+        "Assets/sanguo/30simayi/3001A/skeleton_SkeletonData.asset"
+      ],
+      "skillIds": [
+        330006
+      ],
+      "skills": [
+        {
+          "id": 330006,
+          "name": "135",
+          "chineseName": "贾诩-毒计安天下",
+          "isBattleShow": "true",
+          "type": 30006,
+          "teamId": 0,
+          "groupId": 0,
+          "level": 0,
+          "range": 0,
+          "rarity": 0,
+          "CD": 0,
+          "para1": 1102001,
+          "para2": 20,
+          "para3": 0,
+          "para4": 0,
+          "para5": 0,
+          "para6": 0,
+          "para7": "135",
+          "para8": "135",
+          "para9": "135",
+          "para10": "135",
+          "des": "普攻附毒：毒伤、降护甲、减疗50%",
+          "icon": "135",
+          "effect": "135"
+        }
+      ],
+      "wrappers": [
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_jiaxu01.prefab",
+          "sha256": "b153962da72daec95f8b9a1ccf993489378b6803a3c209b7b8a79dcccde6cd81",
+          "metaSha256": "25a0c32c78a0ebd14e90a0ae8e0aaee8ae781e5474092d975e48983d2affe759",
+          "guid": "21be98200747e804fbda2c225e881867",
+          "gameObjectNames": [
+            "hitPoint",
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "body",
+            "attPoint",
+            "Blue_jiaxu01"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "81b56e525d67c2447b5d3e74018c7b8d",
+            "a0adbbe245972434bacf1daaf8057309",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "e1755323df7e5c349bb1699c35ee4dba",
+            "fe81726b90742e74caf1a849247ac812"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_jiaxu02.prefab",
+          "sha256": "6ddda29e437652d5619c4f7d8365210c41a402c2da44119e8996f298ed5a51d7",
+          "metaSha256": "2c5423793655f2d13a67d4ff948ec0e192a14eeb97a7670f2c482044e3fec7ef",
+          "guid": "822319d38ee84cb47993d09425276a07",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hitPoint",
+            "hpPoint",
+            "shadow",
+            "body",
+            "attPoint",
+            "Blue_jiaxu02"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "894f2baf51b53824190fbf536f6a5ef4",
+            "a0adbbe245972434bacf1daaf8057309",
+            "a9aedce346efbee499bcb990da476298",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "fe81726b90742e74caf1a849247ac812"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_jiaxu03.prefab",
+          "sha256": "a72ade536dc9a2ca6e5c32bf7dd86aac4a21f5cd805161609779a770d039308c",
+          "metaSha256": "d073c14a22fe861ff0f5c5cc6c96bcfbb26a1179ba2511dbd4403e00e30a60b7",
+          "guid": "d741dd1dcca8ddf48b2a56d279d64bc2",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hitPoint",
+            "hpPoint",
+            "shadow",
+            "body",
+            "attPoint",
+            "Blue_jiaxu03"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "14c38471fe01eea43b624e470fdd3fe8",
+            "500337a250b9bf24b85a6679ea0ad938",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "a0adbbe245972434bacf1daaf8057309",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "fe81726b90742e74caf1a849247ac812"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_jiaxu01.prefab",
+          "sha256": "6a23047c3de187455c87da3bbe55c8343987ef7d34845ec2502a76c0d95559a0",
+          "metaSha256": "3af944b39593f29386b8c16ceb32b27a316bee4b3c4fb0d23d8ebd25eeb9fd89",
+          "guid": "3204305ea3430f74e8b627cfa57315be",
+          "gameObjectNames": [
+            "hitPoint",
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "body",
+            "attPoint",
+            "Red_jiaxu01"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "2357c562df4fb0646b141dc05337be46",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "a0adbbe245972434bacf1daaf8057309",
+            "c6a541fd922c9f843b2a21630c9fa10e",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "fe81726b90742e74caf1a849247ac812"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_jiaxu02.prefab",
+          "sha256": "c0009699a8359ee1ec33aaf649dd3081a918a01866e6d46aa0a14bb3d1410c6d",
+          "metaSha256": "dc8f9303df1bbea9a562218ab276cef15bd11af477b070796d65b727c4ab26a2",
+          "guid": "2479fc25ab9bf414a9649f09ea33fb63",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hitPoint",
+            "hpPoint",
+            "shadow",
+            "body",
+            "attPoint",
+            "Red_jiaxu02"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "4310cebf83f02d741a8eef22b8956455",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "a0adbbe245972434bacf1daaf8057309",
+            "afad3e8375f814c47898eb2aa7a4ce0a",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "fe81726b90742e74caf1a849247ac812"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_jiaxu03.prefab",
+          "sha256": "cf57353179eea37b8d52feb21e50b12756ca1d2d5710118c98844cf587dda292",
+          "metaSha256": "4e84efb4d3506b8943a28bd4e93bcb1e4cc855991e45218cb306a50a98dec369",
+          "guid": "d9735912fd0399f42b10dc4dcdebcfdc",
+          "gameObjectNames": [
+            "hitPoint",
+            "hpPoint",
+            "shadow",
+            "body",
+            "SpineAnima",
+            "attPoint",
+            "Red_jiaxu03"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "004765cac49e163498e94d9cd25ada55",
+            "24478f1b466bea6438d879485a2deb55",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "a0adbbe245972434bacf1daaf8057309",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "fe81726b90742e74caf1a849247ac812"
+          ]
+        }
+      ],
+      "configuredSkeletonJsonExists": true,
+      "skeletonSlots": [
+        {
+          "name": "影子",
+          "attachment": "影子"
+        },
+        {
+          "name": "小臂2",
+          "attachment": "小臂"
+        },
+        {
+          "name": "大臂2",
+          "attachment": "大臂"
+        },
+        {
+          "name": "身体",
+          "attachment": "身体"
+        },
+        {
+          "name": "小臂",
+          "attachment": "小臂"
+        },
+        {
+          "name": "大臂",
+          "attachment": "大臂"
+        },
+        {
+          "name": "头",
+          "attachment": "头"
+        },
+        {
+          "name": "羽毛",
+          "attachment": "羽毛"
+        },
+        {
+          "name": "羽毛2",
+          "attachment": "羽毛"
+        },
+        {
+          "name": "羽毛3",
+          "attachment": "羽毛"
+        }
+      ],
+      "skeletonAnimations": [
+        "atk",
+        "die",
+        "go",
+        "idle"
+      ]
+    },
+    {
+      "roleType": 1025,
+      "names": [
+        "精英虎豹骑",
+        "虎豹骑",
+        "超级虎豹骑"
+      ],
+      "description": "虎豹骑，高速追击远程单位，擅长收割低血量目标",
+      "targetTypes": [
+        4
+      ],
+      "attackRange": [
+        600
+      ],
+      "bulletTypes": [
+        1005
+      ],
+      "bulletLinks": [
+        "Prefab/Fight/FlyOrb/arrow"
+      ],
+      "spinePaths": [
+        "Assets/sanguo/04wei/0403R/skeleton_SkeletonData.asset"
+      ],
+      "skillIds": [],
+      "skills": [],
+      "wrappers": [
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_Troop1025_01.prefab",
+          "sha256": "2adbca156fa8a9305b19320477a002cc4c93fb4c2c60a0ddb84a96dd3a62fe0a",
+          "metaSha256": "066666a893a77b634ad7afc6a2cdaca7121e83e06619dc807b0f2218c86742ea",
+          "guid": "9a70c797a3744bc2a6bd94e64757e9e3",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Blue_Troop1025_01"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "047a831873738dc43bd49d699ef77aa3",
+            "4ed572b27b25d2647b6351c478470d61",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "b3d7f48b22258ed41bd2f98126687a9c",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "ecd38baac9a42c544b5add1b14f903f9"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_Troop1025_02.prefab",
+          "sha256": "fca04f73e7192b96572c04f7d15950642f5a8c977e2bccd8b3e17885f4af25ce",
+          "metaSha256": "9984d514c33e1f268b7c8264e71e618e4533de25dc378d6e3e1ced56b1ed8601",
+          "guid": "48eb35234b7b4bf8a93231d7c2d8f5f6",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Blue_Troop1025_02"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "02f68290d4bce6444bf6da70436574c0",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "96c217ffa8b885e46b157b4d82ff7cf8",
+            "9baecdbeb3f10a348883b9f816254dec",
+            "b3d7f48b22258ed41bd2f98126687a9c",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "ecd38baac9a42c544b5add1b14f903f9"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_Troop1025_03.prefab",
+          "sha256": "f2675053c3b9533be3552c411a689931712f36785946266c1e9a601ceee99184",
+          "metaSha256": "2087156c6d936816627106401d749805338e2e4f8e0516a45e9f84369a077138",
+          "guid": "62a3acdc53e04cc989c24f970457e5e1",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Blue_Troop1025_03"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "6a2a7f6be1006c44391e196c6f27ceb5",
+            "96c217ffa8b885e46b157b4d82ff7cf8",
+            "b3d7f48b22258ed41bd2f98126687a9c",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "e93e188edf3ef2842bb24ca29c297fd4",
+            "ecd38baac9a42c544b5add1b14f903f9"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_Troop1025_01.prefab",
+          "sha256": "557d5406397b8c5f897dfdfe8dd307f7d2f2a684c4f9b3bc286b1d8ef602d98c",
+          "metaSha256": "9ec3d381b05a9c992caafd7ceab4a662a298aaa169c63102bf9d7671fe3d63ad",
+          "guid": "c607b69944294554a249a09bdf24fdcb",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Red_Troop1025_01"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "93b256fff369a654592a630ba6725662",
+            "b3167a4d04d45dc4a993927fef97b271",
+            "b3d7f48b22258ed41bd2f98126687a9c",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "d6f56d322d0ba2240a96b5829029b703"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_Troop1025_02.prefab",
+          "sha256": "9bf7a17642853fe17b677baa0b183b70edb6d32d0d03d6ccef3758f0c5db7bb8",
+          "metaSha256": "c8a84b83aed5347ef38b6e0efc8ed2f862414e94a4dac5fee122242a4f25f188",
+          "guid": "de63d27accbc46e6a960c6d75e90293e",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Red_Troop1025_02"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "96c217ffa8b885e46b157b4d82ff7cf8",
+            "9f55d2ac836978f438d0d6f2c1e6421c",
+            "aa3c53c7f00c7284e8644fd183e4dc87",
+            "b3d7f48b22258ed41bd2f98126687a9c",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "d6f56d322d0ba2240a96b5829029b703"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_Troop1025_03.prefab",
+          "sha256": "23873fb79df980857722c4a39f5676c39f42dd9f3a3c2d71eabad6b74d7a9eee",
+          "metaSha256": "d26730dbbf2e1134bedd007057d216938998125e18606091fc3729fbf6ab5f8e",
+          "guid": "93629e32c8d040d29b3ada4d39f83daf",
+          "gameObjectNames": [
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "SpineAnima",
+            "attPoint",
+            "Red_Troop1025_03"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "407e73a59b8226f489aa2ef42b226448",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "96c217ffa8b885e46b157b4d82ff7cf8",
+            "b3d7f48b22258ed41bd2f98126687a9c",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "d6f56d322d0ba2240a96b5829029b703"
+          ]
+        }
+      ],
+      "configuredSkeletonJsonExists": false
+    },
+    {
+      "roleType": 1026,
+      "names": [
+        "秦王破阵",
+        "精英秦王破阵",
+        "超级秦王破阵"
+      ],
+      "description": "秦王破阵，直取敌方远程单位，击杀后不断强化自身",
+      "targetTypes": [
+        4
+      ],
+      "attackRange": [
+        600
+      ],
+      "bulletTypes": [
+        1005
+      ],
+      "bulletLinks": [
+        "Prefab/Fight/FlyOrb/arrow"
+      ],
+      "spinePaths": [
+        "Assets/sanguo/13tang/1303R/skeleton_SkeletonData.asset"
+      ],
+      "skillIds": [],
+      "skills": [],
+      "wrappers": [
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_Troop1026_01.prefab",
+          "sha256": "bd156c57eefa313300865430dabc2c1617c3feb255e564831004326977f9634f",
+          "metaSha256": "943ebfe34e28708228db9bd9c298f93ca749c8223bd37a341e5023710951346a",
+          "guid": "ba3cc1e045444769a99482ccfe8c0deb",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Blue_Troop1026_01"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "047a831873738dc43bd49d699ef77aa3",
+            "4ed572b27b25d2647b6351c478470d61",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "b0a859cd15c4c9245a6fef726cab600a",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "ecd38baac9a42c544b5add1b14f903f9"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_Troop1026_02.prefab",
+          "sha256": "73777dc7244340108c1822c48bf4e3ad6cfcd79cd00c70967359f94aa819f165",
+          "metaSha256": "f6f040152c4e90a1db32d3bd4e2109ab17587c0824cf9e76c61ff8ce7f2af32f",
+          "guid": "0b893497635c4beeb31ddf36ec4f2ac5",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Blue_Troop1026_02"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "02f68290d4bce6444bf6da70436574c0",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "96c217ffa8b885e46b157b4d82ff7cf8",
+            "9baecdbeb3f10a348883b9f816254dec",
+            "b0a859cd15c4c9245a6fef726cab600a",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "ecd38baac9a42c544b5add1b14f903f9"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Blue_Troop1026_03.prefab",
+          "sha256": "3e44351cd8422207208dbf9f60574b4fe6be967b54e327b990226b0b9dd16a18",
+          "metaSha256": "7a00416f54f3faa28b7ecf101ce9f3ef4f64f56ed7b1d98dea578367f8162c7f",
+          "guid": "ea442ee7e8ea4a418bc0fbf54aace708",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Blue_Troop1026_03"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "6a2a7f6be1006c44391e196c6f27ceb5",
+            "96c217ffa8b885e46b157b4d82ff7cf8",
+            "b0a859cd15c4c9245a6fef726cab600a",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "e93e188edf3ef2842bb24ca29c297fd4",
+            "ecd38baac9a42c544b5add1b14f903f9"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_Troop1026_01.prefab",
+          "sha256": "5a41056bf1687dedced3b2518f5d07860cc85a125ca3a1257c01d125d58d57a3",
+          "metaSha256": "3068b6f9dddb030635a421514925245aef59bb41562127b7168379b7d2ec320d",
+          "guid": "658373e104c14eb19386e683753fe01e",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Red_Troop1026_01"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "93b256fff369a654592a630ba6725662",
+            "b0a859cd15c4c9245a6fef726cab600a",
+            "b3167a4d04d45dc4a993927fef97b271",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "d6f56d322d0ba2240a96b5829029b703"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_Troop1026_02.prefab",
+          "sha256": "664bb2e53ee3b8d78ac6a6761b65044ccb3c4d4b19b741cf9a984e268b414bfa",
+          "metaSha256": "e1ce919d50f0304e56cc43e13b65e730a3c96e57d518901640fabc8c628af842",
+          "guid": "44dc5a25a42f43e0ae14ff7fbd736473",
+          "gameObjectNames": [
+            "SpineAnima",
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "attPoint",
+            "Red_Troop1026_02"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "96c217ffa8b885e46b157b4d82ff7cf8",
+            "9f55d2ac836978f438d0d6f2c1e6421c",
+            "aa3c53c7f00c7284e8644fd183e4dc87",
+            "b0a859cd15c4c9245a6fef726cab600a",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "d6f56d322d0ba2240a96b5829029b703"
+          ]
+        },
+        {
+          "path": "Client/Assets/AddressablesContent/Prefab/Fight/Unit/2/Red_Troop1026_03.prefab",
+          "sha256": "1ace4da49270b32542539cc2343d81624f018b77a53157bf4acab2a3d6f82fe9",
+          "metaSha256": "83262b8c7b908ebfd70cf2680a23882e5528f531c5dbdba6284086e11dc6d812",
+          "guid": "f38176b7f39b438bbe61cd61dc6d4ff0",
+          "gameObjectNames": [
+            "hpPoint",
+            "shadow",
+            "hitPoint",
+            "body",
+            "SpineAnima",
+            "attPoint",
+            "Red_Troop1026_03"
+          ],
+          "referencedGuids": [
+            "0000000000000000f000000000000000",
+            "407e73a59b8226f489aa2ef42b226448",
+            "68e7eb41d6161d848a6ec99a0fe3c8a3",
+            "96c217ffa8b885e46b157b4d82ff7cf8",
+            "b0a859cd15c4c9245a6fef726cab600a",
+            "d247ba06193faa74d9335f5481b2b56c",
+            "d6f56d322d0ba2240a96b5829029b703"
+          ]
+        }
+      ],
+      "configuredSkeletonJsonExists": true,
+      "skeletonSlots": [
+        {
+          "name": "影子",
+          "attachment": "影子"
+        },
+        {
+          "name": "马尾巴",
+          "attachment": "马尾巴"
+        },
+        {
+          "name": "马脚2",
+          "attachment": "马脚"
+        },
+        {
+          "name": "马脚3",
+          "attachment": "马脚"
+        },
+        {
+          "name": "马前腿2",
+          "attachment": "马前腿"
+        },
+        {
+          "name": "马前腿3",
+          "attachment": "马前腿"
+        },
+        {
+          "name": "马脚4",
+          "attachment": "马脚"
+        },
+        {
+          "name": "马脚",
+          "attachment": "马脚"
+        },
+        {
+          "name": "马前腿4",
+          "attachment": "马前腿"
+        },
+        {
+          "name": "马前腿",
+          "attachment": "马前腿"
+        },
+        {
+          "name": "马侧铠",
+          "attachment": "马侧铠"
+        },
+        {
+          "name": "前马铠",
+          "attachment": "前马铠"
+        },
+        {
+          "name": "后马铠",
+          "attachment": "后马铠"
+        },
+        {
+          "name": "脚",
+          "attachment": "脚"
+        },
+        {
+          "name": "马头铠",
+          "attachment": "马头铠"
+        },
+        {
+          "name": "身体",
+          "attachment": "身体"
+        },
+        {
+          "name": "头",
+          "attachment": "头"
+        },
+        {
+          "name": "wp",
+          "attachment": "武器"
+        },
+        {
+          "name": "武器",
+          "attachment": ""
+        },
+        {
+          "name": "手",
+          "attachment": "手"
+        }
+      ],
+      "skeletonAnimations": [
+        "atk",
+        "charge",
+        "die",
+        "go",
+        "idle"
+      ]
+    }
+  ],
+  "configHashes": {
+    "tb_affix_ref.json": "a6eaa67dced2017f8f712871e948ba2ea6ab7b9e05e9f3524b35a521018d45d6",
+    "tb_buff_ref.json": "2d986e6f094da181e710d29ad6a08b3f759bb15226b9fd22f56ea23c4edd4f35",
+    "tb_card_ref.json": "4226588984feedc3d889491b1adb5344f4fb538f46f6bc187bac26daa8cdd668",
+    "tb_choicenums_ref.json": "a97a8f173809c0342d28bdd0445d183a74d8bb5ca6a0886e049f45a9a0d2538b",
+    "tb_choice_ref.json": "bf9d3abee8e095d4b31b4b90ac639f90f53cc05c213a8bc8950df192def0190c",
+    "tb_dailyreward_ref.json": "a2699924b7c738a23343f391c9e7dd87601b15ebf678f5b744c0b7ce6eefdba2",
+    "tb_difficulty_wave_step_ref.json": "8e97a6e95a79f13d82cdbff905149595e51d5d981fde7accb6bbd8dcf4abdf07",
+    "tb_drop_ref.json": "6618ee5e9c933cdf23bbd1f30981608e01d389bab2314128c0f5b3bfef1db807",
+    "tb_drum_buffpool_ref.json": "1532edb91187f5160df77768e598a3b46614be46987b0adc4e7c35d81f282b89",
+    "tb_global_ref.json": "a7ab1a2f75c2ae47f3f46e09d9286c706e10d2660b830d25ddfce52d82ca1dc7",
+    "tb_guide_ref.json": "3b0438c804bc2582c87ae63ef00c99fc485dfba1d1b38aacd1187df00075254a",
+    "tb_item_ref.json": "d7a2b71d3d1a1d00c76c0faa6dadd65555d4a48f5b5bdd3f47e9e821fe89ced9",
+    "tb_level_ref.json": "89667402390a6b19fa17f5ad73c522ccb7b0e7eea81b1d39288d6be949a3bf17",
+    "tb_name_ref.json": "4b89bc9b0aa126636377b5e13d563a91f862299932a24d719a047c181627d455",
+    "tb_relationGroupRule_ref.json": "a79d02e9a6b6cc163d8c93af80db32272831a5c853687c77672afc09f2c26823",
+    "tb_relationTypeGroup_ref.json": "6a136830e56c6be45698732b7d0ca9918e49237c575e16f958e15c5becf21bf2",
+    "tb_relationTypeOverride_ref.json": "1b9d7846903b0372e920aa2ad97522cb62a3795f16d8280aac499524f4b6162f",
+    "tb_round_skill_ref.json": "f461807385fc4bba4d4601d385fc38b86bc0a9aa450a0a612c9d9072c1e9e47b",
+    "tb_shop_ref.json": "37e8b62af9d44b64370f5831b08fdf990a54a9e5875d70f43b99fa82d6bedd52",
+    "tb_skill_ref.json": "bbb8ab1c993d6b6bb27d6cb383a76c468a11ed6007ab87cbc6ff62ce35a00f2f",
+    "tb_sound_ref.json": "7ae95882684251007faf80830182d7225809004a34d67363f5d92e6e8d04bfd0",
+    "tb_Strategy_ref.json": "915581a53aec41a8f14c6c82d4d6cd52246241fa9c4e6ac48d148df9aeb679e6",
+    "tb_unit_ref.json": "c71372485d9e1a68ba9d54e7e9ba2fa081253392a43ceb5c18d25740a1f74965"
+  }
+}

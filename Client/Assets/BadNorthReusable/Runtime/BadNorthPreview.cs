@@ -8,6 +8,8 @@ namespace BadNorthReusable
         GameObject instance;
         int selected;
         Vector2 scroll;
+        public bool fixedScale;
+        public float fixedOrthographicSize = 1.2f;
         void Start() { Show(0); }
         void Show(int index)
         {
@@ -15,6 +17,18 @@ namespace BadNorthReusable
             selected = (index + prefabs.Length) % prefabs.Length;
             if (instance) Destroy(instance);
             instance = Instantiate(prefabs[selected]);
+            Frame();
+        }
+        void Frame()
+        {
+            if (!instance) return;
+            if (fixedScale && Camera.main)
+            {
+                Camera.main.orthographic = true;
+                Camera.main.orthographicSize = Mathf.Max(.1f, fixedOrthographicSize);
+                Camera.main.transform.SetPositionAndRotation(new Vector3(0, .5f, -6), Quaternion.identity);
+                return;
+            }
             var renderers = instance.GetComponentsInChildren<Renderer>();
             if (renderers.Length > 0 && Camera.main)
             {
@@ -30,6 +44,14 @@ namespace BadNorthReusable
         {
             GUILayout.BeginArea(new Rect(12, 12, 280, Screen.height - 24), GUI.skin.box);
             GUILayout.Label("Bad North reusable visual assets");
+            bool nextFixed = GUILayout.Toggle(fixedScale, "固定倍率与世界标尺");
+            if (nextFixed != fixedScale) { fixedScale = nextFixed; Frame(); }
+            if (fixedScale)
+            {
+                GUILayout.Label("所有角色保持同一相机倍率");
+                float nextSize = GUILayout.HorizontalSlider(fixedOrthographicSize, .4f, 2.5f);
+                if (Mathf.Abs(nextSize - fixedOrthographicSize) > .0001f) { fixedOrthographicSize = nextSize; Frame(); }
+            }
             if (prefabs != null && prefabs.Length > 0)
             {
                 GUILayout.Label(prefabs[selected].name);
@@ -65,6 +87,18 @@ namespace BadNorthReusable
                 }
             }
             GUILayout.EndArea();
+            if (fixedScale && Camera.main)
+            {
+                for (int i=0;i<=20;i++)
+                {
+                    float height=i*.1f;
+                    Vector3 point=Camera.main.WorldToScreenPoint(new Vector3(0,height,0));
+                    float y=Screen.height-point.y;
+                    if (y<10 || y>Screen.height-20) continue;
+                    GUI.Box(new Rect(Screen.width-100,y,i%5==0?24:12,1),GUIContent.none);
+                    if(i%5==0)GUI.Label(new Rect(Screen.width-72,y-9,70,20),height.ToString("0.0")+" u");
+                }
+            }
         }
     }
 }

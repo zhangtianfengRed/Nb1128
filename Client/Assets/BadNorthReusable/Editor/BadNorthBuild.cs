@@ -92,6 +92,12 @@ namespace BadNorthReusable.Editor
                             chars.Add(path);
                             continue;
                         }
+                        if (BadNorthHeroCreator.IsAuthoredSourcePath(path))
+                        {
+                            var authored = go.GetComponent<BadNorthCharacter>();
+                            if (!authored || !authored.animator || !authored.animator.runtimeAnimatorController) throw new InvalidOperationException(path + ": authored source is not animated");
+                            continue; // Editable source, not a browser entry or generic conversion input.
+                        }
                         if (path.StartsWith(Root + "/GeneratedHeroes/", StringComparison.Ordinal) && path.EndsWith("_Animated.prefab", StringComparison.Ordinal))
                         {
                             var generated = go.GetComponent<BadNorthCharacter>();

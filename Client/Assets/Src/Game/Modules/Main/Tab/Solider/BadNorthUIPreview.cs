@@ -30,7 +30,8 @@ public sealed class BadNorthUIPreview : MonoBehaviour
 
     public static bool IsMapped(int type)
     {
-        return (type >= 1001 && type <= 1005) || type == 1009 || type == 1010
+        return (type >= 1001 && type <= 1005) || type == 1006 || type == 1009 || type == 1010
+            || type == 1011 || type == 1012 || type == 1013 || type == 1015
             || (type >= 1017 && type <= 1024);
     }
 
@@ -97,7 +98,8 @@ public sealed class BadNorthUIPreview : MonoBehaviour
             GameObject visual = Instantiate(source, stage.root.transform, false);
             visual.transform.localPosition = Vector3.zero;
             visual.transform.localRotation = Quaternion.identity;
-            visual.transform.localScale = Vector3.one;
+            visual.transform.localScale = source.GetComponent<BadNorthCuratedVisual>() != null
+                ? source.transform.localScale / BadNorthCuratedVisual.BattleNormalization : Vector3.one;
             visual.SetActive(true);
             BadNorthBattleAnimator.PreparePreview(visual);
             // Preview has no combat owner. Its adapter must never tick choreography.

@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Variants_Hero_Standard_Body
+  m_Shader: {fileID: 4800000, guid: e40fce964dba5db399d989be26ba4677, type: 3}
+  m_ShaderKeywords: ETC1_EXTERNAL_ALPHA _AXIS_Y _EMISSION
+  m_LightmapFlags: 1
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3000
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      _BloodTex:
+        m_Texture: {fileID: 2800000, guid: 22998155427f5a4f985b9d5e5ae12224, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _PartTex:
+        m_Texture: {fileID: 2800000, guid: fb2dad2a866b34f29bc54c8bc84eb92e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats:
+      PixelSnap: 0
+      _AXIS: 1
+      _BumpScale: 1
+      _Cutoff: 0.5
+      _DetailNormalMapScale: 1
+      _DstBlend: 0
+      _Emissive: 0
+      _GlossMapScale: 1
+      _Glossiness: 0.5
+      _GlossyReflections: 1
+      _Invert: 0
+      _Metallic: 0
+      _Mirror: 0
+      _Mode: 0
+      _OcclusionStrength: 1
+      _Parallax: 0.02
+      _Scale: 1
+      _Selected: 0
+      _SmoothnessTextureChannel: 0
+      _SpecularHighlights: 1
+      _SrcBlend: 1
+      _UVSec: 0
+      _ZWrite: 1
+    m_Colors:
+      _PartOffset: {r: 0, g: 0, b: 0, a: 0}
+      _Color: {r: 0, g: 0, b: 0, a: 0}
+      _ColorB: {r: 0.29411766, g: 0.4431373, b: 0.5294118, a: 1}
+      _ColorG: {r: 0.8455882, g: 0.8455882, b: 0.8455882, a: 1}
+      _ColorG0: {r: 0.9558824, g: 0.8920922, b: 0.6255407, a: 1}
+      _ColorG1: {r: 0.6544118, g: 0.6544118, b: 0.6544118, a: 1}
+      _ColorHeadB: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+      _ColorHeadG: {r: 0.34256056, g: 0.54625934, b: 0.64705884, a: 1}
+      _ColorHeadR: {r: 0.9058824, g: 0.7490196, b: 0.6745098, a: 1}
+      _ColorR: {r: 0.9058824, g: 0.7490196, b: 0.6745098, a: 1}
+      _ColorWeaponB: {r: 0.16470589, g: 0.3254902, b: 0.41960788, a: 1}
+      _ColorWeaponG: {r: 0.16470589, g: 0.3254902, b: 0.41960788, a: 1}
+      _ColorWeaponR: {r: 0.5514706, g: 0.5514706, b: 0.5514706, a: 1}
+      _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+      _OffsetColor: {r: 0, g: 0, b: 0, a: 0}
+      _PartTexTiling: {r: 128, g: 128, b: 1, a: 1}
+      _SelectionColor: {r: 1, g: 1, b: 1, a: 1}

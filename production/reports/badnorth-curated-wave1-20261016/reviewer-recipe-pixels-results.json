@@ -1,0 +1,36 @@
+{
+  "status": "PASS_OFFLINE_MODEL_CONSISTENCY",
+  "results": [
+    {
+      "choices": 2,
+      "maxChannelError": 2.9685450542160652e-08,
+      "alphaExactFloat32": true,
+      "role": 1011
+    },
+    {
+      "choices": 2,
+      "maxChannelError": 2.9685450542160652e-08,
+      "alphaExactFloat32": true,
+      "role": 1012
+    },
+    {
+      "choices": 3,
+      "maxChannelError": 2.9685450542160652e-08,
+      "alphaExactFloat32": true,
+      "role": 1013
+    },
+    {
+      "choices": 4,
+      "maxChannelError": 2.9685450542160652e-08,
+      "alphaExactFloat32": true,
+      "role": "1013 shield"
+    },
+    {
+      "choices": 3,
+      "maxChannelError": 2.9685450542160652e-08,
+      "alphaExactFloat32": true,
+      "role": 1015
+    }
+  ],
+  "note": "Recipe->serialized pixels consistency. Reuses reviewed offline partition model,\nindependently builds keys and reads outputs; does not execute C# or Unity."
+}

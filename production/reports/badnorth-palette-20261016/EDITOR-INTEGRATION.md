@@ -1,0 +1,21 @@
+# Editor integration and recipe compatibility
+
+The existing character assembler now starts with recipe version 4. Its body and equipment section lists actual source color regions with an original-color swatch and an RGB replacement field. Restore clears the replacements; white assigns white to all current slots. Flag color remains in its existing independent section. Unsupported source warnings are displayed instead of silently hiding an unsupported material.
+
+Versions 1–3 retain their established migration and legacy tint controls. Version 3 does not silently become version 4. The explicit conversion button retains every original appearance field and starts with an empty replacement list. The palette session is built after the existing appearance and tint composition, so that appearance is the conversion's baseline. The backend's empty Apply path does not replace textures or materials. Changing a replacement neutralizes inherited RGB through the backend; alpha remains separate.
+
+The preview owns its new palette assets separately from source materials. Save creates a unique output directory, writes textures/meshes before palette materials, and only replaces references equal to the transient composed lookup. A recolored lookup is therefore not overwritten with the unmodified Parts.png. All texture properties on owned materials are checked, including a backend's separate RGB texture slot. Preview cleanup destroys only nonpersistent assets. Saved assets are not removed on a later rebuild or failed save retry.
+
+`editor-fixture-inputs.json` specifies 13 native families and composed, banner/Giant, and nonwhite legacy-tint cases for offline verification. It is input data, not a statement that Unity executed those cases. No Unity launch, compilation, inspector interaction or runtime persistence test was performed. Static contract checks and the independent backend fixture results must be reported separately from Unity acceptance.
+
+Files owned by this lane: `BadNorthHeroCreator.cs`, `BadNorthPalettePanel.cs` and its meta. Backend `BadNorthColorBlocks.cs` and its new shader remain asset-lane ownership. Existing saved works and their recipes are not rewritten.
+
+Final UI additions: regions with fewer than eight seed pixels are folded into a detail section, without removal. Each region has a locate view, explicit white operation and original-color reset. Any explicit color edit records a choice, including white when its representative swatch was already white. This avoids retaining tinted members of a near-white cluster. Only explicit reset or an empty choice list restores the exact original. The region thumbnail is one transient texture and is destroyed on rebuild/close.
+
+## Offline model evidence
+
+`production/scripts/badnorth-palette-verify.py` reads project assets and writes reports only. The full set contains 48 cases: 13 native bodies, the actual composed Standard hero, a legacy tinted body, nine native equipment renderers, a legacy tinted shield and all 23 selectable equipment assets. Defaults are exact no-ops in the model; white leaves zero chroma in assigned regions; red/green/blue changes leave other regions' effective RGB unchanged; alpha/SDF and legacy material alpha are unchanged. Native body counts are 31–182, composed Standard 191, selectable equipment 2–45. Counts include distinct small regions, not semantic skin/cloth guesses.
+
+The composed test was corrected to use English_Standard's actual full animation sprite inventory, then rerun independently with `--composed-only`; the resulting case has 191 regions and 1,022 visible pixels in its diagnostic decoded frame. Equipment can be rerun with `--equipment-only`. The report JSON and diagnostic images are under this directory. All remain CPU approximations, with nearest lookup visualization and no Unity derivative antialiasing or attachment pose validation.
+
+The create-only `Palette_Demo` is asset-lane output. This lane independently computed its content identity and region hash: `BodyAnim/BodySprite/BodySprite|0|2776350A3F0BEEA82743|4865|9e9b7cc0`. It matches the saved recipe exactly. The saved RGBAFloat texture's alpha matches the original Parts alpha as float32, and its channels are finite. These serialization checks do not substitute for Unity import/save/reload testing.

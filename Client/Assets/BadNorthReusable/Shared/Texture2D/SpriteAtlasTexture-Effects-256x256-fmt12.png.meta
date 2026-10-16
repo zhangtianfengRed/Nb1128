@@ -1,19 +1,33 @@
 fileFormatVersion: 2
 guid: d944814a01cf5b889796246f6e2a2bd7
-timeCreated: 1792043264
-licenseType: Free
 TextureImporter:
-  serializedVersion: 9
-  fileIDToRecycleName:
-    21300000: Blood_0
-    21300002: Blood_1
-    21300004: Blood_2
-    21300006: Blood_3
-    21300008: Blood_4
-    21300010: Blood_5
-    21300012: Blood_6
-    21300014: Blood_7
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: Blood_0
+  - first:
+      213: 21300002
+    second: Blood_1
+  - first:
+      213: 21300004
+    second: Blood_2
+  - first:
+      213: 21300006
+    second: Blood_3
+  - first:
+      213: 21300008
+    second: Blood_4
+  - first:
+      213: 21300010
+    second: Blood_5
+  - first:
+      213: 21300012
+    second: Blood_6
+  - first:
+      213: 21300014
+    second: Blood_7
   externalObjects: {}
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -30,9 +44,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -64,11 +81,17 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  swizzle: 50462976
+  cookieLightType: 1
   platformSettings:
-  - serializedVersion: 2
+  - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -78,7 +101,48 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -114,6 +178,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 448fef9c55ea4f8089e433a5eb44135c
+      internalID: 21300000
       vertices:
       - {x: 21.21088, y: 14.843876}
       - {x: 19.21088, y: 1.8438759}
@@ -179,6 +244,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 013d88819c7f42ec82c9497882cb28d9
+      internalID: 21300002
       vertices:
       - {x: 38.749687, y: 31.372887}
       - {x: 39.749687, y: 16.372887}
@@ -274,6 +340,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: a2b7fd930bc24edf86428a6d2a99399c
+      internalID: 21300004
       vertices:
       - {x: 42.682777, y: 17.868563}
       - {x: 41.682777, y: 12.868563}
@@ -359,7 +426,7 @@ TextureImporter:
         - {x: -19.499992, y: 15.999994}
         - {x: -13.499992, y: 5.9999943}
         - {x: -7.4999924, y: 2.9999943}
-        - {x: -0.49999237, y: -5.722046E-06}
+        - {x: -0.49999237, y: -0.000005722046}
         - {x: 6.5000076, y: -6.0000057}
         - {x: 16.500008, y: -8.000006}
         - {x: 30.500008, y: -26.000006}
@@ -378,6 +445,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: e676bad834074fbb9b37eb262a955550
+      internalID: 21300006
       vertices:
       - {x: 61.70388, y: 41.84388}
       - {x: 63.70388, y: 37.84388}
@@ -502,6 +570,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: c8dfcd437faf480ebd06f0d1b067ec58
+      internalID: 21300008
       vertices:
       - {x: 29.713753, y: 43.34388}
       - {x: 26.713753, y: 44.34388}
@@ -720,6 +789,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: faca2f0cce5945f58e2765b73e71edcd
+      internalID: 21300010
       vertices:
       - {x: 43.26017, y: 22.375483}
       - {x: 42.26017, y: 17.375483}
@@ -901,6 +971,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: c9ea33fb54ab4d1d9a85eda4ba5aca37
+      internalID: 21300012
       vertices:
       - {x: -4.2961197, y: 27.375483}
       - {x: -2.2961197, y: 22.375483}
@@ -980,6 +1051,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: a6b1951b4faf416f83ac794d3885446b
+      internalID: 21300014
       vertices:
       - {x: -71.79612, y: 21.843878}
       - {x: -69.79612, y: 15.843878}
@@ -994,32 +1066,24 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID:
+    spriteID: 
+    internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
-  spritePackingTag:
-  output:
-    textureImportInstructions:
-      compressedFormat: 0
-      uncompressedFormat: 0
-      desiredFormat: 0
-      usageMode: 0
-      colorSpace: 0
-      androidETC2FallbackFormat: 0
-      width: 0
-      height: 0
-      compressionQuality: 0
-      androidETC2FallbackDownscale: 0
-    sourceTextureInformation:
-      width: 0
-      height: 0
-      doesTextureContainAlpha: 0
-      sourceWasHDR: 0
-    importInspectorWarnings:
+    secondaryTextures: []
+    nameFileIdTable:
+      Blood_0: 21300000
+      Blood_1: 21300002
+      Blood_2: 21300004
+      Blood_3: 21300006
+      Blood_4: 21300008
+      Blood_5: 21300010
+      Blood_6: 21300012
+      Blood_7: 21300014
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

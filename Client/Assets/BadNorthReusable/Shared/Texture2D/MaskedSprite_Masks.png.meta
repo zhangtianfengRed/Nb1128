@@ -1,17 +1,27 @@
 fileFormatVersion: 2
 guid: 13302ac0fbb15ce1b1d1daa4bc7184a5
-timeCreated: 1792043264
-licenseType: Free
 TextureImporter:
-  serializedVersion: 9
-  fileIDToRecycleName:
-    21300000: MaskedSprite_Masks_Circle
-    21300002: MaskedSprite_Masks_Diamond
-    21300004: MaskedSprite_Masks_Square
-    21300006: MaskedSprite_Masks_Frame
-    21300008: MaskedSprite_Masks_Heptagon
-    21300010: MaskedSprite_Masks_Heptagon2
+  internalIDToNameTable:
+  - first:
+      213: 21300000
+    second: MaskedSprite_Masks_Circle
+  - first:
+      213: 21300002
+    second: MaskedSprite_Masks_Diamond
+  - first:
+      213: 21300004
+    second: MaskedSprite_Masks_Square
+  - first:
+      213: 21300006
+    second: MaskedSprite_Masks_Frame
+  - first:
+      213: 21300008
+    second: MaskedSprite_Masks_Heptagon
+  - first:
+      213: 21300010
+    second: MaskedSprite_Masks_Heptagon2
   externalObjects: {}
+  serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 1
@@ -28,9 +38,12 @@ TextureImporter:
     externalNormalMap: 0
     heightScale: 0.25
     normalMapFilter: 0
+    flipGreenChannel: 0
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -62,11 +75,17 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
+  swizzle: 50462976
+  cookieLightType: 1
   platformSettings:
-  - serializedVersion: 2
+  - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -76,7 +95,48 @@ TextureImporter:
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
+    ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 1
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -122,6 +182,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 620e0d4423884941a04dbfb0b4225d02
+      internalID: 21300000
       vertices:
       - {x: 21.423882, y: 109.42388}
       - {x: 108.42389, y: 0.42387772}
@@ -172,6 +233,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: e22d5a4b3a534c90beb26b4630f22ff5
+      internalID: 21300002
       vertices:
       - {x: 86.97325, y: 117.97325}
       - {x: 111.97325, y: 32.97325}
@@ -216,6 +278,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: f477d4e14b5e4720b68e038f35b2ff15
+      internalID: 21300004
       vertices:
       - {x: 104.47325, y: 105.47325}
       - {x: 13.473251, y: 0.47325134}
@@ -257,6 +320,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 43a4d46b4ae44092b66a6374b9998b0d
+      internalID: 21300006
       vertices:
       - {x: 120.97325, y: 119.97325}
       - {x: 121.97325, y: 4.9732513}
@@ -313,6 +377,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: a01a78bb8443493ab66ce00c4ff9f94e
+      internalID: 21300008
       vertices:
       - {x: 115.97325, y: 74.9724}
       - {x: 112.97325, y: 16.972393}
@@ -372,6 +437,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 8b7baef1f67e4bb5bf0398c1b4bf225a
+      internalID: 21300010
       vertices:
       - {x: 112.97325, y: 98.9724}
       - {x: 115.97325, y: 9.972393}
@@ -389,32 +455,22 @@ TextureImporter:
     outline: []
     physicsShape: []
     bones: []
-    spriteID:
+    spriteID: 
+    internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
-  spritePackingTag:
-  output:
-    textureImportInstructions:
-      compressedFormat: 0
-      uncompressedFormat: 0
-      desiredFormat: 0
-      usageMode: 0
-      colorSpace: 0
-      androidETC2FallbackFormat: 0
-      width: 0
-      height: 0
-      compressionQuality: 0
-      androidETC2FallbackDownscale: 0
-    sourceTextureInformation:
-      width: 0
-      height: 0
-      doesTextureContainAlpha: 0
-      sourceWasHDR: 0
-    importInspectorWarnings:
+    secondaryTextures: []
+    nameFileIdTable:
+      MaskedSprite_Masks_Circle: 21300000
+      MaskedSprite_Masks_Diamond: 21300002
+      MaskedSprite_Masks_Frame: 21300006
+      MaskedSprite_Masks_Heptagon: 21300008
+      MaskedSprite_Masks_Heptagon2: 21300010
+      MaskedSprite_Masks_Square: 21300004
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  pSDShowRemoveMatteOption: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -45,6 +45,14 @@ __pycache__/
 # Local asset-migration snapshots; keep manifests and validation reports.
 /production/reports/badnorth-pc-20261015/target-baseline/
 /production/reports/badnorth-priest-20261015/**/baseline/
+/production/reports/badnorth-character-builder-20261016/baseline/
+/production/reports/badnorth-variants-20261016/baseline/
+# Local rollback archives and source snapshots; retain JSON audit manifests.
+/production/reports/badnorth-*/**/*.zip
+/production/reports/badnorth-*/before-*.txt
+/production/reports/badnorth-*/*.before.cs.txt
+/production/reports/badnorth-native-mage-20261016/weapon-qa-before/
+/production/reports/badnorth-palette-20261016/preview-before-palette-demo.unity
 .venv/
 venv/
 

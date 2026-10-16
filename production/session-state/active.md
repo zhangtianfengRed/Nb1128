@@ -1,5 +1,56 @@
 # Active Session State
 
+## Current Task: Edit existing assembled characters (2026-10-16)
+
+- Complete for scoped implementation/static-offline validation. Creator now loads 13 recipe/output works, exposes compatible samples/parts with folded advanced controls, supports single-image export/override and private input persistence, and separates update from copy with backup/identity checks. Existing color-block UI removed; legacy palette replay retained. Native UVs preserved; known constant-UV custom weapons receive instance-only UVs when overridden. hero_editor/implement_assets frozen; independent review_restore REVIEW accepts with no unresolved blocking finding. Root reran static verifier, 12 custom/12 shield triangle-pattern checks and 5 actual helmet mask isolation checks. Original7958 files: only authorized Creator/README changed,7956 unchanged,0missing. VALIDATION_REPORT/HANDOFF/TEXTURE_BACKEND/retro complete; two project asset-standard rules promoted. No existing works/wrappers regenerated, no battle inline-copy synchronization, no Unity launch/compile/Editor save execution/Git. Runtime and human gates remain unrun.
+
+- Scope extended: per-character appearance texture export/replacement with same layout, independent saved texture/materials; user explicitly removes color-block UI. Preserve old palette data/application only for legacy visual compatibility, export actual composed appearance, apply new image override last. implement_assets owns new texture helper, hero_editor Creator/recipe/store integration, review_restore independent. Protect native encoded animation images and shared source/importers; no existing character regeneration during tool implementation.
+
+- User wants assembler to read current generated characters for adjustment. hero_editor owns discoverable Prefab/list+Recipe loading and explicit update vs save-copy with reference-safe failure handling; review_restore independent protection and review; root coordinates. New report badnorth-existing-character-edit-20261016. Do not regenerate existing works/battle wrappers during implementation. Preserve authoredSource and output GUID/browser identity; do not claim battle inline copies auto-sync. No Unity/compile/Git.
+
+## Current Task: Native assembled Mage correction (2026-10-16)
+
+- Complete for scoped static/offline work: Mage now PC English_Spear/Beanie with approved gray-blue/warm-white,27 palette choices,15 native actions and volumetric short wand; Athena/GuanYu independent short weapons total.67/grip-tip.49 at same scale. Existing3 browser identities unchanged;18 battle wrappers synced,other138 protected. Independent REVIEW PASS:9338 original files,28 authorized changes/9310 unchanged/0missing. Snapshot variable bug restored old MageParts.meta exact hash and fixed; no outstanding finding. Root reran Mage verifier and viewed fixed-scale/8direction images. VALIDATION_REPORT/HANDOFF/retro complete; existing asset standard sufficient. No Unity/compile/Git; runtime and human gates remain unrun. All lanes frozen.
+
+- User extends scope to shorten Athena/GuanYu weapons to roughly first-look Mage wand length. implement_assets owns two new short weapon variants+18wrapper integration; hero_editor owns Mage and shared creator/catalog; reviewer audits original baseline with new authorized18 targets/other138 protected. Keep character scale/grips/hands, no original source edits.
+
+- User rejects split-Priest Mage and requests actual PC assembler body/actions with only held weapon replaced; latest clarification preserves current Mage gray-blue/warm-white; screenshot only references comfortable color intensity and relationships, not its exact hues. Approved English_Spear independent grip and simple shorter wand, cloth head option. hero_editor sources/recipes/creator, implement_assets scoped six wrappers/attack-aim compatibility, review_restore independent protection and review, root visual direction. Same Curated1006 output identity; protect other150wrappers/originalPriest/otherfourworks/configs. TASK under production/reports/badnorth-native-mage-20261016. No Unity/compile/Git.
+
+## Current Task: Curated replacement wave 1 (2026-10-16)
+
+- Complete for implemented/static-offline scope: five curated works (1006/1011/1012/1013/1015), editable v4 recipes and protected Source bases, Preview + battle/UI integration. Final30 wrappers verified;126 others unchanged; total120 mapped/36 original. Independent REVIEW PASS,9199 originals only30+5 authorized changes/0missing,14palette choices replayed, Mage7×4fade tracks and GuanYu restored grip verified. Root inspected final PC comparison and reran recipe verifier PASS. Reports/retro/asset-standard promotion complete. All lanes frozen. Unity import/compile/editor load-save/battle runtime/human visual gate NOT RUN; no Git publication. See production/reports/badnorth-curated-wave1-20261016/VALIDATION_REPORT.md.
+
+- implement_assets recovered capacity and completed 24-pose original/new comparison; integration execution ownership returns to that lane after hero source freeze. Root inspected the full attack/run comparison; reviewer remains independent. Root does not concurrently execute migration.
+
+- Integration lane completed scripts and scoped runtime/UI hooks but hit two consecutive capacity errors before execution. Root takes execution of its existing integration/verifier scripts after source freeze, not new implementation. hero_editor retains source/creator fixes; review_restore remains independent. Review additionally identified Mage custom mesh staff must follow death fade and reset, with original Priest protected.
+
+- Latest steering clarified: different hues are allowed; match existing Bad North color intensity, saturation/value contrast, shading, material finish and simple shapes so the batch feels produced by one workflow. Source palette is a reference, not an exclusive allowed-color list; use side-by-side comparisons. GuanYu foundation corrected to English_Spear independent weapon hierarchy with a simple new crescent blade (native thrust actions); Twohanded's baked weapon/static slot rejected to avoid floating or doubled weapons. Charlie retains native Tank weapon. Existing lane owners resumed; no Unity/compile/Git.
+
+- User authorizes handcrafted first replacements for remaining roles, then clarifies missing equipment can be newly designed around existing animations/grips. Locked5:1006Mage(Priest clone/new staff),1011Athena(Spear),1012GuanYu(Twohanded/new crescent blade),1013Caesar(SwordShield),1015Charlie(Tank). Root art direction; hero_editor new assets/v4 recipes/minimal tool support; implement_assets battle/UI integration; review_restore independent and protected baselines. TASK under production/reports/badnorth-curated-wave1-20261016. No random combinations, no gameplay/config changes, no old Priest/works overwrite, no Unity/compile/Git.
+
+## Current Task: Character assembler regional palettes (2026-10-16)
+
+- Complete for implemented/static-offline scope: v4 body/equipment connected-region replacement, major/detail groups, region locator, per-block white/restore and global controls; old recipes retain legacy behavior until explicit conversion. New independent Palette_Demo registered by exact one-line Preview append. Leader reran48-case verifier and verify_closeout PASS;6062 old assets+50JSON unchanged except that exact scene registration. Independent REVIEW.md accepted, no confirmed blocker. Source shaders/textures/materials/prefabs/recipes preserved. Reports under production/reports/badnorth-palette-20261016; retrospective and existing asset standard updated. All lanes frozen. Gamma only; Unity import/compiler/editor save/rendering and human visual gate remain NOT RUN. No Git publication.
+
+- User wants independently recolorable original color blocks for new compositions; clarified existing characters must remain unchanged. hero_editor owns editor/v4 recipes; implement_assets isolated palette helper/new asset path; review_restore independent review and baseline. Root coordinates. Preserve shared source textures/shaders/materials/prefabs and all prior generated works. Scope TASK.md under production/reports/badnorth-palette-20261016. No Unity/compilation, portraits or Git publication.
+- Implementation phase: hero_editor also owns badnorth-palette-verify.py and report-only fixtures; implement_assets owns BadNorthColorBlocks.cs and new ColorBlockSprite shader. Independent review raised source-key collision and bilinear color fringe risks for correction. Existing6062 assets and50JSON protected; no output regeneration of prior works.
+
+## Current Task: Runtime appearance variants (2026-10-16)
+
+- Implemented and independent static/offline review accepted: v3 hero/minion branches, squad levels and Standard-hero Giant scale with Billboard compensation,23 equipment entries including8 random Berserker shields,5 banner shapes/13 source trait motifs, portable mask shader and visible wave, fixed-scale rulers in creator and original Preview. Four animated examples registered; Giant has persistent banner. Leader30lookup/4example verification PASS and5696 protected pre-task files unchanged. REVIEW.md, VALIDATION_REPORT.md, BANNER_VALIDATION.md under production/reports/badnorth-variants-20261016. Unity import/compilation/editor interaction/runtime and human visual acceptance NOT RUN; no commit/push. Implementation lanes frozen, no pending implementation blocker. Existing works preserved; no portraits.
+
+- User explicitly says 补 after confirmed omissions audit. hero_editor: hero/minion, scale/Giant/flagpole compensation,8random shields,editor fixed scale and recipes. implement_assets: banner/helper and existing runtime Preview fixed scale. review_restore independent source and final review. Root coordinates. Full scope/evidence production/reports/badnorth-variants-20261016/TASK.md; preserve original resources and generated works via protected-before.json. No portraits, Unity launch/compile or Git publication. Prior creator completion is not full PC appearance coverage.
+
+
+## Current Task: Complete animated character builder (2026-10-16)
+
+- Follow-up screenshot: composition failed because Unity Instantiate appended (Clone) to root while catalog checks empty root path. Leader small one-file fix restores go.name=asset.name (strict children retained) and adds mismatch diagnostics. Actual89 paths/names match; builder offline checks PASS. Independent reviewer review_restore. Evidence hierarchy-fix-validation.md / hierarchy-fix-review.md. No Unity execution or Git publication.
+
+- Implementation delivered: Tools > Bad North > 角色组装器, no portrait generation. 13 native roles, 5 compatible helmets/3 armor tiers,15 equipment choices including12 actual PC LevelMesh/LevelSprite items. MyHero_Repaired registered in Preview; original MyHero+27 modified meta protected (41file hashes). Independent static review accepted; 15pixel references and19clip65path repaired prefab checks PASS; leader read-only checker PASS and4body/shield frames viewed. Unity compile/import/window/save/runtime remain NOT RUN by constraint. No Git commit/push. Final evidence: production/reports/badnorth-character-builder-20261016/VALIDATION_REPORT.md. Project asset standard promoted.
+
+- User rejects portrait-focused creator; explicitly no portraits. Wants actual PC helmets/weapons/shields and levels assembled on full animated characters, saved and browsable. MyHero is reported unusable; diagnose and preserve original, fix generator. hero_editor implementation, review_restore independent review, root coordination. Production/Modify Existing System. Report production/reports/badnorth-character-builder-20261016/TASK.md; user Client changes snapshotted. No Unity launch/compilation or new commit/push. Prior PC integration is the starting point, not evidence this builder works.
+
+
 ## Current Task: PC Bad North extraction and replacement (2026-10-15)
 
 - Final handoff: implementation delivered and independent static review PASS, including final BadNorthPcVisualMotion validator whitelist. Existing Preview has19 entries and generated heroes auto-register; 227 PC actions, creator and default Portrait/Animated example delivered. Completion evidence: production/reports/badnorth-pc-20261015/COMPLETION_AUDIT.md. Runtime/import/compilation and human visual gates remain NOT RUN per user constraint. No commit/push. All lanes finished; no active asset writer.
@@ -390,4 +441,6 @@
 
 
 - Cache path change complete: two configuration fields updated; original SDK predicate 7/7 PASS, independent review PASS. User-authorized SVN commit r549 contains only MiniGameConfig.asset. No export/deployment; device persistence validation pending.
+
+
 
