@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d72f85c9b514709b9285e6e36839a01, type: 3}
+  m_Name: pyren_avatar
+  m_EditorClassIdentifier: 
+  characterId: pyren_avatar
+  displayName: Pyren Avatar
+  category: Portrait
+  skeletonBinary: {fileID: 4900000, guid: 45dba7d352a65689adf27c1b712cecee, type: 3}
+  atlasFiles:
+  - {fileID: 4900000, guid: 3c074f9c1dce5dec840fed95cc7f3037, type: 3}
+  textures:
+  - {fileID: 2800000, guid: a9ab5d36c97b5e20bc704e8eb7ea330c, type: 3}
+  material: {fileID: 2100000, guid: 1d72f85c9b514709b9285e6e36839a03, type: 2}
+  scale: 0.01

@@ -30,13 +30,17 @@ public sealed class BadNorthUIPreview : MonoBehaviour
 
     public static bool IsMapped(int type)
     {
-        return (type >= 1001 && type <= 1005) || type == 1006 || type == 1009 || type == 1010
-            || type == 1011 || type == 1012 || type == 1013 || type == 1015
-            || (type >= 1017 && type <= 1024);
+        return type >= 1001 && type <= 1026;
     }
 
     public static bool PrepareWorldPreview(GameObject root)
     {
+        if (KingsLeague.KingsLeagueBattleAnimator.PreparePreview(root))
+        {
+            foreach (var adapter in root.GetComponentsInChildren<KingsLeague.KingsLeagueBattleAnimator>(true))
+                adapter.SetTeam(true);
+            return true;
+        }
         if (!BadNorthBattleAnimator.PreparePreview(root)) return false;
         BattleUnitTint tint = root.GetComponent<BattleUnitTint>();
         if (tint == null) tint = root.AddComponent<BattleUnitTint>();
@@ -55,7 +59,8 @@ public sealed class BadNorthUIPreview : MonoBehaviour
     {
         if (prefab == null || parent == null) return null;
         BadNorthCharacter character = prefab.GetComponentInChildren<BadNorthCharacter>(true);
-        if (character == null) return null;
+        var kingsLeagueCharacter = prefab.GetComponentInChildren<KingsLeague.KingsLeagueCharacter>(true);
+        if (character == null && kingsLeagueCharacter == null) return null;
         GameObject result = new GameObject("BadNorthUIPreview", typeof(RectTransform), typeof(CanvasRenderer), typeof(RawImage));
         result.layer = parent.gameObject.layer;
         RectTransform rect = result.GetComponent<RectTransform>();
@@ -74,7 +79,7 @@ public sealed class BadNorthUIPreview : MonoBehaviour
         graphic.raycastTarget = false;
         BadNorthUIPreview preview = result.AddComponent<BadNorthUIPreview>();
         preview.key = address;
-        preview.source = character.gameObject;
+        preview.source = kingsLeagueCharacter != null ? kingsLeagueCharacter.gameObject : character.gameObject;
         preview.image = graphic;
         preview.Acquire();
         return result;
@@ -101,7 +106,13 @@ public sealed class BadNorthUIPreview : MonoBehaviour
             visual.transform.localScale = source.GetComponent<BadNorthCuratedVisual>() != null
                 ? source.transform.localScale / BadNorthCuratedVisual.BattleNormalization : Vector3.one;
             visual.SetActive(true);
-            BadNorthBattleAnimator.PreparePreview(visual);
+            bool kingsLeague = KingsLeague.KingsLeagueBattleAnimator.PreparePreview(visual);
+            if (!kingsLeague) BadNorthBattleAnimator.PreparePreview(visual);
+            foreach (var adapter in visual.GetComponentsInChildren<KingsLeague.KingsLeagueBattleAnimator>(true))
+            {
+                adapter.SetTeam(key.IndexOf("Red_", System.StringComparison.OrdinalIgnoreCase) < 0);
+                adapter.enabled = false;
+            }
             // Preview has no combat owner. Its adapter must never tick choreography.
             foreach (BadNorthBattleAnimator adapter in visual.GetComponentsInChildren<BadNorthBattleAnimator>(true))
                 adapter.enabled = false;
@@ -136,7 +147,7 @@ public sealed class BadNorthUIPreview : MonoBehaviour
             stage.camera.farClipPlane = 20f;
             stage.camera.allowHDR = false;
             stage.camera.allowMSAA = false;
-            stage.camera.transform.position = bounds.center + new Vector3(0f, 1.8f, -6f);
+            stage.camera.transform.position = bounds.center + new Vector3(0f, kingsLeague ? 0f : 1.8f, -6f);
             stage.camera.transform.LookAt(bounds.center);
             stage.camera.orthographicSize = Mathf.Max(.4f, Mathf.Max(bounds.size.y, bounds.size.x) * .72f);
             stage.texture = new RenderTexture(256, 256, 16, RenderTextureFormat.ARGB32);

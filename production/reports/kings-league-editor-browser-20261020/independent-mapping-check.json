@@ -1,0 +1,906 @@
+[
+  {
+    "role": "1001",
+    "id": "warrior",
+    "skins": [
+      "default"
+    ],
+    "idle": "warrior_idle",
+    "run": "warrior_run",
+    "death": "warrior_defeated",
+    "attack": [
+      {
+        "name": "warrior_attack_1",
+        "duration": 0.8333333134651184,
+        "events": [
+          {
+            "time": 0,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0.20000000298023224,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.6000000238418579,
+            "name": "running_dust"
+          }
+        ]
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1002",
+    "id": "raulin",
+    "skins": [
+      "default",
+      "tier_2",
+      "tier_3"
+    ],
+    "idle": "raulin_idle",
+    "run": "raulin_run",
+    "death": "raulin_defeated",
+    "attack": [
+      {
+        "name": "raulin_attack_1",
+        "duration": 1.0333333015441895,
+        "events": []
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1003",
+    "id": "archer",
+    "skins": [
+      "default"
+    ],
+    "idle": "archer_idle",
+    "run": "archer_run",
+    "death": "archer_defeated",
+    "attack": [
+      {
+        "name": "archer_shoot_arrow_charge_1",
+        "duration": 0.6333333253860474,
+        "events": [
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.10000000149011612,
+            "name": "idle"
+          },
+          {
+            "time": 0.46666666865348816,
+            "name": "idle"
+          },
+          {
+            "time": 0.5333333611488342,
+            "name": "idle"
+          }
+        ]
+      },
+      {
+        "name": "archer_shoot_arrow_shoot_1",
+        "duration": 0.36666667461395264,
+        "events": [
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.10000000149011612,
+            "name": "idle"
+          }
+        ]
+      },
+      {
+        "name": "archer_shoot_arrow_backswing_1",
+        "duration": 0.20000000298023224,
+        "events": [
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.20000000298023224,
+            "name": "idle"
+          }
+        ]
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1004",
+    "id": "knight",
+    "skins": [
+      "default"
+    ],
+    "idle": "knight_idle",
+    "run": "knight_run",
+    "death": "knight_defeated",
+    "attack": [
+      {
+        "name": "knight_attack_1",
+        "duration": 0.8333333134651184,
+        "events": [
+          {
+            "time": 0,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0.20000000298023224,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.6000000238418579,
+            "name": "running_dust"
+          }
+        ]
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1005",
+    "id": "cleric",
+    "skins": [
+      "default"
+    ],
+    "idle": "cleric_idle",
+    "run": "cleric_run",
+    "death": "cleric_defeated",
+    "attack": [
+      {
+        "name": "cleric_attack_cast_1",
+        "duration": 0.800000011920929,
+        "events": []
+      },
+      {
+        "name": "cleric_attack_release_1",
+        "duration": 0.5333333611488342,
+        "events": [
+          {
+            "time": 0.2666666805744171,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.5333333611488342,
+            "name": "clear_particle"
+          }
+        ]
+      },
+      {
+        "name": "cleric_attack_backswing_1",
+        "duration": 0.5333333611488342,
+        "events": []
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1006",
+    "id": "magician",
+    "skins": [
+      "default"
+    ],
+    "idle": "magician_idle",
+    "run": "magician_run",
+    "death": "magician_defeated",
+    "attack": [
+      {
+        "name": "magician_attack_cast_1",
+        "duration": 0.6000000238418579,
+        "events": [
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.5,
+            "name": "running_dust"
+          }
+        ]
+      },
+      {
+        "name": "magician_attack_release_1",
+        "duration": 0.46666666865348816,
+        "events": [
+          {
+            "time": 0.20000000298023224,
+            "name": "running_dust"
+          }
+        ]
+      },
+      {
+        "name": "magician_attack_backswing_1",
+        "duration": 0.3333333432674408,
+        "events": [
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.3333333432674408,
+            "name": "idle"
+          }
+        ]
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1007",
+    "id": "paladin",
+    "skins": [
+      "default"
+    ],
+    "idle": "paladin_idle",
+    "run": "paladin_run",
+    "death": "paladin_defeated",
+    "attack": [
+      {
+        "name": "paladin_attack_1",
+        "duration": 0.8333333134651184,
+        "events": [
+          {
+            "time": 0,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0.20000000298023224,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.6000000238418579,
+            "name": "running_dust"
+          }
+        ]
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1008",
+    "id": "hunter",
+    "skins": [
+      "default"
+    ],
+    "idle": "hunter_idle",
+    "run": "hunter_run",
+    "death": "hunter_defeated",
+    "attack": [
+      {
+        "name": "hunter_shoot_arrow_charge_1",
+        "duration": 0.6000000238418579,
+        "events": []
+      },
+      {
+        "name": "hunter_shoot_arrow_shoot_1",
+        "duration": 0.4333333373069763,
+        "events": [
+          {
+            "time": 0,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.4000000059604645,
+            "name": "clear_particle"
+          }
+        ]
+      },
+      {
+        "name": "hunter_shoot_arrow_backswing_1",
+        "duration": 0.3333333432674408,
+        "events": []
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1009",
+    "id": "bear",
+    "skins": [
+      "default"
+    ],
+    "idle": "bear_idle",
+    "run": "bear_run",
+    "death": "bear_defeated",
+    "attack": [
+      {
+        "name": "bear_attack_1",
+        "duration": 0.6666666865348816,
+        "events": []
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1010",
+    "id": "assassin",
+    "skins": [
+      "default"
+    ],
+    "idle": "assassin_idle",
+    "run": "assassin_run",
+    "death": "assassin_defeated",
+    "attack": [
+      {
+        "name": "assassin_attack_1",
+        "duration": 0.5333333611488342,
+        "events": [
+          {
+            "time": 0,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0.13333334028720856,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.4000000059604645,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.5333333611488342,
+            "name": "clear_particle"
+          }
+        ]
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1011",
+    "id": "johanna",
+    "skins": [
+      "default",
+      "tier_2",
+      "tier_3"
+    ],
+    "idle": "johanna_idle",
+    "run": "johanna_run",
+    "death": "johanna_defeated",
+    "attack": [
+      {
+        "name": "johanna_attack_1",
+        "duration": 0.5333333611488342,
+        "events": [
+          {
+            "time": 0,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.13333334028720856,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.4000000059604645,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.5333333611488342,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0.5333333611488342,
+            "name": "idle"
+          }
+        ]
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1012",
+    "id": "garroth",
+    "skins": [
+      "default",
+      "tier_2",
+      "tier_3"
+    ],
+    "idle": "garroth_idle",
+    "run": "garroth_run",
+    "death": "garroth_defeated",
+    "attack": [
+      {
+        "name": "garroth_attack_1",
+        "duration": 0.8333333134651184,
+        "events": [
+          {
+            "time": 0,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.2666666805744171,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.6000000238418579,
+            "name": "running_dust"
+          }
+        ]
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1013",
+    "id": "maxwell",
+    "skins": [
+      "default",
+      "tier_1",
+      "tier_2",
+      "tier_3"
+    ],
+    "idle": "maxwell_idle",
+    "run": "maxwell_run",
+    "death": "maxwell_defeated",
+    "attack": [
+      {
+        "name": "maxwell_attack_1",
+        "duration": 0.9666666388511658,
+        "events": [
+          {
+            "time": 0,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0.20000000298023224,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.6000000238418579,
+            "name": "running_dust"
+          }
+        ]
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1014",
+    "id": "ranger",
+    "skins": [
+      "default"
+    ],
+    "idle": "ranger_idle",
+    "run": "ranger_run",
+    "death": "ranger_defeated",
+    "attack": [
+      {
+        "name": "ranger_shoot_arrow_charging_1",
+        "duration": 0.699999988079071,
+        "events": [
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.10000000149011612,
+            "name": "idle"
+          },
+          {
+            "time": 0.5333333611488342,
+            "name": "idle"
+          },
+          {
+            "time": 0.6333333253860474,
+            "name": "idle"
+          }
+        ]
+      },
+      {
+        "name": "ranger_shoot_arrow_1",
+        "duration": 0.4333333373069763,
+        "events": [
+          {
+            "time": 0.06666667014360428,
+            "name": "running_dust"
+          }
+        ]
+      },
+      {
+        "name": "ranger_shoot_arrow_backswing_1",
+        "duration": 0.3333333432674408,
+        "events": [
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.23333333432674408,
+            "name": "idle"
+          },
+          {
+            "time": 0.3333333432674408,
+            "name": "idle"
+          }
+        ]
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1015",
+    "id": "leon",
+    "skins": [
+      "default",
+      "tier_2",
+      "tier_3"
+    ],
+    "idle": "leon_idle",
+    "run": "leon_run",
+    "death": "leon_defeated",
+    "attack": [
+      {
+        "name": "leon_attack_1",
+        "duration": 0.800000011920929,
+        "events": [
+          {
+            "time": 0,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.20000000298023224,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.6000000238418579,
+            "name": "running_dust"
+          }
+        ]
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1016",
+    "id": "sorcerer",
+    "skins": [
+      "default"
+    ],
+    "idle": "sorcerer_idle",
+    "run": "sorcerer_run",
+    "death": "sorcerer_defeated",
+    "attack": [
+      {
+        "name": "sorcerer_attack_charging_1",
+        "duration": 0.699999988079071,
+        "events": []
+      },
+      {
+        "name": "sorcerer_attack_release_1",
+        "duration": 0.5,
+        "events": [
+          {
+            "time": 0,
+            "name": "running_dust"
+          }
+        ]
+      },
+      {
+        "name": "sorcerer_attack_backswing_1",
+        "duration": 0.3333333432674408,
+        "events": []
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1017",
+    "id": "bandit_melee",
+    "skins": [
+      "default"
+    ],
+    "idle": "bandit_melee_idle",
+    "run": "bandit_melee_run",
+    "death": "bandit_melee_defeated",
+    "attack": [
+      {
+        "name": "bandit_melee_attack_1",
+        "duration": 0.8666666746139526,
+        "events": []
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1018",
+    "id": "gladiator",
+    "skins": [
+      "default"
+    ],
+    "idle": "gladiator_idle",
+    "run": "gladiator_run",
+    "death": "gladiator_defeated",
+    "attack": [
+      {
+        "name": "gladiator_attack_1",
+        "duration": 0.8333333134651184,
+        "events": [
+          {
+            "time": 0,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.20000000298023224,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.6000000238418579,
+            "name": "running_dust"
+          }
+        ]
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1019",
+    "id": "berserker",
+    "skins": [
+      "default"
+    ],
+    "idle": "berserker_idle",
+    "run": "berserker_run",
+    "death": "berserker_defeated",
+    "attack": [
+      {
+        "name": "berserker_attack_1",
+        "duration": 0.8333333134651184,
+        "events": [
+          {
+            "time": 0,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.20000000298023224,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.6000000238418579,
+            "name": "running_dust"
+          }
+        ]
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1020",
+    "id": "bandit_chief",
+    "skins": [
+      "default"
+    ],
+    "idle": "bandit_chief_idle",
+    "run": "bandit_chief_run",
+    "death": "bandit_chief_defeated",
+    "attack": [
+      {
+        "name": "bandit_chief_attack_1",
+        "duration": 1.2000000476837158,
+        "events": []
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1021",
+    "id": "sniper",
+    "skins": [
+      "default"
+    ],
+    "idle": "sniper_idle",
+    "run": "sniper_run",
+    "death": "sniper_defeated",
+    "attack": [
+      {
+        "name": "sniper_shoot_arrow_charge_1",
+        "duration": 0.6000000238418579,
+        "events": []
+      },
+      {
+        "name": "sniper_shoot_arrow_shoot_1",
+        "duration": 0.5,
+        "events": [
+          {
+            "time": 0,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.5,
+            "name": "clear_particle"
+          }
+        ]
+      },
+      {
+        "name": "sniper_shoot_arrow_backswing_1",
+        "duration": 0.4000000059604645,
+        "events": []
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1022",
+    "id": "sentinel",
+    "skins": [
+      "default"
+    ],
+    "idle": "sentinel_idle",
+    "run": "sentinel_run",
+    "death": "sentinel_defeated",
+    "attack": [
+      {
+        "name": "sentinel_shoot_arrow_charging_1",
+        "duration": 0.699999988079071,
+        "events": []
+      },
+      {
+        "name": "sentinel_shoot_arrow_1",
+        "duration": 0.4333333373069763,
+        "events": [
+          {
+            "time": 0.10000000149011612,
+            "name": "running_dust"
+          }
+        ]
+      },
+      {
+        "name": "sentinel_shoot_arrow_backswing_1",
+        "duration": 0.3333333432674408,
+        "events": [
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.23333333432674408,
+            "name": "idle"
+          },
+          {
+            "time": 0.3333333432674408,
+            "name": "idle"
+          }
+        ]
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1023",
+    "id": "eventide_pirate_ranged",
+    "skins": [
+      "default"
+    ],
+    "idle": "eventide_pirate_ranged_idle",
+    "run": "eventide_pirate_ranged_run",
+    "death": "eventide_pirate_ranged_defeated",
+    "attack": [
+      {
+        "name": "eventide_pirate_ranged_charge",
+        "duration": 0.5666666626930237,
+        "events": []
+      },
+      {
+        "name": "eventide_pirate_ranged_shoot",
+        "duration": 0.46666666865348816,
+        "events": []
+      },
+      {
+        "name": "eventide_pirate_ranged_backswing",
+        "duration": 0.3333333432674408,
+        "events": []
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1024",
+    "id": "rogue",
+    "skins": [
+      "default"
+    ],
+    "idle": "rogue_idle",
+    "run": "rogue_run",
+    "death": "rogue_defeated",
+    "attack": [
+      {
+        "name": "rogue_attack_1",
+        "duration": 0.5333333611488342,
+        "events": [
+          {
+            "time": 0,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0.13333334028720856,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.4000000059604645,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.5333333611488342,
+            "name": "clear_particle"
+          }
+        ]
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1025",
+    "id": "infernal_garroth",
+    "skins": [
+      "default"
+    ],
+    "idle": "infernal_garroth_idle",
+    "run": "infernal_garroth_run",
+    "death": "infernal_garroth_defeated",
+    "attack": [
+      {
+        "name": "infernal_garroth_attack_1",
+        "duration": 1.3666666746139526,
+        "events": []
+      }
+    ],
+    "missingAttack": false
+  },
+  {
+    "role": "1026",
+    "id": "warrior_infernal",
+    "skins": [
+      "default"
+    ],
+    "idle": "warrior_infernal_idle",
+    "run": "warrior_infernal_run",
+    "death": "warrior_infernal_defeated",
+    "attack": [
+      {
+        "name": "warrior_infernal_attack_1",
+        "duration": 0.800000011920929,
+        "events": [
+          {
+            "time": 0,
+            "name": "attack"
+          },
+          {
+            "time": 0.7666666507720947,
+            "name": "attack"
+          },
+          {
+            "time": 0.7666666507720947,
+            "name": "running_dust"
+          }
+        ]
+      }
+    ],
+    "missingAttack": false
+  }
+]

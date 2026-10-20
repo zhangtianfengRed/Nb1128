@@ -53,6 +53,8 @@ public class MonomerBloodSkill : BaseSkill
         {
             var nativeAnimator = this.data.fromTarget.GetComponentInChildren<BadNorthReusable.BadNorthBattleAnimator>();
             if (nativeAnimator != null) nativeAnimator.NotifyHealPerformed();
+            var kingsLeagueAnimator = this.data.fromTarget.GetComponentInChildren<KingsLeague.KingsLeagueBattleAnimator>();
+            if (kingsLeagueAnimator != null) kingsLeagueAnimator.NotifyHealPerformed();
         }
         this.data.target.AddEffect(this.data.Ref.para7);
 

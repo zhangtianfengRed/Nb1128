@@ -10,7 +10,8 @@ public enum AniamtorType
 {
     None = 0,
     Animator = 1,
-    Spine = 2
+    Spine = 2,
+    KingsLeague = 3
 }
 
 /// <summary>
@@ -23,6 +24,7 @@ public class BaseAnimator : BaseUI
     public SkeletonGraphic spineGraphicAnimator;
     public AniamtorType AnimatorType;
     private BadNorthReusable.BadNorthBattleAnimator badNorthAnimator;
+    private KingsLeague.KingsLeagueBattleAnimator kingsLeagueAnimator;
 
     protected float actionLength;
 
@@ -72,6 +74,12 @@ public class BaseAnimator : BaseUI
         animator = gameObject.GetComponent<Animator>();
         spineAnimator = gameObject.GetComponent<SkeletonAnimation>();
         spineGraphicAnimator = gameObject.GetComponent<SkeletonGraphic>();
+        kingsLeagueAnimator = GetComponent<KingsLeague.KingsLeagueBattleAnimator>();
+        if (GetComponent<KingsLeague.KingsLeagueCharacter>() != null)
+        {
+            if (kingsLeagueAnimator == null) kingsLeagueAnimator = gameObject.AddComponent<KingsLeague.KingsLeagueBattleAnimator>();
+            kingsLeagueAnimator.Initialize();
+        }
         AnimatorType = GetAnimatorType();
         badNorthAnimator = GetComponent<BadNorthReusable.BadNorthBattleAnimator>();
         var badNorthCharacter = GetComponent<BadNorthReusable.BadNorthCharacter>();
@@ -89,6 +97,7 @@ public class BaseAnimator : BaseUI
         float len = GetAnimationLength(RoleActionType.attack.ToString());
         actionLength = len > 0.0001f ? len : DefaultActionLength;
         if (badNorthAnimator != null) actionLength = badNorthAnimator.AttackLength;
+        if (kingsLeagueAnimator != null) actionLength = kingsLeagueAnimator.AttackLength;
         initPos = transform.localPosition;
     }
 
@@ -103,6 +112,7 @@ public class BaseAnimator : BaseUI
         StopSpineAttackFallback();
         UnsubscribeSpineEvents();
         if (badNorthAnimator != null) badNorthAnimator.Cancel();
+        if (kingsLeagueAnimator != null) kingsLeagueAnimator.Cancel();
     }
 
     public virtual void SetHeroData(LivingData livingData)
@@ -120,6 +130,11 @@ public class BaseAnimator : BaseUI
         }
 
         this.animName = animName;
+        if (kingsLeagueAnimator != null)
+        {
+            kingsLeagueAnimator.Play(animName, Attack_Enter);
+            return;
+        }
         if (badNorthAnimator != null)
         {
             badNorthAnimator.Play(animName, Attack_Enter);
@@ -164,6 +179,11 @@ public class BaseAnimator : BaseUI
     {
         transform.localEulerAngles = Vector3.zero;
         transform.localPosition = initPos;
+        if (kingsLeagueAnimator != null)
+        {
+            kingsLeagueAnimator.Initialize();
+            OnChangeAttSpeed();
+        }
         if (badNorthAnimator != null)
         {
             badNorthAnimator.Initialize();
@@ -199,6 +219,7 @@ public class BaseAnimator : BaseUI
     {
         get
         {
+            if (kingsLeagueAnimator != null) return kingsLeagueAnimator.Speed;
             if (AnimatorType == AniamtorType.Spine)
             {
                 if (spineAnimator != null) return spineAnimator.timeScale;
@@ -215,6 +236,7 @@ public class BaseAnimator : BaseUI
 
     private AniamtorType GetAnimatorType()
     {
+        if (kingsLeagueAnimator != null) return AniamtorType.KingsLeague;
         if (spineAnimator != null || spineGraphicAnimator != null)
         {
             return AniamtorType.Spine;
@@ -520,6 +542,11 @@ public class BaseAnimator : BaseUI
     private void SetAnimationSpeed(float speed)
     {
         animationSpeed = speed;
+        if (kingsLeagueAnimator != null)
+        {
+            kingsLeagueAnimator.SetSpeed(speed);
+            return;
+        }
         if (badNorthAnimator != null)
         {
             badNorthAnimator.SetSpeed(speed);

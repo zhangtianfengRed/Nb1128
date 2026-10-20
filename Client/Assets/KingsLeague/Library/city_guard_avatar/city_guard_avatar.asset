@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d72f85c9b514709b9285e6e36839a01, type: 3}
+  m_Name: city_guard_avatar
+  m_EditorClassIdentifier: 
+  characterId: city_guard_avatar
+  displayName: City Guard Avatar
+  category: Portrait
+  skeletonBinary: {fileID: 4900000, guid: 8a0755b04c4451849c23d45d3c462a19, type: 3}
+  atlasFiles:
+  - {fileID: 4900000, guid: 01b240dcc0b3588b882efb1043d0a503, type: 3}
+  textures:
+  - {fileID: 2800000, guid: 2119897c86985442bf8b227d4c1243d6, type: 3}
+  material: {fileID: 2100000, guid: 1d72f85c9b514709b9285e6e36839a03, type: 2}
+  scale: 0.01

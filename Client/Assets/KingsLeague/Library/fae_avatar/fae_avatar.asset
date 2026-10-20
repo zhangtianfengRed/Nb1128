@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d72f85c9b514709b9285e6e36839a01, type: 3}
+  m_Name: fae_avatar
+  m_EditorClassIdentifier: 
+  characterId: fae_avatar
+  displayName: Fae Avatar
+  category: Portrait
+  skeletonBinary: {fileID: 4900000, guid: 5674d269f435523f87bb0355593975a9, type: 3}
+  atlasFiles:
+  - {fileID: 4900000, guid: efd12c5c0e5251dd9d172cd764bb2d70, type: 3}
+  textures:
+  - {fileID: 2800000, guid: b06e1cdbdc115c91a81fd3e6f5aba695, type: 3}
+  material: {fileID: 2100000, guid: 1d72f85c9b514709b9285e6e36839a03, type: 2}
+  scale: 0.01

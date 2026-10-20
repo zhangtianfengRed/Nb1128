@@ -1,0 +1,1207 @@
+[
+  {
+    "roleType": 1001,
+    "oldName": "超级剑士",
+    "character": "warrior",
+    "attackStages": [
+      {
+        "name": "warrior_attack_1",
+        "duration": 0.8333333134651184,
+        "events": [
+          {
+            "time": 0,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0.20000000298023224,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.6000000238418579,
+            "name": "running_dust"
+          }
+        ]
+      }
+    ],
+    "attackLength": 0.8333333134651184,
+    "impactTime": 0.4166666567325592,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "warrior_idle",
+      "walk": "warrior_run",
+      "die": "warrior_defeated",
+      "hit": "warrior_knockback",
+      "skill": "warrior_skill_phase_1"
+    },
+    "gameplayPreserved": {
+      "skill": 0,
+      "skill2": 0,
+      "frequency": 1700,
+      "attackRange": 500,
+      "bulletType": 1005,
+      "bulletLink": "Prefab/Fight/FlyOrb/arrow"
+    }
+  },
+  {
+    "roleType": 1002,
+    "oldName": "超级枪兵",
+    "character": "raulin",
+    "attackStages": [
+      {
+        "name": "raulin_attack_1",
+        "duration": 1.0333333015441895,
+        "events": []
+      }
+    ],
+    "attackLength": 1.0333333015441895,
+    "impactTime": 0.5166666507720947,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "raulin_idle",
+      "walk": "raulin_run",
+      "die": "raulin_defeated",
+      "hit": "raulin_knockback",
+      "skill": "raulin_skill_phase_1"
+    },
+    "gameplayPreserved": {
+      "skill": 0,
+      "skill2": 0,
+      "frequency": 1000,
+      "attackRange": 875,
+      "bulletType": 1005,
+      "bulletLink": "Prefab/Fight/FlyOrb/arrow"
+    }
+  },
+  {
+    "roleType": 1003,
+    "oldName": "超级弓兵",
+    "character": "archer",
+    "attackStages": [
+      {
+        "name": "archer_shoot_arrow_charge_1",
+        "duration": 0.6333333253860474,
+        "events": [
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.10000000149011612,
+            "name": "idle"
+          },
+          {
+            "time": 0.46666666865348816,
+            "name": "idle"
+          },
+          {
+            "time": 0.5333333611488342,
+            "name": "idle"
+          }
+        ]
+      },
+      {
+        "name": "archer_shoot_arrow_shoot_1",
+        "duration": 0.36666667461395264,
+        "events": [
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.10000000149011612,
+            "name": "idle"
+          }
+        ]
+      },
+      {
+        "name": "archer_shoot_arrow_backswing_1",
+        "duration": 0.20000000298023224,
+        "events": [
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.20000000298023224,
+            "name": "idle"
+          }
+        ]
+      }
+    ],
+    "attackLength": 1.2000000029802322,
+    "impactTime": 0.6533333253860474,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "archer_idle",
+      "walk": "archer_run",
+      "die": "archer_defeated",
+      "hit": "archer_knockback",
+      "skill": "archer_skill_channel"
+    },
+    "gameplayPreserved": {
+      "skill": 0,
+      "skill2": 0,
+      "frequency": 3000,
+      "attackRange": 4000,
+      "bulletType": 1001,
+      "bulletLink": "Prefab/Fight/FlyOrb/arrow"
+    }
+  },
+  {
+    "roleType": 1004,
+    "oldName": "超级盾兵",
+    "character": "knight",
+    "attackStages": [
+      {
+        "name": "knight_attack_1",
+        "duration": 0.8333333134651184,
+        "events": [
+          {
+            "time": 0,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0.20000000298023224,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.6000000238418579,
+            "name": "running_dust"
+          }
+        ]
+      }
+    ],
+    "attackLength": 0.8333333134651184,
+    "impactTime": 0.4166666567325592,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "knight_idle",
+      "walk": "knight_run",
+      "die": "knight_defeated",
+      "hit": "knight_knockback",
+      "skill": "knight_skill_phase_1"
+    },
+    "gameplayPreserved": {
+      "skill": 0,
+      "skill2": 0,
+      "frequency": 1400,
+      "attackRange": 500,
+      "bulletType": 1005,
+      "bulletLink": "Prefab/Fight/FlyOrb/arrow"
+    }
+  },
+  {
+    "roleType": 1005,
+    "oldName": "超级牧师",
+    "character": "cleric",
+    "attackStages": [
+      {
+        "name": "cleric_attack_cast_1",
+        "duration": 0.800000011920929,
+        "events": []
+      },
+      {
+        "name": "cleric_attack_release_1",
+        "duration": 0.5333333611488342,
+        "events": [
+          {
+            "time": 0.2666666805744171,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.5333333611488342,
+            "name": "clear_particle"
+          }
+        ]
+      },
+      {
+        "name": "cleric_attack_backswing_1",
+        "duration": 0.5333333611488342,
+        "events": []
+      }
+    ],
+    "attackLength": 1.8666667342185974,
+    "impactTime": 0.820000011920929,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "cleric_idle",
+      "walk": "cleric_run",
+      "die": "cleric_defeated",
+      "hit": "cleric_knockback",
+      "skill": "cleric_skill_phase_1"
+    },
+    "gameplayPreserved": {
+      "skill": 300001,
+      "skill2": 0,
+      "frequency": 1700,
+      "attackRange": 3500,
+      "bulletType": 1003,
+      "bulletLink": "Prefab/Fight/FlyOrb/Healball"
+    }
+  },
+  {
+    "roleType": 1006,
+    "oldName": "超级法师",
+    "character": "magician",
+    "attackStages": [
+      {
+        "name": "magician_attack_cast_1",
+        "duration": 0.6000000238418579,
+        "events": [
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.5,
+            "name": "running_dust"
+          }
+        ]
+      },
+      {
+        "name": "magician_attack_release_1",
+        "duration": 0.46666666865348816,
+        "events": [
+          {
+            "time": 0.20000000298023224,
+            "name": "running_dust"
+          }
+        ]
+      },
+      {
+        "name": "magician_attack_backswing_1",
+        "duration": 0.3333333432674408,
+        "events": [
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.3333333432674408,
+            "name": "idle"
+          }
+        ]
+      }
+    ],
+    "attackLength": 1.4000000357627869,
+    "impactTime": 0.6200000238418579,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "magician_idle",
+      "walk": "magician_run",
+      "die": "magician_defeated",
+      "hit": "magician_knockback",
+      "skill": "magician_skill_phase_1"
+    },
+    "gameplayPreserved": {
+      "skill": 300002,
+      "skill2": 0,
+      "frequency": 1800,
+      "attackRange": 3500,
+      "bulletType": 1003,
+      "bulletLink": "Prefab/Fight/FlyOrb/Iceball"
+    }
+  },
+  {
+    "roleType": 1007,
+    "oldName": "超级骑兵",
+    "character": "paladin",
+    "attackStages": [
+      {
+        "name": "paladin_attack_1",
+        "duration": 0.8333333134651184,
+        "events": [
+          {
+            "time": 0,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0.20000000298023224,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.6000000238418579,
+            "name": "running_dust"
+          }
+        ]
+      }
+    ],
+    "attackLength": 0.8333333134651184,
+    "impactTime": 0.4166666567325592,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "paladin_idle",
+      "walk": "paladin_run",
+      "die": "paladin_defeated",
+      "hit": "paladin_knockback",
+      "skill": "paladin_skill_phase_1"
+    },
+    "gameplayPreserved": {
+      "skill": 0,
+      "skill2": 0,
+      "frequency": 1800,
+      "attackRange": 600,
+      "bulletType": 1005,
+      "bulletLink": "Prefab/Fight/FlyOrb/arrow"
+    }
+  },
+  {
+    "roleType": 1008,
+    "oldName": "超级投石车",
+    "character": "hunter",
+    "attackStages": [
+      {
+        "name": "hunter_shoot_arrow_charge_1",
+        "duration": 0.6000000238418579,
+        "events": []
+      },
+      {
+        "name": "hunter_shoot_arrow_shoot_1",
+        "duration": 0.4333333373069763,
+        "events": [
+          {
+            "time": 0,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.4000000059604645,
+            "name": "clear_particle"
+          }
+        ]
+      },
+      {
+        "name": "hunter_shoot_arrow_backswing_1",
+        "duration": 0.3333333432674408,
+        "events": []
+      }
+    ],
+    "attackLength": 1.366666704416275,
+    "impactTime": 0.6200000238418579,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "hunter_idle",
+      "walk": "hunter_run",
+      "die": "hunter_defeated",
+      "hit": "hunter_knockback",
+      "skill": "hunter_skill_phase_1"
+    },
+    "gameplayPreserved": {
+      "skill": 0,
+      "skill2": 0,
+      "frequency": 2000,
+      "attackRange": 4000,
+      "bulletType": 1001,
+      "bulletLink": "Prefab/Fight/FlyOrb/paodan"
+    }
+  },
+  {
+    "roleType": 1009,
+    "oldName": "超级阿壮",
+    "character": "bear",
+    "attackStages": [
+      {
+        "name": "bear_attack_1",
+        "duration": 0.6666666865348816,
+        "events": []
+      }
+    ],
+    "attackLength": 0.6666666865348816,
+    "impactTime": 0.3333333432674408,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "bear_idle",
+      "walk": "bear_run",
+      "die": "bear_defeated",
+      "hit": "bear_knockback",
+      "skill": "bear_attack_1"
+    },
+    "gameplayPreserved": {
+      "skill": 0,
+      "skill2": 0,
+      "frequency": 1300,
+      "attackRange": 900,
+      "bulletType": 1005,
+      "bulletLink": "Prefab/Fight/FlyOrb/arrow"
+    }
+  },
+  {
+    "roleType": 1010,
+    "oldName": "超级刺客",
+    "character": "assassin",
+    "attackStages": [
+      {
+        "name": "assassin_attack_1",
+        "duration": 0.5333333611488342,
+        "events": [
+          {
+            "time": 0,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0.13333334028720856,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.4000000059604645,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.5333333611488342,
+            "name": "clear_particle"
+          }
+        ]
+      }
+    ],
+    "attackLength": 0.5333333611488342,
+    "impactTime": 0.2666666805744171,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "assassin_idle",
+      "walk": "assassin_run",
+      "die": "assassin_defeated",
+      "hit": "assassin_knockback",
+      "skill": "assassin_skill_phase_1"
+    },
+    "gameplayPreserved": {
+      "skill": 0,
+      "skill2": 0,
+      "frequency": 1300,
+      "attackRange": 600,
+      "bulletType": 1005,
+      "bulletLink": "Prefab/Fight/FlyOrb/arrow"
+    }
+  },
+  {
+    "roleType": 1011,
+    "oldName": "超级雅典娜",
+    "character": "johanna",
+    "attackStages": [
+      {
+        "name": "johanna_attack_1",
+        "duration": 0.5333333611488342,
+        "events": [
+          {
+            "time": 0,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.13333334028720856,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.4000000059604645,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.5333333611488342,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0.5333333611488342,
+            "name": "idle"
+          }
+        ]
+      }
+    ],
+    "attackLength": 0.5333333611488342,
+    "impactTime": 0.2666666805744171,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "johanna_idle",
+      "walk": "johanna_run",
+      "die": "johanna_defeated",
+      "hit": "johanna_knockback",
+      "skill": "johanna_skill_phase_1"
+    },
+    "gameplayPreserved": {
+      "skill": 330001,
+      "skill2": 0,
+      "frequency": 2200,
+      "attackRange": 900,
+      "bulletType": 1005,
+      "bulletLink": "Prefab/Fight/FlyOrb/arrow"
+    }
+  },
+  {
+    "roleType": 1012,
+    "oldName": "超级关羽",
+    "character": "garroth",
+    "attackStages": [
+      {
+        "name": "garroth_attack_1",
+        "duration": 0.8333333134651184,
+        "events": [
+          {
+            "time": 0,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.2666666805744171,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.6000000238418579,
+            "name": "running_dust"
+          }
+        ]
+      }
+    ],
+    "attackLength": 0.8333333134651184,
+    "impactTime": 0.4166666567325592,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "garroth_idle",
+      "walk": "garroth_run",
+      "die": "garroth_defeated",
+      "hit": "garroth_knockback",
+      "skill": "garroth_skill_phase_1"
+    },
+    "gameplayPreserved": {
+      "skill": 330002,
+      "skill2": 0,
+      "frequency": 1600,
+      "attackRange": 500,
+      "bulletType": 1005,
+      "bulletLink": "Prefab/Fight/FlyOrb/arrow"
+    }
+  },
+  {
+    "roleType": 1013,
+    "oldName": "超级凯撒",
+    "character": "maxwell",
+    "attackStages": [
+      {
+        "name": "maxwell_attack_1",
+        "duration": 0.9666666388511658,
+        "events": [
+          {
+            "time": 0,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0.20000000298023224,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.6000000238418579,
+            "name": "running_dust"
+          }
+        ]
+      }
+    ],
+    "attackLength": 0.9666666388511658,
+    "impactTime": 0.4833333194255829,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "maxwell_idle",
+      "walk": "maxwell_run",
+      "die": "maxwell_defeated",
+      "hit": "maxwell_knockback",
+      "skill": "maxwell_skill_phase_1"
+    },
+    "gameplayPreserved": {
+      "skill": 330003,
+      "skill2": 0,
+      "frequency": 1200,
+      "attackRange": 500,
+      "bulletType": 1005,
+      "bulletLink": "Prefab/Fight/FlyOrb/arrow"
+    }
+  },
+  {
+    "roleType": 1014,
+    "oldName": "超级罗宾汉",
+    "character": "ranger",
+    "attackStages": [
+      {
+        "name": "ranger_shoot_arrow_charging_1",
+        "duration": 0.699999988079071,
+        "events": [
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.10000000149011612,
+            "name": "idle"
+          },
+          {
+            "time": 0.5333333611488342,
+            "name": "idle"
+          },
+          {
+            "time": 0.6333333253860474,
+            "name": "idle"
+          }
+        ]
+      },
+      {
+        "name": "ranger_shoot_arrow_1",
+        "duration": 0.4333333373069763,
+        "events": [
+          {
+            "time": 0.06666667014360428,
+            "name": "running_dust"
+          }
+        ]
+      },
+      {
+        "name": "ranger_shoot_arrow_backswing_1",
+        "duration": 0.3333333432674408,
+        "events": [
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.23333333432674408,
+            "name": "idle"
+          },
+          {
+            "time": 0.3333333432674408,
+            "name": "idle"
+          }
+        ]
+      }
+    ],
+    "attackLength": 1.4666666686534882,
+    "impactTime": 0.7199999880790711,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "ranger_idle",
+      "walk": "ranger_run",
+      "die": "ranger_defeated",
+      "hit": "ranger_knockback",
+      "skill": "ranger_skill_phase_1"
+    },
+    "gameplayPreserved": {
+      "skill": 330004,
+      "skill2": 0,
+      "frequency": 1500,
+      "attackRange": 3500,
+      "bulletType": 1003,
+      "bulletLink": "Prefab/Fight/FlyOrb/arrow"
+    }
+  },
+  {
+    "roleType": 1015,
+    "oldName": "超级查理",
+    "character": "leon",
+    "attackStages": [
+      {
+        "name": "leon_attack_1",
+        "duration": 0.800000011920929,
+        "events": [
+          {
+            "time": 0,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.20000000298023224,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.6000000238418579,
+            "name": "running_dust"
+          }
+        ]
+      }
+    ],
+    "attackLength": 0.800000011920929,
+    "impactTime": 0.4000000059604645,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "leon_idle",
+      "walk": "leon_run",
+      "die": "leon_defeated",
+      "hit": "leon_knockback",
+      "skill": "leon_skill_phase_1"
+    },
+    "gameplayPreserved": {
+      "skill": 330005,
+      "skill2": 330007,
+      "frequency": 1200,
+      "attackRange": 800,
+      "bulletType": 1005,
+      "bulletLink": "Prefab/Fight/FlyOrb/arrow"
+    }
+  },
+  {
+    "roleType": 1016,
+    "oldName": "超级贾诩",
+    "character": "sorcerer",
+    "attackStages": [
+      {
+        "name": "sorcerer_attack_charging_1",
+        "duration": 0.699999988079071,
+        "events": []
+      },
+      {
+        "name": "sorcerer_attack_release_1",
+        "duration": 0.5,
+        "events": [
+          {
+            "time": 0,
+            "name": "running_dust"
+          }
+        ]
+      },
+      {
+        "name": "sorcerer_attack_backswing_1",
+        "duration": 0.3333333432674408,
+        "events": []
+      }
+    ],
+    "attackLength": 1.5333333313465118,
+    "impactTime": 0.7199999880790711,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "sorcerer_idle",
+      "walk": "sorcerer_run",
+      "die": "sorcerer_defeated",
+      "hit": "sorcerer_knockback",
+      "skill": "sorcerer_skill_phase_1"
+    },
+    "gameplayPreserved": {
+      "skill": 330006,
+      "skill2": 0,
+      "frequency": 1800,
+      "attackRange": 3500,
+      "bulletType": 1003,
+      "bulletLink": "Prefab/Fight/FlyOrb/arrow"
+    }
+  },
+  {
+    "roleType": 1017,
+    "oldName": "超级步兵队",
+    "character": "bandit_melee",
+    "attackStages": [
+      {
+        "name": "bandit_melee_attack_1",
+        "duration": 0.8666666746139526,
+        "events": []
+      }
+    ],
+    "attackLength": 0.8666666746139526,
+    "impactTime": 0.4333333373069763,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "bandit_melee_idle",
+      "walk": "bandit_melee_run",
+      "die": "bandit_melee_defeated",
+      "hit": "bandit_melee_knockback",
+      "skill": "bandit_melee_attack_1"
+    },
+    "gameplayPreserved": {
+      "skill": 0,
+      "skill2": 0,
+      "frequency": 1700,
+      "attackRange": 500,
+      "bulletType": 1005,
+      "bulletLink": "Prefab/Fight/FlyOrb/arrow"
+    }
+  },
+  {
+    "roleType": 1018,
+    "oldName": "超级秦步兵",
+    "character": "gladiator",
+    "attackStages": [
+      {
+        "name": "gladiator_attack_1",
+        "duration": 0.8333333134651184,
+        "events": [
+          {
+            "time": 0,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.20000000298023224,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.6000000238418579,
+            "name": "running_dust"
+          }
+        ]
+      }
+    ],
+    "attackLength": 0.8333333134651184,
+    "impactTime": 0.4166666567325592,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "gladiator_idle",
+      "walk": "gladiator_run",
+      "die": "gladiator_defeated",
+      "hit": "gladiator_knockback",
+      "skill": "gladiator_skill_phase_1"
+    },
+    "gameplayPreserved": {
+      "skill": 0,
+      "skill2": 0,
+      "frequency": 1700,
+      "attackRange": 500,
+      "bulletType": 1005,
+      "bulletLink": "Prefab/Fight/FlyOrb/arrow"
+    }
+  },
+  {
+    "roleType": 1019,
+    "oldName": "超级重戟士",
+    "character": "berserker",
+    "attackStages": [
+      {
+        "name": "berserker_attack_1",
+        "duration": 0.8333333134651184,
+        "events": [
+          {
+            "time": 0,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.20000000298023224,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.6000000238418579,
+            "name": "running_dust"
+          }
+        ]
+      }
+    ],
+    "attackLength": 0.8333333134651184,
+    "impactTime": 0.4166666567325592,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "berserker_idle",
+      "walk": "berserker_run",
+      "die": "berserker_defeated",
+      "hit": "berserker_knockback",
+      "skill": "berserker_skill_phase_1"
+    },
+    "gameplayPreserved": {
+      "skill": 0,
+      "skill2": 0,
+      "frequency": 1700,
+      "attackRange": 500,
+      "bulletType": 1005,
+      "bulletLink": "Prefab/Fight/FlyOrb/arrow"
+    }
+  },
+  {
+    "roleType": 1020,
+    "oldName": "超级陌刀",
+    "character": "bandit_chief",
+    "attackStages": [
+      {
+        "name": "bandit_chief_attack_1",
+        "duration": 1.2000000476837158,
+        "events": []
+      }
+    ],
+    "attackLength": 1.2000000476837158,
+    "impactTime": 0.6000000238418579,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "bandit_chief_idle",
+      "walk": "bandit_chief_run",
+      "die": "bandit_chief_defeated",
+      "hit": "bandit_chief_knockback",
+      "skill": "bandit_chief_skill_channel"
+    },
+    "gameplayPreserved": {
+      "skill": 0,
+      "skill2": 0,
+      "frequency": 1700,
+      "attackRange": 500,
+      "bulletType": 1005,
+      "bulletLink": "Prefab/Fight/FlyOrb/arrow"
+    }
+  },
+  {
+    "roleType": 1021,
+    "oldName": "超级射声士",
+    "character": "sniper",
+    "attackStages": [
+      {
+        "name": "sniper_shoot_arrow_charge_1",
+        "duration": 0.6000000238418579,
+        "events": []
+      },
+      {
+        "name": "sniper_shoot_arrow_shoot_1",
+        "duration": 0.5,
+        "events": [
+          {
+            "time": 0,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.5,
+            "name": "clear_particle"
+          }
+        ]
+      },
+      {
+        "name": "sniper_shoot_arrow_backswing_1",
+        "duration": 0.4000000059604645,
+        "events": []
+      }
+    ],
+    "attackLength": 1.5000000298023224,
+    "impactTime": 0.6200000238418579,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "sniper_idle",
+      "walk": "sniper_run",
+      "die": "sniper_defeated",
+      "hit": "sniper_knockback",
+      "skill": "sniper_skill_phase_1"
+    },
+    "gameplayPreserved": {
+      "skill": 0,
+      "skill2": 0,
+      "frequency": 3000,
+      "attackRange": 4000,
+      "bulletType": 1001,
+      "bulletLink": "Prefab/Fight/FlyOrb/arrow"
+    }
+  },
+  {
+    "roleType": 1022,
+    "oldName": "超级草原射手",
+    "character": "sentinel",
+    "attackStages": [
+      {
+        "name": "sentinel_shoot_arrow_charging_1",
+        "duration": 0.699999988079071,
+        "events": []
+      },
+      {
+        "name": "sentinel_shoot_arrow_1",
+        "duration": 0.4333333373069763,
+        "events": [
+          {
+            "time": 0.10000000149011612,
+            "name": "running_dust"
+          }
+        ]
+      },
+      {
+        "name": "sentinel_shoot_arrow_backswing_1",
+        "duration": 0.3333333432674408,
+        "events": [
+          {
+            "time": 0,
+            "name": "idle"
+          },
+          {
+            "time": 0.23333333432674408,
+            "name": "idle"
+          },
+          {
+            "time": 0.3333333432674408,
+            "name": "idle"
+          }
+        ]
+      }
+    ],
+    "attackLength": 1.4666666686534882,
+    "impactTime": 0.7199999880790711,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "sentinel_idle",
+      "walk": "sentinel_run",
+      "die": "sentinel_defeated",
+      "hit": "sentinel_knockback",
+      "skill": "sentinel_skill_phase_1"
+    },
+    "gameplayPreserved": {
+      "skill": 0,
+      "skill2": 0,
+      "frequency": 3000,
+      "attackRange": 4000,
+      "bulletType": 1001,
+      "bulletLink": "Prefab/Fight/FlyOrb/arrow"
+    }
+  },
+  {
+    "roleType": 1023,
+    "oldName": "超级连弩飞军",
+    "character": "eventide_pirate_ranged",
+    "attackStages": [
+      {
+        "name": "eventide_pirate_ranged_charge",
+        "duration": 0.5666666626930237,
+        "events": []
+      },
+      {
+        "name": "eventide_pirate_ranged_shoot",
+        "duration": 0.46666666865348816,
+        "events": []
+      },
+      {
+        "name": "eventide_pirate_ranged_backswing",
+        "duration": 0.3333333432674408,
+        "events": []
+      }
+    ],
+    "attackLength": 1.3666666746139526,
+    "impactTime": 0.5866666626930237,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "eventide_pirate_ranged_idle",
+      "walk": "eventide_pirate_ranged_run",
+      "die": "eventide_pirate_ranged_defeated",
+      "hit": "eventide_pirate_ranged_knockback",
+      "skill": null
+    },
+    "gameplayPreserved": {
+      "skill": 0,
+      "skill2": 0,
+      "frequency": 3000,
+      "attackRange": 4000,
+      "bulletType": 1001,
+      "bulletLink": "Prefab/Fight/FlyOrb/arrow"
+    }
+  },
+  {
+    "roleType": 1024,
+    "oldName": "超级唐刀队",
+    "character": "rogue",
+    "attackStages": [
+      {
+        "name": "rogue_attack_1",
+        "duration": 0.5333333611488342,
+        "events": [
+          {
+            "time": 0,
+            "name": "clear_particle"
+          },
+          {
+            "time": 0.13333334028720856,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.4000000059604645,
+            "name": "running_dust"
+          },
+          {
+            "time": 0.5333333611488342,
+            "name": "clear_particle"
+          }
+        ]
+      }
+    ],
+    "attackLength": 0.5333333611488342,
+    "impactTime": 0.2666666805744171,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "rogue_idle",
+      "walk": "rogue_run",
+      "die": "rogue_defeated",
+      "hit": "rogue_knockback",
+      "skill": "rogue_skill_phase_1"
+    },
+    "gameplayPreserved": {
+      "skill": 0,
+      "skill2": 0,
+      "frequency": 1300,
+      "attackRange": 600,
+      "bulletType": 1005,
+      "bulletLink": "Prefab/Fight/FlyOrb/arrow"
+    }
+  },
+  {
+    "roleType": 1025,
+    "oldName": "超级虎豹骑",
+    "character": "infernal_garroth",
+    "attackStages": [
+      {
+        "name": "infernal_garroth_attack_1",
+        "duration": 1.3666666746139526,
+        "events": []
+      }
+    ],
+    "attackLength": 1.3666666746139526,
+    "impactTime": 0.6833333373069763,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "infernal_garroth_idle",
+      "walk": "infernal_garroth_run",
+      "die": "infernal_garroth_defeated",
+      "hit": "infernal_garroth_knockback",
+      "skill": "infernal_garroth_attack_1"
+    },
+    "gameplayPreserved": {
+      "skill": 0,
+      "skill2": 0,
+      "frequency": 1300,
+      "attackRange": 600,
+      "bulletType": 1005,
+      "bulletLink": "Prefab/Fight/FlyOrb/arrow"
+    }
+  },
+  {
+    "roleType": 1026,
+    "oldName": "超级秦王破阵",
+    "character": "warrior_infernal",
+    "attackStages": [
+      {
+        "name": "warrior_infernal_attack_1",
+        "duration": 0.800000011920929,
+        "events": [
+          {
+            "time": 0,
+            "name": "attack"
+          },
+          {
+            "time": 0.7666666507720947,
+            "name": "attack"
+          },
+          {
+            "time": 0.7666666507720947,
+            "name": "running_dust"
+          }
+        ]
+      }
+    ],
+    "attackLength": 0.800000011920929,
+    "impactTime": 0.4000000059604645,
+    "impactSource": "explicit release boundary / single-clip midpoint fallback",
+    "actions": {
+      "idle": "warrior_infernal_idle",
+      "walk": "warrior_infernal_run",
+      "die": "warrior_infernal_defeated",
+      "hit": "warrior_infernal_knockback",
+      "skill": "warrior_infernal_attack_1"
+    },
+    "gameplayPreserved": {
+      "skill": 0,
+      "skill2": 0,
+      "frequency": 1300,
+      "attackRange": 600,
+      "bulletType": 1005,
+      "bulletLink": "Prefab/Fight/FlyOrb/arrow"
+    }
+  }
+]

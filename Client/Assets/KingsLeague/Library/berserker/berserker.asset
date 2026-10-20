@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d72f85c9b514709b9285e6e36839a01, type: 3}
+  m_Name: berserker
+  m_EditorClassIdentifier: 
+  characterId: berserker
+  displayName: Berserker
+  category: Character
+  skeletonBinary: {fileID: 4900000, guid: 2b30be091e3450bdbce4c7f8e774c627, type: 3}
+  atlasFiles:
+  - {fileID: 4900000, guid: ca13385ca39d59478bd07796c0db3252, type: 3}
+  textures:
+  - {fileID: 2800000, guid: 5198c3960cdf541791560ac95205a73f, type: 3}
+  material: {fileID: 2100000, guid: 1d72f85c9b514709b9285e6e36839a03, type: 2}
+  scale: 0.01

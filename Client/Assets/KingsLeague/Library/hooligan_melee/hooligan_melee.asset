@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d72f85c9b514709b9285e6e36839a01, type: 3}
+  m_Name: hooligan_melee
+  m_EditorClassIdentifier: 
+  characterId: hooligan_melee
+  displayName: Hooligan Melee
+  category: Character
+  skeletonBinary: {fileID: 4900000, guid: 70be1fc8d0175794a27dffde1da195f2, type: 3}
+  atlasFiles:
+  - {fileID: 4900000, guid: 5f8b41a468985c318512d9aceea41193, type: 3}
+  textures:
+  - {fileID: 2800000, guid: cd4005a9441950f59171064213c4d507, type: 3}
+  material: {fileID: 2100000, guid: 1d72f85c9b514709b9285e6e36839a03, type: 2}
+  scale: 0.01

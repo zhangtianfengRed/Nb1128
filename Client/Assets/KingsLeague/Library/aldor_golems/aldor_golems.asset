@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d72f85c9b514709b9285e6e36839a01, type: 3}
+  m_Name: aldor_golems
+  m_EditorClassIdentifier: 
+  characterId: aldor_golems
+  displayName: Aldor Golems
+  category: Character
+  skeletonBinary: {fileID: 4900000, guid: bd27b834dcda5f72a13358741de4bd9f, type: 3}
+  atlasFiles:
+  - {fileID: 4900000, guid: 8d4900776ed659959ad900b084c2df60, type: 3}
+  - {fileID: 4900000, guid: 86881c5efb0253178e082fbd723748d0, type: 3}
+  textures:
+  - {fileID: 2800000, guid: 183879b1f0a655c5a166071b447c3d64, type: 3}
+  - {fileID: 2800000, guid: 9506fa7480fb5a95a7925a330d923b63, type: 3}
+  material: {fileID: 2100000, guid: 1d72f85c9b514709b9285e6e36839a03, type: 2}
+  scale: 0.01

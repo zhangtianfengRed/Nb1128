@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d72f85c9b514709b9285e6e36839a01, type: 3}
+  m_Name: sella_avatar
+  m_EditorClassIdentifier: 
+  characterId: sella_avatar
+  displayName: Sella Avatar
+  category: Portrait
+  skeletonBinary: {fileID: 4900000, guid: 03761618da6b5c4eabd98ca8f5e9b163, type: 3}
+  atlasFiles:
+  - {fileID: 4900000, guid: 50e9e66ba04c52eb83633ac3497b88bc, type: 3}
+  textures:
+  - {fileID: 2800000, guid: 7a78139a15f1509b8f9fd3e7855612ae, type: 3}
+  material: {fileID: 2100000, guid: 1d72f85c9b514709b9285e6e36839a03, type: 2}
+  scale: 0.01

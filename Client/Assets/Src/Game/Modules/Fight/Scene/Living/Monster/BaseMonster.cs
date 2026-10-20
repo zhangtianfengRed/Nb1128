@@ -19,6 +19,7 @@ public class BaseMonster : BaseLiving
     private Rigidbody rb;
     private BadNorthReusable.BadNorthBattleAnimator badNorthAnimation;
     private BadNorthReusable.BattleUnitTint battleTint;
+    private KingsLeague.KingsLeagueBattleAnimator kingsLeagueAnimation;
     // private Vector3 currPos;
 
     public override void Show()
@@ -27,6 +28,7 @@ public class BaseMonster : BaseLiving
         FightMgr.Instance.AddLife(this);
         this.OnChangeOrder();
         if (battleTint != null) battleTint.Apply(this.Camp == ERoleCamp.A);
+        if (kingsLeagueAnimation != null) kingsLeagueAnimation.SetTeam(this.Camp == ERoleCamp.A);
         // this.OnChangeHpBar(null);
 
         // this.SetState(EFightRoleState.Run);
@@ -39,6 +41,7 @@ public class BaseMonster : BaseLiving
         base.Hide();
         FightMgr.Instance.RemoveLife(this);
         this.transform.DOKill();
+        if (kingsLeagueAnimation != null) kingsLeagueAnimation.Cancel();
         // this.spineAnimation.Hide();
     }
     /// <summary>
@@ -58,6 +61,7 @@ public class BaseMonster : BaseLiving
     protected override void InitAnimation()
     {
         badNorthAnimation = GetComponentInChildren<BadNorthReusable.BadNorthBattleAnimator>(true);
+        kingsLeagueAnimation = GetComponentInChildren<KingsLeague.KingsLeagueBattleAnimator>(true);
         if (body != null)
         {
             battleTint = body.GetComponent<BadNorthReusable.BattleUnitTint>();
@@ -73,7 +77,8 @@ public class BaseMonster : BaseLiving
         SkeletonAnimation skeletonAnimation = this.gameObject.GetComponentInChildren<SkeletonAnimation>(true);
         SkeletonGraphic skeletonGraphic = skeletonAnimation == null ? this.gameObject.GetComponentInChildren<SkeletonGraphic>(true) : null;
         Animator unityAnimator = null;
-        Component animationComponent = skeletonAnimation != null ? (Component)skeletonAnimation : skeletonGraphic;
+        Component animationComponent = kingsLeagueAnimation != null ? (Component)kingsLeagueAnimation
+            : skeletonAnimation != null ? (Component)skeletonAnimation : skeletonGraphic;
         if (animationComponent == null)
         {
             unityAnimator = this.gameObject.GetComponentInChildren<Animator>(true);
@@ -121,6 +126,12 @@ public class BaseMonster : BaseLiving
             this.animator = animatorObj.AddComponent<MonsterAnimator>();
         }
         this.animator.Init();
+        kingsLeagueAnimation = animatorObj.GetComponent<KingsLeague.KingsLeagueBattleAnimator>();
+        if (kingsLeagueAnimation != null)
+        {
+            var soldier = livingData as SoliderData;
+            kingsLeagueAnimation.SetTeam((soldier != null ? soldier.camp : Camp) == ERoleCamp.A);
+        }
         badNorthAnimation = animatorObj.GetComponent<BadNorthReusable.BadNorthBattleAnimator>();
         this.animator.SetAttackBack(this.OnStartAttack);
 
@@ -335,6 +346,11 @@ public class BaseMonster : BaseLiving
     /// </summary>
     private void OnChangeSpriteRenderer(Color color)
     {
+        if (kingsLeagueAnimation != null)
+        {
+            kingsLeagueAnimation.ApplyEffect(color);
+            return;
+        }
         if (battleTint != null)
         {
             battleTint.ApplyEffect(color);
@@ -351,7 +367,7 @@ public class BaseMonster : BaseLiving
 
     protected override void OnChangeAngles(Vector2 dir)
     {
-        if (badNorthAnimation == null)
+        if (badNorthAnimation == null && kingsLeagueAnimation == null)
         {
             base.OnChangeAngles(dir);
             return;
@@ -360,7 +376,8 @@ public class BaseMonster : BaseLiving
         Vector3 size = livingData.originBodySize;
         size.x = Mathf.Abs(size.x) * (dir.x < 0f ? -1f : 1f);
         body.localScale = size;
-        badNorthAnimation.SetDirection(dir);
+        if (badNorthAnimation != null) badNorthAnimation.SetDirection(dir);
+        if (kingsLeagueAnimation != null) kingsLeagueAnimation.SetDirection(dir);
     }
 
     protected override void OnMove(float deltaTime)
@@ -467,6 +484,7 @@ public class BaseMonster : BaseLiving
     public override Vector3 GetAttPos()//攻擊點
     {
         Vector3 nativeOrigin;
+        if (kingsLeagueAnimation != null && kingsLeagueAnimation.TryGetShotOrigin(out nativeOrigin)) return nativeOrigin;
         if (badNorthAnimation != null && badNorthAnimation.TryGetShotOrigin(out nativeOrigin)) return nativeOrigin;
         return this.body.Find("attPoint").position;
     }

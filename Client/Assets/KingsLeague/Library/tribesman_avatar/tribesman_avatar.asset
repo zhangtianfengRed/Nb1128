@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d72f85c9b514709b9285e6e36839a01, type: 3}
+  m_Name: tribesman_avatar
+  m_EditorClassIdentifier: 
+  characterId: tribesman_avatar
+  displayName: Tribesman Avatar
+  category: Portrait
+  skeletonBinary: {fileID: 4900000, guid: dc5acc03861a5050aa0b89fa632a8980, type: 3}
+  atlasFiles:
+  - {fileID: 4900000, guid: 6f41bbdbac105f5bb4392be276ccdfd6, type: 3}
+  textures:
+  - {fileID: 2800000, guid: de41306f0a7b56a4ad42cae6c5b2b5ae, type: 3}
+  material: {fileID: 2100000, guid: 1d72f85c9b514709b9285e6e36839a03, type: 2}
+  scale: 0.01
