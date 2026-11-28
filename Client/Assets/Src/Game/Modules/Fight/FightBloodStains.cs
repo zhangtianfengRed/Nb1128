@@ -8,7 +8,7 @@ public sealed class FightBloodStains : MonoBehaviour
     private const int GroundDecalOrder = 1;
 
     [SerializeField] private Sprite[] stains;
-    [SerializeField] private Color tint = new Color(0.48f, 0.12f, 0.15f, 0.68f);
+    [SerializeField] private Color tint = new Color(0f, 0f, 0f, 0.68f);
 
     private readonly List<SpriteRenderer> pool = new List<SpriteRenderer>(Capacity);
     // Decal variation must never advance the battle's random sequence.
