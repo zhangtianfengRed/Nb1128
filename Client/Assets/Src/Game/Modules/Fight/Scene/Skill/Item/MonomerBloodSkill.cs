@@ -37,6 +37,10 @@ public class MonomerBloodSkill : BaseSkill
         this.data.isSkill = true;
         float hurtVal = this.data.hurtVal;
         hurtVal *= this.data.Ref.para1 / 100f;
+        var affixes = FightMgr.Instance?.affixMgr;
+        AffixRef bonus = affixes?.GetScopedBattleAffix(this.data.fromTarget, EAffixEffectType.AddHealingPercent);
+        if (bonus != null)
+            hurtVal *= 1f + bonus.effectPara1 / 1000f;
         // if (NumberUtils.GetSuccessProbability(this.data.Ref.para1))
         // {
         //     val *= this.data.Ref.para2 / 100f;
@@ -46,13 +50,21 @@ public class MonomerBloodSkill : BaseSkill
         val.floatType = EFloatType.JiaXue;
         // val.soundType = this.data.Ref.para2;
 
-        this.data.target.ChangeHp(val);
+        var recipient = this.data.target;
+        float previousHp = recipient.LifeData.currHP;
+        recipient.ChangeHp(val);
+        float restoredHp = recipient.LifeData.currHP - previousHp;
+        if (restoredHp > 0f)
+        {
+            AffixRef shield = affixes?.GetScopedBattleAffix(this.data.fromTarget, EAffixEffectType.HealingShieldPercent);
+            if (shield != null)
+                FightMgr.Instance?.finalStarSkills.ApplyShield(recipient,
+                    restoredHp * shield.effectPara1 / 1000f, shield.effectPara2 / 1000f);
+        }
         // Native Priest recovery is presentation only and follows an actual
         // heal. Keep the existing skill as the sole owner of HP/cooldown rules.
         if (this.data.fromTarget != null)
         {
-            var nativeAnimator = this.data.fromTarget.GetComponentInChildren<BadNorthReusable.BadNorthBattleAnimator>();
-            if (nativeAnimator != null) nativeAnimator.NotifyHealPerformed();
             var kingsLeagueAnimator = this.data.fromTarget.GetComponentInChildren<KingsLeague.KingsLeagueBattleAnimator>();
             if (kingsLeagueAnimator != null) kingsLeagueAnimator.NotifyHealPerformed();
         }

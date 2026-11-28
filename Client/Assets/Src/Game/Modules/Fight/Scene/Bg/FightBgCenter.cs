@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
 
@@ -19,8 +18,6 @@ public class FightBgCenter : BaseFightCenter
     private FightBgBox itemA;
     private FightBgBox itemB;
     private FightBgItemDrag itemDrag;
-    private Sprite originalMapSprite;
-    private Vector3 originalMapScale;
     // 效果地块批量结算状态：开战同帧结算全部效果地块，召唤落地后再开打。
     // cardBatchRunning=true 期间，OnStartNextCard 事件（召唤落地回调/卡牌跳过通知）一律忽略。
     private bool cardBatchRunning;
@@ -33,7 +30,6 @@ public class FightBgCenter : BaseFightCenter
     {
         base.Init();
         this.parent = this.transform.Find("Map").gameObject;
-        this.RandomizeBattleMapBackground();
         this.mapData.fightBgData.dragPoint = this.parent.transform.Find("dragPoint").position;
 
         this.leftTF = this.parent.transform.Find("Zhalan/Left");
@@ -60,61 +56,6 @@ public class FightBgCenter : BaseFightCenter
         this.itemDrag.Init();
     }
 
-    private string[] mapKeys = new string[]
-    {
-        "Assets/AddressablesContent/GUI/Icon/Maps/battle_map_autumn_orchard.jpg",
-        "Assets/AddressablesContent/GUI/Icon/Maps/battle_map_bamboo_courtyard.jpg",
-        "Assets/AddressablesContent/GUI/Icon/Maps/battle_map_beach_festival.jpg",
-        "Assets/AddressablesContent/GUI/Icon/Maps/battle_map_candy_castle.jpg",
-        "Assets/AddressablesContent/GUI/Icon/Maps/battle_map_canyon_ruins.jpg",
-        "Assets/AddressablesContent/GUI/Icon/Maps/battle_map_clockwork_workshop.jpg",
-        "Assets/AddressablesContent/GUI/Icon/Maps/battle_map_cloud_temple.jpg",
-        "Assets/AddressablesContent/GUI/Icon/Maps/battle_map_emerald_forest.jpg",
-        "Assets/AddressablesContent/GUI/Icon/Maps/battle_map_ghost_swamp.jpg",
-        "Assets/AddressablesContent/GUI/Icon/Maps/battle_map_ice_fortress.jpg",
-        "Assets/AddressablesContent/GUI/Icon/Maps/battle_map_mushroom_garden.jpg",
-        "Assets/AddressablesContent/GUI/Icon/Maps/battle_map_pirate_cove.jpg",
-        "Assets/AddressablesContent/GUI/Icon/Maps/battle_map_starlight_ruins.jpg",
-        "Assets/AddressablesContent/GUI/Icon/Maps/battle_map_sunlit_harbor.jpg",
-        "Assets/AddressablesContent/GUI/Icon/Maps/battle_map_volcanic_citadel.jpg"
-    };
-    
-    /// <summary>
-    /// Selects a fresh battle map whenever a fight scene is created.  The assets
-    /// live under a Resources folder so adding a new map only requires dropping
-    /// another texture into GUI/Fight/Img/Maps.
-    /// </summary>
-    private async Task RandomizeBattleMapBackground()
-    {
-        var targetMaps = mapKeys[Random.Range(0, mapKeys.Length)];
-        var selected = await ResMgr.Instance.GetOrLoadAddressableAsync<Texture2D>(targetMaps);
-
-        SpriteRenderer renderer = this.parent.transform.Find("bg")?.GetComponent<SpriteRenderer>();
-        
-        if (this.originalMapSprite == null)
-        {
-            this.originalMapSprite = renderer.sprite;
-            this.originalMapScale = renderer.transform.localScale;
-        }
-
-        Sprite randomizedSprite = Sprite.Create(
-            selected,
-            new Rect(0f, 0f, selected.width, selected.height),
-            new Vector2(0.5f, 0.5f),
-            100f);
-        renderer.sprite = randomizedSprite;
-
-        if (this.originalMapSprite != null &&
-            randomizedSprite.bounds.size.x > 0f &&
-            randomizedSprite.bounds.size.y > 0f)
-        {
-            renderer.transform.localScale = new Vector3(
-                this.originalMapScale.x * this.originalMapSprite.bounds.size.x / randomizedSprite.bounds.size.x,
-                this.originalMapScale.y * this.originalMapSprite.bounds.size.y / randomizedSprite.bounds.size.y,
-                this.originalMapScale.z);
-        }
-    }
-    
     public override void Show()
     {
         RemoveOwnedEvents();

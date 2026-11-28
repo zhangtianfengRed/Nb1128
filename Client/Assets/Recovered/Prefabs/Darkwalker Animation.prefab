@@ -1,0 +1,302 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1000
+GameObject:
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4000}
+  - component: {fileID: 212000}
+  - component: {fileID: 114000}
+  m_Layer: 0
+  m_Name: "Darkwalker Animation"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!4 &4000
+Transform:
+  m_GameObject: {fileID: 1000}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+--- !u!212 &212000
+SpriteRenderer:
+  m_GameObject: {fileID: 1000}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_Sprite: {fileID: 21300000, guid: 71d221025eb4027ade45f3f4195a5b76, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+--- !u!114 &114000
+MonoBehaviour:
+  m_GameObject: {fileID: 1000}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: d1f3b018555c0c439f56412577dbaba8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  playOnEnable: 1
+  defaultClip: 0
+  clips:
+  - name: "Attack"
+    fps: 20
+    wrapMode: 2
+    loopStart: 0
+    frames:
+    - sprite: {fileID: 21300000, guid: 71d221025eb4027ade45f3f4195a5b76, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: f5c41627973250026e051b82a74b1e40, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: 85b7e24064bb9f1d582a0438d5aaa759, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: cabdb5788e52d3a8cab11406b5068eba, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: 890f45733556a46a29d939974e18a251, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: 7beb1ec392784b54d496ad50e480b21d, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: 14bee1423869ba262a762dbb92dc38ae, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: beb962abea22cfae771c60415fe65994, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: e7bf0a3aee3f19f3001b14243c967a1a, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: e7bf0a3aee3f19f3001b14243c967a1a, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: e7bf0a3aee3f19f3001b14243c967a1a, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: e7bf0a3aee3f19f3001b14243c967a1a, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: e7bf0a3aee3f19f3001b14243c967a1a, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: e7bf0a3aee3f19f3001b14243c967a1a, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: e7bf0a3aee3f19f3001b14243c967a1a, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: e7bf0a3aee3f19f3001b14243c967a1a, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: e7bf0a3aee3f19f3001b14243c967a1a, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: e7bf0a3aee3f19f3001b14243c967a1a, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: e7bf0a3aee3f19f3001b14243c967a1a, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: baca12c2164fe9b42720d06cb78fbc3b, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: 04e89e1244c196296d7a4ffe72c1245f, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: 4f375a99e370ac7a0cdc6d22c1c31c79, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: aa3a11e05415003e787ea7031376b2a4, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: ea753f1b14139c02c5ba7f1b4a8880a4, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: 6766c8c97d34981ce9fd6e4cf5b3a7ff, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: 40a9265e17c5f9d1d517f097b7f4a53b, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+  - name: "Defeated"
+    fps: 10
+    wrapMode: 2
+    loopStart: 0
+    frames:
+    - sprite: {fileID: 21300000, guid: 68e2107bf24bdd7e9fe9e0042a69853e, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: 850ad3bfc411586d2111df4210d4047e, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: bfc481eebcbdd32ec748bbbf34baa565, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: 22df3369142491fdcb55cbee2bf00856, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: e0afae1efc7e9da83ab025cb87ba6dbd, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: 733379a5176493aecfa279fbbdb287c4, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+  - name: "Hit"
+    fps: 15
+    wrapMode: 6
+    loopStart: 0
+    frames:
+    - sprite: {fileID: 21300000, guid: 42cd3c561e88f2a1bb31e8173cf837a0, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+  - name: "Walk"
+    fps: 10
+    wrapMode: 0
+    loopStart: 0
+    frames:
+    - sprite: {fileID: 21300000, guid: 861242cd6765bb4522b81370d4ea57a4, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: 388591ae0fea523cdb5859d40ae2fd17, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: cffd1bf8b83d0065c02aab177d9e8526, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: 40048bc04265bff6e6cbc93766a05f20, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: 7ac64ea3edbe4c796b88a0d05a9eb925, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: 59e3a70a75c6b0e2e3edf2c40ddc7f23, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: f20d1e8d99801b520864ebf0445dd603, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: da180c379c1cfa76a298e875d3aaabb4, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+  - name: "Idle"
+    fps: 5
+    wrapMode: 0
+    loopStart: 0
+    frames:
+    - sprite: {fileID: 21300000, guid: e4fa50195bb4d619c3ce7f0b641d1a4c, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: dff42f8ecb60090a66ff1ec521698986, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: 3d8ded54579dd3d55104d9d98d8b21b5, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: 5461bdc2a949412ebd38bd7c29e8e1c5, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0
+    - sprite: {fileID: 21300000, guid: aff7dd9a53b1b64f48e97ae8d85e86cf, type: 3}
+      triggerEvent: 0
+      eventInfo: ""
+      eventInt: 0
+      eventFloat: 0

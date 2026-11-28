@@ -43,7 +43,7 @@ public class EnemyFindTarget
         for (int i = 0; i < len; i++)
         {
             living = livings[i];
-            if (Vector2.Distance(living.transform.position, vector3) <= area)
+            if (living != null && living.IsCanBeAtt() && Vector2.Distance(living.transform.position, vector3) <= area)
             {
                 targets.Add(living);
             }
@@ -67,7 +67,7 @@ public class EnemyFindTarget
         for (int i = 0; i < len; i++)
         {
             living = livings[i];
-            if (!living.IsCanBeAtt())
+            if (living == null || !living.IsCanBeAtt())
             {
                 continue;
             }
@@ -92,7 +92,7 @@ public class EnemyFindTarget
     }
     public BaseLiving GetTarget(BaseLiving a)
     {
-        return this.GetTarget(a, this.GeAntagonistLiving(a.Camp));
+        return a == null ? null : this.GetTarget(a, this.GeAntagonistLiving(a.Camp));
     }
     /// <summary>
     /// 获取所有范围的怪并由近到远排序
@@ -100,6 +100,8 @@ public class EnemyFindTarget
     public BaseLiving GetTarget(BaseLiving a, List<BaseLiving> listB)
     {
         BaseLiving targetRole = null;
+
+        if (a == null || a.livingData == null || listB == null) return null;
 
         ETargetType targetType = a.livingData.targetType;
         switch (targetType)
@@ -157,7 +159,7 @@ public class EnemyFindTarget
         for (int j = 0; j < len1; j++)
         {
             b = listB[j];
-            if (!b.IsCanBeAtt())
+            if (b == null || !b.IsCanBeAtt())
             {
                 continue;
             }
@@ -203,7 +205,7 @@ public class EnemyFindTarget
         for (int j = 0; j < len1; j++)
         {
             b = listB[j];
-            if (!b.IsCanBeAtt())
+            if (b == null || !b.IsCanBeAtt())
             {
                 continue;
             }
@@ -253,7 +255,7 @@ public class EnemyFindTarget
         for (int j = 0; j < len1; j++)
         {
             b = listB[j];
-            if (!b.IsCanBeAtt())
+            if (b == null || !b.IsCanBeAtt())
             {
                 continue;
             }
@@ -298,7 +300,7 @@ public class EnemyFindTarget
         for (int j = 0; j < len1; j++)
         {
             b = listB[j];
-            if (!b.IsCanBeAtt())
+            if (b == null || !b.IsCanBeAtt())
             {
                 continue;
             }
@@ -335,7 +337,7 @@ public class EnemyFindTarget
         for (int j = 0; j < len1; j++)
         {
             b = listB[j];
-            if (!b.IsCanBeAtt())
+            if (b == null || !b.IsCanBeAtt())
             {
                 continue;
             }
@@ -364,7 +366,7 @@ public class EnemyFindTarget
         for (int j = 0; j < len1; j++)
         {
             b = listB[j];
-            if (!b.IsCanBeAtt())
+            if (b == null || !b.IsCanBeAtt())
             {
                 continue;
             }
@@ -402,7 +404,7 @@ public class EnemyFindTarget
         for (int j = 0; j < len1; j++)
         {
             b = listB[j];
-            if (!b.IsCanBeAtt())
+            if (b == null || !b.IsCanBeAtt())
             {
                 continue;
             }
@@ -547,7 +549,7 @@ public class EnemyFindTarget
         for (int i = 0; i < len; i++)
         {
             a = livings[i];
-            if (a.State == EFightRoleState.Die)
+            if (a == null || a.State == EFightRoleState.Die)
             {
                 continue;
             }

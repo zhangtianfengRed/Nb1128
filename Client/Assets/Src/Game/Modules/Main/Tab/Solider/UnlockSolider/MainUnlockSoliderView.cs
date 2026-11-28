@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Collections;
 using System;
 using System.Threading.Tasks;
@@ -124,64 +124,29 @@ public class MainUnlockSoliderView : BaseView
         {
             this.desTxt.text = soliderRef.name + "\n<size=28><color=#FFE9A8>已加入英雄卡池</color></size>";
         }
-        // if (this.roleObj != null)
-        // {
-        //     return;
-        // }
-        string url = soliderRef.link;
-        this.roleLoadToken++;
-        int token = this.roleLoadToken;
-        if (string.IsNullOrEmpty(url))
-        {
-            this.FinishRoleLoad(token);
-            return;
-        }
-        this.InitRoleAsync(soliderRef, url, token);
+        int token = ++roleLoadToken;
+        this.InitRoleAsync(soliderRef, token);
     }
 
-    private async void InitRoleAsync(SoliderRef soliderRef, string url, int token)
+    private async void InitRoleAsync(SoliderRef soliderRef, int token)
     {
-        try
+        bool IsCurrent() => this != null && token == roleLoadToken && gameObject.activeInHierarchy;
+        GameObject image = await RecoveredRoleImage.CreateAsync(box.Find("RoleBox"), soliderRef.soliderType,
+            soliderRef.level, new Vector2(360f, 360f), new Vector2(0f, 125f), false, IsCurrent);
+        if (!IsCurrent()) { if (image != null) Destroy(image); return; }
+        roleObj = image;
+        if (image == null)
         {
-            GameObject prefab = await ResMgr.Instance.GetOrLoadAddressableAsync<GameObject>(url);
-            if (token != this.roleLoadToken || this == null || this.gameObject == null || !this.gameObject.activeInHierarchy)
-            {
-                return;
-            }
-
-            GameObject preview = BadNorthUIPreview.Create(prefab, url, this.box.Find("RoleBox"), new Vector2(360f, 360f), new Vector2(0f, 125f));
-            if (preview != null)
-            {
-                this.roleObj = preview;
-                this.PlayCelebrationEnter(preview.transform, token);
-                return;
-            }
-            GameObject obj = UIMgr.Instance.AddPrefab(url, this.box.Find("RoleBox").gameObject);
-        // obj.transform.localScale = Vector3.one * 100;
-        // obj.transform.localScale *= 300;
-
-        obj.transform.localPosition = new Vector3(0, 0, 300);
-        obj.AddComponent<SortingGroup>().sortingOrder = 10;
-
-        FunctionUtils.SetLayerContainsChildren(obj.transform, FightEnum.UI);
-        this.PlayRoleIdleAnimation(obj);
-
-        // Transform spear = obj.transform.Find("body/Ani/GreenGoblin_Body/WeaponSocket/spear");
-        // if (spear != null)
-        //     spear.transform.localPosition = Vector3.zero;
-        // SpriteRenderer[] sprites = obj.GetComponentsInChildren<SpriteRenderer>();
-        // foreach (var item in sprites)
-        // {
-        //     item.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
-        // }
-        this.roleObj = obj;
-        this.PlayCelebrationEnter(obj.transform, token);
+            FinishRoleLoad(token);
+            return;
         }
-        catch (Exception e)
-        {
-            Debug.LogError($"MainUnlockSoliderView.InitRoleAsync 加载失败 url={url}, err={e}");
-            this.FinishRoleLoad(token);
-        }
+
+        Transform roleTransform = image.transform;
+        Vector3 scale = roleTransform.localScale;
+        scale.x = 0.01f;
+        scale.y = 0.01f;
+        roleTransform.localScale = scale;
+        PlayCelebrationEnter(roleTransform, token);
     }
 
     private void PlayRoleIdleAnimation(GameObject role)
@@ -233,16 +198,17 @@ public class MainUnlockSoliderView : BaseView
             RectTransform rect = titleObj.transform as RectTransform;
             rect.anchorMin = Vector2.zero;
             rect.anchorMax = Vector2.one;
-            // 飘带主体的视觉重心略低于 Rect 几何中心，标题向下微调到视觉中心。
-            rect.anchoredPosition = new Vector2(0f, -10f);
+            // 飘带中央布面高于整张 Sprite 的几何中心。
+            rect.anchoredPosition = new Vector2(0f, 16f);
             rect.sizeDelta = Vector2.zero;
         }
+        this.titleTxt.alignment = TextAlignmentOptions.Center;
         this.titleTxt.text = "恭喜解锁";
         this.titleTxt.fontSize = 52f;
         this.titleTxt.enableAutoSizing = true;
         this.titleTxt.fontSizeMin = 30f;
         this.titleTxt.fontSizeMax = 56f;
-        this.titleTxt.color = new Color(1f, 0.96f, 0.78f, 1f);
+        this.titleTxt.color = new Color32(77, 36, 49, 255);
         this.titleTxt.raycastTarget = false;
         this.bannerCanvasGroup = this.celebrationBanner.GetComponent<CanvasGroup>();
         if (this.bannerCanvasGroup == null)

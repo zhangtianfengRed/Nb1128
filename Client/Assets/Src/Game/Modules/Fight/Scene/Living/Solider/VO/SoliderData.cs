@@ -19,20 +19,40 @@ public class SoliderData : LivingData
     public int maxNum;//单格子上限
     public string linkUrl;//
     public List<SkillRef> skillRefs;
+    public bool isKillReinforcement;
 
     public override void Init()
     {
         base.Init();
         this.skillRefs = new List<SkillRef>();
     }
+    public const int StarSquadSize = 6;
+    private const int SwordsmanType = 1001;
+    public bool IsFinalStar => IsFinalStarRef(this.Ref);
+    public bool FusionSkillPending { get; set; }
+    private static bool IsFinalStarRef(SoliderRef reference) => reference != null && !reference.isHero && reference.quality >= 3;
+    public static bool IsStarSingleton(SoliderRef reference, ERoleCamp camp) => IsFinalStarRef(reference)
+        || (reference != null && !reference.isHero && reference.quality == 2
+            && (camp == ERoleCamp.A || (camp == ERoleCamp.B && reference.soliderType != SwordsmanType)));
+    public static int GetStarStatMultiplier(SoliderRef reference, ERoleCamp camp) => IsStarSingleton(reference, camp) ? StarSquadSize : 1;
+    public static int GetCellCapacity(SoliderRef reference, ERoleCamp camp)
+    {
+        if (IsStarSingleton(reference, camp))
+            return 1;
+        if (camp == ERoleCamp.A && !reference.isHero && reference.quality == 1)
+            return StarSquadSize;
+        return reference.maxNum;
+    }
+    private int StarStatMultiplier => GetStarStatMultiplier(this.Ref, this.camp);
+
     public virtual void SetRef(SoliderRef Ref)
     {
         this.Ref = Ref;
         this.RefId = Ref.id;
-        this.hp = Ref.hp;
+        this.hp = Ref.hp * this.StarStatMultiplier;
         // this.def = Ref.def;
-        this.att = Ref.att;
-        this.baseAtt = Ref.att;
+        this.att = Ref.att * this.StarStatMultiplier;
+        this.baseAtt = this.att;
         this.currMoveSpeed = this.moveSpeed = Ref.moveSpeed / 1000f * NumberUtils.GetRange(0.95f, 1.05f);
 
         this.SetBaseAttSpeed(Ref.frequency / 1000f);
@@ -43,7 +63,7 @@ public class SoliderData : LivingData
         this.livingType = ELivingType.Solider;
         this.attType = (EAttackType)Ref.type;
         this.soundType = Ref.hitSound;
-        this.maxNum = Ref.maxNum;
+        this.maxNum = GetCellCapacity(Ref, this.camp);
         this.relationType = Ref.soliderType;
         this.isHero = Ref.isHero;
 
@@ -54,8 +74,8 @@ public class SoliderData : LivingData
     /// </summary>
     public void UpdataAttribute()
     {
-        this.att = Mathf.FloorToInt(Ref.att * (1 + this.attPer + this.seriesVal + this.synergyVal));
-        this.hp = Mathf.FloorToInt(Ref.hp * (1 + this.hpPer + this.seriesVal + this.synergyVal));
+        this.att = Mathf.FloorToInt(Ref.att * (1 + this.attPer + this.seriesVal + this.synergyVal)) * this.StarStatMultiplier;
+        this.hp = Mathf.FloorToInt(Ref.hp * (1 + this.hpPer + this.seriesVal + this.synergyVal)) * this.StarStatMultiplier;
         this.baseAtt = this.att;
     }
     public override void OnChangeAttPer(float val)

@@ -194,7 +194,11 @@ public class SkillCenterData : BaseData
             //     SoliderRef soliderRef = SoliderMgr.Instance.GetRandomSolider();
             //     break;
             case ESkillType.SoliderUpgrade:
-                this.OnUpgradeSoliderData(ItemData);
+                if (!ItemData.IsFinalStar)
+                {
+                    ItemData.OnChangeAttPer(0.2f);
+                    ItemData.OnChangeHpPer(0.2f);
+                }
                 break;
             case ESkillType.Attack:
                 ItemData.OnChangeAttPer(skillRef.para1 / 1000f);
@@ -224,6 +228,8 @@ public class SkillCenterData : BaseData
                 ItemData.dodge = skillRef.para1;
                 break;
             case ESkillType.SoliderMultiple:
+                if (ItemData.IsFinalStar)
+                    break;
                 ItemData.OnChangeAttPer(skillRef.para1 / 1000F);
                 ItemData.OnChangeHpPer(skillRef.para2 / 1000F);
                 ItemData.bodyPer += skillRef.para3 / 1000F;
@@ -232,6 +238,8 @@ public class SkillCenterData : BaseData
                 ItemData.OnChangeSkillRangePer(skillRef.para6 / 1000F);
                 break;
             case ESkillType.CampAura:
+                if (ItemData.IsFinalStar)
+                    break;
                 ItemData.OnChangeAttPer(skillRef.para1 / 1000F);
                 ItemData.OnChangeHpPer(skillRef.para2 / 1000F);
                 ItemData.bodyPer += skillRef.para3 / 1000F;
@@ -269,6 +277,8 @@ public class SkillCenterData : BaseData
     /// </summary>
     public void ApplyCampAurasToSolider(SoliderData soliderData)
     {
+        if (soliderData.IsFinalStar)
+            return;
         int soliderType = soliderData.relationType; // 兵种类型
         List<SkillRef> auras = this.GetCampAurasBySoliderType(soliderType);
         if (auras != null && auras.Count > 0)

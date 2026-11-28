@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -14,6 +15,233 @@ public class SoliderCenter : BaseLivingCenter
     }
 
     private bool waitingRecruitChoice;
+    private bool mergeHintShown;
+    private bool mergePlanning;
+    private float nextMergeRefresh;
+    private const float MergeRefreshInterval = .15f;
+    private HashSet<Solider> mergeReadyUnits = new HashSet<Solider>();
+    private HashSet<Solider> mergeReadyCandidates = new HashSet<Solider>();
+
+    private static SoliderRef GetMergeRef(FightBgItemData source, FightBgItemData target)
+    {
+        if (source == null || target == null || source == target || source.camp != ERoleCamp.A || target.camp != ERoleCamp.A
+            || source.roles.Count == 0 || target.roles.Count == 0)
+            return null;
+
+        SoliderRef row = source.roles[0]?.ItemData?.Ref;
+        if (row == null || row.isHero || row.quality < 1 || row.quality > 2)
+            return null;
+        int count = SoliderData.GetCellCapacity(row, source.camp);
+        if (source.roles.Count != count || target.roles.Count != count
+            || source.roleDatas.Count != count || target.roleDatas.Count != count)
+            return null;
+        for (int i = 0; i < count; i++)
+        {
+            if (!IsMergeMember(source.roles[i], row) || !IsMergeMember(target.roles[i], row))
+                return null;
+        }
+
+        SoliderRef next = SoliderMgr.Instance.GetNextSoliderRef(target.roles[0].ItemData.Ref);
+        if (next == null)
+            return null;
+        int keep = SoliderData.GetCellCapacity(next, target.camp);
+        if (keep > count)
+            return null;
+        if (!SoliderData.IsStarSingleton(next, target.camp))
+        {
+            // The second-star squad preserves each surviving soldier's permanent level.
+            for (int i = 1; i < keep; i++)
+            {
+                if (SoliderMgr.Instance.GetNextSoliderRef(target.roles[i].ItemData.Ref) == null)
+                    return null;
+            }
+        }
+        return next;
+    }
+
+    private static bool IsMergeMember(Solider unit, SoliderRef row)
+    {
+        SoliderRef member = unit?.ItemData?.Ref;
+        return member != null && unit.State != EFightRoleState.Die && member.soliderType == row.soliderType
+            && member.quality == row.quality;
+    }
+
+    private static bool CanMergeToward(FightBgItemData source, FightBgItemData target)
+    {
+        SoliderRef next = GetMergeRef(source, target);
+        return next != null && (next.quality < 3 || !target.HasCard());
+    }
+
+    private void Update()
+    {
+        if (!this.isShow || !this.mergePlanning || Time.unscaledTime < this.nextMergeRefresh)
+            return;
+
+        this.nextMergeRefresh = Time.unscaledTime + MergeRefreshInterval;
+        this.RefreshMergeReadyUnits();
+    }
+
+    private void RefreshMergeReadyUnits()
+    {
+        List<FightBgItemData> cells = this.mapData?.fightBgData?.itemDatasA;
+        if (!this.mergePlanning || !this.isShow || cells == null)
+            return;
+
+        this.mergeReadyCandidates.Clear();
+        for (int i = 0; i < cells.Count; i++)
+        {
+            FightBgItemData first = cells[i];
+            if (first == null || first.roles.Count == 0)
+                continue;
+            for (int j = i + 1; j < cells.Count; j++)
+            {
+                FightBgItemData second = cells[j];
+                if (!CanMergeToward(first, second) && !CanMergeToward(second, first))
+                    continue;
+                AddSquadMembers(first, this.mergeReadyCandidates);
+                AddSquadMembers(second, this.mergeReadyCandidates);
+            }
+        }
+
+        foreach (Solider unit in this.mergeReadyUnits)
+            if (unit != null && !this.mergeReadyCandidates.Contains(unit))
+                unit.SetMergeReadyGlow(false);
+        foreach (Solider unit in this.mergeReadyCandidates)
+            // Summon animation can temporarily disable a unit and reset its renderer.
+            // The renderer ignores repeat requests with the same material.
+            if (unit != null && unit.isActiveAndEnabled)
+                unit.SetMergeReadyGlow(true);
+
+        HashSet<Solider> previous = this.mergeReadyUnits;
+        this.mergeReadyUnits = this.mergeReadyCandidates;
+        this.mergeReadyCandidates = previous;
+        this.mergeReadyCandidates.Clear();
+        if (!this.mergeHintShown && this.mergeReadyUnits.Count > 0)
+        {
+            this.mergeHintShown = true;
+            PromptMgr.Instance.ShowRollPrompt("拖动同兵种、同星级的两支满编小队合成升星");
+        }
+    }
+
+    private static void AddSquadMembers(FightBgItemData cell, HashSet<Solider> members)
+    {
+        foreach (Solider unit in cell.roles)
+            members.Add(unit);
+    }
+
+    private void StopMergePlanning()
+    {
+        this.mergePlanning = false;
+        foreach (Solider unit in this.mergeReadyUnits)
+            if (unit != null)
+                unit.SetMergeReadyGlow(false);
+        this.mergeReadyUnits.Clear();
+        this.mergeReadyCandidates.Clear();
+    }
+
+    private void OnDisable()
+    {
+        this.StopMergePlanning();
+    }
+
+    public bool TryMergeSquads(FightBgItemData source, FightBgItemData target)
+    {
+        SoliderRef next = GetMergeRef(source, target);
+        if (next == null)
+            return false;
+        if (next.quality == 3 && target.HasCard())
+        {
+            PromptMgr.Instance.ShowRollPrompt("三星已是最终形态，无法放置在增益地块上");
+            source.RefreshRolesLayout();
+            return true;
+        }
+
+        var targetRoles = new List<Solider>(target.roles);
+        int keep = SoliderData.GetCellCapacity(next, target.camp);
+        List<SoliderData> roster = this.mapData.enemyData.soliderDatasA;
+        var staged = new List<Solider>(keep);
+        var rosterIndices = new int[keep];
+        try
+        {
+            if (this.roleBox == null || target.pointss.Count < keep || target.pointss[keep - 1].Count < keep)
+                throw new System.InvalidOperationException("The promoted squad has no valid layout.");
+            for (int i = 0; i < keep; i++)
+            {
+                SoliderData previous = targetRoles[i].ItemData;
+                rosterIndices[i] = roster.IndexOf(previous);
+                if (rosterIndices[i] < 0)
+                    throw new System.InvalidOperationException("A promotion candidate is missing from the roster.");
+
+                SoliderRef promoted = SoliderMgr.Instance.GetNextSoliderRef(previous.Ref);
+                var data = new SoliderData
+                {
+                    camp = previous.camp,
+                    seriesVal = previous.seriesVal,
+                    synergyVal = previous.synergyVal,
+                    isKillReinforcement = previous.isKillReinforcement,
+                    linkUrl = promoted.link
+                };
+                data.SetRef(promoted);
+                data.FusionSkillPending = data.IsFinalStar;
+                if (!data.IsFinalStar)
+                {
+                    data.skillRefs.AddRange(previous.skillRefs);
+                    this.mapData.skillData.OnUserSkillsBySoliderData(data, data.skillRefs);
+                }
+                data.UpdataAttribute();
+                Solider unit = this.AddRoleByUrl(data.linkUrl, this.roleBox, data);
+                if (unit == null)
+                    throw new System.InvalidOperationException("Missing promoted prefab: " + data.linkUrl);
+                staged.Add(unit);
+                unit.transform.position = data.currPos = target.pointss[keep - 1][i];
+                unit.Show();
+            }
+        }
+        catch (System.Exception error)
+        {
+            foreach (Solider unit in staged)
+                this.OnRemoveRole(unit);
+            Debug.LogWarning("[SoliderCenter] Squad promotion cancelled: " + error.Message);
+            PromptMgr.Instance.ShowRollPrompt("暂时无法升星，部队已保留");
+            source.RefreshRolesLayout();
+            return true;
+        }
+
+        for (int i = 0; i < keep; i++)
+            roster[rosterIndices[i]] = staged[i].ItemData;
+        foreach (Solider unit in new List<Solider>(source.roles))
+            this.RemoveMergeUnit(source, unit);
+        foreach (Solider unit in targetRoles)
+            this.RemoveMergeUnit(target, unit);
+
+        source.id = 0;
+        source.soliderRef = null;
+        source.pointIndex = 0;
+        target.pointIndex = 0;
+        target.SetRef(next);
+        foreach (Solider unit in staged)
+        {
+            unit.ItemData.SetBgItemData(target);
+            target.AddRoleData(unit.ItemData);
+            target.AddRole(unit);
+            this.roles.Add(unit);
+        }
+        target.RefreshRolesLayout();
+        this.CheckCardTriggerOnAddRolePublic(source);
+        this.CheckCardTriggerOnAddRolePublic(target);
+        this.RefreshMergeReadyUnits();
+        FightMgr.Instance.affixMgr?.RebuildUnlockAffixRuntimeAndTriggerNew();
+        SoundMgr.Instance.Play(SoundId.FightSoliderUp);
+        return true;
+    }
+
+    private void RemoveMergeUnit(FightBgItemData cell, Solider unit)
+    {
+        SoliderData data = unit.ItemData;
+        this.OnRemoveRole(unit);
+        cell.roleDatas.Remove(data);
+        EnemyMgr.Instance.OnRemoveData(data);
+    }
 
     // RoundSkill 召唤动画队列：用于“多个士兵依次跳出”，避免同时播放导致视觉/落点错乱
     private readonly System.Collections.Generic.List<RoundSkillSummonAnimItem> pendingRoundSkillSummonAnims =
@@ -27,30 +255,48 @@ public class SoliderCenter : BaseLivingCenter
 
     }
 
+    private SoliderMgr subscribedSoliderMgr;
+
     public override void Show()
     {
         base.Show();
-        SoliderMgr.Instance.AddSoliderByPos += this.OnAddSoliderByPos;
-        SoliderMgr.Instance.AddSolider += this.OnAddSolider;
-        SoliderMgr.Instance.AddSoliders += this.OnAddRoles;
-        // SoliderMgr.Instance.RemoveSolider += this.OnRemoveRole;
-        SoliderMgr.Instance.UpdataSoliderBySkill += this.OnUpdataSoliderBySkill;
-        SoliderMgr.Instance.UpdataSolider += this.OnUpdataSolider;
+        if (this.subscribedSoliderMgr != null) return;
 
+        var manager = SoliderMgr.Instance;
+        this.subscribedSoliderMgr = manager;
+        manager.AddSoliderByPos += this.OnAddSoliderByPos;
+        manager.AddSolider += this.OnAddSolider;
+        manager.AddSoliders += this.OnAddRoles;
+        manager.UpdataSoliderBySkill += this.OnUpdataSoliderBySkill;
+        manager.UpdataSolider += this.OnUpdataSolider;
     }
+
     public override void Hide()
     {
+        this.StopMergePlanning();
         base.Hide();
-        SoliderMgr.Instance.AddSoliderByPos -= this.OnAddSoliderByPos;
-        SoliderMgr.Instance.AddSolider -= this.OnAddSolider;
-
-        SoliderMgr.Instance.AddSoliders -= this.OnAddRoles;
-        // SoliderMgr.Instance.RemoveSolider -= this.OnRemoveRole;
-        SoliderMgr.Instance.UpdataSoliderBySkill -= this.OnUpdataSoliderBySkill;
-        SoliderMgr.Instance.UpdataSolider -= this.OnUpdataSolider;
-
+        UnsubscribeSoliderEvents();
         this.OnRemoveRoles();
+    }
 
+    protected override void OnDestroy()
+    {
+        this.StopMergePlanning();
+        UnsubscribeSoliderEvents();
+        base.OnDestroy();
+    }
+
+    private void UnsubscribeSoliderEvents()
+    {
+        var manager = this.subscribedSoliderMgr;
+        if (manager == null) return;
+
+        this.subscribedSoliderMgr = null;
+        manager.AddSoliderByPos -= this.OnAddSoliderByPos;
+        manager.AddSolider -= this.OnAddSolider;
+        manager.AddSoliders -= this.OnAddRoles;
+        manager.UpdataSoliderBySkill -= this.OnUpdataSoliderBySkill;
+        manager.UpdataSolider -= this.OnUpdataSolider;
     }
     /// <summary>
     /// 
@@ -58,23 +304,29 @@ public class SoliderCenter : BaseLivingCenter
     protected override void OnRemoveRole(Solider role)
     {
         if (role.Camp == ERoleCamp.B) return;
+        if (this.mergeReadyUnits.Remove(role))
+            role.SetMergeReadyGlow(false);
+        this.nextMergeRefresh = 0f;
         base.OnRemoveRole(role);
+    }
+    public override void CheckCardTriggerOnAddRolePublic(FightBgItemData bgItemData)
+    {
+        base.CheckCardTriggerOnAddRolePublic(bgItemData);
+        this.nextMergeRefresh = 0f;
     }
     protected override void OnUseCard(FightBgItemData val)
     {
         if (val.camp == ERoleCamp.B) return;
         base.OnUseCard(val);
     }
-    // protected override SoliderData GetSoliderData(SoliderRef soliderRef)
-    // {
-    //     SoliderData data = base.GetSoliderData(soliderRef);
-    //     data.linkUrl = soliderRef.link;
-    //     return data;
-    // }
     protected override Solider AddRole(SoliderData soliderData)
     {
         soliderData.linkUrl = soliderData.Ref.link;
-        return base.AddRole(soliderData);
+        Solider unit = base.AddRole(soliderData);
+        if (unit != null && !soliderData.Ref.isHero && soliderData.Ref.quality < 3
+            && soliderData.bgItemData.roles.Count == soliderData.maxNum)
+            this.nextMergeRefresh = 0f;
+        return unit;
     }
 
     /// <summary>
@@ -423,6 +675,8 @@ public class SoliderCenter : BaseLivingCenter
         this.CacheRoundInitUnitSnapshot(initRefs);
         this.OnResetRoles(this.mapData.enemyData.soliderDatasA);
         this.OnAddCards(ERoleCamp.A);
+        this.mergePlanning = true;
+        this.nextMergeRefresh = 0f;
 
         // bool flag = SoliderMgr.Instance.OnCheckTag(ERoleCamp.A);
         // if (flag)
@@ -554,6 +808,7 @@ public class SoliderCenter : BaseLivingCenter
     }
     public override void OnStopArrange()
     {
+        this.StopMergePlanning();
         base.OnStopArrange();
 
         // EnemyMgr.Instance.OnChangeLevelStep();
@@ -566,6 +821,7 @@ public class SoliderCenter : BaseLivingCenter
 
     public override void OnStartAttack()
     {
+        this.StopMergePlanning();
         base.OnStartAttack();
         // foreach (var item in this.roles)
         // {
@@ -590,6 +846,8 @@ public class SoliderCenter : BaseLivingCenter
     // }
     public override void OnStartFight()
     {
+        this.StopMergePlanning();
+        this.mergeHintShown = false;
         base.OnStartFight();
 
         // this.InitWayPointss();
@@ -600,6 +858,7 @@ public class SoliderCenter : BaseLivingCenter
 
     public override void OnEndFight()
     {
+        this.StopMergePlanning();
         base.OnEndFight();
         // StopAllCoroutines();
 

@@ -81,16 +81,9 @@ public class LivingDrag : BaseUI, IBeginDragHandler, IEndDragHandler, IDragHandl
         }
         else
         {//合成
-            if (SoliderMgr.Instance.CanUpSolider(selectRole.ItemData.Ref)
-            && solider.ItemData.Ref.soliderType == selectRole.ItemData.Ref.soliderType
-            && solider.ItemData.Ref.level == selectRole.ItemData.Ref.level
-            )
+            SoliderCenter center = Object.FindObjectOfType<SoliderCenter>();
+            if (center != null && center.TryMergeSquads(solider.ItemData.bgItemData, selectRole.ItemData.bgItemData))
             {
-                EnemyMgr.Instance.OnRemoveData(solider.ItemData);
-                FightMgr.Instance.data.skillData.OnUpgradeSoliderData(selectRole.ItemData);
-                SoliderMgr.Instance.OnUpdataSolider(selectRole);
-
-                SoliderMgr.Instance.OnRemoveSolider(solider);
                 return;
             }
         }

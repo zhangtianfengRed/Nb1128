@@ -5,6 +5,10 @@ using UnityEngine.UI;
 public class FightCounterRelationTip : BaseUI
 {
     private const float SquadCenterOffsetY = 0.18f;
+    private const string ArtPath = "GUI/Fight/HandDrawnBattle/";
+    private static Sprite meleeSprite;
+    private static Sprite rangedSprite;
+    private static Sprite assassinSprite;
 
     [SerializeField] private Image atkIcon;
     [SerializeField] private Image defIcon;
@@ -147,7 +151,33 @@ public class FightCounterRelationTip : BaseUI
             return;
         }
 
+        Sprite sprite = GetRelationSprite(iconKey);
+        if (sprite != null)
+        {
+            image.sprite = sprite;
+            image.enabled = true;
+            return;
+        }
+
         SpriteLoader.SetSpriteAsync(image, iconKey, toggleEnabled: true);
+    }
+
+    internal static Sprite GetRelationSprite(string iconKey)
+    {
+        switch (iconKey)
+        {
+            case FightCounterAddressables.Group1:
+                if (meleeSprite == null) meleeSprite = Resources.Load<Sprite>(ArtPath + "RelationMelee");
+                return meleeSprite;
+            case FightCounterAddressables.Group2:
+                if (rangedSprite == null) rangedSprite = Resources.Load<Sprite>(ArtPath + "RelationRanged");
+                return rangedSprite;
+            case FightCounterAddressables.Group3:
+                if (assassinSprite == null) assassinSprite = Resources.Load<Sprite>(ArtPath + "RelationAssassin");
+                return assassinSprite;
+            default:
+                return null;
+        }
     }
 
     private void SetTextVisible(TextMeshProUGUI text, bool visible)

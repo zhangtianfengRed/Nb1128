@@ -30,3 +30,9 @@ Reviewed the final ResetPose/ExecuteAlways/default-idle normalization, 24-sample
 Shot-origin conversion applies the same `(bone world - origin) * normalization` used by mesh vertices, then TransformPoint, so parent scale/reflection/rotation/translation are included once. Release-stage Play applies world transforms/mesh before synchronous damage callback. The callback is consumed before invocation; revision/attacking checks still prevent a reentrant action change or cancellation from being overwritten afterward. Extreme frame-step stage skipping remains part of the already-declared low-frame-rate visual gate.
 
 README states the 151-library/26-role/156-wrapper scope and compilation/rendering boundary accurately. Incremental inspection found no `.meta.meta` under the new subtree. No compilation, Unity startup, resource refresh or rendering execution performed for this addendum.
+
+## Commit-scope incremental review
+
+Reviewed the generated `git-staging/ui-staged-final.cs` against its HEAD snapshot with end-of-line differences ignored. Its semantic delta contains only Kings League presentation support and `IsMapped` coverage for all 1001–1026; no prior card-size/fitCard/cardProfile/FitCardStage changes remain. It retains the HEAD five-argument Create API and address-based preview key, while selecting KingsLeagueCharacter when available and preparing the new renderer/bridge. This verifies the generated staged candidate; the leader applies and checks the index separately.
+
+The three vendor text metadata files (`LICENSE.txt`, `SOURCE_HASHES.json`, `UPSTREAM.md`) now use TextScriptImporter. AssemblyDefinitionImporter remains only on the actual assembly-definition file. No compilation or Unity interaction performed.

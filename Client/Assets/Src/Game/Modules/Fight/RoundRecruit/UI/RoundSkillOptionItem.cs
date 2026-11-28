@@ -1,4 +1,4 @@
-﻿using DG.Tweening;
+using DG.Tweening;
 using Spine.Unity;
 using TMPro;
 using UnityEngine;
@@ -20,6 +20,7 @@ public class RoundSkillOptionItem : BaseUI
     [SerializeField] private Toggle toggle;
     [SerializeField] private Transform iconRoot;
     [SerializeField] private Image iconImage; // 非召唤技能可用（可不配）
+    [SerializeField] private Image typeIcon;
     [Header("Rarity BG (bind 4 nodes)")]
     [SerializeField] private Image rarityBg0;
     [SerializeField] private Image rarityBg1;
@@ -33,11 +34,23 @@ public class RoundSkillOptionItem : BaseUI
     private GameObject iconObj;
     private int iconLoadToken;
     private Tween appearTween;
+    private Vector2 descriptionPosition;
+    private string optionName;
+    private bool isSelected;
+    private Outline cardSelectionOutline;
+    private Color nameColor;
+    private Color descriptionColor;
 
     public override void Init()
     {
         base.Init();
         BindEvents();
+        if (nameTxt != null) nameColor = nameTxt.color;
+        if (desTxt != null)
+        {
+            descriptionPosition = desTxt.rectTransform.anchoredPosition;
+            descriptionColor = desTxt.color;
+        }
     }
 
     public void SetData(int index, RoundSkillOption data, System.Action<int, bool> onToggle)
@@ -63,7 +76,7 @@ public class RoundSkillOptionItem : BaseUI
             n = data.displayName;
             d = data.des;
         }
-        if (nameTxt != null) nameTxt.text = n ?? "";
+        optionName = n ?? "";
         if (desTxt != null) desTxt.text = d ?? "";
 
         if (toggle != null)
@@ -78,12 +91,26 @@ public class RoundSkillOptionItem : BaseUI
             else rarity = data.rarity;
         }
         ApplyRarityTargetGraphic(rarity);
+        SetSelected(false);
         RefreshIcon();
     }
 
     public void SetSelected(bool selected)
     {
-        // 背景高亮走 Toggle 自带 Transition（ColorTint/SpriteSwap），这里不再手动改色
+        isSelected = selected;
+        if (toggle != null && toggle.targetGraphic != null) toggle.targetGraphic.enabled = false;
+        RefreshSelectionVisual();
+    }
+
+    private void RefreshSelectionVisual()
+    {
+        if (cardSelectionOutline != null) cardSelectionOutline.enabled = isSelected;
+
+        // Options without card artwork indicate selection through their text.
+        bool highlightText = isSelected && cardSelectionOutline == null;
+        Color selectionColor = new Color32(255, 196, 77, 255);
+        if (nameTxt != null) nameTxt.color = highlightText ? selectionColor : nameColor;
+        if (desTxt != null) desTxt.color = highlightText ? selectionColor : descriptionColor;
     }
 
     public void SetToggleOn(bool on)
@@ -122,16 +149,24 @@ public class RoundSkillOptionItem : BaseUI
 
     private void ClearIcon()
     {
+        SetTypeIcon(null);
+        if (cardSelectionOutline != null)
+        {
+            cardSelectionOutline.enabled = false;
+            cardSelectionOutline = null;
+        }
         if (iconObj != null)
         {
             GameObject.Destroy(iconObj);
             iconObj = null;
         }
+        RefreshSelectionVisual();
     }
 
     private void OnDisable()
     {
         iconLoadToken++;
+        SetTypeIcon(null);
         KillAppearTween();
     }
 
@@ -186,6 +221,8 @@ public class RoundSkillOptionItem : BaseUI
 
     private void RefreshIcon()
     {
+        if (nameTxt != null) nameTxt.text = optionName;
+        if (desTxt != null) desTxt.rectTransform.anchoredPosition = descriptionPosition;
         int token = ++iconLoadToken;
         ClearIcon();
         if (iconImage != null)
@@ -214,7 +251,7 @@ public class RoundSkillOptionItem : BaseUI
             string url = soliderRef.link;
             if (string.IsNullOrEmpty(url)) return;
 
-            LoadIconPrefabAsync(url, soliderRef.soliderType, token);
+            LoadIconPrefabAsync(url, soliderRef.soliderType, soliderRef.level, token);
             return;
         }
 
@@ -271,8 +308,36 @@ public class RoundSkillOptionItem : BaseUI
         }
     }
 
-    private async void LoadIconPrefabAsync(string url, int soliderType, int token)
+    private async void LoadIconPrefabAsync(string url, int soliderType, int level, int token)
     {
+        if (RecoveredRoleCatalog.GetCardAddress(soliderType, level) != null)
+        {
+            bool IsCurrent() => this != null && IsCurrentIconLoad(token) && iconRoot != null;
+            GameObject image = await RecoveredRoleImage.CreateSkillCardAsync(iconRoot, soliderType, level,
+                new Vector2(282f, 408f), IsCurrent);
+            if (!IsCurrent()) { if (image != null) Destroy(image); return; }
+            ClearIcon();
+            if (image != null)
+            {
+                iconObj = image;
+                if (FightCounterAddressables.TryGetIconKeyByUnitType(soliderType, out _, out string iconKey))
+                {
+                    SetTypeIcon(FightCounterRelationTip.GetRelationSprite(iconKey));
+                }
+                // Outline samples the card sprite's alpha, including its cut corners.
+                cardSelectionOutline = image.AddComponent<Outline>();
+                cardSelectionOutline.effectColor = new Color32(255, 203, 99, 225);
+                cardSelectionOutline.effectDistance = new Vector2(4f, -4f);
+                RefreshSelectionVisual();
+                if (nameTxt != null && desTxt != null && !string.IsNullOrWhiteSpace(desTxt.text))
+                {
+                    nameTxt.text = "";
+                    desTxt.rectTransform.anchoredPosition = nameTxt.rectTransform.anchoredPosition;
+                }
+                return;
+            }
+        }
+
         try
         {
             GameObject prefab = await ResMgr.Instance.GetOrLoadAddressableAsync<GameObject>(url);
@@ -282,7 +347,7 @@ public class RoundSkillOptionItem : BaseUI
             }
 
             ClearIcon();
-            iconObj = BadNorthUIPreview.Create(prefab, url, iconRoot, new Vector2(210f, 210f), new Vector2(0f, 70f));
+            iconObj = KingsLeagueUIPreview.Create(prefab, url, iconRoot, new Vector2(210f, 210f), new Vector2(0f, 12f));
             if (iconObj != null) return;
             iconObj = UIMgr.Instance.AddPrefab(url, iconRoot.gameObject);
             if (iconObj == null) return;
@@ -305,6 +370,14 @@ public class RoundSkillOptionItem : BaseUI
         {
             Debug.LogError($"[RoundSkillOptionItem] LoadIconPrefabAsync failed url={url}, err={e}");
         }
+    }
+
+    private void SetTypeIcon(Sprite sprite)
+    {
+        if (typeIcon == null) return;
+
+        typeIcon.sprite = sprite;
+        typeIcon.enabled = sprite != null;
     }
 
     /// <summary>

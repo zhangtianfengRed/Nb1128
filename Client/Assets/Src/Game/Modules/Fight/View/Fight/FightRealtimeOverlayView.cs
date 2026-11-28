@@ -610,7 +610,7 @@ public class FightRealtimeOverlayView : BaseUI
         rootRect.anchoredPosition = new Vector2(-24f, 24f);
         rootRect.sizeDelta = new Vector2(380f, 395f);
 
-        Button foldButton = this.CreateButton(root.transform, "FoldBtn", string.Empty, new Vector2(-34f, 40f), new Vector2(68f, 60f), this.LoadSprite("img_btn_ch"));
+        Button foldButton = this.CreateButton(root.transform, "FoldBtn", string.Empty, new Vector2(-34f, 40f), new Vector2(68f, 78f), Resources.Load<Sprite>("GUI/Fight/HandDrawnBattle/CounterButton"));
         RectTransform foldRect = foldButton.transform as RectTransform;
         if (foldRect != null)
         {

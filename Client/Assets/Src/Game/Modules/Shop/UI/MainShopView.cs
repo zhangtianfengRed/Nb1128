@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -12,6 +13,7 @@ using UnityEngine.UI;
 /// </summary>
 public class MainShopView : MonoBehaviour
 {
+    private const string ShopItemPrefabResourcePath = "Prefab/Main/ShopItemNode";
     private const int GLOBAL_SHOP_CONFIRM_SWITCH = 1000025; // 0=不弹二次确认
     [Header("Top")]
     [SerializeField] private TMP_Text goldText;
@@ -29,6 +31,60 @@ public class MainShopView : MonoBehaviour
     [SerializeField] private ShopItemNodeView shopItemPrefab;
 
     private readonly List<ShopItemNodeView> spawnedShopItems = new List<ShopItemNodeView>();
+    private Coroutine shopLayoutRefresh;
+
+    private sealed class ShopShellSnapshot
+    {
+        public Image image;
+        public Sprite sprite;
+        public Material material;
+        public Color color;
+        public Image.Type type;
+    }
+    private readonly List<ShopShellSnapshot> shopShellSnapshots = new List<ShopShellSnapshot>();
+
+    // Six exact shared Images only; never recolor characters, icons, labels or another tab.
+    private void ApplyShopShellPalette()
+    {
+        if (this.shopShellSnapshots.Count != 0) return;
+        MainView main = this.GetComponentInParent<MainView>();
+        if (main == null) return;
+        this.SkinShopShellImage(main.transform, "top/ScoreBox/bg", "HeroShellScore", Image.Type.Sliced, null);
+        this.SkinShopShellImage(main.transform, "top/MoneyBox/Gold/bg", "HeroShellBar", Image.Type.Sliced, null);
+        this.SkinShopShellImage(main.transform, "top/AdTicketBox/Gold/bg", "HeroShellBar", Image.Type.Sliced, null);
+        this.SkinShopShellImage(main.transform, "top/MoneyBox/Gold/add", "HeroShellAdd", Image.Type.Simple, null);
+    }
+
+    private void SkinShopShellImage(Transform root, string path, string spriteName, Image.Type type, Material material)
+    {
+        Transform node = root.Find(path);
+        Image image = node != null ? node.GetComponent<Image>() : null;
+        if (image == null) return;
+        Sprite skin = spriteName != null ? Resources.Load<Sprite>("GUI/ElevatedHero/" + spriteName) : null;
+        if (spriteName != null && skin == null) return;
+        this.shopShellSnapshots.Add(new ShopShellSnapshot
+            { image = image, sprite = image.sprite, material = image.material, color = image.color, type = image.type });
+        if (skin != null) { image.sprite = skin; image.type = type; }
+        if (material != null) image.material = material;
+        image.color = new Color(1f, 1f, 1f, image.color.a);
+    }
+
+    private void RestoreShopShellPalette()
+    {
+        foreach (ShopShellSnapshot state in this.shopShellSnapshots)
+        {
+            if (state.image == null) continue;
+            state.image.sprite = state.sprite;
+            state.image.material = state.material;
+            state.image.color = state.color;
+            state.image.type = state.type;
+        }
+        this.shopShellSnapshots.Clear();
+    }
+
+    private void OnDisable() { this.CancelShopLayoutRefresh(); this.RestoreShopShellPalette(); }
+    private void OnDestroy() => this.RestoreShopShellPalette();
+
 
     public void InitView()
     {
@@ -44,7 +100,9 @@ public class MainShopView : MonoBehaviour
 
     public void ShowView()
     {
+        this.TraceShopLayout("ShowView.enter");
         this.gameObject.SetActive(true);
+        this.ApplyShopShellPalette();
 
         PlayerMgr.Instance.ChangeMoney += this.RefreshTop;
         PropMgr.Instance.ChangePropRed += this.RefreshTop;
@@ -59,6 +117,8 @@ public class MainShopView : MonoBehaviour
 
     public void HideView()
     {
+        this.RestoreShopShellPalette();
+        this.CancelShopLayoutRefresh();
         PlayerMgr.Instance.ChangeMoney -= this.RefreshTop;
         PropMgr.Instance.ChangePropRed -= this.RefreshTop;
 
@@ -72,9 +132,13 @@ public class MainShopView : MonoBehaviour
 
     private void RefreshAll()
     {
+        this.TraceShopLayout("RefreshAll.beforeTop");
         this.RefreshTop();
+        this.TraceShopLayout("RefreshAll.beforeDaily");
         this.RefreshDailyReward();
+        this.TraceShopLayout("RefreshAll.beforeShop");
         this.RefreshShop();
+        this.TraceShopLayout("RefreshAll.complete");
     }
 
     private void RefreshTop()
@@ -294,8 +358,11 @@ public class MainShopView : MonoBehaviour
 
     private void RefreshShop()
     {
-        if (this.shopContent == null || this.shopItemPrefab == null)
+        this.TraceShopLayout("RefreshShop.enter");
+        this.CancelShopLayoutRefresh();
+        if (this.shopContent == null || !this.TryResolveShopItemPrefab())
         {
+            this.TraceShopLayout("RefreshShop.guardMissingReference");
             return;
         }
 
@@ -309,17 +376,23 @@ public class MainShopView : MonoBehaviour
         }
         this.spawnedShopItems.Clear();
 
+        this.TraceShopLayout("RefreshShop.beforeGetItems");
         Dictionary<int, ShopItemData> items = ShopMgr.Instance.GetAllShopItems();
+        this.TraceShopLayout("RefreshShop.items", count: items != null ? items.Count : -1);
         if (items == null || items.Count == 0)
         {
+            this.QueueShopLayoutRefresh(0);
             return;
         }
 
         foreach (var kv in items.OrderBy(k => k.Key))
         {
             ShopItemData itemData = kv.Value;
+            this.TraceShopLayout("RefreshShop.beforeInstantiate", kv.Key);
             ShopItemNodeView node = Instantiate(this.shopItemPrefab, this.shopContent);
+            this.TraceShopLayout("RefreshShop.beforeBind", kv.Key);
             node.Bind(itemData, this.TryBuyShopItem);
+            this.TraceShopLayout("RefreshShop.afterBind", kv.Key);
             this.spawnedShopItems.Add(node);
 
             // 仅在卡面已创建并会显示时记录该商业入口曝光；刷新后每次真实重现均可形成一次曝光。
@@ -328,7 +401,100 @@ public class MainShopView : MonoBehaviour
                 ShopMgr.Instance.TrackDailyOwnedHeroFragmentOfferShown(itemData);
             }
         }
+        this.QueueShopLayoutRefresh(items.Count);
     }
+
+    // Retain an assigned template; repair a missing component reference from the same real prefab asset.
+    private bool TryResolveShopItemPrefab()
+    {
+        if (this.shopItemPrefab != null) return true;
+
+        GameObject template = Resources.Load<GameObject>(ShopItemPrefabResourcePath);
+        this.shopItemPrefab = template != null ? template.GetComponent<ShopItemNodeView>() : null;
+        if (this.shopItemPrefab != null)
+        {
+            this.TraceShopLayout("RefreshShop.templateReferenceRestored");
+            return true;
+        }
+
+        Debug.LogError($"[ShopLayout] phase=RefreshShop.templateReferenceFailed, path={ShopItemPrefabResourcePath}, assetLoaded={template != null}, requiredComponent=ShopItemNodeView. Check the real prefab import and script binding.", this);
+        return false;
+    }
+
+    // Editor-only observation: calls and interpolated arguments are omitted from player builds.
+    [System.Diagnostics.Conditional("UNITY_EDITOR")]
+    private void TraceShopLayout(string phase, int shopId = 0, int count = -1)
+    {
+        Debug.Log($"[ShopLayout] phase={phase}, instance={this.GetInstanceID()}, active={this.isActiveAndEnabled}, inHierarchy={this.gameObject.activeInHierarchy}, content={(this.shopContent != null ? this.shopContent.name : "null")}, prefab={(this.shopItemPrefab != null ? this.shopItemPrefab.name : "null")}, tracked={this.spawnedShopItems.Count}, shopId={shopId}, count={count}, frame={Time.frameCount}", this);
+    }
+
+    private void CancelShopLayoutRefresh()
+    {
+        if (this.shopLayoutRefresh == null) return;
+        this.TraceShopLayout("Queue.cancel");
+        this.StopCoroutine(this.shopLayoutRefresh);
+        this.shopLayoutRefresh = null;
+    }
+
+    private void QueueShopLayoutRefresh(int expectedCount)
+    {
+        this.CancelShopLayoutRefresh();
+        if (!this.isActiveAndEnabled || this.shopContent == null)
+        {
+            this.TraceShopLayout("Queue.guardInactiveOrMissingContent", count: expectedCount);
+            return;
+        }
+        this.TraceShopLayout("Queue.scheduled", count: expectedCount);
+        this.shopLayoutRefresh = this.StartCoroutine(this.RebuildShopLayoutNextFrame(expectedCount));
+    }
+
+    private IEnumerator RebuildShopLayoutNextFrame(int expectedCount)
+    {
+        // Destroy from the previous refresh completes before measuring the new live children.
+        yield return null;
+        this.shopLayoutRefresh = null;
+        this.TraceShopLayout("Queue.nextFrame", count: expectedCount);
+        if (!this.isActiveAndEnabled || this.shopContent == null)
+        {
+            this.TraceShopLayout("Queue.nextFrameInactiveOrMissingContent", count: expectedCount);
+            yield break;
+        }
+
+        ScrollRect scroll = this.shopContent.GetComponentInParent<ScrollRect>();
+        RectTransform layoutRoot = scroll != null ? scroll.content : this.shopContent.parent as RectTransform;
+        if (layoutRoot == null)
+        {
+            this.TraceShopLayout("Queue.missingLayoutRoot", count: expectedCount);
+            yield break;
+        }
+        LayoutRebuilder.ForceRebuildLayoutImmediate(layoutRoot);
+#if UNITY_EDITOR
+        this.LogShopLayout(expectedCount, scroll, layoutRoot);
+#endif
+    }
+
+#if UNITY_EDITOR
+    private void LogShopLayout(int expectedCount, ScrollRect scroll, RectTransform layoutRoot)
+    {
+        int activeCount = 0;
+        RectTransform first = null;
+        for (int i = 0; i < this.shopContent.childCount; i++)
+        {
+            Transform child = this.shopContent.GetChild(i);
+            if (!child.gameObject.activeInHierarchy) continue;
+            activeCount++;
+            if (first == null) first = child as RectTransform;
+        }
+        RectTransform grid = this.shopContent as RectTransform;
+        Vector3[] firstCorners = new Vector3[4];
+        Vector3[] viewportCorners = new Vector3[4];
+        if (first != null) first.GetWorldCorners(firstCorners);
+        if (scroll != null && scroll.viewport != null) scroll.viewport.GetWorldCorners(viewportCorners);
+        Image firstBackground = first != null ? first.Find("Bg")?.GetComponent<Image>() : null;
+        string firstState = first == null ? "none" : $"rect={first.rect},bl={firstCorners[0]},tr={firstCorners[2]},bgEnabled={firstBackground != null && firstBackground.enabled},bgCull={firstBackground != null && firstBackground.canvasRenderer.cull}";
+        Debug.Log($"[ShopLayout] cullSamplePhase=postLayout_preCanvasRender,expected={expectedCount},tracked={this.spawnedShopItems.Count},children={this.shopContent.childCount},active={activeCount},gridRect={(grid != null ? grid.rect.ToString() : "none")},gridPreferred={(grid != null ? LayoutUtility.GetPreferredHeight(grid) : 0f)},contentRect={layoutRoot.rect},viewportBL={viewportCorners[0]},viewportTR={viewportCorners[2]},first={firstState}", this);
+    }
+#endif
 
     private void TryBuyShopItem(ShopItemData itemData)
     {
@@ -487,6 +653,7 @@ public class MainShopView : MonoBehaviour
         if (itemData != null)
         {
             PopupData popup = new PopupData();
+            popup.tlile = "恭喜获得";
             popup.okStr = "确定";
             // 解包类物品：优先展示“实际获得”
             if (itemData.lastGrantedItems != null && itemData.lastGrantedItems.Count > 0)
@@ -515,6 +682,7 @@ public class MainShopView : MonoBehaviour
         if (granted != null && granted.Count > 0)
         {
             PopupData popup = new PopupData();
+            popup.tlile = "恭喜获得";
             popup.okStr = "确定";
             popup.gainItems = granted;
             PopupRewardView.ShowView(popup);
@@ -526,6 +694,7 @@ public class MainShopView : MonoBehaviour
             if (rewards != null && rewards.Count > 0)
             {
                 PopupData popup = new PopupData();
+                popup.tlile = "恭喜获得";
                 popup.okStr = "确定";
                 popup.gainItems = new List<PopupData.ItemStack>();
                 for (int i = 0; i < rewards.Count; i++)

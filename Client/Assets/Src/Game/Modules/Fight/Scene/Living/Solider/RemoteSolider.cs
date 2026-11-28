@@ -37,7 +37,7 @@ public class RemoteSolider : SkillSolider
             this.skillData.isSkill = false;
             if (this.skillData.type == ESkillType.Icearrow)
             {
-                BulletData data = this.OnAttackTarget();
+                BulletData data = this.OnAttackTarget(false);
                 data.buffId = this.skillData.Ref.para1;
             }
         }
@@ -53,7 +53,7 @@ public class RemoteSolider : SkillSolider
     /// <summary>
     /// 
     /// </summary>
-    protected BulletData OnAttackTarget()
+    protected BulletData OnAttackTarget(bool isBasicAttack = true)
     {
         // if (this.target == null)
         // {
@@ -61,6 +61,7 @@ public class RemoteSolider : SkillSolider
         //     return;
         // }
         BulletData data = BulletMgr.Instance.GetBulletData(this.ItemData.Ref, this, this.target);
+        data.isBasicAttack = isBasicAttack;
         // 普攻真实伤害：通过 BulletData 传递给子弹（这里用现有字段很难复用，改为由子弹读取 fromTarget.livingData.basicAttackTrueDamage）
         BulletMgr.Instance.OnAddBullet(data);
         return data;

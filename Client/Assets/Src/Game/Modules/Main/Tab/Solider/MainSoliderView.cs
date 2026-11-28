@@ -5,10 +5,8 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// 英雄卡池。上方八张候选卡固定在 Bg/SelectedDeckFrame/SelectedDeckContent，
-/// 下方未选卡留在 SoliderBox 的 ScrollRect Content 中，二者互不嵌套；
-/// ScrollRect 顶边由 AlignSoliderBoxToSelectedDeckFrame 对齐到卡组框底边，
-/// 保证列表首行始终显示在框之下。
+/// 英雄卡池以三列展示全部/已上阵/未解锁；候选编辑沿用独立 changeSoliderUI。
+/// 浏览筛选只改变复用卡槽的显隐，不写候选、存档或战斗数据。
 /// </summary>
 public class MainSoliderView : BaseMainTabView
 {
@@ -20,8 +18,24 @@ public class MainSoliderView : BaseMainTabView
     // 原卡根为 272 x 414。0.56 缩放后可见高约 232 < 245 的 cell 高：
     // 上组两行完整落在编辑队伍按钮之上，下组首行不再因超出 cell 被遮罩裁切。
     private const float SelectedCardScale = 0.56f;
+    private const float CollectionCardScale = .91f;
+    private sealed class HeroShellSnapshot
+    {
+        public Image image;
+        public Sprite sprite;
+        public Material material;
+        public Color color;
+        public Image.Type type;
+    }
+    private readonly List<HeroShellSnapshot> heroShellSnapshots = new List<HeroShellSnapshot>();
+    private enum CollectionFilter { All, Selected, Locked }
+    private CollectionFilter collectionFilter = CollectionFilter.All;
+    private Button[] collectionFilterButtons;
+    private Sprite collectionFilterNormal;
+    private Sprite collectionFilterSelected;
+
     // 列表首行与卡组框底边保留固定呼吸间距，Content 初始位置不贴顶。
-    private const int UnselectedTopPadding = 14;
+    private const int UnselectedTopPadding = 32;
     private SoliderCenterData data;
     private Dictionary<int, MainSoliderItemData> itemDatas;
     private Dictionary<int, MainSoliderItem> itemUnlocks;
@@ -44,9 +58,11 @@ public class MainSoliderView : BaseMainTabView
         this.InitItems();
         this.InitItemData();
         this.RemoveLegacyDeckSections();
-        this.AlignSoliderBoxToSelectedDeckFrame();
+        this.AlignCollectionToToolbar();
         this.InitMask();
         this.BindEditDeckButton();
+        this.BindCollectionFilters();
+        this.ConfigureCollectionBackplate();
     }
 
     /// <summary>“编辑队伍”按钮：打开 changeSoliderUI 编辑候选阵容。</summary>
@@ -57,6 +73,121 @@ public class MainSoliderView : BaseMainTabView
         editBtn.onClick.RemoveListener(PanelOpen.ChangeSolider);
         editBtn.onClick.AddListener(PanelOpen.ChangeSolider);
     }
+
+    private void BindCollectionFilters()
+    {
+        string[] names = { "All", "Selected", "Locked" };
+        this.collectionFilterButtons = new Button[names.Length];
+        for (int i = 0; i < names.Length; i++)
+        {
+            Transform node = this.transform.Find("CollectionFilters/" + names[i]);
+            Button button = node != null ? node.GetComponent<Button>() : null;
+            this.collectionFilterButtons[i] = button;
+            if (button == null) continue;
+            CollectionFilter filter = (CollectionFilter)i;
+            button.onClick.AddListener(() => this.SetCollectionFilter(filter));
+        }
+        if (this.collectionFilterButtons[0] != null)
+            this.collectionFilterSelected = this.collectionFilterButtons[0].image.sprite;
+        if (this.collectionFilterButtons[1] != null)
+            this.collectionFilterNormal = this.collectionFilterButtons[1].image.sprite;
+        this.RefreshFilterButtons();
+    }
+
+    private void SetCollectionFilter(CollectionFilter filter)
+    {
+        if (this.collectionFilter == filter) return;
+        this.collectionFilter = filter;
+        this.RefreshFilterButtons();
+        this.ShowItems();
+    }
+
+    private void RefreshFilterButtons()
+    {
+        if (this.collectionFilterButtons == null) return;
+        for (int i = 0; i < this.collectionFilterButtons.Length; i++)
+        {
+            Button button = this.collectionFilterButtons[i];
+            if (button == null) continue;
+            bool selected = i == (int)this.collectionFilter;
+            button.image.sprite = selected ? this.collectionFilterSelected : this.collectionFilterNormal;
+            TMPro.TMP_Text label = button.GetComponentInChildren<TMPro.TMP_Text>(true);
+            if (label != null) label.color = selected ? new Color(.10f, .15f, .20f, 1f) : Color.white;
+        }
+    }
+
+    // This backing is local to the Hero list, beneath its existing masked viewport.
+    private void ConfigureCollectionBackplate()
+    {
+        Transform box = this.transform.Find("SoliderBox");
+        if (box == null) return;
+        Transform existing = box.Find("CollectionBackplate");
+        if (existing == null) return;
+        GameObject panel = existing.gameObject;
+        panel.layer = box.gameObject.layer;
+        RectTransform rect = panel.GetComponent<RectTransform>();
+        rect.SetParent(box, false);
+        rect.SetAsFirstSibling();
+        panel.SetActive(true);
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+        Image image = panel.GetComponent<Image>();
+        image.type = Image.Type.Sliced;
+        image.raycastTarget = false;
+        image.color = Color.white;
+        image.SetMaterialDirty();
+#if UNITY_EDITOR
+        Material boundMaterial = image.material;
+        Shader boundShader = boundMaterial != null ? boundMaterial.shader : null;
+        Texture flowTexture = boundMaterial != null && boundMaterial.HasProperty("_FlowTex")
+            ? boundMaterial.GetTexture("_FlowTex") : null;
+        Debug.Log($"[HeroBackdrop] material={boundMaterial?.name}, shader={boundShader?.name}, supported={boundShader != null && boundShader.isSupported}, flow={flowTexture?.name}, rect={rect.rect.size}, active={panel.activeInHierarchy}, alpha={image.color.a}, timeScale={Time.timeScale}, time={Time.time}, unscaledTime={Time.unscaledTime}");
+#endif
+
+    }
+
+    // Six exact shared Images only; never recolor characters, icons, labels or another tab.
+    private void ApplyHeroShellPalette()
+    {
+        if (this.heroShellSnapshots.Count != 0) return;
+        MainView main = this.GetComponentInParent<MainView>();
+        if (main == null) return;
+        this.SkinHeroShellImage(main.transform, "top/ScoreBox/bg", "HeroShellScore", Image.Type.Sliced, null);
+        this.SkinHeroShellImage(main.transform, "top/MoneyBox/Gold/bg", "HeroShellBar", Image.Type.Sliced, null);
+        this.SkinHeroShellImage(main.transform, "top/AdTicketBox/Gold/bg", "HeroShellBar", Image.Type.Sliced, null);
+        this.SkinHeroShellImage(main.transform, "top/MoneyBox/Gold/add", "HeroShellAdd", Image.Type.Simple, null);
+    }
+
+    private void SkinHeroShellImage(Transform root, string path, string spriteName, Image.Type type, Material material)
+    {
+        Transform node = root.Find(path);
+        Image image = node != null ? node.GetComponent<Image>() : null;
+        if (image == null) return;
+        Sprite skin = spriteName != null ? Resources.Load<Sprite>("GUI/ElevatedHero/" + spriteName) : null;
+        if (spriteName != null && skin == null) return;
+        this.heroShellSnapshots.Add(new HeroShellSnapshot
+            { image = image, sprite = image.sprite, material = image.material, color = image.color, type = image.type });
+        if (skin != null) { image.sprite = skin; image.type = type; }
+        if (material != null) image.material = material;
+        image.color = new Color(1f, 1f, 1f, image.color.a);
+    }
+
+    private void RestoreHeroShellPalette()
+    {
+        foreach (HeroShellSnapshot state in this.heroShellSnapshots)
+        {
+            if (state.image == null) continue;
+            state.image.sprite = state.sprite;
+            state.image.material = state.material;
+            state.image.color = state.color;
+            state.image.type = state.type;
+        }
+        this.heroShellSnapshots.Clear();
+    }
+
+    private void OnDisable() => this.RestoreHeroShellPalette();
+    private void OnDestroy() => this.RestoreHeroShellPalette();
 
     private void InitItems()
     {
@@ -88,7 +219,7 @@ public class MainSoliderView : BaseMainTabView
         }
 
         this.ConfigureDeckLayout();
-        this.EnsureSelectedItemCount(CandidateSoliderCapacity);
+        if (this.selectedItemsRoot != null) this.selectedItemsRoot.gameObject.SetActive(false);
     }
 
     private void EnsureItemCount(int need)
@@ -121,8 +252,8 @@ public class MainSoliderView : BaseMainTabView
     }
 
     /// <summary>
-    /// 下方列表和上方八卡组共用卡牌尺寸。Grid 只排列槽位，卡牌根节点保持
-    /// 272 x 414 的原始 RectTransform，再以 SelectedCardScale 缩放，防止四列时
+    /// 下方列表以三列展示，和上方八卡组使用独立显示缩放。Grid 只排列槽位，卡牌根节点保持
+    /// 272 x 414 的原始 RectTransform，再以 CollectionCardScale 缩放，防止三列时
     /// 直接压缩卡牌、Spine 与点击区域。
     /// </summary>
     private void CreateUnselectedItemSlot(MainSoliderItem item)
@@ -145,9 +276,10 @@ public class MainSoliderView : BaseMainTabView
             itemRect.anchorMax = new Vector2(0.5f, 0.5f);
             itemRect.pivot = new Vector2(0.5f, 0.5f);
             itemRect.anchoredPosition = Vector2.zero;
-            itemRect.sizeDelta = new Vector2(272f, 414f);
+            itemRect.sizeDelta = new Vector2(320f, 420f);
         }
-        item.transform.localScale = Vector3.one * SelectedCardScale;
+        item.transform.localScale = Vector3.one * CollectionCardScale;
+        item.ConfigureFullCardPresentation();
         this.itemSlots.Add(slot);
     }
 
@@ -201,12 +333,12 @@ public class MainSoliderView : BaseMainTabView
             unselectedGrid.padding.top = UnselectedTopPadding;
             unselectedGrid.padding.left = 0;
             unselectedGrid.padding.right = 0;
-            unselectedGrid.padding.bottom = 0;
-            unselectedGrid.cellSize = new Vector2(170f, 245f);
-            unselectedGrid.spacing = new Vector2(55f, 28f);
+            unselectedGrid.padding.bottom = 64;
+            unselectedGrid.cellSize = new Vector2(291.2f, 382.2f);
+            unselectedGrid.spacing = new Vector2(48f, 48f);
             unselectedGrid.childAlignment = TextAnchor.UpperCenter;
             unselectedGrid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-            unselectedGrid.constraintCount = 4;
+            unselectedGrid.constraintCount = 3;
         }
         if (this.selectedItemsRoot == null) return;
         GridLayoutGroup selectedGrid = this.selectedItemsRoot.GetComponent<GridLayoutGroup>();
@@ -260,10 +392,12 @@ public class MainSoliderView : BaseMainTabView
         mask.transform.localScale = scale;
     }
 
-    private void AlignSoliderBoxToSelectedDeckFrame()
+    private void AlignCollectionToToolbar()
     {
         RectTransform boxRect = this.transform.Find("SoliderBox") as RectTransform;
-        RectTransform frameRect = this.transform.Find("Bg/SelectedDeckFrame") as RectTransform;
+        RectTransform filterRect = this.transform.Find("CollectionFilters") as RectTransform;
+        RectTransform frameRect = filterRect != null ? filterRect
+            : this.transform.Find("Bg/SelectedDeckFrame") as RectTransform;
         if (boxRect == null || frameRect == null) return;
 
         RectTransform parentRect = boxRect.parent as RectTransform;
@@ -277,7 +411,7 @@ public class MainSoliderView : BaseMainTabView
         float parentTopY = parentRect.rect.yMax;
 
         Vector2 offsetMax = boxRect.offsetMax;
-        offsetMax.y = frameBottomY - parentTopY;
+        offsetMax.y = frameBottomY - parentTopY - (filterRect != null ? 24f : 0f);
         boxRect.offsetMax = offsetMax;
 
         // 列表顶边已对齐卡组框底边，卡组内容保持 Prefab 调好的锚点位置即可，
@@ -297,6 +431,10 @@ public class MainSoliderView : BaseMainTabView
     public override void Show()
     {
         base.Show();
+        this.ApplyHeroShellPalette();
+        this.ConfigureCollectionBackplate();
+        this.collectionFilter = CollectionFilter.All;
+        this.RefreshFilterButtons();
         this.ShowItems();
         SoliderMgr.Instance.UpSolider += this.OnUpSolider;
         SoliderMgr.Instance.ShowUnlockSolider += this.OnShowUnlockSolider;
@@ -306,13 +444,18 @@ public class MainSoliderView : BaseMainTabView
         SoliderMgr.Instance.ShowSoliderInfo += this.OnShowSoliderInfo;
         PlayerMgr.Instance.ChangeMoney += this.OnChangeRed;
 
-        MainSoliderItem guidePrimary = this.GetGuideItem(3);
-        MainSoliderItem guideFallback = this.GetGuideItem(2);
-        if (guidePrimary != null)
+        // Resolve/scroll a target only when the existing guide is eligible to start.
+        if (GuideMgr.Instance.IsGuideById(EGuideId.ID_20002)
+            || GuideMgr.Instance.IsGuideById(EGuideId.ID_20005))
         {
-            if (!GuideMgr.Instance.OnStartGuideById(EGuideId.ID_20002, guidePrimary.gameObject) && guideFallback != null)
+            MainSoliderItem guidePrimary = this.GetGuideItem(3);
+            if (guidePrimary != null
+                && !GuideMgr.Instance.OnStartGuideById(EGuideId.ID_20002, guidePrimary.gameObject)
+                && GuideMgr.Instance.IsGuideById(EGuideId.ID_20005))
             {
-                GuideMgr.Instance.OnStartGuideById(EGuideId.ID_20005, guideFallback.gameObject);
+                MainSoliderItem guideFallback = this.GetGuideItem(2);
+                if (guideFallback != null)
+                    GuideMgr.Instance.OnStartGuideById(EGuideId.ID_20005, guideFallback.gameObject);
             }
         }
         this.OnChangeSoliderRed();
@@ -320,6 +463,7 @@ public class MainSoliderView : BaseMainTabView
 
     public override void Hide()
     {
+        this.RestoreHeroShellPalette();
         base.Hide();
         SoliderInfoOverlay.HideIfOpen();
         SoliderMgr.Instance.ChangeSoliderByRef -= this.OnChangeSoliderByRef;
@@ -341,88 +485,48 @@ public class MainSoliderView : BaseMainTabView
         if (this.unlockSolider != null) this.unlockSolider.Show(list);
     }
 
+    private void RefreshCollectionCount()
+    {
+        TMPro.TMP_Text count = this.transform.Find("CollectedCount/Text")?.GetComponent<TMPro.TMP_Text>();
+        if (count == null || this.itemDatas == null) return;
+        int total = this.itemDatas.Values.Count(x => x != null);
+        int unlocked = this.itemDatas.Values.Count(x => x != null && x.IsUnlock());
+        count.text = "已收集 " + unlocked + "/" + total;
+    }
+
     private void ShowItems()
     {
-        // 刷新可能来自切页回显或兵种引用变化；旧槽位的数据/位置不再可信。
+        this.RefreshCollectionCount();
         this.itemUnlocks.Clear();
-        List<int> candidateTypes = SoliderMgr.Instance.GetCandidateSoliderTypes();
-        List<MainSoliderItemData> selected = new List<MainSoliderItemData>();
-        for (int i = 0; i < candidateTypes.Count; i++)
-        {
-            if (this.itemDatas.TryGetValue(candidateTypes[i], out MainSoliderItemData candidate) && candidate != null)
-            {
-                selected.Add(candidate);
-            }
-        }
-
-        List<MainSoliderItemData> remaining = this.itemDatas.Values
-            .Where(x => x != null && !candidateTypes.Contains(x.type)).ToList();
+        List<int> candidates = SoliderMgr.Instance.GetCandidateSoliderTypes();
+        List<MainSoliderItemData> all = this.itemDatas.Values.Where(x => x != null
+            && (this.collectionFilter == CollectionFilter.All
+                || this.collectionFilter == CollectionFilter.Selected && candidates.Contains(x.type)
+                || this.collectionFilter == CollectionFilter.Locked && !x.IsUnlock())).ToList();
         Dictionary<int, int> rankUnlockLevels = BuildRankUnlockLevelByFragmentId(
             RefMgr.Instance != null ? RefMgr.Instance.GetLevelRefs().Values : null);
-        SortRemainingItemsForHeroPage(remaining, rankUnlockLevels);
-        this.EnsureSelectedItemCount(selected.Count);
-        bool useSelectedDeckPool = this.selectedItemsRoot != null && this.selectedItems != null
-            && this.selectedItems.Count >= selected.Count;
-        if (!useSelectedDeckPool)
-        {
-            // Prefab 缺少固定卡组根或 clone 创建失败时不能丢候选卡。回退到
-            // 原 Content 单列表排序，并保留明确日志，方便定位资源版本不一致。
-            Debug.LogError("MainSoliderView: SelectedDeckContent 不可用，已回退为原候选卡前置列表。");
-            remaining.InsertRange(0, selected);
-        }
-        this.EnsureItemCount(remaining.Count);
-
-        // 两个对象池都在同一个可滚动 Content 内；对象创建后绝不跨根重挂。
-        // 这避免异步 Spine 在刷新时丢失渲染或遮罩关系。
-        for (int i = 0; i < this.selectedItems.Count; i++)
-        {
-            MainSoliderItem item = this.selectedItems[i];
-            if (item == null) continue;
-            if (useSelectedDeckPool && i < selected.Count)
-            {
-                if (i < this.selectedItemSlots.Count) this.selectedItemSlots[i].SetActive(true);
-                if (item.transform is RectTransform itemRect)
-                {
-                    // 卡组 cell 已按 0.56 缩放后的卡面留足高度，
-                    // 第二排不再需要额外的手动下移偏移。
-                    itemRect.anchoredPosition = Vector2.zero;
-                }
-                item.SetSelectedDeckSlotInputMode(true);
-                item.Show(selected[i]);
-                // 候选卡对象池会换绑兵种数据；Show 后必须按新数据重算红点，
-                // 不能保留该物理卡位上一次显示的状态。
-                item.OnChangeRed();
-                this.itemUnlocks[selected[i].type] = item;
-            }
-            else
-            {
-                item.SetSelectedDeckSlotInputMode(false);
-                item.Hide();
-                if (i < this.selectedItemSlots.Count) this.selectedItemSlots[i].SetActive(false);
-            }
-        }
-
+        SortRemainingItemsForHeroPage(all, rankUnlockLevels);
+        this.EnsureItemCount(all.Count);
         for (int i = 0; i < this.items.Count; i++)
         {
             MainSoliderItem item = this.items[i];
             if (item == null) continue;
-            if (i < remaining.Count)
+            if (i < all.Count)
             {
-                item.Show(remaining[i]);
-                // 下方未选卡同样复用对象池，红点要跟随当前兵种而非旧卡位。
+                if (i < this.itemSlots.Count) this.itemSlots[i].SetActive(true);
+                item.SetSelectedDeckSlotInputMode(false);
+                item.Show(all[i]);
                 item.OnChangeRed();
-                this.itemUnlocks[remaining[i].type] = item;
+                this.itemUnlocks[all[i].type] = item;
             }
             else
             {
                 item.Hide();
+                if (i < this.itemSlots.Count) this.itemSlots[i].SetActive(false);
             }
         }
-
         Canvas.ForceUpdateCanvases();
-        if (this.selectedItemsRoot is RectTransform selectedRect) LayoutRebuilder.ForceRebuildLayoutImmediate(selectedRect);
         if (this.itemsRoot is RectTransform rect) LayoutRebuilder.ForceRebuildLayoutImmediate(rect);
-
         ScrollRect scrollRect = this.transform.Find("SoliderBox")?.GetComponent<ScrollRect>();
         if (scrollRect != null)
         {
@@ -495,6 +599,12 @@ public class MainSoliderView : BaseMainTabView
 
     private void OnUpSolider(MainSoliderItemData item)
     {
+        this.RefreshCollectionCount();
+        if (this.collectionFilter != CollectionFilter.All)
+        {
+            this.ShowItems();
+            return;
+        }
         if (item != null && this.itemUnlocks.TryGetValue(item.type, out MainSoliderItem itemView) && itemView != null)
         {
             itemView.InitData();
@@ -520,7 +630,11 @@ public class MainSoliderView : BaseMainTabView
     {
         foreach (MainSoliderItem item in this.itemUnlocks.Values)
         {
-            if (item != null) item.OnChangeRed();
+            if (item != null)
+            {
+                item.OnChangeRed();
+                item.OnChangeUpgrade();
+            }
         }
     }
 
@@ -532,6 +646,7 @@ public class MainSoliderView : BaseMainTabView
         {
             TimeManager.Instance.Once(0.2f, () =>
             {
+                if (!GuideMgr.Instance.IsGuideById(id)) return;
                 MainSoliderItem guideItem = this.GetGuideItem(2);
                 if (guideItem != null)
                 {
@@ -543,15 +658,47 @@ public class MainSoliderView : BaseMainTabView
 
     private MainSoliderItem GetGuideItem(int index)
     {
-        if (this.selectedItems != null && index >= 0 && index < this.selectedItems.Count
-            && this.selectedItems[index] != null && this.selectedItems[index].gameObject.activeInHierarchy)
+        this.SetCollectionFilter(CollectionFilter.All);
+        List<int> candidates = SoliderMgr.Instance.GetCandidateSoliderTypes();
+        if (index >= 0 && index < candidates.Count && this.itemUnlocks != null
+            && this.itemUnlocks.TryGetValue(candidates[index], out MainSoliderItem candidate))
         {
-            return this.selectedItems[index];
+            this.EnsureGuideItemVisible(candidate);
+            return candidate;
         }
-        if (this.items != null && index >= 0 && index < this.items.Count && this.items[index] != null)
+        if (this.items != null && index >= 0 && index < this.items.Count)
         {
-            return this.items[index];
+            MainSoliderItem fallback = this.items[index];
+            this.EnsureGuideItemVisible(fallback);
+            return fallback;
         }
         return null;
     }
+    // Move only the existing ScrollRect when the actual card root is outside its mask.
+    // Do not measure child world-model Rects: legacy Body has a deliberately huge200x scale.
+    private void EnsureGuideItemVisible(MainSoliderItem item)
+    {
+        if (item == null || !item.gameObject.activeInHierarchy) return;
+        ScrollRect scroll = this.transform.Find("SoliderBox")?.GetComponent<ScrollRect>();
+        if (scroll == null || scroll.content == null || scroll.viewport == null) return;
+        RectTransform card = item.transform as RectTransform;
+        if (card == null) return;
+        Canvas.ForceUpdateCanvases();
+        LayoutRebuilder.ForceRebuildLayoutImmediate(scroll.content);
+        float range = scroll.content.rect.height - scroll.viewport.rect.height;
+        if (range <= 0f) return;
+        Vector3[] corners = new Vector3[4];
+        card.GetWorldCorners(corners);
+        Bounds bounds = new Bounds(scroll.viewport.InverseTransformPoint(corners[0]), Vector3.zero);
+        for (int i = 1; i < corners.Length; i++)
+            bounds.Encapsulate(scroll.viewport.InverseTransformPoint(corners[i]));
+        Rect view = scroll.viewport.rect;
+        float move = bounds.min.y < view.yMin ? view.yMin - bounds.min.y
+            : bounds.max.y > view.yMax ? view.yMax - bounds.max.y : 0f;
+        if (Mathf.Abs(move) < .01f) return;
+        scroll.StopMovement();
+        scroll.velocity = Vector2.zero;
+        scroll.verticalNormalizedPosition = Mathf.Clamp01(scroll.verticalNormalizedPosition - move / range);
+    }
+
 }

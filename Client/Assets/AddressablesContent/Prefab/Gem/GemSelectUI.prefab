@@ -87,7 +87,6 @@ GameObject:
   - component: {fileID: 2150536728855394507}
   - component: {fileID: 4115788972733533759}
   - component: {fileID: 8514759439715787766}
-  - component: {fileID: 3571379620182600531}
   m_Layer: 0
   m_Name: ActionBtn
   m_TagString: Untagged
@@ -112,8 +111,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 250}
-  m_SizeDelta: {x: 368, y: 152}
+  m_AnchoredPosition: {x: 0, y: 214}
+  m_SizeDelta: {x: 378, y: 122}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2150536728855394507
 CanvasRenderer:
@@ -143,7 +142,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: cb1c63ea9ab482f42a15b246a7a9f309, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bff3fa6ac4ec5f71adc7625f203c46ae, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -172,45 +171,32 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 0
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_PressedColor: {r: 0.86, g: 0.89, b: 0.94, a: 1}
+    m_SelectedColor: {r: 0.94, g: 0.97, b: 1, a: 1}
+    m_DisabledColor: {r: 0.8, g: 0.84, b: 0.89, a: 0.72}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
     m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 21300000, guid: 33a8e8ebda6e4fdfab39ca19dc7c32e9, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 4115788972733533759}
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
   soundId: 1
---- !u!114 &3571379620182600531
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2102634441722996733}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25c970d9cf6df24498c92a3701d22960, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  isGray: 0
 --- !u!1 &2323015802684588510
 GameObject:
   m_ObjectHideFlags: 0
@@ -279,14 +265,14 @@ MonoBehaviour:
   m_text: "\u5378\u4E0B"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3907cd4913d8ad74cae576dedae0b7a1, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 94f254b39888a704aaf33779acb29ad5, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: b2ccb9fa52705b2493fe5d2b62db4aff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4279179306
+  m_fontColor: {r: 0.164706, g: 0.094118, b: 0.058824, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -303,13 +289,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 64
-  m_fontSizeBase: 64
+  m_fontSize: 48
+  m_fontSizeBase: 48
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 42
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -490,14 +476,14 @@ MonoBehaviour:
   m_text: "\u6682\u65E0\u53EF\u9576\u5D4C\u5B9D\u77F3"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3907cd4913d8ad74cae576dedae0b7a1, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: a2bae537432a33149abe9105188abef7, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: b2ccb9fa52705b2493fe5d2b62db4aff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4287993237
-  m_fontColor: {r: 0.5849056, g: 0.5849056, b: 0.5849056, a: 1}
+    rgba: 4281353059
+  m_fontColor: {r: 0.388235, g: 0.262745, b: 0.188235, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -615,15 +601,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.8980392, g: 0.92941177, b: 0.9490196, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 9813f72371116354ba4eab9b5d7d55aa, type: 3}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: 161ed30123625eb5a30d0626b5c38ddb, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -712,17 +698,17 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u6807\u9898\u540D\u5B57"
+  m_text: "\u9009\u62E9\u5B9D\u77F3"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3907cd4913d8ad74cae576dedae0b7a1, type: 2}
-  m_sharedMaterial: {fileID: 6176004571846628930, guid: 3907cd4913d8ad74cae576dedae0b7a1, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: b2ccb9fa52705b2493fe5d2b62db4aff, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4289848831
+  m_fontColor: {r: 1.000000, g: 0.898039, b: 0.694118, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -846,7 +832,7 @@ MonoBehaviour:
   closeBtn: {fileID: 4804416897802287270}
   titleTxt: {fileID: 1034883435813767879}
   unequipBtn: {fileID: 8514759439715787766}
-  unequipGrayGroup: {fileID: 3571379620182600531}
+  unequipGrayGroup: {fileID: 0}
   gemListEmptyHint: {fileID: 3592174407964585132}
   gemListEmptyTxt: {fileID: 6858559989704140284}
 --- !u!1 &7892074082081279185
@@ -980,7 +966,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.07, g: 0.08, b: 0.1, a: 0.98}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.01}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1099,7 +1085,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7172151188565377323, guid: e873ddcd2835860448f214d1bd7864bc, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 120
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 7172151188565377323, guid: e873ddcd2835860448f214d1bd7864bc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1148,6 +1134,14 @@ PrefabInstance:
     - target: {fileID: 7172151188565377323, guid: e873ddcd2835860448f214d1bd7864bc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7172151188565377301, guid: e873ddcd2835860448f214d1bd7864bc, type: 3}
+      propertyPath: m_Sprite
+      value:
+      objectReference: {fileID: 21300000, guid: 3a3ebe6332265565ad5df1b2c1c5b59a, type: 3}
+    - target: {fileID: 7172151188565377301, guid: e873ddcd2835860448f214d1bd7864bc, type: 3}
+      propertyPath: m_PreserveAspect
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

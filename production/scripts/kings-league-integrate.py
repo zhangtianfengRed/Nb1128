@@ -8,9 +8,13 @@ import argparse, csv, hashlib, importlib.util, io, json, re, uuid, zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
 A = ROOT / 'Client/Assets'
-OUT = ROOT / 'production/reports/kings-league-editor-browser-20261020'
+LEGACY_REPORT = ROOT / 'production/reports/kings-league-editor-browser-20261020'
+OUT = ROOT / 'production/reports/kings-league-role-match-20261021'
 NS = uuid.UUID('11f34680-c2af-4b0c-85af-9020c1c8ce53')
-MAPPING = dict(zip(range(1001, 1027), '''warrior raulin archer knight cleric magician paladin hunter bear assassin johanna garroth maxwell ranger leon sorcerer bandit_melee gladiator berserker bandit_chief sniper sentinel eventide_pirate_ranged rogue infernal_garroth warrior_infernal'''.split()))
+ROSTER_NAMES = dict(zip(range(1001, 1027), '''warrior raulin archer knight cleric magician paladin hunter bear assassin johanna garroth maxwell ranger leon sorcerer bandit_melee gladiator berserker bandit_chief sniper sentinel eventide_pirate_ranged rogue infernal_garroth warrior_infernal'''.split()))
+FINAL_ROLES = json.loads((OUT / 'final-role-contract.json').read_text(encoding='utf-8'))
+MAPPING = {row['roleType']:row['characterId'] for row in FINAL_ROLES}
+SKINS = {row['roleType']:row['skin'] for row in FINAL_ROLES}
 spec = importlib.util.spec_from_file_location('legacy_wrapper', ROOT / 'production/scripts/badnorth-integrate-prefabs.py')
 L = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(L)
@@ -109,7 +113,7 @@ MeshRenderer:
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {{fileID: 0}}
 '''
-    for ident, sg, fields in [(7000000000000000003, cg, f'  definition: {{fileID: 11400000, guid: {guid(definition)}, type: 2}}\n  playOnEnable: 1\n  useUnscaledTime: 0\n  normalizedHeight: 2.5\n'), (7000000000000000004, bg, f'  roleType: {role}\n')]:
+    for ident, sg, fields in [(7000000000000000003, cg, f'  definition: {{fileID: 11400000, guid: {guid(definition)}, type: 2}}\n  playOnEnable: 1\n  useUnscaledTime: 0\n  normalizedHeight: 2.5\n  initialSkin: {SKINS[role]}\n  hideOptionalCosmetics: 1\n'), (7000000000000000004, bg, f'  roleType: {role}\n')]:
         text += f'''--- !u!114 &{ident}
 MonoBehaviour:
 {common}  m_GameObject: {{fileID: 7000000000000000001}}
@@ -128,7 +132,7 @@ def check_refs(text):
     assert not missing, missing
 
 def animation_contract():
-    parsed = json.loads((OUT / 'independent-binary-metadata.json').read_text(encoding='utf-8'))['results']
+    parsed = json.loads((LEGACY_REPORT / 'independent-binary-metadata.json').read_text(encoding='utf-8'))['results']
     library = {r['id']: r for r in parsed if r['variant'] == 'hd'}
     refs = json.loads((A / 'Resources/Ref/tb_unit_ref.json').read_text(encoding='utf-8-sig'))['datas']
     roles = {r['soliderType']: r for r in refs}
@@ -139,11 +143,16 @@ def animation_contract():
             for suffix in suffixes:
                 exact = next((x for x in clips if x['name'] == suffix), None)
                 if exact: return exact
+                authored = next((x for x in clips if x["name"] == name + "_" + suffix),None)
+                if authored: return authored
                 match = next((x for x in clips if x['name'].lower().endswith('_' + suffix.lower())), None)
                 if match: return match
-        prep = find('attack_cast_1', 'attack_charging_1', 'shoot_arrow_charge_1', 'shoot_arrow_charging_1', 'charge', 'cast')
-        release = find('attack_release_1', 'shoot_arrow_shoot_1', 'shoot_arrow_1', 'charge_shoot', 'shoot', 'cast_attack', 'attack_1', 'attack')
-        recovery = find('attack_backswing_1', 'shoot_arrow_backswing_1', 'backswing', 'cast_attack_backswing')
+        prep = find('attack_cast_1', 'attack_charging_1', 'shoot_arrow_charge_1', 'shoot_arrow_charging_1', 'charge', 'attack_cast', 'cast')
+        release = find('attack_release_1', 'shoot_arrow_shoot_1', 'shoot_arrow_1', 'charge_shoot', 'shoot', 'attack_shoot', 'cast_attack', 'attack_1', 'attack')
+        recovery = find('attack_backswing_1', 'shoot_arrow_backswing_1', 'backswing', 'attack_backswing', 'cast_attack_backswing')
+        if name == 'dion':
+            prep, release, recovery = find('cast'), find('cast_attack'), find('cast_attack_backswing')
+        assert SKINS[role] in library[name]['skins'], (role,name,'missing selected skin')
         assert release is not None, (role, name, 'missing real attack/release')
         sequence = []
         for clip in (prep, release, recovery):
@@ -166,7 +175,7 @@ def animation_contract():
             speed=length/interval
             assert abs(length/speed-interval) < 1e-9
             assert 0 <= impact/speed <= interval
-        result.append(dict(roleType=role, oldName=row['name'], character=name, attackStages=sequence, attackLength=length, impactTime=impact, impactSource='authored contact marker' if markers else 'explicit release boundary / single-clip midpoint fallback', actions={key: value['name'] if value else None for key,value in actions.items()}, gameplayPreserved=dict(skill=row['skill'],skill2=row['skill2'],frequency=row['frequency'],attackRange=row['attackRange'],bulletType=row['bulletType'],bulletLink=row['bulletLink'])))
+        result.append(dict(roleType=role, oldName=row['name'], character=name, skin=SKINS[role], attackStages=sequence, attackLength=length, impactTime=impact, impactSource='authored contact marker' if markers else 'explicit release boundary / single-clip midpoint fallback', actions={key: value['name'] if value else None for key,value in actions.items()}, gameplayPreserved=dict(skill=row['skill'],skill2=row['skill2'],frequency=row['frequency'],attackRange=row['attackRange'],bulletType=row['bulletType'],bulletLink=row['bulletLink'])))
     return result
 
 def main():
@@ -199,7 +208,7 @@ def main():
                 assert path.read_bytes() == generated, (key, 'visual drift')
             entries.append(dict(path=key, roleType=role, character=MAPPING[role], wrapperSha256=fingerprint, sha256=sha(generated)))
     for role, name in MAPPING.items():
-        path = A / f'KingsLeague/Roster/{role}_{name}.prefab'
+        path = A / f'KingsLeague/Roster/{role}_{ROSTER_NAMES[role]}.prefab'
         data = (L.HEADER + visual(role)).encode()
         if args.write:
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -207,7 +216,7 @@ def main():
             Path(str(path)+'.meta').write_bytes(meta(path))
         else:
             assert path.read_bytes() == data
-    result = dict(mapping={str(k):v for k,v in MAPPING.items()}, wrappers=entries, businessWrapperCount=156, uniqueCharacters=26, compilation='Not run by user instruction')
+    result = dict(mapping={str(k):v for k,v in MAPPING.items()}, wrappers=entries, businessWrapperCount=156, uniqueCharacters=len(set(MAPPING.values())), compilation='Not run by user instruction')
     timing = animation_contract()
     timing_path = OUT / 'animation-contract.json'
     if args.write:
@@ -218,7 +227,7 @@ def main():
     writer = csv.writer(csv_buffer)
     writer.writerow(['RoleType', 'OriginalName', 'NewCharacter', 'AttackStages', 'AuthoredLengthSeconds', 'ImpactSeconds', 'Idle', 'Walk', 'Die', 'Hit', 'Prefab'])
     for row in timing:
-        writer.writerow([row['roleType'],row['oldName'],row['character'],' > '.join(x['name'] for x in row['attackStages']),row['attackLength'],row['impactTime'],*[row['actions'][k] for k in ('idle','walk','die','hit')],f"Assets/KingsLeague/Roster/{row['roleType']}_{row['character']}.prefab"])
+        writer.writerow([row['roleType'],row['oldName'],row['character'],' > '.join(x['name'] for x in row['attackStages']),row['attackLength'],row['impactTime'],*[row['actions'][k] for k in ('idle','walk','die','hit')],f"Assets/KingsLeague/Roster/{row['roleType']}_{ROSTER_NAMES[row['roleType']]}.prefab"])
     csv_bytes = csv_buffer.getvalue().encode('utf-8-sig')
     csv_path = OUT / 'role-animation-mapping.csv'
     if args.write: csv_path.write_bytes(csv_bytes)
@@ -228,7 +237,7 @@ def main():
         manifest.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
     else:
         assert json.loads(manifest.read_text(encoding='utf-8')) == result
-    print('PASS 26 unique new visuals / 156 original business wrappers / loading GUIDs exact')
+    print('PASS 26 mapped roles /', len(set(MAPPING.values())), 'distinct source characters / 156 original business wrappers / loading GUIDs exact')
 
 if __name__ == '__main__':
     main()

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using DG.Tweening;
@@ -365,7 +365,7 @@ public class FightBalanceView : BaseMaskView
             }
             else
             {
-                btnText = this.type == EFightBalanceType.Win ? "双倍获取" : "免扣分";
+                btnText = this.type == EFightBalanceType.Win ? "双倍领取" : "免扣分";
             }
         }
 

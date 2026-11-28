@@ -97,7 +97,7 @@ public sealed class WeChatBubuVariantContractTests
     [TestCase("wx1e40d5c4672b1012", "BgIcon Bubu", "bbb015ca91524ff9aa6be88e61b4eb51")]
     [TestCase("wxa0fa3d9adafd5eea", "BgIcon Xbgj", "ccc015ca91524ff9aa6be88e61b4eb51")]
     [TestCase("wx4d6062397df765c0", "BgIcon Cuipi", "9c4bc9ca91524ff9aa6be88e61b4eb51")]
-    [TestCase("wx5cefe41aeab223dc", "BgIcon (2)", "275bb9c930449644ba99abd2ab14c744")]
+    [TestCase("wx5cefe41aeab223dc", "BgIcon My Little Legion", "649102852cac41b28c5f990a96efb647")]
     public void LoadingScene_OnlyShowsMatchingProductLogo(string appId, string name, string guid)
     {
         const string scenePath = "Assets/Scenes/Loading.unity";
@@ -111,9 +111,9 @@ public sealed class WeChatBubuVariantContractTests
             var entries = scene.GetRootGameObjects()
                 .SelectMany(root => root.GetComponentsInChildren<PlatformUINodeVisibility>(true))
                 .SelectMany(component => component.Entries)
-                .Where(entry => entry.node != null && new[] { "BgIcon (2)", "BgIcon Cuipi", "BgIcon Bubu", "BgIcon Xbgj" }.Contains(entry.node.name))
+                .Where(entry => entry.node != null && new[] { "BgIcon (2)", "BgIcon Cuipi", "BgIcon Bubu", "BgIcon Xbgj", "BgIcon My Little Legion" }.Contains(entry.node.name))
                 .ToArray();
-            Assert.That(entries.Length, Is.EqualTo(4));
+            Assert.That(entries.Length, Is.EqualTo(5));
             foreach (var entry in entries)
                 Assert.That(PlatformUINodeVisibility.IsActiveOnPlatform(entry,
                     PlatformUINodeVisibility.TargetPlatform.Wechat, appId),

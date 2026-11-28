@@ -16,6 +16,9 @@ namespace BuildTool.Adapters
 
         public bool SetupDefines(BuildContext context)
         {
+            if (!Directory.Exists(Path.Combine(Application.dataPath, "WX-WASM-SDK-V2")))
+                throw new InvalidOperationException("WeChat export requires its SDK in a separate Unity project without the TapTap SDK.");
+
             var changedWebgl = DefineSymbols.SetForBuildTargetGroup(
                 BuildTargetGroup.WebGL,
                 // Align with RuinSurvivor scheme:

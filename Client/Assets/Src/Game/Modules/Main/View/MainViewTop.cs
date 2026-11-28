@@ -14,6 +14,8 @@ public class MainViewTop : BaseMainView
     private TextMeshProUGUI scoreTxt;
     private TextMeshProUGUI nameTxt;
     private TextMeshProUGUI ticketTxt; // 免广告券数量
+    private PlayerMgr playerEventOwner;
+    private PropMgr propEventOwner;
 
     // 头像区域五连点打开 GM
     // 注意：不要用 DOUYIN_MINIGAME/WECHAT_MINIGAME 在编译期直接剔除这段逻辑，
@@ -93,9 +95,12 @@ public class MainViewTop : BaseMainView
         // this.moneyHead.Show();
         // MoneyHead.GetView(this.ui.transform.Find("moneyBox").gameObject);
 
-        PlayerMgr.Instance.ChangeMoney += this.OnChangeMoney;
-        PlayerMgr.Instance.ChangeScore += this.OnChangeScore;
-        PropMgr.Instance.ChangePropRed += this.UpdateTicketCount;
+        this.ReleaseCallbacks();
+        this.playerEventOwner = PlayerMgr.Instance;
+        this.propEventOwner = PropMgr.Instance;
+        this.playerEventOwner.ChangeMoney += this.OnChangeMoney;
+        this.playerEventOwner.ChangeScore += this.OnChangeScore;
+        this.propEventOwner.ChangePropRed += this.UpdateTicketCount;
 
         this.OnChangeMoney();
         this.OnChangeScore();
@@ -106,21 +111,40 @@ public class MainViewTop : BaseMainView
     {
         base.Hide();
         // this.moneyHead.Hide();
-        PlayerMgr.Instance.ChangeMoney -= this.OnChangeMoney;
-        PlayerMgr.Instance.ChangeScore -= this.OnChangeScore;
-        PropMgr.Instance.ChangePropRed -= this.UpdateTicketCount;
+        this.ReleaseCallbacks();
 
+    }
+    public void ReleaseCallbacks()
+    {
+        if (this.playerEventOwner != null)
+        {
+            this.playerEventOwner.ChangeMoney -= this.OnChangeMoney;
+            this.playerEventOwner.ChangeScore -= this.OnChangeScore;
+        }
+        if (this.propEventOwner != null) this.propEventOwner.ChangePropRed -= this.UpdateTicketCount;
+        this.playerEventOwner = null;
+        this.propEventOwner = null;
+    }
+
+    private void OnDisable() { this.ReleaseCallbacks(); }
+    private void OnDestroy() { this.ReleaseCallbacks(); }
+    public override void Dispose()
+    {
+        this.ReleaseCallbacks();
+        base.Dispose();
     }
     /// <summary>
     /// 
     /// </summary>
     private void OnChangeMoney()
     {
+        if (this == null || this.playerEventOwner == null || !this.isActiveAndEnabled) return;
         this.goldTxt.text = NumberUtils.FormatNumber(PlayerMgr.Instance.vo.Money);
     }
     private void OnChangeScore()
     {
-        this.scoreTxt.text = NumberUtils.FormatNumber(PlayerMgr.Instance.vo.Score);
+        if (this == null || this.playerEventOwner == null || !this.isActiveAndEnabled) return;
+        this.scoreTxt.text = "积分 " + NumberUtils.FormatNumber(PlayerMgr.Instance.vo.Score);
     }
     /// <summary>
     /// 
@@ -136,6 +160,7 @@ public class MainViewTop : BaseMainView
     /// </summary>
     private void UpdateTicketCount()
     {
+        if (this == null || this.propEventOwner == null || !this.isActiveAndEnabled) return;
         if (this.ticketTxt != null)
         {
             this.ticketTxt.text = FightAdHelper.GetAdFreeTicketCount().ToString();

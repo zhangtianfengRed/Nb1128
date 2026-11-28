@@ -11,6 +11,10 @@ namespace KingsLeague {
     [ExecuteAlways]
     public sealed class KingsLeagueCharacter : MonoBehaviour {
         public KingsLeagueCharacterAsset definition;
+        public string initialSkin;
+        public bool hideOptionalCosmetics = true;
+        string initializedSkin;
+        KingsLeagueCharacterAsset initializedDefinition;
         public bool playOnEnable = true;
         public bool useUnscaledTime;
         public float normalizedHeight = 2.5f;
@@ -43,17 +47,63 @@ namespace KingsLeague {
             if (Skeleton == null) return;
             Skeleton.R = tint.r; Skeleton.G = tint.g; Skeleton.B = tint.b; Skeleton.A = tint.a;
         }
+        // Only the APK's interchangeable cosmetic overlays, never the authored
+        // class/hero head, helmet, hair or weapon slots. They are re-applied by idle.
+        static readonly HashSet<string> OptionalCosmeticSlots = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "images/facial_acc/skin_facial_acc_01",
+            "images/facial_acc/skin_facial_acc_02",
+            "images/facial_acc/skin_facial_acc_03",
+            "images/facial_acc/skin_facial_acc_04",
+            "images/facial_acc/skin_facial_acc_05",
+            "images/facial_acc/skin_facial_acc_06",
+            "images/facial_acc/skin_facial_acc_07",
+            "images/facial_hair/skin_facial_hair_01",
+            "images/facial_hair/skin_facial_hair_02",
+            "images/facial_hair/skin_facial_hair_03",
+            "images/facial_hair/skin_facial_hair_04",
+            "images/facial_hair/skin_facial_hair_05",
+            "images/head/skin_head_02",
+            "images/head/skin_head_03",
+            "images/head/skin_head_04",
+            "images/head/skin_head_05",
+            "images/head/skin_head_06",
+            "images/head/skin_head_07",
+            "images/head/skin_head_08",
+            "images/head/skin_head_blocker",
+            "images/head/skin_head_blocker_01",
+            "images/head/skin_head_move",
+            "images/head/skin_head_move_01",
+            "images/head/skin_head_static",
+            "images/head/skin_head_static_01",
+            "images/scar/skin_scar_01",
+            "images/scar/skin_scar_02",
+            "images/scar/skin_scar_03",
+            "images/scar/skin_scar_04",
+            "images/scar/skin_scar_05",
+            "images/scar/skin_scar_06",
+            "images/scar/skin_scar_07",
+            "images/scar/skin_scar_08",
+        };
+        void ApplyAppearance() {
+            if (!hideOptionalCosmetics || Skeleton == null) return;
+            foreach (var slot in Skeleton.Slots)
+                if (OptionalCosmeticSlots.Contains(slot.Data.Name)) slot.Attachment = null;
+        }
         void OnEnable() { if (definition) Initialize(); }
         public void Initialize() {
             if (!definition) throw new InvalidOperationException("Kings League character definition is missing.");
-            if (Skeleton != null && Skeleton.Data == definition.GetSkeletonData()) return;
+            if (Skeleton != null && initializedDefinition == definition && initializedSkin == initialSkin) return;
             Skeleton = new Skeleton(definition.GetSkeletonData());
             AnimationState = new AnimationState(new AnimationStateData(Skeleton.Data));
             AnimationState.TimeScale = timeScale;
             ApplyTint();
+            // Select the authored complete body before idle evaluation and bounds
+            // normalization; hero default skins may contain only training parts.
+            if (!string.IsNullOrEmpty(initialSkin)) Skeleton.SetSkin(initialSkin);
             Skeleton.SetToSetupPose();
             if (playOnEnable && Skeleton.Data.Animations.Count > 0) {
-                var idle = Skeleton.Data.FindAnimation("idle");
+                var idle = Skeleton.Data.FindAnimation(definition.characterId + "_idle") ?? Skeleton.Data.FindAnimation("idle");
                 if (idle == null) {
                     foreach (var candidate in Skeleton.Data.Animations)
                         if (candidate.Name.EndsWith("_idle", StringComparison.OrdinalIgnoreCase)) { idle = candidate; break; }
@@ -61,6 +111,7 @@ namespace KingsLeague {
                 if (idle == null) idle = Skeleton.Data.Animations.Items[0];
                 AnimationState.SetAnimation(0, idle, true); AnimationState.Apply(Skeleton);
             }
+            ApplyAppearance();
             Skeleton.UpdateWorldTransform();
             float x, y, w, h;
             Skeleton.GetBounds(out x, out y, out w, out h, ref world);
@@ -78,6 +129,8 @@ namespace KingsLeague {
                 mesh.MarkDynamic(); GetComponent<MeshFilter>().sharedMesh = mesh;
             }
             Skeleton.UpdateWorldTransform(); UpdateMesh();
+            initializedDefinition = definition;
+            initializedSkin = initialSkin;
         }
         public void Play(string animation, bool loop) {
             Initialize();
@@ -125,6 +178,7 @@ namespace KingsLeague {
         }
         public void UpdateMesh() {
             if (Skeleton == null || !mesh) return;
+            ApplyAppearance();
             vertices.Clear(); uvs.Clear(); colors.Clear(); darkColors.Clear(); triangles.Clear(); drawMaterials.Clear();
             clipping.ClipEnd();
             foreach (var slot in Skeleton.DrawOrder) {

@@ -38,20 +38,38 @@ public class BaseLivingCenter : BaseFightCenter
         this.roleBox = this.transform.Find("Roles").gameObject;
         this.wayPointss = new List<List<Vector3>>();
     }
+    private SoliderMgr subscribedRoleEventManager;
+
     public override void Show()
     {
         base.Show();
+        if (this.subscribedRoleEventManager != null) return;
 
-        SoliderMgr.Instance.UseCard += this.OnUseCard;
-        SoliderMgr.Instance.RemoveSolider += this.OnRemoveRole;
-
+        var manager = SoliderMgr.Instance;
+        this.subscribedRoleEventManager = manager;
+        manager.UseCard += this.OnUseCard;
+        manager.RemoveSolider += this.OnRemoveRole;
     }
+
     public override void Hide()
     {
         base.Hide();
-        SoliderMgr.Instance.UseCard -= this.OnUseCard;
-        SoliderMgr.Instance.RemoveSolider -= this.OnRemoveRole;
+        UnsubscribeRoleEvents();
+    }
 
+    protected virtual void OnDestroy()
+    {
+        UnsubscribeRoleEvents();
+    }
+
+    private void UnsubscribeRoleEvents()
+    {
+        var manager = this.subscribedRoleEventManager;
+        if (manager == null) return;
+
+        this.subscribedRoleEventManager = null;
+        manager.UseCard -= this.OnUseCard;
+        manager.RemoveSolider -= this.OnRemoveRole;
     }
     /// <summary>
     /// 
@@ -89,28 +107,25 @@ public class BaseLivingCenter : BaseFightCenter
         {
             case ESkillType.NewRandomSolider://新随机兵
                 // soliderRef = SoliderMgr.Instance.GetRandomSoliderRefNoType(bgItemData.id, playerData.typeAndLvDic);
-                soliderRef = bgItemData.soliderRef;
+                soliderRef = bgItemData.summonRef;
+                if (soliderRef == null)
+                {
+                    FightBgMgr.Instance.OnStartNextCard();
+                    return;
+                }
                 datas = this.AddRoles(soliderRef, bgItemData.camp, soliderRef.unitNum);
                 // newRoles = this.AddRoles(datas);
                 // StartCoroutine(this.OnMoveRoles(newRoles, bgItemData.pos));
 
                 break;
             case ESkillType.SoliderUpgrade://兵升级
-                int length = roles.Count;
-                for (int i = 0; i < length; i++)
+                foreach (Solider unit in roles)
                 {
-                    this.OnRemoveRole(roles[0]);
-                }
-                // bgItemData.RemoveRoles();
-                Solider role;
-                foreach (var item in bgItemData.roleDatas)
-                {
-                    this.mapData.skillData.OnUpgradeSoliderData(item);
-                    // role = null;
-                    role = this.AddRole(item);
-                    role.AddEffect(skillRef.para7);
-
-                    // role.AddEffect("Effect/upgrate");
+                    unit.ItemData.OnAddSkillRef(skillRef);
+                    this.mapData.skillData.OnUserSkillBySoliderData(unit.ItemData, skillRef);
+                    unit.ItemData.UpdataAttribute();
+                    unit.UpdataAttribute();
+                    unit.AddEffect(skillRef.para7);
                 }
                 FightBgMgr.Instance.OnStartNextCard();
                 SoundMgr.Instance.Play(SoundId.FightSoliderUp);
@@ -191,7 +206,7 @@ public class BaseLivingCenter : BaseFightCenter
                 foreach (var item in this.roles)
                 {
                     // 检查兵种类型是否匹配
-                    if (item.ItemData.relationType == targetSoliderType)
+                    if (item.ItemData.relationType == targetSoliderType && !item.ItemData.IsFinalStar)
                     {
                         item.ItemData.OnAddSkillRef(skillRef);
                         this.mapData.skillData.OnUserSkillBySoliderData(item.ItemData, skillRef);
@@ -545,8 +560,7 @@ public class BaseLivingCenter : BaseFightCenter
                 }
                 bgItemData.SetRef(soliderRef);
             }
-            data = this.GetSoliderData(soliderRef);
-            data.camp = camp;
+            data = this.GetSoliderData(soliderRef, camp);
             data.SetBgItemData(bgItemData);
             // int index = this.GetPosIndex();
             // this.oldMonsterPointIndex = index;
@@ -561,10 +575,9 @@ public class BaseLivingCenter : BaseFightCenter
     /// <summary>
     /// 
     /// </summary>
-    protected virtual SoliderData GetSoliderData(SoliderRef soliderRef)
+    protected virtual SoliderData GetSoliderData(SoliderRef soliderRef, ERoleCamp camp)
     {
-        SoliderData data;
-        data = new SoliderData();
+        var data = new SoliderData { camp = camp };
         data.SetRef(soliderRef);
         return data;
     }
@@ -581,6 +594,47 @@ public class BaseLivingCenter : BaseFightCenter
         }
         return roles;
     }
+    public bool TrySpawnBattleReinforcement(FightBgItemData cell, SoliderRef reference)
+    {
+        if (this.roleBox == null || reference == null || reference.isHero || reference.quality >= 3
+            || cell == null || cell.HasUnspentCard || cell.roleDatas.Count != 0 || cell.roles.Count != 0)
+            return false;
+
+        var data = new SoliderData
+        {
+            camp = cell.camp,
+            isKillReinforcement = true,
+            linkUrl = cell.camp == ERoleCamp.A ? reference.link : reference.link01
+        };
+        data.SetRef(reference);
+        Solider unit = null;
+        try
+        {
+            unit = this.AddRoleByUrl(data.linkUrl, this.roleBox, data);
+            if (unit == null)
+                return false;
+            unit.transform.position = data.currPos = cell.pointss[0][0];
+            unit.Show();
+            unit.OnStartFight();
+        }
+        catch (System.Exception error)
+        {
+            if (unit != null)
+                this.OnRemoveRole(unit);
+            Debug.LogWarning("[BaseLivingCenter] Reinforcement cancelled: " + error.Message);
+            return false;
+        }
+
+        cell.SetRef(reference);
+        data.SetBgItemData(cell);
+        cell.AddRoleData(data);
+        cell.AddRole(unit);
+        cell.pointIndex = 1;
+        this.roles.Add(unit);
+        EnemyMgr.Instance.OnAddData(data);
+        return true;
+    }
+
     protected virtual Solider AddRole(SoliderData soliderData)
     {
         if (soliderData == null)
@@ -699,7 +753,15 @@ public class BaseLivingCenter : BaseFightCenter
             role = obj.GetComponent<CombatSolider>();
             if (role == null) role = obj.AddComponent<CombatSolider>();
         }
-        role.Init(data);
+        try
+        {
+            role.Init(data);
+        }
+        catch
+        {
+            FightPoolMgr.Instance.Despawn(obj);
+            throw;
+        }
         return role;
     }
     /// <summary>
@@ -758,8 +820,8 @@ public class BaseLivingCenter : BaseFightCenter
                 case ESkillType.NewRandomSolider://新随机兵
 
                     SoliderRef soliderRef = SoliderMgr.Instance.GetRandomSoliderRefNoType(bgItemData.id, playerData.newSoliderWeightRefs);
-                    bgItemData.SetRef(soliderRef);
-                    bgItemData.SetIcon(soliderRef.icon);
+                    bgItemData.summonRef = soliderRef;
+                    bgItemData.SetIcon(soliderRef.icon, soliderRef.soliderType);
                     playerData.OnChangeNewSoliderWeight(soliderRef);
 
                     // datas = this.AddRoles(soliderRef, bgItemData.camp, soliderRef.unitNum);

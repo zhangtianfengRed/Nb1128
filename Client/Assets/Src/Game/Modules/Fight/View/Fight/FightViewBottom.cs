@@ -61,6 +61,7 @@ public class FightViewBottom : BaseFightView
     }
     public override void Show()
     {
+        RemoveOwnedEvents();
         base.Show();
         this.ballView?.Show();
         // FightStatisticsMgr.Instance.ChangeFightMoney += this.OnChangeFightMoney;
@@ -80,14 +81,21 @@ public class FightViewBottom : BaseFightView
     public override void Hide()
     {
         base.Hide();
+        RemoveOwnedEvents();
         this.ballView?.Hide();
+    }
+
+    private void OnDestroy() => RemoveOwnedEvents();
+
+    private void RemoveOwnedEvents()
+    {
         // FightUIMgr.Instance.ChangeExp -= this.OnChangeExp;
         // FightStatisticsMgr.Instance.ChangeFightMoney -= this.OnChangeFightMoney;
         FightUIMgr.Instance.ChangeBuyMoney -= this.OnChangeBuyMoney;
         FightUIMgr.Instance.StartReady -= this.OnStartReady;
         GuideMgr.Instance.ChangeGuide -= this.OnChangeGuide;
 
-        if (DrumMgr.Instance != null && DrumMgr.Instance.IsEnabled())
+        if (DrumMgr.Instance != null)
         {
             DrumMgr.Instance.ChangeTimes -= this.RefreshDrumUI;
             DrumMgr.Instance.GainBuff -= this.OnGainDrumBuff;
@@ -407,8 +415,7 @@ public class FightViewBottom : BaseFightView
     /// </summary>
     private void OnChangeGuide(EGuideId id)
     {
-        Debug.Log("id=" + id);
-        if (id == EGuideId.ID_10005)
+        if (this && this.isShow && this.isActiveAndEnabled && this.fightBtn && id == EGuideId.ID_10005)
         {
             this.fightBtn.gameObject.SetActive(true);
             GuideMgr.Instance.OnStartGuideById(id, this.fightBtn.gameObject);

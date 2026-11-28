@@ -17,6 +17,7 @@ public class ResMgr : BaseMgr<ResMgr>, IMgr
 
     private Dictionary<string, object> assetDic; // 缓存：Resources/Addressables 预热写入
     private Dictionary<string, ResAssetSource> assetSourceDic; // 资源来源：Resources/Addressables
+    private readonly Dictionary<string, AsyncOperationHandle> ownedAssetHandles = new Dictionary<string, AsyncOperationHandle>();
     private static bool s_addressablesInitialized;
 
     // CDN 预下载（label）状态：用于做“后台静默下载”，并确保同一个 label 不会重复发起请求。
@@ -260,11 +261,47 @@ public class ResMgr : BaseMgr<ResMgr>, IMgr
         {
             this.assetSourceDic = new Dictionary<string, ResAssetSource>();
         }
-        this.assetDic[key] = asset;
-        if (source != ResAssetSource.Unknown)
+        if (this.ownedAssetHandles.ContainsKey(key) &&
+            this.assetDic.TryGetValue(key, out object cached) && ReferenceEquals(cached, asset))
         {
-            this.assetSourceDic[key] = source;
+            return;
         }
+
+        this.ReleaseOwnedAssetHandle(key);
+        this.assetDic[key] = asset;
+        this.assetSourceDic[key] = source;
+    }
+
+    // Transfers this load's reference to the cache or releases it if another load already populated the key.
+    private T CacheLoadedAddressable<T>(string key, AsyncOperationHandle<T> handle) where T : UnityEngine.Object
+    {
+        if (this.assetDic != null && this.assetDic.TryGetValue(key, out object cached) &&
+            cached is T existing && existing != null)
+        {
+            Addressables.Release(handle);
+            return existing;
+        }
+
+        T asset = handle.Result;
+        this.SetAssetCache(key, asset, ResAssetSource.Addressables);
+        this.ownedAssetHandles[key] = handle;
+        return asset;
+    }
+
+    private void ReleaseOwnedAssetHandle(string key)
+    {
+        if (!this.ownedAssetHandles.TryGetValue(key, out AsyncOperationHandle handle)) return;
+        this.ownedAssetHandles.Remove(key);
+        if (handle.IsValid()) Addressables.Release(handle);
+    }
+
+    // The fight preloader retains and releases the handle for these borrowed cache entries.
+    internal void RemoveBorrowedAddressableCache(string key)
+    {
+        if (this.ownedAssetHandles.ContainsKey(key) || this.assetSourceDic == null ||
+            !this.assetSourceDic.TryGetValue(key, out ResAssetSource source) ||
+            source != ResAssetSource.Addressables) return;
+        this.RemoveAssetCache(key);
     }
 
     public bool HasAssetCache(string key)
@@ -282,42 +319,32 @@ public class ResMgr : BaseMgr<ResMgr>, IMgr
         }
         this.assetDic.Remove(key);
         this.assetSourceDic?.Remove(key);
+        this.ReleaseOwnedAssetHandle(key);
     }
 
     /// <summary>
     /// 释放缓存中的单个资源：
     /// - Resources 资源：Resources.UnloadAsset
-    /// - Addressables 资源：Addressables.Release
+    /// - Addressables 资源：只释放 ResMgr 持有的加载句柄
     /// </summary>
     public void ReleaseAssetCache(string key, bool unloadUnusedAssets = false)
     {
         if (string.IsNullOrEmpty(key)) return;
         if (this.assetDic == null) return;
 
-        if (!this.assetDic.TryGetValue(key, out object obj))
-        {
-            this.assetSourceDic?.Remove(key);
-            return;
-        }
-        this.assetDic.Remove(key);
-
-        ResAssetSource source = ResAssetSource.Unknown;
-        if (this.assetSourceDic != null && this.assetSourceDic.TryGetValue(key, out var s))
-        {
-            source = s;
-        }
-        this.assetSourceDic?.Remove(key);
+        bool hadAsset = this.assetDic.TryGetValue(key, out object obj);
+        bool fromResources = this.assetSourceDic != null &&
+                             this.assetSourceDic.TryGetValue(key, out ResAssetSource source) &&
+                             source == ResAssetSource.Resources;
+        this.RemoveAssetCache(key);
+        if (!hadAsset) return;
 
         try
         {
             var uObj = obj as UnityEngine.Object;
             if (uObj != null)
             {
-                if (source == ResAssetSource.Addressables)
-                {
-                    try { Addressables.Release(uObj); } catch { }
-                }
-                else if (source == ResAssetSource.Resources)
+                if (fromResources)
                 {
                     try
                     {
@@ -559,8 +586,7 @@ public class ResMgr : BaseMgr<ResMgr>, IMgr
                     yield return h;
                     if (h.IsValid() && h.Status == AsyncOperationStatus.Succeeded && h.Result != null)
                     {
-                        this.SetAssetCache(key, h.Result, ResAssetSource.Addressables);
-                        // 不 Release：缓存需要持有对象供同步路径命中
+                        this.CacheLoadedAddressable(key, h);
                     }
                     else
                     {
@@ -642,8 +668,9 @@ public class ResMgr : BaseMgr<ResMgr>, IMgr
             T asset = await handle.Task;
             if (handle.Status == AsyncOperationStatus.Succeeded && asset != null)
             {
-                this.SetAssetCache(key, asset, ResAssetSource.Addressables);
-                return asset;
+                T result = this.CacheLoadedAddressable(key, handle);
+                handle = default;
+                return result;
             }
 
             Debug.LogError($"ResMgr.GetOrLoadAddressableAsync: Addressables 加载失败 key={key}, status={handle.Status}, err={handle.OperationException}");
@@ -656,8 +683,8 @@ public class ResMgr : BaseMgr<ResMgr>, IMgr
         }
         finally
         {
-            // 成功时不 Release：我们把资源缓存到 ResMgr 里，期望常驻；失败时可 Release（句柄默认值需要判断）
-            if (handle.IsValid() && handle.Status != AsyncOperationStatus.Succeeded)
+            // 未移交缓存的操作仍由本方法释放，包括成功但没有返回资源的操作。
+            if (handle.IsValid())
             {
                 Addressables.Release(handle);
             }

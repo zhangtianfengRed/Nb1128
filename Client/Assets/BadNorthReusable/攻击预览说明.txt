@@ -1,3 +1,0 @@
-原始素材事实：Archer_Shoot_Draw约0.6667秒、Shoot约0.25秒，只含弓/搭箭节点动作，没有投射物生成事件；Spearman_Attack约0.5秒，原始Hit事件位于0.3秒；SpearAim原保存姿态朝上，Forward/Upward_Idle不含朝向旋转曲线。方向和箭生成原由游戏脚本控制。
-新增BadNorthAttackPreview是替代性的独立预览组件，不是原始战斗逻辑还原。普通攻击按钮组合原始动作：弓箭手拉弓→发射既有Arrow素材→复位；长枪按选择的前举/上举方向突刺，临时关闭覆盖突刺位置的Forwardness层。提供onShot/onHit回调用于后续自行接入；无AI、伤害和实际命中判定。
-退出Play，等待编译，运行Tools/Bad North/Prepare and Open Preview。使用Normal attack sequence、Spear forward、Spear raised。原始单片段仍可单独查看；Archer_Shoot_Shoot和Spearman_Attack按钮现在调用攻击序列。C#在Unity2022.3程序集下编译通过，未做Unity实际运行验证。

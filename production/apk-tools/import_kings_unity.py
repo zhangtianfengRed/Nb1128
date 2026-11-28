@@ -3,6 +3,10 @@ import pathlib,json,uuid,shutil,hashlib,sys,re
 PROJECT=pathlib.Path(r'D:\Nb\Client'); SOURCE=pathlib.Path(r'D:\kings-league')
 REPORT=pathlib.Path(r'D:\Nb\production\reports\kings-league-editor-browser-20261020')
 NS=uuid.UUID('11f34680-c2af-4b0c-85af-9020c1c8ce53')
+# Verified against all attachment requests in all 151 original Spine 3.6 binaries.
+# These 17 authoring packages depend on the original shared training atlas.
+SHARED_TRAINING_IDS=frozenset('auriol daphne darqul dion fae fraylix garroth gwynelle kiyo maxwell ophelia peanut raulin sella tyshia vespir warrior_infernal'.split())
+SHARED_TRAINING=PROJECT/'Assets/KingsLeague/Shared/TrainingElements'
 def guid(path):return uuid.uuid5(NS,path.relative_to(PROJECT).as_posix()).hex
 def meta(path,kind='TextScriptImporter'):
     p=path.with_name(path.name+'.meta')
@@ -106,6 +110,24 @@ def meta(path,kind='TextScriptImporter'):
 def copy(src,dst,kind='TextScriptImporter'):
     dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst);meta(dst,kind)
     return {'path':dst.relative_to(PROJECT).as_posix(),'guid':guid(dst),'sha256':hashlib.sha256(dst.read_bytes()).hexdigest(),'bytes':dst.stat().st_size}
+
+def import_shared_training():
+    source=SOURCE/'Resources/Android/training_element_atlas_hd.asset'
+    copy(source/'training_element.atlas.txt',SHARED_TRAINING/'training_element.atlas.bytes')
+    copy(source/'training_element.png',SHARED_TRAINING/'training_element.png','TextureImporter')
+    meta(SHARED_TRAINING)
+
+def shared_training_refs(name):
+    if name not in SHARED_TRAINING_IDS:return [],[]
+    files=[]
+    for filename in ('training_element.atlas.bytes','training_element.png'):
+        asset=SHARED_TRAINING/filename
+        if not asset.is_file() or not asset.with_name(asset.name+'.meta').is_file():
+            raise FileNotFoundError(f'{name} needs {asset}; run the source import before --definitions')
+        # Preserve an existing meta GUID rather than replacing resource identity.
+        actual_guid=re.search(r'^guid: (\w+)',asset.with_name(asset.name+'.meta').read_text(),re.M)[1]
+        files.append({'path':asset.relative_to(PROJECT).as_posix(),'guid':actual_guid})
+    return [files[0]],[files[1]]
 def definitions():
     material=PROJECT/'Assets/KingsLeague/Shared/KingsLeaguePMA.mat'
     material_guid=re.search(r'^guid: (\w+)',material.with_name(material.name+'.meta').read_text(),re.M)[1]
@@ -116,6 +138,8 @@ def definitions():
         skeleton=next(f for f in p['files'] if f['path'].endswith('skeleton.bytes'))
         atlases=[f for f in p['files'] if f['path'].endswith('.atlas.bytes')]
         textures=[f for f in p['files'] if f['path'].endswith('.png')]
+        shared_atlases,shared_textures=shared_training_refs(name)
+        atlases+=shared_atlases;textures+=shared_textures
         text='''%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!114 &11400000
@@ -146,6 +170,7 @@ MonoBehaviour:
 def main():
     packages=[p for p in json.loads((SOURCE/'Reports/character_validation.json').read_text())['packages'] if p['variant']=='hd']
     assert len(packages)==151
+    import_shared_training()
     imported=[]
     for p in packages:
         name=p['character'];src=SOURCE/'EditorReady/Spine'/name/'hd';dst=PROJECT/'Assets/KingsLeague/Library'/name

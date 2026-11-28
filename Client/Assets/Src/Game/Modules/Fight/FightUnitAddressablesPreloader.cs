@@ -347,7 +347,7 @@ public static class FightUnitAddressablesPreloader
         Queue<string> toLoad = new Queue<string>(keys.Count);
         foreach (var key in keys)
         {
-            if (ResMgr.Instance.HasAssetCache(key))
+            if (ResMgr.Instance.HasAssetCache(key) && ResMgr.Instance.GetAssetCache<GameObject>(key) != null)
             {
                 done++;
             }
@@ -438,10 +438,17 @@ public static class FightUnitAddressablesPreloader
 
                 if (h.IsValid() && h.Status == AsyncOperationStatus.Succeeded && h.Result != null)
                 {
-                    ResMgr.Instance.SetAssetCache(key, h.Result, ResMgr.ResAssetSource.Addressables);
-                    UntrackActiveHandle(h);
-                    s_loadedHandles.Add(h);
-                    s_cachedKeys.Add(key);
+                    if (ResMgr.Instance.HasAssetCache(key) && ResMgr.Instance.GetAssetCache<GameObject>(key) != null)
+                    {
+                        ReleaseActiveHandle(h);
+                    }
+                    else
+                    {
+                        ResMgr.Instance.SetAssetCache(key, h.Result, ResMgr.ResAssetSource.Addressables);
+                        UntrackActiveHandle(h);
+                        s_loadedHandles.Add(h);
+                        s_cachedKeys.Add(key);
+                    }
                 }
                 else
                 {
@@ -601,7 +608,7 @@ public static class FightUnitAddressablesPreloader
         // 1) 清理 ResMgr 缓存（避免业务层继续持有强引用）
         foreach (var key in s_cachedKeys)
         {
-            if (ResMgr.Instance != null) ResMgr.Instance.RemoveAssetCache(key);
+            if (ResMgr.Instance != null) ResMgr.Instance.RemoveBorrowedAddressableCache(key);
         }
         s_cachedKeys.Clear();
 

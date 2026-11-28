@@ -27,6 +27,8 @@ public class MainRewardEffectView : BaseView
     //
     private Transform box;
     private int iconIndex;
+    private int iconLoadVersion;
+    private ShopFragmentPortrait settlementPortraits;
     //
     // private List<int> nums;
     //
@@ -61,6 +63,8 @@ public class MainRewardEffectView : BaseView
 
         this.data = MainMgr.Instance.data;
         this.box = this.transform.Find("Icons");
+        var settlementTemplate = Resources.Load<GameObject>("Prefab/Fight/SettlementRewardItem");
+        this.settlementPortraits = settlementTemplate != null ? settlementTemplate.GetComponent<ShopFragmentPortrait>() : null;
         this.myCanvas = this.GetComponentInParent<Canvas>();
         this.myCanvasRect = this.myCanvas != null ? this.myCanvas.transform as RectTransform : null;
         // this.items = this.box.GetComponentsInChildren<FightBalanceItem>();
@@ -110,6 +114,7 @@ public class MainRewardEffectView : BaseView
     {
         if (cleaningEffects) return;
         cleaningEffects = true;
+        this.iconLoadVersion++;
         try
         {
 
@@ -440,12 +445,13 @@ public class MainRewardEffectView : BaseView
         float radius = 0.9f;
         float burstTime = 0.10f;
         float angle = (360f / count);
+        Sprite portrait = this.settlementPortraits != null ? this.settlementPortraits.GetPortrait(itemRef.id) : null;
 
         for (int i = 0; i < count; i++)
         {
             Image img;
 
-            img = this.GetImg(itemRef);
+            img = this.GetImg(itemRef.icon, portrait);
             img.transform.position = fromPos;
             // reset (复用 Image 时恢复 alpha/scale/rotation)
             var c = img.color;
@@ -677,9 +683,8 @@ public class MainRewardEffectView : BaseView
     /// <summary>
     /// 
     /// </summary>
-    private Image GetImg(ItemRef item)
+    private Image GetImg(string iconKey, Sprite portrait)
     {
-        string url = item.icon;
         Image img;
         if (this.icons.Count > iconIndex)
         {
@@ -693,9 +698,30 @@ public class MainRewardEffectView : BaseView
 
         }
         iconIndex++;
-        SpriteLoader.SetSpriteAsync(img, url);
+        if (portrait != null)
+        {
+            img.sprite = portrait;
+            img.enabled = true;
+        }
+        else
+        {
+            _ = this.LoadFlightIconAsync(img, iconKey);
+        }
 
         return img;
+    }
+
+    private async System.Threading.Tasks.Task LoadFlightIconAsync(Image image, string iconKey)
+    {
+        image.sprite = null;
+        image.enabled = false;
+        if (string.IsNullOrEmpty(iconKey)) return;
+        int loadVersion = this.iconLoadVersion;
+        Sprite sprite = await SpriteLoader.LoadSpriteAsync(iconKey);
+        if (image == null || loadVersion != this.iconLoadVersion) return;
+
+        image.sprite = sprite;
+        image.enabled = sprite != null;
     }
     void SpreadItems()
     {

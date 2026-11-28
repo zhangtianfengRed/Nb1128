@@ -71,7 +71,7 @@ public class FightBgMgr : BaseMgr<FightBgMgr>, IMgr
 
         foreach (var item in itemDatas)
         {
-            if (item.IsEmpty())
+            if (item.IsEmpty() || item.HasUnspentCard)
             {
                 continue;
             }

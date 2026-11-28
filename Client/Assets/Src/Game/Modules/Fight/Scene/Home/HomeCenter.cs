@@ -49,16 +49,21 @@ public class HomeCenter : BaseFightCenter
     public override void Show()
     {
         base.Show();
+        EnemyMgr.Instance.ShowEmote -= this.OnShowEmote;
         EnemyMgr.Instance.ShowEmote += this.OnShowEmote;
     }
     public override void Hide()
     {
         base.Hide();
+        EnemyMgr.Instance.ShowEmote -= this.OnShowEmote;
         // 兜底：若退出战斗/切场时 1s 延迟任务尚未触发，必须取消，避免离开后又启动引导。
         TimeManager.Instance.RemoveLoop(this.InitGuide);
         this.RemoveHomes();
-        EnemyMgr.Instance.ShowEmote -= this.OnShowEmote;
+    }
 
+    private void OnDestroy()
+    {
+        EnemyMgr.Instance.ShowEmote -= this.OnShowEmote;
     }
     /// <summary>
     /// 
@@ -97,6 +102,7 @@ public class HomeCenter : BaseFightCenter
     /// </summary>
     private void OnShowEmote(EFightEmoteType type)
     {
+        if (!this || !this.isShow || !this.isActiveAndEnabled || !this.homeB) return;
         this.homeB.ShowEmote(type);
     }
     /// <summary>

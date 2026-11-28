@@ -126,7 +126,7 @@ public class FightBgItemDrag : BaseUI, IBeginDragHandler, IEndDragHandler, IDrag
         if (Physics.Raycast(ray, out hit, Mathf.Infinity, FightEnum.MapLM))
         {
             FightBgItem role = hit.collider.gameObject.GetComponent<FightBgItem>();
-            if (role != null && role.itemData.camp == ERoleCamp.A)
+            if (role != null && role != solider && role.itemData.camp == ERoleCamp.A)
             {
                 SoliderCenter soliderCenter = null;
                 if (role.itemData.camp == ERoleCamp.A)
@@ -134,6 +134,19 @@ public class FightBgItemDrag : BaseUI, IBeginDragHandler, IEndDragHandler, IDrag
                     soliderCenter = Object.FindObjectOfType<SoliderCenter>();
                 }
                 
+                if ((solider.itemData.HasFinalStar && role.itemData.HasCard())
+                    || (role.itemData.HasFinalStar && solider.itemData.HasCard()))
+                {
+                    PromptMgr.Instance.ShowRollPrompt("三星已是最终形态，无法放置在增益地块上");
+                    this.OnResetRoles();
+                    this.OnReset();
+                    return;
+                }
+                if (soliderCenter != null && soliderCenter.TryMergeSquads(solider.itemData, role.itemData))
+                {
+                    this.OnReset();
+                    return;
+                }
                 if (role.itemData.id == 0)
                 {
                     // 拖放到空地块：先保存原地块，然后复制角色
@@ -717,12 +730,12 @@ public class FightBgItemDrag : BaseUI, IBeginDragHandler, IEndDragHandler, IDrag
                 return null;
             }
 
-            return SoliderInfoOpenArgsFactory.CreateFightReadOnly(itemData);
+            return SoliderInfoOpenArgsFactory.CreateFightReadOnly(itemData, solider.ItemData.Ref);
         }
 
         if (solider.Camp == ERoleCamp.B)
         {
-            return SoliderInfoOpenArgsFactory.CreateEnemyReadOnly(soliderRef);
+            return SoliderInfoOpenArgsFactory.CreateEnemyReadOnly(solider.ItemData.Ref ?? soliderRef);
         }
 
         return null;

@@ -12,6 +12,13 @@ public class Solider : BaseSolider
     //
     private LivingDrag livingDrag;
     private LivingTag livingTag;
+    private bool shadowOpening;
+    private float shadowElapsed;
+    private Renderer[] shadowRenderers;
+    private bool[] shadowRendererStates;
+    private BaseLiving shadowTarget;
+    internal bool IsShadowOpening => shadowOpening;
+    public bool IsShadowPhased => shadowOpening && shadowElapsed >= .55f && shadowElapsed < 1.30f;
 
     protected override void InitFun()
     {
@@ -19,6 +26,16 @@ public class Solider : BaseSolider
         base.InitFun();
         this.camp = ItemData.camp;
         this.name = "solider" + this.id;
+
+        if (this.camp == ERoleCamp.A && this.body != null && this.ItemData.Ref != null
+            && !this.ItemData.Ref.isHero && this.ItemData.Ref.quality == 2)
+        {
+            Vector3 size = this.ItemData.originBodySize;
+            size.x *= 2f;
+            size.y *= 2f;
+            this.ItemData.originBodySize = size;
+            this.body.localScale = size;
+        }
 
         // 单位自带技能（tb_unit_ref.json 的 skill 字段）
         // - 被动技能：直接安装到单位身上
@@ -89,6 +106,7 @@ public class Solider : BaseSolider
     }
     public override void Hide()
     {
+        this.EndShadowOpening();
         TimeManager.Instance.RemoveLoop(this.OnRemoveMonster);
 
         // 红方（以及部分合成/清理流程）可能会在回收前先把 ItemData.bgItemData 置空（例如 EnemyMgr.OnRemoveData）。
@@ -108,6 +126,7 @@ public class Solider : BaseSolider
     }
     public override void OnDie()
     {
+        this.EndShadowOpening();
         base.OnDie();
 
         // this.OnRemoveMonster();
@@ -147,10 +166,125 @@ public class Solider : BaseSolider
         this.ItemData.currPos = this.transform.position;
         this.ItemData.UpdataAttribute();
         base.OnStartFight();
+        this.EndShadowOpening();
+        this.shadowOpening = this.ItemData.Ref.soliderType == 1010;
+        if (this.shadowOpening)
+        {
+            Transform visual = this.GetBattleVisual() ?? this.body;
+            this.shadowRenderers = visual != null ? visual.GetComponentsInChildren<Renderer>(true) : null;
+            this.shadowRendererStates = this.shadowRenderers != null ? new bool[this.shadowRenderers.Length] : null;
+            this.SetTarget(null);
+            this.OnChangeAnim(RoleActionType.idle);
+        }
         if (this.livingDrag != null)
         {
             this.livingDrag.Hide();
         }
+    }
+
+    public override void OnStopFight()
+    {
+        this.EndShadowOpening();
+        base.OnStopFight();
+    }
+
+    protected override void OnDisable()
+    {
+        this.EndShadowOpening();
+        base.OnDisable();
+    }
+
+    public override bool IsCanBeAtt() => !this.IsShadowPhased && base.IsCanBeAtt();
+
+    internal bool TickShadowOpening(float delta, System.Collections.Generic.List<BaseLiving> enemies)
+    {
+        if (!this.shadowOpening) return false;
+        if (this.shadowElapsed == 0f && this.SelectShadowTarget(enemies) == null)
+        {
+            this.EndShadowOpening();
+            return false;
+        }
+
+        float previous = this.shadowElapsed;
+        this.shadowElapsed += delta;
+        if (previous < .55f && this.shadowElapsed >= .55f && this.shadowRenderers != null)
+        {
+            for (int i = 0; i < this.shadowRenderers.Length; i++)
+            {
+                Renderer renderer = this.shadowRenderers[i];
+                if (renderer == null) continue;
+                this.shadowRendererStates[i] = renderer.forceRenderingOff;
+                renderer.forceRenderingOff = true;
+            }
+        }
+        if (previous < 1.30f && this.shadowElapsed >= 1.30f)
+        {
+            this.RestoreShadowRenderers();
+            this.shadowTarget = this.SelectShadowTarget(enemies);
+            if (this.shadowTarget == null)
+            {
+                this.EndShadowOpening();
+                return false;
+            }
+            Vector3 position = this.shadowTarget.transform.position;
+            Vector2 forward = this.shadowTarget.Target != null
+                ? (Vector2)(this.shadowTarget.Target.transform.position - position)
+                : (this.shadowTarget.Camp == ERoleCamp.A ? Vector2.right : Vector2.left);
+            if (forward.sqrMagnitude < .001f) forward = this.shadowTarget.Camp == ERoleCamp.A ? Vector2.right : Vector2.left;
+            forward.Normalize();
+            float lateral = ((this.GetInstanceID() & int.MaxValue) % 5 - 2) * .07f;
+            Vector2 landing = (Vector2)position - forward * .55f + new Vector2(-forward.y, forward.x) * lateral;
+            this.transform.position = new Vector3(landing.x, landing.y, this.transform.position.z);
+            this.OnChangeOrder();
+            this.OnChangeAngles((Vector2)position - landing);
+        }
+
+        if (this.shadowElapsed < 1.85f) return true;
+        BaseLiving target = this.shadowTarget;
+        if (target == null || target.State == EFightRoleState.Die || !target.IsCanBeAtt())
+            target = this.SelectShadowTarget(enemies);
+        this.EndShadowOpening();
+        this.SetTarget(target);
+        return false;
+    }
+
+    private BaseLiving SelectShadowTarget(System.Collections.Generic.List<BaseLiving> enemies)
+    {
+        BaseLiving best = null;
+        bool bestRanged = false;
+        float bestDistance = float.PositiveInfinity;
+        foreach (BaseLiving enemy in enemies)
+        {
+            if (enemy == null || enemy is BaseHome || !enemy.isActiveAndEnabled || enemy.State == EFightRoleState.Die
+                || !enemy.IsCanBeAtt() || enemy.livingData == null) continue;
+            bool ranged = enemy.livingData.attType == EAttackType.Remote;
+            float distance = (enemy.transform.position - this.transform.position).sqrMagnitude;
+            if (best != null && (ranged == bestRanged ? distance >= bestDistance : !ranged)) continue;
+            best = enemy;
+            bestRanged = ranged;
+            bestDistance = distance;
+        }
+        return best;
+    }
+
+    private void RestoreShadowRenderers()
+    {
+        if (this.shadowRenderers == null) return;
+        for (int i = 0; i < this.shadowRenderers.Length; i++)
+        {
+            if (this.shadowRenderers[i] != null)
+                this.shadowRenderers[i].forceRenderingOff = this.shadowRendererStates[i];
+        }
+    }
+
+    private void EndShadowOpening()
+    {
+        if (this.IsShadowPhased) this.RestoreShadowRenderers();
+        this.shadowOpening = false;
+        this.shadowElapsed = 0f;
+        this.shadowTarget = null;
+        this.shadowRenderers = null;
+        this.shadowRendererStates = null;
     }
 
     /// <summary>

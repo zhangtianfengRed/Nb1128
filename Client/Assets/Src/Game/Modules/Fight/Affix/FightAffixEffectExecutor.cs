@@ -73,10 +73,35 @@ public class FightAffixEffectExecutor
             case EAffixEffectType.AddAcquirePercent:
                 this.mgr.ApplyStatModifier(affix, targets, effectType, affix.effectPara1 / 1000f, durationSec);
                 break;
+            case EAffixEffectType.HealMissingHpOnKill:
+            case EAffixEffectType.HealMaxHpOnKill:
+                var killer = ctx.killer;
+                if (ctx.eventType != EAffixEventType.UnitKill || killer == null || ctx.dead == null
+                    || killer.State == EFightRoleState.Die || killer.LifeData == null
+                    || killer.Camp != state.camp || ctx.dead.Camp == killer.Camp
+                    || (effectType == EAffixEffectType.HealMissingHpOnKill && !(ctx.dead is Solider))
+                    || (state.scopeSoliderType > 0 && killer.livingData?.relationType != state.scopeSoliderType))
+                    break;
+                float missingHp = killer.LifeData.maxHP - killer.LifeData.currHP;
+                float baseHp = effectType == EAffixEffectType.HealMissingHpOnKill
+                    ? missingHp : killer.LifeData.maxHP;
+                float heal = Mathf.Min(missingHp, baseHp * affix.effectPara1 / 1000f);
+                if (heal > 0f)
+                {
+                    HurtData healData = HurtData.Create(-heal, killer, EFloatType.JiaXue);
+                    healData.isSecondary = true;
+                    killer.ChangeHp(healData);
+                    this.mgr.NoteAffixConsequentialOutcome(1);
+                }
+                break;
             case EAffixEffectType.HealPercentPerSec:
                 this.mgr.ApplyRegenModifier(affix, targets, affix.effectPara1 / 1000f, durationSec);
                 break;
             case EAffixEffectType.AddDamagePercent:
+            case EAffixEffectType.FirstHitDamagePercent:
+                if (affix.triggerType == (int)EAffixTriggerType.OnAttackBurningTarget
+                    && this.mgr.GetScopedBattleAffix(ctx.attacker, effectType, EAffixTriggerType.OnAttackBurningTarget)?.id != affix.id)
+                    break;
                 if (ctx.eventType == EAffixEventType.BeforeAttack && durationSec <= 0f && ctx.hurtData != null)
                 {
                     if (this.AllowOffensiveBeforeAttackInstant(ctx))
@@ -123,6 +148,14 @@ public class FightAffixEffectExecutor
             }
             case EAffixEffectType.ReduceRemoteDamageTakenPercent:
             case EAffixEffectType.ReduceMeleeDamageTakenPercent:
+                if (affix.triggerType == (int)EAffixTriggerType.OnBeingAttackedByAttType
+                    && ctx.eventType == EAffixEventType.BeforeAttack && ctx.hurtData != null)
+                {
+                    ctx.hurtData.hurtVal *= 1f - Mathf.Clamp01(affix.effectPara1 / 1000f);
+                    this.mgr.AppendInstantAffixNoteToHurt(ctx, affix, "本次受击减伤");
+                    this.mgr.NoteAffixConsequentialOutcome(1);
+                    break;
+                }
                 this.mgr.ApplyDamageModifier(affix, targets, effectType, affix.effectPara1 / 1000f, durationSec, 0, 0, 0);
                 break;
             case EAffixEffectType.AddDamageToHeroPercent:
@@ -182,6 +215,10 @@ public class FightAffixEffectExecutor
                 break;
             case EAffixEffectType.GrantSoliderGroup:
                 this.mgr.GrantSoliderGroup(ctx, affix.effectPara1, affix.effectPara2);
+                break;
+            case EAffixEffectType.KillReinforcement:
+                if (RoundSkillExecutor.TryApplyKillReinforcement(FightMgr.Instance?.data, ctx.killer as Solider))
+                    this.mgr.NoteAffixConsequentialOutcome(1);
                 break;
             case EAffixEffectType.GrantGroundBuffCard:
                 this.mgr.GrantGroundBuffCard(ctx, affix.effectPara1, affix.effectPara2);

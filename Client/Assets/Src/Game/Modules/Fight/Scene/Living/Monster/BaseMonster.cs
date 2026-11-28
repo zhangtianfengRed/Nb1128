@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using DG.Tweening;
 using Spine.Unity;
 using Unity.VisualScripting;
@@ -17,9 +18,21 @@ public class BaseMonster : BaseLiving
     //
     private Collider coll;
     private Rigidbody rb;
-    private BadNorthReusable.BadNorthBattleAnimator badNorthAnimation;
-    private BadNorthReusable.BattleUnitTint battleTint;
     private KingsLeague.KingsLeagueBattleAnimator kingsLeagueAnimation;
+    private static Material mergeReadyStarOne;
+    private static Material mergeReadyStarTwo;
+    private static readonly int BattleTintId = Shader.PropertyToID("_BattleTint");
+    private static readonly int BattleTintAmountId = Shader.PropertyToID("_BattleTintAmount");
+    private Renderer[] fallbackRenderers;
+    private List<Material> fallbackMaterials;
+    private MaterialPropertyBlock fallbackProperties;
+    private Transform feedbackVisual;
+    private Vector3 feedbackScale;
+    private Vector3 feedbackPosition;
+    private float feedbackTime;
+    private bool feedbackIsHit;
+    private Transform bulwarkVisual;
+    private Vector3 bulwarkScale;
     // private Vector3 currPos;
 
     public override void Show()
@@ -27,8 +40,9 @@ public class BaseMonster : BaseLiving
         base.Show();
         FightMgr.Instance.AddLife(this);
         this.OnChangeOrder();
-        if (battleTint != null) battleTint.Apply(this.Camp == ERoleCamp.A);
-        if (kingsLeagueAnimation != null) kingsLeagueAnimation.SetTeam(this.Camp == ERoleCamp.A);
+        int stars = (livingData as SoliderData)?.Ref?.quality ?? 1;
+        if (kingsLeagueAnimation != null) kingsLeagueAnimation.SetTeam(this.Camp == ERoleCamp.A, stars);
+        else ApplyFallbackVisualColor(Color.white, this.Camp == ERoleCamp.A, stars);
         // this.OnChangeHpBar(null);
 
         // this.SetState(EFightRoleState.Run);
@@ -38,11 +52,34 @@ public class BaseMonster : BaseLiving
     }
     public override void Hide()
     {
+        this.SetMergeReadyGlow(false);
+        this.SetFinalSkillBulwark(false);
+        this.ResetBattleFeedback();
         base.Hide();
         FightMgr.Instance.RemoveLife(this);
         this.transform.DOKill();
         if (kingsLeagueAnimation != null) kingsLeagueAnimation.Cancel();
         // this.spineAnimation.Hide();
+    }
+
+    public void SetMergeReadyGlow(bool enabled)
+    {
+        if (kingsLeagueAnimation == null) return;
+        Material glow = null;
+        if (enabled && livingData is SoliderData soldier && soldier.camp == ERoleCamp.A && soldier.Ref != null && !soldier.Ref.isHero)
+        {
+            if (soldier.Ref.quality == 1)
+            {
+                if (mergeReadyStarOne == null) mergeReadyStarOne = Resources.Load<Material>("Material/BattleMergeReadyStarOne");
+                glow = mergeReadyStarOne;
+            }
+            else if (soldier.Ref.quality == 2)
+            {
+                if (mergeReadyStarTwo == null) mergeReadyStarTwo = Resources.Load<Material>("Material/BattleMergeReadyStarTwo");
+                glow = mergeReadyStarTwo;
+            }
+        }
+        kingsLeagueAnimation.SetMergeReadyMaterial(glow);
     }
     /// <summary>
     /// 
@@ -60,14 +97,12 @@ public class BaseMonster : BaseLiving
     }
     protected override void InitAnimation()
     {
-        badNorthAnimation = GetComponentInChildren<BadNorthReusable.BadNorthBattleAnimator>(true);
         kingsLeagueAnimation = GetComponentInChildren<KingsLeague.KingsLeagueBattleAnimator>(true);
-        if (body != null)
+        if (kingsLeagueAnimation != null)
         {
-            battleTint = body.GetComponent<BadNorthReusable.BattleUnitTint>();
-            if (battleTint == null) battleTint = body.gameObject.AddComponent<BadNorthReusable.BattleUnitTint>();
-            var soldier = livingData as SoliderData;
-            battleTint.Apply((soldier != null ? soldier.camp : Camp) == ERoleCamp.A);
+            // Assign the battle visual scale from the current unit data on every spawn.
+            int stars = (livingData as SoliderData)?.Ref?.quality ?? 1;
+            kingsLeagueAnimation.transform.localScale = Vector3.one * (stars == 3 ? 0.98f : 0.49f);
         }
         // this.flashWhite = this.gameObject.AddComponent<FlashWhiteMaterialMonster>();
         // (this.flashWhite as FlashWhiteMaterialMonster).SetFlashMaterialUrl(this.ItemData.Ref.material);
@@ -130,13 +165,17 @@ public class BaseMonster : BaseLiving
         if (kingsLeagueAnimation != null)
         {
             var soldier = livingData as SoliderData;
-            kingsLeagueAnimation.SetTeam((soldier != null ? soldier.camp : Camp) == ERoleCamp.A);
+            kingsLeagueAnimation.SetTeam((soldier != null ? soldier.camp : Camp) == ERoleCamp.A, soldier?.Ref?.quality ?? 1);
         }
-        badNorthAnimation = animatorObj.GetComponent<BadNorthReusable.BadNorthBattleAnimator>();
         this.animator.SetAttackBack(this.OnStartAttack);
 
         this.currColor = this.initColor = Color.white;
         base.InitAnimation();
+        if (kingsLeagueAnimation == null)
+        {
+            var soldier = livingData as SoliderData;
+            ApplyFallbackVisualColor(Color.white, (soldier != null ? soldier.camp : Camp) == ERoleCamp.A, soldier?.Ref?.quality ?? 1);
+        }
         // this.sortingGroup = this.transform.Find("body").gameObject.AddComponent<SortingGroup>();
 
     }
@@ -351,33 +390,80 @@ public class BaseMonster : BaseLiving
             kingsLeagueAnimation.ApplyEffect(color);
             return;
         }
-        if (battleTint != null)
+        ApplyFallbackVisualColor(color, this.Camp == ERoleCamp.A, (livingData as SoliderData)?.Ref?.quality ?? 1);
+    }
+
+    private void ApplyFallbackVisualColor(Color effect, bool blue, int stars)
+    {
+        if (body == null) return;
+        if (fallbackRenderers == null) fallbackRenderers = body.GetComponentsInChildren<Renderer>(true);
+        if (fallbackMaterials == null) fallbackMaterials = new List<Material>();
+        if (fallbackProperties == null) fallbackProperties = new MaterialPropertyBlock();
+
+        Color team;
+        switch (stars)
         {
-            battleTint.ApplyEffect(color);
-            return;
-        }
-        Transform body = this.body;
-        SpriteRenderer[] sprites = body.GetComponentsInChildren<SpriteRenderer>();
-        foreach (var item in sprites)
-        {
-            item.color = color;
+            case 2: team = blue ? new Color(.35f, .72f, .75f) : new Color(.93f, .55f, .32f); break;
+            case 3: team = blue ? new Color(.52f, .58f, .93f) : new Color(.92f, .37f, .50f); break;
+            default: team = blue ? new Color(.38f, .64f, .9f) : new Color(.9f, .43f, .38f); break;
         }
 
+        Color tint = team * effect;
+        foreach (var renderer in fallbackRenderers)
+        {
+            if (renderer == null || renderer.name.IndexOf("shadow", System.StringComparison.OrdinalIgnoreCase) >= 0) continue;
+            renderer.GetSharedMaterials(fallbackMaterials);
+            if (renderer is SpriteRenderer sprite)
+            {
+                if (fallbackMaterials.Count == 0 || !SupportsBattleTint(fallbackMaterials[0]))
+                {
+                    sprite.color = effect;
+                    continue;
+                }
+                renderer.GetPropertyBlock(fallbackProperties);
+                SetFallbackTint(tint);
+                renderer.SetPropertyBlock(fallbackProperties);
+                continue;
+            }
+
+            for (int i = 0; i < fallbackMaterials.Count; i++)
+            {
+                if (!SupportsBattleTint(fallbackMaterials[i])) continue;
+                renderer.GetPropertyBlock(fallbackProperties, i);
+                SetFallbackTint(tint);
+                renderer.SetPropertyBlock(fallbackProperties, i);
+            }
+        }
+    }
+
+    private static bool SupportsBattleTint(Material material)
+    {
+        return material != null && material.HasProperty(BattleTintId) && material.HasProperty(BattleTintAmountId);
+    }
+
+    private void SetFallbackTint(Color tint)
+    {
+        fallbackProperties.SetColor(BattleTintId, tint);
+        fallbackProperties.SetFloat(BattleTintAmountId, 1f);
     }
 
     protected override void OnChangeAngles(Vector2 dir)
     {
-        if (badNorthAnimation == null && kingsLeagueAnimation == null)
+        if (kingsLeagueAnimation == null)
         {
             base.OnChangeAngles(dir);
             return;
         }
         if (dir == Vector2.zero || body == null) return;
         Vector3 size = livingData.originBodySize;
-        size.x = Mathf.Abs(size.x) * (dir.x < 0f ? -1f : 1f);
+        bool faceLeft = dir.x < 0f;
+        if (dir.x == 0f && kingsLeagueAnimation.UsesRecoveredSprites)
+        {
+            faceLeft = this.Camp == ERoleCamp.B;
+        }
+        size.x = Mathf.Abs(size.x) * (faceLeft ? -1f : 1f);
         body.localScale = size;
-        if (badNorthAnimation != null) badNorthAnimation.SetDirection(dir);
-        if (kingsLeagueAnimation != null) kingsLeagueAnimation.SetDirection(dir);
+        kingsLeagueAnimation.SetDirection(dir);
     }
 
     protected override void OnMove(float deltaTime)
@@ -415,6 +501,8 @@ public class BaseMonster : BaseLiving
 
     public override void OnDie()
     {
+        this.SetFinalSkillBulwark(false);
+        this.ResetBattleFeedback();
         // this.Hide();
         base.OnDie();
 
@@ -433,8 +521,14 @@ public class BaseMonster : BaseLiving
     }
     public override void ChangeHp(HurtData val)
     {
-
+        float previousHp = this.lifeData.currHP;
         base.ChangeHp(val);
+        if (this.lifeData.currHP < previousHp)
+        {
+            if (this.State != EFightRoleState.Die) this.PlayBattleFeedback(true);
+            if (val.sourceLiving is BaseMonster attacker && attacker != this && attacker.State != EFightRoleState.Die)
+                attacker.PlayBattleFeedback(false);
+        }
 
         // FightUIMgr.Instance.OnChangeExp((int)val.hurtVal);
 
@@ -449,6 +543,84 @@ public class BaseMonster : BaseLiving
         // FunctionUtils.Vibrate();
         // this.AddHitEffect();
     }
+    protected Transform GetBattleVisual()
+    {
+        Transform visual = this.animator != null ? this.animator.transform : null;
+        return visual != null && visual != this.body && visual != this.transform ? visual : null;
+    }
+
+    internal void PlayFinalSkillAnimation(Vector3 direction)
+    {
+        this.OnChangeAngles(direction);
+        if (this.kingsLeagueAnimation != null) this.kingsLeagueAnimation.Play("attack", null);
+    }
+
+    internal void SetFinalSkillBulwark(bool active)
+    {
+        if (active == (this.bulwarkVisual != null)) return;
+        this.ResetBattleFeedback();
+        if (active)
+        {
+            this.bulwarkVisual = this.GetBattleVisual();
+            if (this.bulwarkVisual == null) return;
+            this.bulwarkScale = this.bulwarkVisual.localScale;
+            this.bulwarkVisual.localScale = this.bulwarkScale * 1.2f;
+        }
+        else
+        {
+            this.bulwarkVisual.localScale = this.bulwarkScale;
+            this.bulwarkVisual = null;
+        }
+    }
+
+    private void PlayBattleFeedback(bool isHit)
+    {
+        if (!this.isActiveAndEnabled || FightMgr.Instance?.data == null || !FightMgr.Instance.data.isStart) return;
+        if (this.feedbackVisual != null && this.feedbackIsHit && !isHit) return;
+        if (this.feedbackVisual == null)
+        {
+            this.feedbackVisual = this.GetBattleVisual();
+            if (this.feedbackVisual == null) return;
+            this.feedbackScale = this.feedbackVisual.localScale;
+            this.feedbackPosition = this.feedbackVisual.localPosition;
+        }
+        this.feedbackIsHit = isHit;
+        this.feedbackTime = 0f;
+    }
+
+    private void LateUpdate()
+    {
+        if (this.feedbackVisual == null) return;
+        this.feedbackTime += Time.deltaTime;
+        const float holdTime = .035f;
+        const float duration = .15f;
+        if (this.feedbackTime >= duration || FightMgr.Instance?.data == null || !FightMgr.Instance.data.isStart)
+        {
+            this.ResetBattleFeedback();
+            return;
+        }
+        float strength = 1f - Mathf.SmoothStep(0f, 1f, (this.feedbackTime - holdTime) / (duration - holdTime));
+        float compression = this.feedbackIsHit ? .075f : .035f;
+        this.feedbackVisual.localScale = Vector3.Scale(this.feedbackScale,
+            new Vector3(1f + compression * strength * .5f, 1f - compression * strength, 1f));
+        float shake = this.feedbackIsHit ? .035f * Mathf.Cos(this.feedbackTime * 85f) : 0f;
+        this.feedbackVisual.localPosition = this.feedbackPosition + Vector3.right * (shake * strength);
+    }
+
+    private void ResetBattleFeedback()
+    {
+        if (this.feedbackVisual == null) return;
+        this.feedbackVisual.localScale = this.feedbackScale;
+        this.feedbackVisual.localPosition = this.feedbackPosition;
+        this.feedbackVisual = null;
+    }
+
+    protected virtual void OnDisable()
+    {
+        this.SetFinalSkillBulwark(false);
+        this.ResetBattleFeedback();
+    }
+
     public override void OnChangeOrder()
     {
         // int order = 1000 - Mathf.CeilToInt(this.transform.position.y * 100);
@@ -484,8 +656,15 @@ public class BaseMonster : BaseLiving
     public override Vector3 GetAttPos()//攻擊點
     {
         Vector3 nativeOrigin;
-        if (kingsLeagueAnimation != null && kingsLeagueAnimation.TryGetShotOrigin(out nativeOrigin)) return nativeOrigin;
-        if (badNorthAnimation != null && badNorthAnimation.TryGetShotOrigin(out nativeOrigin)) return nativeOrigin;
+        if (kingsLeagueAnimation != null && kingsLeagueAnimation.TryGetShotOrigin(out nativeOrigin))
+        {
+            if (this.feedbackVisual == null) return nativeOrigin;
+            Vector3 local = this.feedbackVisual.InverseTransformPoint(nativeOrigin);
+            Vector3 authored = this.feedbackPosition
+                + this.feedbackVisual.localRotation * Vector3.Scale(this.feedbackScale, local);
+            Transform parent = this.feedbackVisual.parent;
+            return parent != null ? parent.TransformPoint(authored) : authored;
+        }
         return this.body.Find("attPoint").position;
     }
     public override bool IsCanAtt()    /// 是否能攻擊
@@ -516,6 +695,7 @@ public class BaseMonster : BaseLiving
 
     public virtual void OnStopFight()
     {
+        this.ResetBattleFeedback();
         // this.transform.position = this.currPos;
         this.SetState(EFightRoleState.Idle);
         this.RemoveBar();

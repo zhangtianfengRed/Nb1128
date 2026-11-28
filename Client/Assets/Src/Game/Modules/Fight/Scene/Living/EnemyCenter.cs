@@ -6,6 +6,12 @@ using UnityEngine;
 /// </summary>
 public class EnemyCenter : BaseFightCenter
 {
+    public bool TrySpawnBattleReinforcement(FightBgItemData cell, SoliderRef reference)
+    {
+        BaseLivingCenter center = cell.camp == ERoleCamp.A ? (BaseLivingCenter)this.soliderCenter : this.monsterCenter;
+        return center != null && center.TrySpawnBattleReinforcement(cell, reference);
+    }
+
     //
     private HeroCenter heroCenter;
     private MonsterCenter monsterCenter;

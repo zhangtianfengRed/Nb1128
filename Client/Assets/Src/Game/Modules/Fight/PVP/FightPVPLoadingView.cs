@@ -300,8 +300,7 @@ public class FightPVPLoadingView : BaseView
     {
         box.Find("nameTxt").GetComponent<TextMeshProUGUI>().text = playerData.name;
         box.Find("Text_Info").GetComponent<TextMeshProUGUI>().text = playerData.score.ToString();
-        Image playerIcon = box.Find("IconBox/InnerMask/icon").GetComponent<Image>();
-        SpriteLoader.SetSpriteAsync(playerIcon, playerData.icon);
+        // The match screen uses the shop character portraits authored on each slot.
     }
     /// <summary>
     /// QueryBox

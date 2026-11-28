@@ -191,7 +191,11 @@ public class FightDamageStatisticsPanel : BaseUI
             RectTransform foldRect = this.foldButton.transform as RectTransform;
             if (foldRect != null)
             {
-                foldRect.localRotation = Quaternion.Euler(0f, 0f, expanded ? 180f : 0f);
+                Image foldImage = this.foldButton.image;
+                Sprite foldSprite = foldImage != null ? foldImage.sprite : null;
+                bool keepLabelUpright = foldSprite != null &&
+                    (foldSprite.name == "img_icon_kj" || foldSprite.name == "img_shtj_icon");
+                foldRect.localRotation = Quaternion.Euler(0f, 0f, expanded && !keepLabelUpright ? 180f : 0f);
             }
         }
 

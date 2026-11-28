@@ -28,11 +28,16 @@ public class FightBgItemData : BaseData
 
     public CardRef cardRef;
     public string cardIcon;
+    public int cardPortraitRoleType { get; private set; }
     public bool isOpenCard;
     public bool isUseCard;
     public bool isActivated;//buff是否已激活
     public bool hasWatchedAd;//是否已经看过广告（用于判断是否需要再次观看）
     public SoliderRef soliderRef;
+    public SoliderRef summonRef;
+    public bool HasFinalStar => this.roleDatas.Count > 0 && this.roleDatas[0].IsFinalStar;
+    public bool HasStarSingleton => this.roleDatas.Count > 0 && SoliderData.IsStarSingleton(this.roleDatas[0]?.Ref, this.camp);
+    public bool HasUnspentCard => this.HasCard() && !this.isUseCard;
 
     public override void Init()
     {
@@ -57,6 +62,7 @@ public class FightBgItemData : BaseData
         this.roles.Clear();
         this.roleDatas.Clear();
         this.id = 0;
+        this.soliderRef = null;
     }
     /// <summary>
     /// 
@@ -168,6 +174,7 @@ public class FightBgItemData : BaseData
     public void SetCardRef(CardRef Ref)
     {
         this.cardRef = Ref;
+        this.summonRef = null;
 
         this.isOpenCard = Ref != null;
         if (this.isOpenCard)
@@ -196,7 +203,7 @@ public class FightBgItemData : BaseData
             return false;
         }
         // 战斗开始时需要地块上有士兵才能触发
-        if (this.roles.Count == 0)
+        if (this.roles.Count == 0 || this.HasFinalStar)
         {
             return false;
         }
@@ -214,14 +221,15 @@ public class FightBgItemData : BaseData
     /// <summary>
     /// 
     /// </summary>
-    public void SetIcon(string icon)
+    public void SetIcon(string icon, int portraitRoleType = 0)
     {
         this.cardIcon = icon;
+        this.cardPortraitRoleType = portraitRoleType;
     }
     public void SetRef(SoliderRef Ref)
     {
         this.id = Ref.soliderType;
-        this.maxNum = Ref.maxNum;
+        this.maxNum = SoliderData.GetCellCapacity(Ref, this.camp);
         this.soliderRef = Ref;
     }
 
@@ -238,6 +246,7 @@ public class FightBgItemData : BaseData
         // this.pointIndex = itemData.pointIndex;
         this.pointIndex = 0;
         this.maxNum = itemData.maxNum;
+        this.soliderRef = itemData.soliderRef;
 
         foreach (var item in this.roles)
         {

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,9 +13,14 @@ using UnityEngine.UI;
 public class ChangeSoliderView : BaseView
 {
     private const int CandidateSoliderCapacity = 8;
-    // 与 MainSoliderView 保持一致：0.56 缩放 + 170x235 槽位。
-    private const float SelectedCardScale = 0.56f;
-    private const int UnselectedTopPadding = 14;
+    private const float SelectedCardScale = 0.66f;
+    private const int CardColumns = 4;
+    private const float CellWidth = 224f;
+    private const float CellHeight = 284f;
+    private const float ColumnGap = 22f;
+    private const float RowGap = 14f;
+    private const float PoolPadding = 12f;
+    private const float DeckPadding = 64f;
 
     private Dictionary<int, MainSoliderItemData> itemDatas;
     private readonly List<MainSoliderItem> deckItems = new List<MainSoliderItem>();
@@ -25,6 +31,7 @@ public class ChangeSoliderView : BaseView
     private GameObject itemTemplate;
     private Button sureBtn;
     private Button backBtn;
+    private TMP_Text deckCount;
 
     // 当前替换目标槽位（-1 = 未选）。再次点击同槽取消选择。
     private int selectedSlotIndex = -1;
@@ -44,7 +51,11 @@ public class ChangeSoliderView : BaseView
     // 落地压扁回弹
     private const float SquashAmount = 0.22f;
     private const float SquashDuration = 0.16f;
-    private const float SelectedPulseScale = 1.12f;
+    private const float SelectedPulseScale = 1.035f;
+    private static readonly Color SelectedBorderColor = new Color32(255, 204, 105, 255);
+    private static readonly Color SwapTargetBorderColor = new Color32(79, 240, 208, 220);
+    private Image cardGlowTemplate;
+    private readonly Dictionary<MainSoliderItem, Image> cardGlows = new Dictionary<MainSoliderItem, Image>();
     private Coroutine swapCoroutine;
     private readonly Dictionary<MainSoliderItem, Vector3> restScales = new Dictionary<MainSoliderItem, Vector3>();
 
@@ -62,6 +73,8 @@ public class ChangeSoliderView : BaseView
         this.itemDatas = SoliderMgr.Instance.data.itemDatas;
         this.deckRoot = this.transform.Find("Bg/SelectedDeckFrame/SelectedDeckContent");
         this.poolRoot = this.transform.Find("SoliderBox/Viewport/Content");
+        this.deckCount = this.transform.Find("Bg/SelectedDeckFrame/CountPaper/DeckCount")?.GetComponent<TMP_Text>();
+        this.cardGlowTemplate = this.transform.Find("CardGlowTemplate")?.GetComponent<Image>();
         this.BindButtons();
         this.InitSoliderInfoCard();
         this.CollectTemplate();
@@ -143,6 +156,7 @@ public class ChangeSoliderView : BaseView
         this.AlignSoliderBoxToSelectedDeckFrame();
         this.InitMask();
         this.ShowItems();
+        this.RefreshSelectionVisual();
     }
 
     /// <summary>
@@ -164,6 +178,7 @@ public class ChangeSoliderView : BaseView
 
     public override void Hide()
     {
+        this.ClearSelection();
         base.Hide();
         // 收起详情卡，避免界面重开时残留
         this.HideSoliderInfoCard();
@@ -259,27 +274,26 @@ public class ChangeSoliderView : BaseView
     }
 
     /// <summary>手动网格定位：槽位锚定 Content 顶边中点，按行列算偏移。</summary>
-    private void PositionSlot(RectTransform slotRect, int index, int columns,
-        float cellW, float cellH, float spacingX, float spacingY, float paddingTop)
+    private void PositionSlot(RectTransform slotRect, int index, float paddingTop)
     {
-        int col = index % columns;
-        int row = index / columns;
-        float gridW = columns * cellW + (columns - 1) * spacingX;
+        int col = index % CardColumns;
+        int row = index / CardColumns;
+        float gridW = CardColumns * CellWidth + (CardColumns - 1) * ColumnGap;
 
         slotRect.anchorMin = slotRect.anchorMax = new Vector2(0.5f, 1f);
         slotRect.pivot = new Vector2(0.5f, 1f);
         slotRect.anchoredPosition = new Vector2(
-            -gridW / 2f + cellW / 2f + col * (cellW + spacingX),
-            -(paddingTop + row * (cellH + spacingY)));
-        slotRect.sizeDelta = new Vector2(cellW, cellH);
+            -gridW / 2f + CellWidth / 2f + col * (CellWidth + ColumnGap),
+            -(paddingTop + row * (CellHeight + RowGap)));
+        slotRect.sizeDelta = new Vector2(CellWidth, CellHeight);
     }
 
     /// <summary>按行数手动撑开池 Content 高度，供 ScrollRect 正确滚动。</summary>
     private void SetPoolContentSize(int count)
     {
         if (!(this.poolRoot is RectTransform contentRect)) return;
-        int rows = (count + 3) / 4;
-        float height = UnselectedTopPadding + rows * 245f + Mathf.Max(0, rows - 1) * 28f + UnselectedTopPadding;
+        int rows = (count + CardColumns - 1) / CardColumns;
+        float height = 2 * PoolPadding + rows * CellHeight + Mathf.Max(0, rows - 1) * RowGap;
         contentRect.sizeDelta = new Vector2(0f, height);
     }
 
@@ -292,22 +306,15 @@ public class ChangeSoliderView : BaseView
             slot.layer = this.deckRoot.gameObject.layer;
             RectTransform slotRect = slot.GetComponent<RectTransform>();
             slotRect.SetParent(this.deckRoot, false);
-            // 卡组：cell 170x235、列距 36、行距 2、顶部内边距 120（累计下移 90）。
-            this.PositionSlot(slotRect, i, 4, 170f, 235f, 36f, 2f, 120f);
+            this.PositionSlot(slotRect, i, DeckPadding);
 
             GameObject go = GameObject.Instantiate(this.itemTemplate, slot.transform, false);
             go.name = $"DeckItem ({i + 1})";
             go.SetActive(true);
             MainSoliderItem item = go.GetComponent<MainSoliderItem>() ?? go.AddComponent<MainSoliderItem>();
-            RectTransform itemRect = go.transform as RectTransform;
-            if (itemRect != null)
-            {
-                itemRect.anchorMin = itemRect.anchorMax = itemRect.pivot = Vector2.one * 0.5f;
-                itemRect.anchoredPosition = Vector2.zero;
-                itemRect.sizeDelta = new Vector2(272f, 414f);
-            }
-            go.transform.localScale = Vector3.one * SelectedCardScale;
             item.Init();
+            item.ConfigureFullCardPresentation();
+            go.transform.localScale = Vector3.one * SelectedCardScale;
             item.SetSelectedDeckSlotInputMode(true);
 
             DeckSlotInput input = go.AddComponent<DeckSlotInput>();
@@ -369,6 +376,7 @@ public class ChangeSoliderView : BaseView
     private void ShowItems()
     {
         List<int> deck = SoliderMgr.Instance.GetCandidateSoliderTypesForDisplay();
+        if (this.deckCount != null) this.deckCount.text = $"{deck.Count}/{CandidateSoliderCapacity}";
 
         // 下方池：与英雄页 SoliderBox 同规则——全部兵种中不在候选池的（含锁定卡），
         // 排序复用 MainSoliderView.SortRemainingItemsForHeroPage。
@@ -410,7 +418,7 @@ public class ChangeSoliderView : BaseView
             }
         }
 
-        this.SetPoolContentSize(this.poolItems.Count);
+        this.SetPoolContentSize(pool.Count);
         Canvas.ForceUpdateCanvases();
 
         ScrollRect scrollRect = this.transform.Find("SoliderBox")?.GetComponent<ScrollRect>();
@@ -431,22 +439,15 @@ public class ChangeSoliderView : BaseView
             slot.layer = this.poolRoot.gameObject.layer;
             RectTransform slotRect = slot.GetComponent<RectTransform>();
             slotRect.SetParent(this.poolRoot, false);
-            // 池列表：cell 170x245、列距 55、行距 28、顶部内边距 14。
-            this.PositionSlot(slotRect, this.poolItems.Count, 4, 170f, 245f, 55f, 28f, UnselectedTopPadding);
+            this.PositionSlot(slotRect, this.poolItems.Count, PoolPadding);
 
             GameObject go = GameObject.Instantiate(this.itemTemplate, slot.transform, false);
             go.name = $"PoolItem ({this.poolItems.Count + 1})";
             go.SetActive(true);
             MainSoliderItem item = go.GetComponent<MainSoliderItem>() ?? go.AddComponent<MainSoliderItem>();
-            RectTransform itemRect = go.transform as RectTransform;
-            if (itemRect != null)
-            {
-                itemRect.anchorMin = itemRect.anchorMax = itemRect.pivot = Vector2.one * 0.5f;
-                itemRect.anchoredPosition = Vector2.zero;
-                itemRect.sizeDelta = new Vector2(272f, 414f);
-            }
-            go.transform.localScale = Vector3.one * SelectedCardScale;
             item.Init();
+            item.ConfigureFullCardPresentation();
+            go.transform.localScale = Vector3.one * SelectedCardScale;
 
             go.AddComponent<CardLongPressInfo>();   // 长按弹内置 soliderInfo
 
@@ -509,7 +510,6 @@ public class ChangeSoliderView : BaseView
     {
         this.selectedSlotIndex = slotIndex;
         this.SetSelectedPoolItem(null, keepDeck: true);
-        this.RefreshSelectionVisual();
     }
 
     private void SetSelectedPoolItem(MainSoliderItem item, bool keepDeck = false)
@@ -521,36 +521,49 @@ public class ChangeSoliderView : BaseView
 
     private void RefreshSelectionVisual()
     {
+        SoliderMgr soliderMgr = SoliderMgr.Instance;
+        MainSoliderItemData selectedCandidate = this.selectedPoolItem?.itemData;
         for (int i = 0; i < this.deckItems.Count; i++)
         {
             MainSoliderItem item = this.deckItems[i];
             if (item == null) continue;
-            this.ApplySelectionScale(item, this.selectedSlotIndex == i);
+            bool selected = this.selectedSlotIndex == i;
+            bool canSwap = item.gameObject.activeSelf && selectedCandidate != null
+                && soliderMgr.CanReplaceCandidateSoliderDraft(i, selectedCandidate.type);
+            this.ApplySelectionVisual(item, selected, canSwap);
         }
-        for (int i = 0; i < this.poolItems.Count; i++)
+
+        foreach (MainSoliderItem item in this.poolItems)
         {
-            MainSoliderItem item = this.poolItems[i];
             if (item == null) continue;
-            this.ApplySelectionScale(item, this.selectedPoolItem == item);
+            bool selected = this.selectedPoolItem == item;
+            bool canSwap = item.gameObject.activeSelf && item.itemData != null && this.selectedSlotIndex >= 0
+                && soliderMgr.CanReplaceCandidateSoliderDraft(this.selectedSlotIndex, item.itemData.type);
+            this.ApplySelectionVisual(item, selected, canSwap);
         }
     }
 
-    private void ApplySelectionScale(MainSoliderItem item, bool selected)
+    private void ApplySelectionVisual(MainSoliderItem item, bool selected, bool canSwap)
     {
-        if (item == null) return;
         if (!this.restScales.TryGetValue(item, out Vector3 rest))
         {
             rest = Vector3.one * SelectedCardScale;
             this.restScales[item] = rest;
         }
         item.transform.localScale = selected ? rest * SelectedPulseScale : rest;
-        // 选中卡提到同层最上，避免放大后压不住相邻卡。
-        if (selected) item.transform.SetAsLastSibling();
 
-        // 选中高亮：复用替换态的蓝色轮廓+粒子环绕组件（自动跟随卡框）。
-        SelectedDeckReplacementGlow glow = item.GetComponent<SelectedDeckReplacementGlow>();
-        if (selected && glow == null) glow = item.gameObject.AddComponent<SelectedDeckReplacementGlow>();
-        if (glow != null) glow.SetActive(selected);
+        bool showGlow = selected || canSwap;
+        if (!this.cardGlows.TryGetValue(item, out Image glow))
+        {
+            if (!showGlow || this.cardGlowTemplate == null) return;
+            glow = Object.Instantiate(this.cardGlowTemplate, item.transform, false);
+            glow.gameObject.name = "CardSwapGlow";
+            glow.gameObject.layer = item.gameObject.layer;
+            this.cardGlows.Add(item, glow);
+        }
+
+        if (showGlow) glow.color = selected ? SelectedBorderColor : SwapTargetBorderColor;
+        glow.gameObject.SetActive(showGlow);
     }
 
     // ---------------- 交换与跳跃动画 ----------------
@@ -564,14 +577,13 @@ public class ChangeSoliderView : BaseView
         if (deckItem == null) return;
 
         int poolType = poolItem.itemData.type;
-        int deckType = deckItem.itemData != null ? deckItem.itemData.type : 0;
         if (!SoliderMgr.Instance.TryReplaceCandidateSoliderDraft(deckSlotIndex, poolType)) return;
 
         // 记录列表卡原索引：落地后它顶替卡组槽，原卡组卡回到该列表位置
         int poolIndex = this.poolItems.IndexOf(poolItem);
 
         this.ClearSelection();
-        this.swapCoroutine = this.StartCoroutine(this.SwapJumpCoroutine(deckItem, poolItem, deckSlotIndex, poolIndex, deckType, poolType));
+        this.swapCoroutine = this.StartCoroutine(this.SwapJumpCoroutine(deckItem, poolItem, deckSlotIndex, poolIndex));
     }
 
     private void ClearSelection()
@@ -588,7 +600,7 @@ public class ChangeSoliderView : BaseView
     /// 槽位、保持各自显示的英雄，视觉零跳变（全量刷新会按索引重绑数据，
     /// 造成"飞完又瞬移换脸"的错乱感）。
     /// </summary>
-    private IEnumerator SwapJumpCoroutine(MainSoliderItem cardA, MainSoliderItem cardB, int deckSlotIndex, int poolIndex, int deckType, int poolType)
+    private IEnumerator SwapJumpCoroutine(MainSoliderItem cardA, MainSoliderItem cardB, int deckSlotIndex, int poolIndex)
     {
         RectTransform rectA = cardA != null ? cardA.transform as RectTransform : null;
         RectTransform rectB = cardB != null ? cardB.transform as RectTransform : null;
@@ -665,22 +677,6 @@ public class ChangeSoliderView : BaseView
         // 更新引用与输入组件：列表卡 ↔ 卡组卡身份互换
         if (deckSlotIndex >= 0 && deckSlotIndex < this.deckItems.Count) this.deckItems[deckSlotIndex] = cardB;
         if (poolIndex >= 0 && poolIndex < this.poolItems.Count) this.poolItems[poolIndex] = cardA;
-
-        // 落地后按槽位真实数据重绑显示：
-        // - cardB（飞进卡组的那张）显示 draft 槽位新英雄 = poolType（如骑兵）
-        // - cardA（飞进列表的那张）显示原卡组英雄 = deckType
-        // 此前 Show(dataA)/Show(dataB) 方向写反，导致骑兵飞进卡组后又显示回旧英雄。
-        // 数据直接从 itemDatas 取，不依赖卡对象旧 itemData；两次 Show 隔帧
-        // 串行，避免异步模型加载交错。
-        if (cardB != null && this.itemDatas.TryGetValue(poolType, out MainSoliderItemData poolData))
-        {
-            cardB.Show(poolData);
-        }
-        yield return null;
-        if (cardA != null && this.itemDatas.TryGetValue(deckType, out MainSoliderItemData deckData))
-        {
-            cardA.Show(deckData);
-        }
 
         DeckSlotInput deckInput = cardB != null ? cardB.GetComponent<DeckSlotInput>() : null;
         if (deckInput != null) deckInput.Bind(this, cardB, deckSlotIndex);

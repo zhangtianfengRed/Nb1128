@@ -15,7 +15,11 @@ public class FightBgItem : BaseUI
     //
     // private FightBgItemDrag itemDrag;
     private SpriteRenderer icon;
+    [SerializeField] private Sprite[] troopPortraits;
+    private const int FirstTroopPortraitRoleType = 1001;
     private Vector3 iconSize;
+    private Vector3 displayedIconSize;
+    private int iconRequest;
     //
 
     public override void Init()
@@ -23,6 +27,7 @@ public class FightBgItem : BaseUI
         base.Init();
         this.icon = this.transform.Find("icon").GetComponent<SpriteRenderer>();
         this.iconSize = this.icon.transform.localScale;
+        this.displayedIconSize = this.iconSize;
 
         // BoxCell01 预制体中的 bg2 默认是激活的。该节点的底图没有可用的
         // 格子素材，不能让它参与任何状态显示，否则会在局内形成浅白色块。
@@ -225,8 +230,8 @@ public class FightBgItem : BaseUI
         float time = PlayerMgr.Instance.GetGlobalVal(1000015) / 1000f;
         float time2 = PlayerMgr.Instance.GetGlobalVal(1000016) / 1000f;
 
-        Vector3 size = this.iconSize * 1.2f;
-        Vector3 size2 = this.iconSize;
+        Vector3 size = this.displayedIconSize * 1.2f;
+        Vector3 size2 = this.displayedIconSize;
         this.icon.transform.DOScale(size, time);
         this.icon.transform.DOScale(size2, time2).SetDelay(time);
     }
@@ -240,9 +245,10 @@ public class FightBgItem : BaseUI
         this.UpdateADTipsVisibility();
         this.UpdateTriggerStateColor();
 
+        int request = ++this.iconRequest;
         if (this.itemData.HasCard())
         {
-            this.LoadCardIconAsync(this.itemData.cardIcon);
+            this.LoadCardIconAsync(this.itemData.cardIcon, this.itemData.cardPortraitRoleType, request);
         }
         else
         {
@@ -250,20 +256,35 @@ public class FightBgItem : BaseUI
         }
     }
 
-    private async void LoadCardIconAsync(string cardIconKey)
+    private async void LoadCardIconAsync(string cardIconKey, int roleType, int request)
     {
-        if (string.IsNullOrEmpty(cardIconKey))
+        this.icon.transform.DOKill();
+        this.icon.transform.localScale = this.displayedIconSize = this.iconSize;
+        this.icon.sprite = null;
+        this.icon.enabled = false;
+
+        int portraitIndex = roleType - FirstTroopPortraitRoleType;
+        Sprite portrait = this.troopPortraits != null && portraitIndex >= 0 &&
+            portraitIndex < this.troopPortraits.Length ? this.troopPortraits[portraitIndex] : null;
+        Sprite sp = portrait;
+        if (sp == null && !string.IsNullOrEmpty(cardIconKey))
+        {
+            sp = await SpriteLoader.LoadSpriteAsync(cardIconKey);
+        }
+
+        if (this == null || request != this.iconRequest || this.itemData == null ||
+            !this.itemData.HasCard() || this.itemData.cardIcon != cardIconKey ||
+            this.itemData.cardPortraitRoleType != roleType)
         {
             return;
         }
 
-        this.icon.sprite = null;
-        this.icon.enabled = false;
-
-        Sprite sp = await SpriteLoader.LoadSpriteAsync(cardIconKey);
-        if (this == null || this.itemData == null || !this.itemData.HasCard())
+        if (portrait != null)
         {
-            return;
+            // Shop sprites are larger than the original one-unit cell art.
+            Vector2 portraitSize = portrait.bounds.size;
+            float fit = 1f / Mathf.Max(portraitSize.x, portraitSize.y);
+            this.icon.transform.localScale = this.displayedIconSize = this.iconSize * fit;
         }
 
         this.icon.sprite = sp;
@@ -277,6 +298,7 @@ public class FightBgItem : BaseUI
     /// </summary>
     public void OnHideItem()
     {
+        this.iconRequest++;
         this.icon.transform.DOKill();
         this.icon.gameObject.SetActive(false);
         this.itemData.SetCardRef(null);

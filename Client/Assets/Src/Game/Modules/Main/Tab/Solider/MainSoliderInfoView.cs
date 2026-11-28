@@ -1,11 +1,9 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using DG.Tweening;
 using TMPro;
-using Spine.Unity;
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 /// <summary>
@@ -68,8 +66,10 @@ public class MainSoliderInfoView : BaseUI
     private readonly List<GameObject> affixRows = new List<GameObject>(16);
     private readonly List<GemSlotItem> gemSlotItems = new List<GemSlotItem>(8);
 
-    private GameObject roleObj;
-    private int roleLoadToken;
+    private GameObject cardObj;
+    private readonly Button[] starButtons = new Button[3];
+    private int previewStar;
+    private int cardLoadToken;
     private bool isBound;
     private bool initDone;
     private MainSoliderInfoRuntimeBridge runtimeBridge;
@@ -111,12 +111,13 @@ public class MainSoliderInfoView : BaseUI
         this.openArgs = args;
         this.itemData = args.itemData;
         this.displayMode = args.mode;
+        this.previewStar = (args.battleRef ?? args.itemData.currRef).quality;
         base.Show(t);
 
         this.gameObject.SetActive(true);
         this.InitData();
         this.RefreshAffixList();
-        this.InitRole();
+        this.RefreshCard();
 
         if (this.displayMode == SoliderInfoDisplayMode.Default
             && GuideMgr.Instance != null
@@ -135,11 +136,11 @@ public class MainSoliderInfoView : BaseUI
 
     public override void Hide()
     {
-        this.roleLoadToken++;
-        if (this.roleObj != null && this.roleObj.GetComponent<BadNorthUIPreview>() != null)
+        this.cardLoadToken++;
+        if (this.cardObj != null)
         {
-            GameObject.Destroy(this.roleObj);
-            this.roleObj = null;
+            GameObject.Destroy(this.cardObj);
+            this.cardObj = null;
         }
         base.Hide();
         this.GetRuntimeBridge()?.ClearPendingOpenArgs();
@@ -181,168 +182,37 @@ public class MainSoliderInfoView : BaseUI
         return this.runtimeBridge;
     }
 
-    /// <summary>
-    /// 
-    /// </summary>
-    private void InitRole()
+    private async void RefreshCard()
     {
-        // 阵营语义：link 为己方（Camp A）战斗预制体，link01 为敌方（Camp B）战斗预制体。
-        // 敌方只读详情必须与战场形象一致，故按 displayMode 取 link01；未配置时回落 link。
-        string url = this.itemData.currRef.link;
-        if (this.displayMode == SoliderInfoDisplayMode.EnemyReadOnly
-            && !string.IsNullOrEmpty(this.itemData.currRef.link01))
+        if (this.cardObj != null)
         {
-            url = this.itemData.currRef.link01;
+            Destroy(this.cardObj);
+            this.cardObj = null;
         }
 
-        if (string.IsNullOrEmpty(url))
+        int token = ++this.cardLoadToken;
+        SoliderRef reference = this.GetPreviewRef();
+        bool IsCurrent() => this != null && token == this.cardLoadToken && this.gameObject.activeInHierarchy;
+        GameObject image = await RecoveredRoleImage.CreateFramedCardAsync(
+            this.roleRoot, reference.soliderType, reference.level, new Vector2(180f, 270f), IsCurrent, inheritScale: false);
+        if (!IsCurrent())
         {
+            if (image != null)
+            {
+                Destroy(image);
+            }
+
             return;
         }
 
-        if (this.roleObj != null)
-        {
-            if (this.roleObj.name == url)
-            {
-                return;
-            }
-
-            GameObject.Destroy(this.roleObj);
-            this.roleObj = null;
-        }
-
-        this.roleLoadToken++;
-        int token = this.roleLoadToken;
-        this.InitRoleAsync(url, token);
+        this.cardObj = image;
+        this.ApplyPreviewTint();
     }
 
-    private async void InitRoleAsync(string url, int token)
-    {
-        try
-        {
-            GameObject prefab = await ResMgr.Instance.GetOrLoadAddressableAsync<GameObject>(url);
-            if (token != this.roleLoadToken || this == null || this.gameObject == null || !this.gameObject.activeInHierarchy)
-            {
-                return;
-            }
-
-            GameObject preview = BadNorthUIPreview.Create(prefab, url, this.roleRoot, new Vector2(320f, 320f), new Vector2(0f, 75f));
-            if (preview != null)
-            {
-                this.roleObj = preview;
-                this.roleObj.name = url;
-                return;
-            }
-            GameObject obj = UIMgr.Instance.AddPrefab(url, this.roleRoot.gameObject);
-            // 详情页与原 16 种一致：直接采用战斗预制体自身的构图。
-            // Unit 表的 Scale/OffsetY 属于 SkeletonGraphic 卡面坐标；roleRoot 已放大，
-            // 不能再将这类 UI 偏移套到战斗预制体，否则会被放大后移出面板。
-            // roleRoot 本身以 150 倍显示；向下偏移约 27 UI 像素，给顶部等级标识留出安全区。
-            obj.transform.localPosition = new Vector3(0, -0.18f, 300);
-            float previewScale = GetDetailPreviewScale(this.itemData.currRef.soliderType);
-            obj.transform.localScale = Vector3.Scale(obj.transform.localScale, new Vector3(previewScale, previewScale, 1f));
-            obj.AddComponent<SortingGroup>().sortingOrder = 10;
-            FunctionUtils.SetLayerContainsChildren(obj.transform, FightEnum.UI);
-
-            this.roleObj = obj;
-            this.roleObj.name = url;
-            PlayRoleIdleAnimation(this.roleObj);
-        }
-        catch (Exception e)
-        {
-            Debug.LogError($"MainSoliderInfoView.InitRoleAsync 加载失败 url={url}, err={e}");
-        }
-    }
-
-    /// <summary>
-    /// 详情面板的角色预览始终播放待机动作。优先走 Spine，兼容旧角色预制体的
-    /// BaseAnimation/Animator，不影响战斗内单位。
-    /// </summary>
-    private static void PlayRoleIdleAnimation(GameObject roleObj)
-    {
-        if (roleObj == null)
-        {
-            return;
-        }
-
-        bool played = false;
-        foreach (SkeletonAnimation skeletonAnimation in roleObj.GetComponentsInChildren<SkeletonAnimation>(true))
-        {
-            skeletonAnimation.Initialize(false);
-            if (skeletonAnimation.Skeleton != null && skeletonAnimation.AnimationState != null
-                && skeletonAnimation.Skeleton.Data.FindAnimation("idle") != null)
-            {
-                skeletonAnimation.AnimationState.SetAnimation(0, "idle", true);
-                played = true;
-            }
-        }
-
-        if (played)
-        {
-            return;
-        }
-
-        BaseAnimation baseAnimation = roleObj.GetComponentInChildren<BaseAnimation>(true);
-        if (baseAnimation != null)
-        {
-            baseAnimation.Init();
-            baseAnimation.PlayAnim(RoleActionType.idle);
-            return;
-        }
-
-        Animator animator = roleObj.GetComponentInChildren<Animator>(true);
-        if (animator != null && animator.runtimeAnimatorController != null)
-        {
-            animator.Play(RoleActionType.idle.ToString(), 0, 0f);
-        }
-    }
-
-    /// <summary>
-    /// 详情卡槽专用的英雄尺寸校准。原始预制体尺寸不同，单独校准可避免遮挡等级，
-    /// 且不会影响主界面、三选一或局内单位。
-    /// </summary>
-    private static float GetDetailPreviewScale(int soliderType)
-    {
-        switch (soliderType)
-        {
-            case 1007: return 1.40f; // 骑兵：原始预制体偏小，详情预览单独放大
-            case 1025: return 0.85f; // 虎豹骑
-            case 1008: return 1f;    // 投石车：保持当前大小
-            case 1009: return 1f;    // 阿壮：保持当前大小
-            case 1011: return 0.55f; // 雅典娜：在原校准基础上略放大
-            case 1012: return 0.44f; // 关羽：在原校准基础上略放大
-            case 1013: return 0.60f; // 凯撒：在原校准基础上略放大
-            case 1014: return 0.80f; // 罗宾汉：保持当前大小
-            case 1015: return 0.65f; // 查理：保持当前大小
-            case 1016: return 0.80f; // 贾诩：保持当前大小
-            case 1020: return 1f;    // 陌刀：保持当前大小
-            case 1026: return 0.85f; // 秦王破阵：缩小
-            default: return 1.10f;   // 其它兵种略放大
-        }
-    }
-
-    // Unit 表对新增普通兵的预览缩放/偏移。旧兵继续使用它们原有的预制体尺寸。
     public void InitData()
     {
-        this.nameTxt.text = this.itemData.currRef.name;
-        this.lvTxt.text = "等级" + this.itemData.currRef.level;
-        this.descTxt.text = this.itemData.currRef.des;
+        this.RefreshStarPreview();
         this.RefreshTypeIcon();
-
-        if (this.itemData.nextRef != null)
-        {
-            this.InitInfo(this.attTxt, this.attNextTxt, this.itemData.currRef.att, this.itemData.nextRef.att);
-            this.InitInfo(this.hpTxt, this.hpNextTxt, this.itemData.currRef.hp, this.itemData.nextRef.hp);
-            this.InitAttacksPerSecond(this.attSpeedTxt, this.attSpeedNextTxt, this.itemData.currRef.frequency, this.itemData.nextRef.frequency);
-            this.InitRangeDisplay(this.rangeTxt, this.rangeNextTxt, this.itemData.currRef.attackRange, this.itemData.nextRef.attackRange);
-        }
-        else
-        {
-            this.InitInfo(this.attTxt, this.attNextTxt, this.itemData.currRef.att, 0);
-            this.InitInfo(this.hpTxt, this.hpNextTxt, this.itemData.currRef.hp, 0);
-            this.InitAttacksPerSecond(this.attSpeedTxt, this.attSpeedNextTxt, this.itemData.currRef.frequency, 0);
-            this.InitRangeDisplay(this.rangeTxt, this.rangeNextTxt, this.itemData.currRef.attackRange, 0);
-        }
 
         bool showUpgradeButtons = this.displayMode == SoliderInfoDisplayMode.Default;
         bool showUpgradeProgress = this.displayMode != SoliderInfoDisplayMode.EnemyReadOnly;
@@ -374,14 +244,130 @@ public class MainSoliderInfoView : BaseUI
         this.RefreshGemSlots();
     }
 
+    private SoliderRef FindPreviewRef(int star)
+    {
+        SoliderRef current = this.openArgs.battleRef ?? this.itemData.currRef;
+        if (star == current.quality)
+            return current;
+        if (current.isHero || SoliderMgr.Instance == null
+            || !SoliderMgr.Instance.soliderRefsByTypeQualityLv.TryGetValue(current.soliderType, out var qualities)
+            || !qualities.TryGetValue(star, out var levels))
+            return null;
+        return levels.TryGetValue(current.level, out SoliderRef reference) ? reference : null;
+    }
+
+    private SoliderRef GetPreviewRef()
+    {
+        return this.FindPreviewRef(this.previewStar) ?? this.openArgs.battleRef ?? this.itemData.currRef;
+    }
+
+    private void RefreshStarPreview()
+    {
+        SoliderRef reference = this.GetPreviewRef();
+        SoliderRef next = this.displayMode == SoliderInfoDisplayMode.Default && reference.quality == 1
+            ? this.itemData.nextRef : null;
+        ERoleCamp camp = this.displayMode == SoliderInfoDisplayMode.EnemyReadOnly ? ERoleCamp.B : ERoleCamp.A;
+        int multiplier = SoliderData.GetStarStatMultiplier(reference, camp);
+        this.nameTxt.text = reference.name;
+        this.lvTxt.text = "等级" + this.itemData.currRef.level;
+        if (this.openArgs.battleRef != null && !reference.isHero)
+            this.lvTxt.text += "  局内" + this.openArgs.battleRef.quality + "星";
+        this.descTxt.text = GetPreviewDescription(reference);
+        this.InitInfo(this.attTxt, this.attNextTxt, reference.att * multiplier, next?.att ?? 0);
+        this.InitInfo(this.hpTxt, this.hpNextTxt, reference.hp * multiplier, next?.hp ?? 0);
+        this.InitAttacksPerSecond(this.attSpeedTxt, this.attSpeedNextTxt, reference.frequency, next?.frequency ?? 0);
+        this.InitRangeDisplay(this.rangeTxt, this.rangeNextTxt, reference.attackRange, next?.attackRange ?? 0);
+        this.RefreshStarButtons(reference);
+        this.ApplyPreviewTint();
+    }
+
+    private static string GetPreviewDescription(SoliderRef reference)
+    {
+        FinalStarSkillSpec final = !reference.isHero && reference.quality == 3
+            ? FinalStarSkillCatalog.Get(reference.soliderType) : null;
+        if (final != null)
+            return final.Name + "\n" + final.Description;
+
+        string description = reference.des;
+        var skills = RefMgr.Instance.GetSkillRefs();
+        foreach (int id in new[] { reference.skill, reference.skill2, reference.skill3, reference.skill4 })
+        {
+            if (id > 0 && skills != null && skills.TryGetValue(id, out SkillRef skill)
+                && !string.IsNullOrEmpty(skill.des) && !string.IsNullOrEmpty(skill.chineseName))
+                description += "\n" + skill.chineseName + "  " + skill.des;
+        }
+        return description;
+    }
+
+    private void RefreshStarButtons(SoliderRef reference)
+    {
+        for (int i = 0; i < this.starButtons.Length; i++)
+        {
+            int star = i + 1;
+            bool available = !reference.isHero && this.FindPreviewRef(star) != null;
+            Button button = this.starButtons[i];
+            if (available && button == null)
+                button = this.starButtons[i] = this.CreateStarButton(star);
+            if (button == null)
+                continue;
+
+            button.gameObject.SetActive(available);
+            button.image.color = reference.quality == star ? new Color32(133, 99, 51, 255) : new Color32(59, 78, 81, 255);
+            button.interactable = reference.quality != star;
+        }
+    }
+
+    private Button CreateStarButton(int star)
+    {
+        var node = new GameObject("PreviewStar" + star, typeof(RectTransform), typeof(Image), typeof(Button));
+        node.layer = this.roleRoot.gameObject.layer;
+        var rect = (RectTransform)node.transform;
+        rect.SetParent(this.roleRoot.parent, false);
+        rect.anchorMin = rect.anchorMax = new Vector2(.5f, 1f);
+        rect.anchoredPosition = new Vector2((star - 2) * 62f, -324f);
+        rect.sizeDelta = new Vector2(56f, 34f);
+        Image background = node.GetComponent<Image>();
+        Button button = node.GetComponent<Button>();
+        button.targetGraphic = background;
+        button.transition = Selectable.Transition.None;
+        button.onClick.AddListener(() => {
+            this.previewStar = star;
+            this.RefreshStarPreview();
+        });
+
+        var labelNode = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
+        labelNode.layer = node.layer;
+        var labelRect = (RectTransform)labelNode.transform;
+        labelRect.SetParent(rect, false);
+        labelRect.anchorMin = Vector2.zero;
+        labelRect.anchorMax = Vector2.one;
+        labelRect.offsetMin = labelRect.offsetMax = Vector2.zero;
+        var label = labelNode.GetComponent<TextMeshProUGUI>();
+        label.font = this.lvTxt.font;
+        label.color = new Color32(255, 247, 220, 255);
+        label.alignment = TextAlignmentOptions.Center;
+        label.fontSize = 22f;
+        label.raycastTarget = false;
+        label.text = star + "星";
+        return button;
+    }
+
+    private void ApplyPreviewTint()
+    {
+        Image image = this.cardObj != null ? this.cardObj.GetComponent<Image>() : null;
+        if (image == null)
+            return;
+
+        switch (this.GetPreviewRef().quality)
+        {
+            case 2: image.color = new Color32(233, 250, 244, 255); break;
+            case 3: image.color = new Color32(255, 238, 201, 255); break;
+            default: image.color = Color.white; break;
+        }
+    }
+
     private void RefreshGemSlots()
     {
-        SortingGroup sg = this.roleObj != null ? this.roleObj.GetComponent<SortingGroup>() : null;
-        if (sg != null)
-        {
-            sg.sortingOrder = 10;
-        }
-
         if (this.gemSlotListRoot == null || this.gemSlotItemPrefab == null || this.itemData == null)
         {
             return;
@@ -557,12 +543,6 @@ public class MainSoliderInfoView : BaseUI
         if (!this.ShouldAllowGemSelect())
         {
             return;
-        }
-
-        SortingGroup sg = this.roleObj != null ? this.roleObj.GetComponent<SortingGroup>() : null;
-        if (sg != null)
-        {
-            sg.sortingOrder = -1;
         }
 
         PanelOpen.GemSelectAsync(
@@ -756,8 +736,10 @@ public class MainSoliderInfoView : BaseUI
             return;
         }
 
-        this.typeRoot.SetActive(true);
-        SpriteLoader.SetSpriteAsync(this.typeIcon, iconKey, toggleEnabled: true);
+        Sprite sprite = FightCounterRelationTip.GetRelationSprite(iconKey);
+        this.typeIcon.sprite = sprite;
+        this.typeIcon.enabled = sprite != null;
+        this.typeRoot.SetActive(sprite != null);
     }
 
     private void ResolveOptionalTypeBindings()
@@ -831,10 +813,18 @@ public class MainSoliderInfoView : BaseUI
         PlayerMgr.Instance.UpdataMoney(-val);
         PropMgr.Instance.OnChangeItemNum(this.itemData.itemId, -this.itemData.fragmentNum);
         TencentAdsMgr.Instance.TrackSoldierUpgrade(val, this.itemData.fragmentNum);
+        SoliderRef previousRef = this.itemData.currRef;
         SoliderMgr.Instance.OnUpSolider(this.itemData);
 
         SoundMgr.Instance.Play(SoundId.SoliderUp);
         this.OnEffect();
+        SoliderRef currentRef = this.itemData.currRef;
+        if (RecoveredRoleCatalog.GetCardAddress(previousRef.soliderType, previousRef.level) !=
+            RecoveredRoleCatalog.GetCardAddress(currentRef.soliderType, currentRef.level))
+        {
+            this.RefreshCard();
+        }
+
         this.InitData();
         this.RefreshAffixList();
 
@@ -857,16 +847,10 @@ public class MainSoliderInfoView : BaseUI
 
     private void OnEffect()
     {
-        string url = "Effect/Upgrate";
-        Transform body = this.roleObj != null ? this.roleObj.transform.Find("body") : null;
-        if (body == null && this.roleObj != null && this.roleObj.GetComponent<BadNorthUIPreview>() != null)
-            body = this.roleRoot;
-        if (body == null)
+        if (this.cardObj != null)
         {
-            return;
+            _ = this.PlayEffectAsync("Effect/Upgrate", this.roleRoot.gameObject);
         }
-
-        _ = this.PlayEffectAsync(url, body.gameObject);
     }
 
     private async Task PlayEffectAsync(string url, GameObject parent)
@@ -970,6 +954,7 @@ public sealed class SoliderInfoGemDisplay
 public sealed class SoliderInfoOpenArgs
 {
     public MainSoliderItemData itemData;
+    public SoliderRef battleRef;
     public SoliderInfoDisplayMode mode = SoliderInfoDisplayMode.Default;
     public SoliderInfoGemDisplay gemDisplay;
 }
@@ -991,7 +976,7 @@ public static class SoliderInfoOpenArgsFactory
         };
     }
 
-    public static SoliderInfoOpenArgs CreateFightReadOnly(MainSoliderItemData itemData)
+    public static SoliderInfoOpenArgs CreateFightReadOnly(MainSoliderItemData itemData, SoliderRef battleRef = null)
     {
         if (itemData == null || itemData.currRef == null)
         {
@@ -1002,6 +987,7 @@ public static class SoliderInfoOpenArgsFactory
         {
             itemData = itemData,
             mode = SoliderInfoDisplayMode.FightReadOnly,
+            battleRef = battleRef,
             gemDisplay = BuildPlayerReadOnlyGemDisplay(itemData),
         };
     }
@@ -1047,6 +1033,7 @@ public static class SoliderInfoOpenArgsFactory
         {
             itemData = itemData,
             mode = SoliderInfoDisplayMode.EnemyReadOnly,
+            battleRef = currRef,
             gemDisplay = BuildEnemyReadOnlyGemDisplay(currRef),
         };
     }

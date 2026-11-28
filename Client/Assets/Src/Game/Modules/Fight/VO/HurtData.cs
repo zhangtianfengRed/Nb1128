@@ -18,6 +18,8 @@ public class HurtData
     /// 标记：是否来自“普攻”（用于按普攻次数计数，例如赵云龙胆）。
     /// </summary>
     public bool isBasicAttack;
+    public bool isSplash;
+    public bool reducedTargetHp;
     /// <summary>
     /// 普攻序号：同一次普攻动作（含溅射/多目标/多段）应携带相同序号。
     /// 用于避免“溅射/多目标”把一次普攻算多次。
@@ -27,6 +29,8 @@ public class HurtData
     /// 标记：本次变更来自吸血等“二次治疗”，用于避免递归触发吸血/叠层等逻辑。
     /// </summary>
     public bool isSecondary;
+    internal AffixRuntimeState pendingFirstHitAffix;
+    internal string pendingFirstHitKey;
     // public float power;//力度
     public int soundType;//音效
 

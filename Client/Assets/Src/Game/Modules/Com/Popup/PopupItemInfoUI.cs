@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using TMPro;
@@ -13,6 +13,7 @@ public class PopupItemInfoUI : MonoBehaviour
     [SerializeField] private TMP_Text nameText;
     [SerializeField] private TMP_Text descText;
     [SerializeField] private Button closeButton;
+    [SerializeField] private Button headerCloseButton;
     [SerializeField] private Button decomposeButton;
     [SerializeField] private Button socketButton;
 
@@ -65,6 +66,10 @@ public class PopupItemInfoUI : MonoBehaviour
         {
             this.closeButton.onClick.RemoveListener(this.Hide);
             this.closeButton.onClick.AddListener(this.Hide);
+        }
+        if (this.headerCloseButton != null)
+        {
+            this.headerCloseButton.onClick.AddListener(this.Hide);
         }
         if (this.decomposeButton != null)
         {
@@ -175,7 +180,11 @@ public class PopupItemInfoUI : MonoBehaviour
         string name = r != null ? (r.name ?? "") : "";
         string rawDes = r != null ? (r.des ?? "") : "";
         string desc = string.IsNullOrWhiteSpace(rawDes) ? name : rawDes.Trim();
-        if (this.nameText != null) this.nameText.text = name;
+        if (string.IsNullOrWhiteSpace(rawDes) && itemId == 2002)
+        {
+            desc = "开启后获得已解锁角色的碎片。";
+        }
+        if (this.nameText != null) this.nameText.text = num != 0 ? $"{name}*{num}" : name;
         if (this.descText != null) this.descText.text = desc;
         int quality = 0;
         if (ShopMgr.Instance != null) quality = ShopMgr.Instance.GetItemQuality(itemId);

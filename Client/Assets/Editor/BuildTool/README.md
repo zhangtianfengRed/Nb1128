@@ -1,5 +1,35 @@
 ## BuildTool（通用构建流水线）
 
+### TapTap 小游戏
+
+工程接入官方 `com.taptap.minigame` 2.0.21，使用 Unity 2022.3.62f3 和 WebGL Build Support。构建入口使用官方转换器。微信小游戏 SDK 与 TapTap 插件不兼容，需在独立 Unity 工程中构建微信版。
+
+1. 在 TapTap 开发者后台创建小游戏，取得小游戏 AppID。准备一个独立版本的 HTTPS CDN 目录。
+2. 关闭 Unity 编辑器中的 `Client`，在仓库根目录运行以下命令。也可双击批处理并按提示输入 AppID 和 CDN 目录，默认版本为 1.0.0。
+
+```powershell
+.\Build-TapTap-MiniGame.bat -AppId your-app-id -CdnUrl https://cdn.example.com/taptap/1.0.0/ -Version 1.0.0
+```
+
+3. 构建日志和产物写入 `production/taptap-builds/<版本>-<时间>/`。按官方资源部署说明，将 `export/webgl/` 中生成的首包资源、`StreamingAssets/` 和存在时的 `Assets/` 上传到上一步填写的 CDN，保留相对路径。
+4. 在 TapTap 后台提交 `export/game.zip`。开启 Wasm 分包时使用 `export/game_wasm_split.zip`。上传后通过后台二维码在 TapTap 真机验证启动、战斗和卡牌加载。
+
+还未取得小游戏 AppID 时，可运行 `.\Build-TapTap-MiniGame.bat -VerifySdk` 检查 SDK 导入、WebGL 目标和脚本编译。该模式输出日志。
+
+参考 [TapTap Unity 接入与打包](https://developer.taptap.cn/minigameapidoc/dev/engine/unity-adaptation/unity-webGL/) 和 [资源部署](https://developer.taptap.cn/minigameapidoc/dev/engine/unity-adaptation/resource/)。
+
+### Windows 网页试玩包
+
+在仓库根目录双击 `Build-WebGL.bat`。默认使用 `browser-年月日-时分秒` 作为版本，在 `production/webgl-builds/<版本>/` 下输出构建日志和文件。Unity 优先从项目版本对应的 Unity Hub 安装路径查找，找不到时检查 `D:/unity/Editor/Unity.exe`。
+
+构建成功后，将 `production/webgl-builds/<版本>/player/WebGL/<版本>/` 整个上传 CDN，访问其中的 `index.html`。脚本会校验播放器和同源 Addressables 资源，上传由发布者执行。
+
+从命令行指定版本、Unity 路径和产物根目录时，可用以下命令。相对产物路径以仓库根目录为准，已存在的版本目录需要另选版本名。
+
+```bat
+Build-WebGL.bat -Version browser-preview -UnityPath "D:\unity\Editor\Unity.exe" -OutputRoot "D:\WebGL Builds"
+```
+
 ### 入口
 - **CLI/Jenkins**：`-executeMethod BuildTool.Entry.BuildEntry.Build`
 - **CLI/Jenkins（仅安装依赖）**：`-executeMethod BuildTool.Entry.BuildEntry.InstallDeps`
@@ -84,3 +114,24 @@ DataNexus 自动采集由产品配置资产中的 `tencentAdsAutoTrack` 控制�
 
 ### 阿里云 OSS SDK 一键安装（跨平台）
 - `Tools/BuildTool/阿里云 安装OSS SDK` 现在使用 **直接下载 nupkg + 解压导入 DLL** 的方式，不再依赖 `nuget.exe`，因此可在 Windows/macOS 上工作。
+# Android APK 和 Addressables 本地构建
+
+安装当前 Unity 版本的 Android Build Support、SDK、NDK 和 OpenJDK。在 **File → Build Settings** 将构建目标切换到 Android，然后从 **Tools → BuildTool → Android** 选择 **Build APK and Addressables**。正式构建使用 Player Settings 的 Android 签名。只做本机安装测试时，可手动选择 **Build APK and Addressables (Debug Signing)**。
+
+批处理从仓库根目录运行，使用当前 Unity 版本对应的编辑器路径。
+
+```powershell
+& 'C:/path/to/Unity.exe' -batchmode -quit -projectPath (Resolve-Path ./Client).Path -buildTarget Android -executeMethod BuildTool.Entry.AndroidApkBuild.Build -logFile -
+```
+
+如需调试签名，给上述命令追加 `-androidDebugSigning`。正式构建前在 **Player Settings → Android** 核对包名、Keystore、别名和签名密码。
+
+每次成功构建会创建 `Client/BuildOutput/Android/<versionCode>/`，其中包含以下文件：
+
+- `NumberBattle-<version>.apk` 可直接安装。
+- `Upload/Android/numberBattle/<version>/` 包含手动上传所需的 bundle、catalog JSON 和 hash。将 **`Upload/` 内的全部内容** 上传到域名 `gamecasual.redtianfeng.xyz` 的网站根目录，保留完整目录结构；不要额外套 `Upload` 或 `Addressables` 文件夹。最终资源地址为 `https://gamecasual.redtianfeng.xyz/Android/numberBattle/<version>/`。游戏部署标识 `numberBattle` 固定，不随显示名称变化，避免与其他游戏冲突。APK 保留在本次构建根目录，不放入资源上传目录。
+- `build-info.txt` 记录版本、APK 文件名、游戏标识、相对上传根目录、服务器资源目录、签名选项和完整下载地址。`ContentState/` 用于留存 Addressables 内容状态文件。
+
+版本号保留项目中的主、次版本，并按项目版本尾号、Android versionCode、本地版本记录、已有构建目录中的最大编号加一。成功版本保存在 `Client/UserSettings/AndroidApkBuild/last-version-code`，清理构建产物后仍可继续递增。若换机器构建，可迁移这个文件以延续版本。构建失败时编号不会提交。构建过程中不会上传文件。
+
+已有 `0.0.9` 构建仍使用原 `/Android/0.0.9/` 地址，不要只移动旧资源到新游戏目录；新目录与下载地址从下一次新版本构建一起生效。

@@ -112,6 +112,7 @@ public static class FightAffixTraceFormatter
             case EAffixEffectType.ExtraAttack: return "额外普攻";
             case EAffixEffectType.DeathExplosion: return "死亡爆炸";
             case EAffixEffectType.DeathSummon: return "死亡召唤";
+            case EAffixEffectType.KillReinforcement: return "击杀召唤";
             case EAffixEffectType.ReduceRemoteDamageTakenPercent: return "远程承伤减免%";
             case EAffixEffectType.ReduceMeleeDamageTakenPercent: return "近战承伤减免%";
             case EAffixEffectType.AddCritical: return "暴击相关";

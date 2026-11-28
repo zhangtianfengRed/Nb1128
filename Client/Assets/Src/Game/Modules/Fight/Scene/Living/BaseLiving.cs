@@ -214,6 +214,11 @@ public class BaseLiving : BaseLife
     /// </summary>
     public void DealDamageTo(BaseLiving target, HurtData hurtData)
     {
+        if (hurtData != null && hurtData.hurtVal > 0f && target is Solider soldier && soldier.IsShadowPhased)
+        {
+            hurtData.hurtVal = 0f;
+            return;
+        }
         if (target == null || hurtData == null)
         {
             return;
@@ -250,7 +255,10 @@ public class BaseLiving : BaseLife
         }
 
         // 受击方减免/吸血/减疗等在 ChangeHp 内结算
+        float hpBeforeHit = target.LifeData.currHP;
         target.ChangeHp(hurtData);
+        hurtData.reducedTargetHp = target.LifeData.currHP < hpBeforeHit;
+        FightMgr.Instance?.finalStarSkills.AfterNormalHit(this, target, hurtData);
         if (FightMgr.Instance != null)
         {
             FightMgr.Instance.TryTriggerGarbageTime(target, hurtData.hurtVal);
@@ -639,7 +647,7 @@ public class BaseLiving : BaseLife
     }
     public virtual void OnChangeAttSpeed()
     {
-        this.animator.OnChangeAttSpeed();
+        this.animator?.OnChangeAttSpeed();
     }
     public virtual void OnChangeBody()
     {

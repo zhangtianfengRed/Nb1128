@@ -8,6 +8,8 @@ using UnityEngine;
 public class FightScene : BaseScene
 {
     protected MapData mapData;
+    private FightMgr fightCheckOwner;
+    private GameObject fightCheckSceneContainer;
     //
     private EnemyCenter enemyCenter;
     private BulletCenter bulletCenter;
@@ -16,6 +18,7 @@ public class FightScene : BaseScene
     private SkillCenter skillCenter;
     private FightBgCenter fightBgCenter;
     private BuffCenter buffCenter;
+    private FightBloodStains bloodStains;
     // private HomeCenter homeCenter;
 
     public override void Init()
@@ -25,8 +28,11 @@ public class FightScene : BaseScene
         // GameObject gameObject = new GameObject();
         // gameObject.transform.SetParent(this.transform);
         // gameObject.name = "Others";
-        this.mapData = FightMgr.Instance.data;
-        this.mapData.enemyData.sceneContainer = this.transform.Find("Others").gameObject;
+        this.bloodStains = GetComponent<FightBloodStains>();
+        this.fightCheckOwner = FightMgr.Instance;
+        this.mapData = this.fightCheckOwner.data;
+        this.fightCheckSceneContainer = this.transform.Find("Others").gameObject;
+        this.mapData.enemyData.sceneContainer = this.fightCheckSceneContainer;
 
 
         this.enemyCenter = this.gameObject.AddComponent<EnemyCenter>();
@@ -72,6 +78,8 @@ public class FightScene : BaseScene
     }
     public override void Hide()
     {
+        this.bloodStains?.Clear();
+        this.fightCheckOwner?.StopFightCheckForScene(this.fightCheckSceneContainer);
         // this.homeCenter.Hide();
         this.enemyCenter.Hide();
         this.bulletCenter.Hide();
@@ -91,6 +99,30 @@ public class FightScene : BaseScene
 
 
     }
+#if UNITY_EDITOR
+    private void Update()
+    {
+        if (!this.isShow || !Input.GetKeyDown(KeyCode.Space)) return;
+
+        FightMgr fight = this.fightCheckOwner;
+        MapData data = fight?.data;
+        if (data == null || data != this.mapData || !data.isStart ||
+            data.enemyData?.sceneContainer != this.fightCheckSceneContainer ||
+            data.homeA == null || data.homeB == null ||
+            data.homeA.State == EFightRoleState.Die || data.homeB.State == EFightRoleState.Die ||
+            data.fightStatisticsDate == null || data.fightStatisticsDate.levelResult != 0) return;
+
+        fight.OnEndFight(EFightBalanceType.Win);
+        fight.OnEnterLevelResult(true);
+        PanelOpen.FightBalance(EFightBalanceType.Win);
+    }
+#endif
+
+    private void OnDestroy()
+    {
+        this.fightCheckOwner?.StopFightCheckForScene(this.fightCheckSceneContainer);
+    }
+
     public void OnEnterLevelResult(bool flag)
     {
         this.enemyCenter.OnEnterLevelResult(flag);
@@ -166,12 +198,14 @@ public class FightScene : BaseScene
     }
     public void OnStartAttack()
     {
+        this.bloodStains?.BeginFight();
         // this.homeCenter.OnStartAttack();
         this.enemyCenter.OnStartAttack();
         this.fightBgCenter.OnStartAttack();
     }
     public void OnStopAttack()
     {
+        this.bloodStains?.Clear();
 
         // this.homeCenter.OnStopAttack();
         this.enemyCenter.OnStopAttack();
@@ -209,6 +243,7 @@ public class FightScene : BaseScene
     }
     public void OnEndFight()
     {
+        this.bloodStains?.Clear();
         // this.homeCenter.OnEndFight();
         this.enemyCenter.OnEndFight();
         this.bulletCenter.OnEndFight();

@@ -17,6 +17,14 @@ public class GameApp : Singleton<GameApp>
 
     public void Init()
     {
+        // Managed singletons survive Editor Play when domain reload is disabled.
+        // These flags belong to this Main lifetime, not to the singleton lifetime.
+        this.isOpeningFeedDirectPlayFight = false;
+        this.isGameEntered = false;
+        this.isPreparingFeedDirectPlay = false;
+        this.isEnterGameRouted = false;
+        DouyinSDKMgr.Instance.OnFeedLaunchOptionsReady -= this.RouteEnterGame;
+
         this.mainCamera = GameObject.Find("Main Camera");
         this.Light = GameObject.Find("Directional Light");
         this.publicScript = this.mainCamera.AddComponent<PublicScript>();
@@ -62,12 +70,21 @@ public class GameApp : Singleton<GameApp>
 
     private void RouteEnterGame()
     {
-        if (this.isEnterGameRouted) return;
+        if (this.isEnterGameRouted)
+        {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            Debug.Log("[Startup] EnterGame route already completed for this Main lifetime.");
+#endif
+            return;
+        }
 
         // InitSDK completes asynchronously.  Wait for the launch-options
         // callback so a 3041 launch cannot first start a normal match.
         if (!DouyinSDKMgr.Instance.IsFeedLaunchOptionsReady)
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            Debug.Log("[Startup] EnterGame waiting for SDK launch options.");
+#endif
             DouyinSDKMgr.Instance.OnFeedLaunchOptionsReady -= this.RouteEnterGame;
             DouyinSDKMgr.Instance.OnFeedLaunchOptionsReady += this.RouteEnterGame;
             return;
@@ -86,6 +103,9 @@ public class GameApp : Singleton<GameApp>
         // matching, the first-round choice, countdown, or battle at this point.
         if (DouyinSDKMgr.Instance.IsFeedDirectPlayLaunch)
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            Debug.Log("[Startup] EnterGame routed to feed preview.");
+#endif
             this.PrepareFeedDirectPlayPreview();
             if (DouyinSDKMgr.Instance.IsFeedUserEntered)
             {
@@ -99,6 +119,9 @@ public class GameApp : Singleton<GameApp>
         DouyinSDKMgr.Instance.StoreOfflineIncomeRevisitAfterOneHour();
 
         // PanelOpen.Loading();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        Debug.Log("[Startup] EnterGame opening Main panel.");
+#endif
         PanelOpen.Main();
 
         this.publicScript.Show();

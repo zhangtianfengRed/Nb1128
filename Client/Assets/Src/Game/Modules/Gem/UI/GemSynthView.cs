@@ -14,6 +14,8 @@ public class GemSynthView : BaseMaskView
     [SerializeField] private Button closeBtn;
     [SerializeField] private TMP_Text hintTxt;
 
+    private Vector2 populatedHintPosition;
+
     // 与 BagView 相同，预制体为 ItemNodeView（非 BagGridItem）
     private readonly List<ItemNodeView> cells = new List<ItemNodeView>(32);
 
@@ -36,6 +38,10 @@ public class GemSynthView : BaseMaskView
         }
 
         this.EnsureScrollBehindChrome();
+        if (this.hintTxt != null)
+        {
+            this.populatedHintPosition = this.hintTxt.rectTransform.anchoredPosition;
+        }
     }
 
     /// <summary>
@@ -126,9 +132,25 @@ public class GemSynthView : BaseMaskView
             LayoutRebuilder.ForceRebuildLayoutImmediate(contentRt);
         }
 
+        bool hasRecipes = ids.Count > 0;
+        if (this.synthBtn != null)
+        {
+            this.synthBtn.interactable = hasRecipes;
+        }
+
         if (this.hintTxt != null)
         {
-            this.hintTxt.text = ids.Count == 0 ? "当前没有可合成的宝石" : "以下物品将合成新物品";
+            Vector2 hintPosition = this.populatedHintPosition;
+            if (!hasRecipes && this.synthGridRoot.parent is RectTransform viewport)
+            {
+                RectTransform hint = this.hintTxt.rectTransform;
+                Vector3 worldCenter = viewport.TransformPoint(viewport.rect.center);
+                Vector3 localCenter = hint.parent.InverseTransformPoint(worldCenter);
+                hintPosition.y += localCenter.y - hint.localPosition.y + hint.anchoredPosition.y - this.populatedHintPosition.y;
+            }
+
+            this.hintTxt.rectTransform.anchoredPosition = hintPosition;
+            this.hintTxt.text = !hasRecipes ? "当前没有可合成的宝石" : "以下物品将合成新物品";
         }
     }
 

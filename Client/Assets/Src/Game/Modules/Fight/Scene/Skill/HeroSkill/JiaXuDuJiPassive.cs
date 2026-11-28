@@ -10,6 +10,9 @@ public class JiaXuDuJiPassive : MonoBehaviour, IFightDamageHook
 {
     private int poisonBuffId;
     private int armorReduce;
+    private bool primaryOnly;
+    private float cooldown, readyAt;
+    private int lastRound, lastAttack;
 
     public void Init(SkillRef skillRef)
     {
@@ -17,6 +20,10 @@ public class JiaXuDuJiPassive : MonoBehaviour, IFightDamageHook
         {
             poisonBuffId = skillRef.para1;
             armorReduce = skillRef.para2;
+            primaryOnly = skillRef.para3 == 2;
+            cooldown = skillRef.CD / 1000f;
+            readyAt = 0f;
+            lastRound = lastAttack = -1;
         }
     }
 
@@ -30,6 +37,22 @@ public class JiaXuDuJiPassive : MonoBehaviour, IFightDamageHook
         if (hurtData == null || hurtData.isSecondary) return;
         if (hurtData.hurtVal <= 0) return;
         if (attacker == null || target == null) return;
+        if (target.State == EFightRoleState.Die || target.livingData.debuffImmune > 0) return;
+        if (primaryOnly)
+        {
+            if (!hurtData.isBasicAttack || hurtData.isSplash || !hurtData.reducedTargetHp || hurtData.attackSerial <= 0) return;
+            FinalStarSkillRuntime skills = FightMgr.Instance?.finalStarSkills;
+            if (skills == null) return;
+            if (lastRound != skills.BattleRoundSerial)
+            {
+                lastRound = skills.BattleRoundSerial;
+                lastAttack = -1;
+                readyAt = 0f;
+            }
+            if (lastAttack == hurtData.attackSerial || skills.BattleTime < readyAt) return;
+            lastAttack = hurtData.attackSerial;
+            readyAt = skills.BattleTime + cooldown;
+        }
 
         BaseBuffData buffData = BuffMgr.Instance.GetBuffData(poisonBuffId, target);
         buffData.sourceLiving = attacker;

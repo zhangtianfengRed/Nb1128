@@ -46,6 +46,12 @@ public class FightAffixConditionEvaluator
                 break;
             case EAffixTriggerType.OnBeforeAttack:
                 conditionMet = this.MatchBeforeAfterAttack(state, ctx, true);
+                if (conditionMet && affix.effectType == (int)EAffixEffectType.FirstHitDamagePercent)
+                {
+                    conditionMet = ctx.hurtData != null && ctx.hurtData.isBasicAttack;
+                    if (conditionMet)
+                        uniqueKey = $"first_hit_{ctx.attacker.id}_{ctx.target.id}";
+                }
                 break;
             case EAffixTriggerType.OnAfterAttack:
                 conditionMet = this.MatchBeforeAfterAttack(state, ctx, false);
@@ -61,6 +67,14 @@ public class FightAffixConditionEvaluator
                 break;
             case EAffixTriggerType.OnUnitKill:
                 conditionMet = ctx.eventType == EAffixEventType.UnitKill && ctx.killer != null && ctx.dead != null;
+                if (conditionMet && (EAffixEffectType)affix.effectType == EAffixEffectType.KillReinforcement)
+                {
+                    conditionMet = ctx.killer is Solider killer
+                        && killer.Camp == state.camp && ctx.dead.Camp != killer.Camp
+                        && killer.ItemData?.Ref != null && !killer.ItemData.Ref.isHero
+                        && !killer.ItemData.IsFinalStar && !killer.ItemData.isKillReinforcement
+                        && (state.scopeSoliderType <= 0 || killer.ItemData.Ref.soliderType == state.scopeSoliderType);
+                }
                 break;
             case EAffixTriggerType.OnGainSolider:
                 conditionMet = this.MatchGainSolider(ctx, affix);
@@ -89,6 +103,12 @@ public class FightAffixConditionEvaluator
             case EAffixTriggerType.OnAttackAbnormalTarget:
                 conditionMet = this.MatchAttackAbnormal(ctx);
                 break;
+            case EAffixTriggerType.OnAttackBurningTarget:
+                conditionMet = this.MatchBeforeAfterAttack(state, ctx, true)
+                    && ctx.hurtData != null && ctx.hurtData.isBasicAttack
+                    && (ctx.target.GetComponent<BurnBuff>() != null
+                        || FightMgr.Instance?.finalStarSkills.IsBurning(ctx.target) == true);
+                break;
             case EAffixTriggerType.OnTargetHpBelowInFight:
                 conditionMet = this.MatchTargetHpInFight(ctx, affix, true);
                 break;
@@ -112,6 +132,13 @@ public class FightAffixConditionEvaluator
                 break;
             case EAffixTriggerType.OnSelfHpBelowInFight:
                 conditionMet = this.MatchSelfHpBelowInFight(ctx, affix);
+                break;
+            case EAffixTriggerType.OnTargetFullHp:
+                var targetLife = ctx.target?.LifeData;
+                conditionMet = ctx.eventType == EAffixEventType.BeforeAttack
+                    && ctx.hurtData != null && ctx.hurtData.isBasicAttack && !ctx.hurtData.isSecondary
+                    && targetLife != null && targetLife.maxHP > 0
+                    && targetLife.currHP >= targetLife.maxHP;
                 break;
             default:
                 return false;
@@ -311,8 +338,11 @@ public class FightAffixConditionEvaluator
     {
         switch ((EAffixEffectType)affix.effectType)
         {
+            case EAffixEffectType.AddAttSpeedPercent:
+                return affix.triggerType == (int)EAffixTriggerType.OnAfterAttack;
             case EAffixEffectType.AddCritical:
             case EAffixEffectType.AddDamagePercent:
+            case EAffixEffectType.FirstHitDamagePercent:
             case EAffixEffectType.AddDamageRandomPercent:
             case EAffixEffectType.DealTargetMaxHpPercent:
             case EAffixEffectType.ExecuteTargetLowHp:
@@ -472,7 +502,7 @@ public class FightAffixConditionEvaluator
         {
             return false;
         }
-        return BuffUtil.HasAbnormalState(ctx.target);
+        return BuffUtil.HasAbnormalState(ctx.target) || FightMgr.Instance?.finalStarSkills.HasAbnormalStatus(ctx.target) == true;
     }
 
     private bool MatchTargetHpInFight(FightAffixEventContext ctx, AffixRef affix, bool isBelow)

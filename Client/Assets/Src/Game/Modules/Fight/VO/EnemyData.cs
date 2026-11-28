@@ -358,6 +358,8 @@ public class EnemyData : BaseData
             int lv = sr.level;
             if (type <= 0) continue;
             if (lv < 1) lv = 1;
+            if (!SoliderMgr.Instance.data.itemDatas.TryGetValue(type, out MainSoliderItemData item)
+                || item == null || !item.IsUnlock()) continue;
 
             if (pool.TryGetValue(type, out var oldLv))
             {
@@ -597,7 +599,7 @@ public class EnemyData : BaseData
 
     /// <summary>
     /// 未命中敌方策略时随机抽取敌方可用池。
-    /// 普通兵种可直接入池；英雄兵种必须先由玩家解锁，避免未解锁英雄出现在敌方。
+    /// 普通兵种和英雄兵种都需要先由玩家解锁。
     /// </summary>
     private void BuildRandomEnemyPool(int targetCount, Dictionary<int, int> targetPool)
     {
@@ -609,7 +611,7 @@ public class EnemyData : BaseData
         foreach (MainSoliderItemData item in SoliderMgr.Instance.data.itemDatas.Values)
         {
             if (item == null || item.currRef == null || item.type <= 0) continue;
-            if (item.currRef.isHero && !item.IsUnlock()) continue;
+            if (!item.IsUnlock()) continue;
 
             candidates.Add(item);
         }

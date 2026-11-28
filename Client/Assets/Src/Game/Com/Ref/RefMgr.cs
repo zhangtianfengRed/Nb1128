@@ -9,6 +9,15 @@ public class RefMgr : Singleton<RefMgr>
     // Debug.Log("单例RefMgr");
     // }
     private Dictionary<string, object> refDics = new Dictionary<string, object>();
+#if UNITY_EDITOR
+    // Domain Reload may be disabled: reload unit presentation config on each Play entry.
+    [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetUnitRefsForEditorPlay()
+    {
+        Instance.refDics.Remove("tb_unit_ref");
+    }
+#endif
+
     private Dictionary<int, T> GetRef<T>(string str)
     {
         if (this.refDics.ContainsKey(str))

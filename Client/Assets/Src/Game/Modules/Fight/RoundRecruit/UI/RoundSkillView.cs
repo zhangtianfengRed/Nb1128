@@ -339,7 +339,6 @@ public class RoundSkillView : BaseView
             }
 
             selected.Add(index);
-            optionItems[index].SetSelected(true);
             RefreshTexts();
 
             // 直接生效
@@ -429,10 +428,10 @@ public class RoundSkillView : BaseView
 
         if (refreshTipsTxt != null)
         {
-            string color = remain > 0 ? "#00FF00" : "#FF0000";
+            string color = remain > 0 ? "#FFD27B" : "#FFA7A7";
             refreshTipsTxt.text = $"本局战斗剩余刷新次数：<color={color}>{remain}</color>次";
             if (remain > 0 && FightAdHelper.IsInFight() && FightAdHelper.HasAdFreeTicket())
-                refreshTipsTxt.text += "（优先使用免广告券）";
+                refreshTipsTxt.text += "\n（优先使用免广告券）";
         }
 
         if (refreshBtn != null)

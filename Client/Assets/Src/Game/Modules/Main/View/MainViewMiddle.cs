@@ -68,6 +68,7 @@ public class MainViewMiddle : BaseMainView
     }
     public override void Hide()
     {
+        this.CancelPendingSwitch();
         base.Hide();
         if (this.view)
         {
@@ -75,6 +76,20 @@ public class MainViewMiddle : BaseMainView
         }
         // this.grazingView.Hide();
 
+    }
+    public void CancelPendingSwitch()
+    {
+        ++this.tabSwitchToken;
+    }
+
+    private void OnDisable()
+    {
+        this.CancelPendingSwitch();
+    }
+
+    private void OnDestroy()
+    {
+        this.CancelPendingSwitch();
     }
     /// <summary>
     /// Tab 切换（优化版）：

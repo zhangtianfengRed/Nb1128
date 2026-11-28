@@ -18,6 +18,9 @@ public sealed class AutoBuildVersion : IPreprocessBuildWithReport
 
     public void OnPreprocessBuild(BuildReport report)
     {
+        if (BuildTool.Entry.AndroidApkBuild.IsBuilding)
+            return;
+
         if (!TryBumpBuildVersion(out var versionString))
         {
             Debug.LogWarning("[AutoBuildVersion] 未能更新版本号（未找到可用的 BuildToolConfig 或 Legacy BuildSetting）。");

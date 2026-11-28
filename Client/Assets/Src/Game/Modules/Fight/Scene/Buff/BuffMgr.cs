@@ -32,6 +32,7 @@ public class BuffMgr : BaseMgr<BuffMgr>, IMgr
     /// </summary>
     public void OnAddBuff(BaseBuffData baseBuffData)
     {
+        if (FightMgr.Instance?.finalStarSkills.HandleAttackBasedBuff(baseBuffData) == true) return;
         this.AddBuff(baseBuffData);
     }
     public void OnRemoveBuff(BaseBuff baseBuff)

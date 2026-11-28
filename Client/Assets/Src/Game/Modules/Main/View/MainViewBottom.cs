@@ -12,6 +12,9 @@ public class MainViewBottom : BaseMainView
 {
     //
     private TabControl tab;
+    private GuideMgr guideEventOwner;
+    private SoliderMgr soliderEventOwner;
+    private int presentationGeneration;
     // private ImageWhite imageWhite;
     private Transform upgrate;
 
@@ -53,8 +56,11 @@ public class MainViewBottom : BaseMainView
         base.Show();
 
         this.tab.SelectIndex = (int)EMainTab.Fight;
-        GuideMgr.Instance.ChangeGuide += this.OnChangeGuide;
-        SoliderMgr.Instance.ChangeRed += this.OnChangeSoliderRed;
+        this.ReleaseCallbacks();
+        this.guideEventOwner = GuideMgr.Instance;
+        this.soliderEventOwner = SoliderMgr.Instance;
+        this.guideEventOwner.ChangeGuide += this.OnChangeGuide;
+        this.soliderEventOwner.ChangeRed += this.OnChangeSoliderRed;
 
         this.OnChangeReds();
 
@@ -68,8 +74,23 @@ public class MainViewBottom : BaseMainView
     {
         base.Hide();
 
-        GuideMgr.Instance.ChangeGuide -= this.OnChangeGuide;
-        SoliderMgr.Instance.ChangeRed -= this.OnChangeSoliderRed;
+        this.ReleaseCallbacks();
+    }
+    public void ReleaseCallbacks()
+    {
+        ++this.presentationGeneration;
+        if (this.guideEventOwner != null) this.guideEventOwner.ChangeGuide -= this.OnChangeGuide;
+        if (this.soliderEventOwner != null) this.soliderEventOwner.ChangeRed -= this.OnChangeSoliderRed;
+        this.guideEventOwner = null;
+        this.soliderEventOwner = null;
+    }
+
+    private void OnDisable() { this.ReleaseCallbacks(); }
+    private void OnDestroy() { this.ReleaseCallbacks(); }
+    public override void Dispose()
+    {
+        this.ReleaseCallbacks();
+        base.Dispose();
     }
     /// <summary>
     /// 
@@ -97,6 +118,7 @@ public class MainViewBottom : BaseMainView
 
     private void OnChangeSoliderRed()
     {
+        if (this == null || this.soliderEventOwner == null || !this.isActiveAndEnabled) return;
         Transform box = this.tab.TabBtn[(int)EMainTab.Solider].transform;
         box.Find("Red").gameObject.SetActive(SoliderMgr.Instance.IsRed());
     }
@@ -106,10 +128,13 @@ public class MainViewBottom : BaseMainView
     /// </summary>
     private void OnChangeGuide(EGuideId id)
     {
+        if (this == null || this.guideEventOwner == null || !this.isActiveAndEnabled) return;
         if (id == EGuideId.ID_30001)
         {
+            int generation = this.presentationGeneration;
             TimeManager.Instance.Once(0.2f, () =>
             {
+                if (this == null || this.guideEventOwner == null || !this.isActiveAndEnabled || generation != this.presentationGeneration) return;
                 GuideMgr.Instance.OnStartGuideById(id, this.tab.TabBtn[(int)EMainTab.Fight].gameObject);
             });
         }

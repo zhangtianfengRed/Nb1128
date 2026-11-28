@@ -23,6 +23,7 @@ public class FightMgr : BaseMgr<FightMgr>, IMgr
     public FightStatisticsMgr fightStatisticsMgr;
     public DrumMgr drumMgr;
     public AffixMgr affixMgr;
+    public readonly FinalStarSkillRuntime finalStarSkills = new FinalStarSkillRuntime();
 
     // 难度波动循环：本局是否已推进过（防止胜负判定被重复触发导致推进多次）
     private bool difficultyWaveAdvancedThisMatch = false;
@@ -44,6 +45,9 @@ public class FightMgr : BaseMgr<FightMgr>, IMgr
     public event System.Action StartArrange;//开始准备
     public event System.Action StopArrange;//结束准备
     public event System.Action GarbageTimeTriggered;//进入垃圾时间（首次开始攻打基地）
+
+    private TimeManager fightCheckTimerOwner;
+    private GameObject fightCheckSceneContainer;
 
     private bool hasGarbageTimeTriggered;
 
@@ -449,6 +453,8 @@ public class FightMgr : BaseMgr<FightMgr>, IMgr
     /// </summary>
     public void OnEndFight(EFightBalanceType analyticsResult = EFightBalanceType.Out)
     {
+        this.StopFightCheck();
+        this.finalStarSkills.Reset();
         TencentAdsMgr.Instance.TrackLevelResult(analyticsResult);
         if (this.data.isStart == false)
         {
@@ -480,7 +486,6 @@ public class FightMgr : BaseMgr<FightMgr>, IMgr
             }
         }
 
-        TimeManager.Instance.RemoveFrameLoop(this.OnFightCheck);
         if (this.EndFight != null)
             this.EndFight();
 
@@ -527,7 +532,32 @@ public class FightMgr : BaseMgr<FightMgr>, IMgr
     public void OnStartFightCheck()
     {
 
-        TimeManager.Instance.FrameLoop(1, int.MaxValue, this.OnFightCheck);
+        this.StopFightCheck();
+        GameObject sceneContainer = this.data?.enemyData?.sceneContainer;
+        if (!sceneContainer || !sceneContainer.activeInHierarchy) return;
+
+        this.fightCheckSceneContainer = sceneContainer;
+        this.fightCheckTimerOwner = TimeManager.Instance;
+        this.fightCheckTimerOwner.FrameLoop(1, int.MaxValue, this.OnFightCheck);
+    }
+
+    internal void StopFightCheckForScene(GameObject sceneContainer)
+    {
+        // A previous scene can be destroyed after the next battle has bound its own container.
+        if (ReferenceEquals(this.fightCheckSceneContainer, sceneContainer))
+        {
+            this.StopFightCheck();
+            this.finalStarSkills.Reset();
+        }
+    }
+
+    private void StopFightCheck()
+    {
+        TimeManager owner = this.fightCheckTimerOwner;
+        this.fightCheckTimerOwner = null;
+        this.fightCheckSceneContainer = null;
+        if (owner)
+            while (owner.RemoveFrameLoop(this.OnFightCheck)) { }
     }
     /// <summary>
     /// 战斗检测
@@ -538,8 +568,11 @@ public class FightMgr : BaseMgr<FightMgr>, IMgr
         // 安全防护：战斗未开始/已结束时，不应继续跑战斗检测。
         // 注意：TimeManager.FrameLoop 可能因重复注册或移除不彻底导致回调残留；
         // 这里用 isStart 兜底，避免残留检测触发胜负判定->重复弹结算。
-        if (this.data == null || !this.data.isStart)
+        if (this.data == null || !this.data.isStart ||
+            !this.fightCheckSceneContainer || !this.fightCheckSceneContainer.activeInHierarchy ||
+            !ReferenceEquals(this.fightCheckSceneContainer, this.data.enemyData?.sceneContainer))
         {
+            this.StopFightCheck();
             return;
         }
         if (this.data.isPause)
@@ -548,6 +581,7 @@ public class FightMgr : BaseMgr<FightMgr>, IMgr
         }
         float delta = Time.deltaTime;
 
+        this.finalStarSkills.Advance(delta);
         this.currCollMgr.OnCheckFight(delta);
         this.skillMgr.OnCheckFight(delta);
         this.bulletMgr.OnCheckFight(delta);
@@ -821,6 +855,7 @@ public class FightMgr : BaseMgr<FightMgr>, IMgr
         {
             this.affixMgr.OnStartAttack();
         }
+        this.finalStarSkills.StartRound(this.data);
         this.OnStartFightCheck();
     }
     // public void OnLevelStepStart()
@@ -829,7 +864,8 @@ public class FightMgr : BaseMgr<FightMgr>, IMgr
     // }
     public void OnStopAttack()
     {
-        TimeManager.Instance.RemoveFrameLoop(this.OnFightCheck);
+        this.StopFightCheck();
+        this.finalStarSkills.Reset();
         if (this.data != null && this.data.enemyData != null)
         {
             this.data.enemyData.ResolveNextRoundGroundBuffBonus(this.data.homeA, this.data.homeB);

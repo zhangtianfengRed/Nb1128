@@ -43,3 +43,7 @@ Some source animations contain no contact marker. Their visual release boundary 
 Retrospective: `production/retros/20261020-kings-league-editor-browser.md`.
 
 No standard change is required for this delivery: the migration-specific decisions and manual gates are captured in the asset README and task reports. The isolated legacy-runtime approach is a candidate for project-level guidance after Unity validation; promoting it as a proven project standard before that gate would overstate the evidence.
+
+## Follow-up correction — 2026-10-21
+
+Actual user rendering exposed white preview cards: 17 groups lacked the separate training/shadow atlas dependency. The original 302/302 binary check was metadata-only and did not establish real atlas-region closure. This limitation supersedes any broader inference of resource readiness from that check. The follow-up repairs shared dependencies and incomplete UI-stage cleanup, and validates all 151 definitions against real region/page references. See production/reports/kings-league-white-blocks-20261021/VALIDATION_REPORT.md; live rendering remains the user's gate.

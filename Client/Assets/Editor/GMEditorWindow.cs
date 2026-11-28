@@ -18,6 +18,7 @@ using UnityEngine;
 public class GMEditorWindow : EditorWindow
 {
     private const string MenuPath = "Tools/GM工具";
+    private const string ClearLocalDataMenuPath = "Tools/清理本地存档";
 
     // 与 GuideToggleMenu 保持一致，避免两个地方状态不同步
     private const string GuideEditorPrefsKey = "NumberBattle.__DEV_GUIDE_ENABLED__";
@@ -54,6 +55,29 @@ public class GMEditorWindow : EditorWindow
         win.minSize = new Vector2(680, 520);
         win.RefreshAll();
         win.Show();
+    }
+
+    [MenuItem(ClearLocalDataMenuPath, true)]
+    private static bool CanClearLocalData()
+    {
+        return !EditorApplication.isPlayingOrWillChangePlaymode;
+    }
+
+    [MenuItem(ClearLocalDataMenuPath, priority = 2002)]
+    private static void ClearLocalData()
+    {
+        if (!CanClearLocalData() || !EditorUtility.DisplayDialog(
+                "清理本地存档",
+                "确定删除当前项目在 Unity 编辑器中的全部 PlayerPrefs？本地游戏进度和游戏设置将被清除，删除后无法撤销。",
+                "清理",
+                "取消"))
+        {
+            return;
+        }
+
+        PlayerPrefs.DeleteAll();
+        PlayerPrefs.Save();
+        Debug.Log("已清理当前项目在 Unity 编辑器中的 PlayerPrefs。");
     }
 
     private void OnEnable()

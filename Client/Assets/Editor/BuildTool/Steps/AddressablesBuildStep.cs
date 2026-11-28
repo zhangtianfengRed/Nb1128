@@ -162,12 +162,32 @@ namespace BuildTool.Steps
                     builtinOverride?.Restore();
                 }
 
-                // Sniff actual output folder (Addressables may write elsewhere depending on profile/settings),
-                // then move/copy it into our target for consistent downstream steps (upload, reports).
-                var actual = TrySniffAddressablesOutputFolder(context);
+                // Unity's player build processor reads the built-in catalog, bundles and
+                // linker descriptor from the Addressables build directory.
+                var preservePlayerData = context.BuildTarget == BuildTarget.WebGL &&
+                    string.Equals(context.TargetPlatform, "WebGL", StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(loadMode, "Builtin", StringComparison.OrdinalIgnoreCase);
+                var actual = preservePlayerData
+                    ? Path.Combine(Directory.GetParent(UnityEngine.Application.dataPath).FullName,
+                        "Library", "com.unity.addressables", "aa", context.BuildTarget.ToString())
+                    : TrySniffAddressablesOutputFolder(context);
+                if (preservePlayerData && !LooksLikeAddressablesOutput(actual))
+                    return StepResult.Fail(Name, BuildErrorCode.AddressablesBuildFailed, DateTime.UtcNow - start,
+                        $"Built-in WebGL Addressables player data is missing: {actual}");
+
                 if (!string.IsNullOrEmpty(actual) && !string.Equals(Path.GetFullPath(actual).TrimEnd('\\', '/'), Path.GetFullPath(target).TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase))
                 {
-                    EnsureMovedToTarget(actual, target);
+                    if (preservePlayerData)
+                    {
+                        if (!string.Equals(contentMode, "Update", StringComparison.OrdinalIgnoreCase))
+                            TryClearDirectory(target);
+                        CopyDirectory(actual, target);
+                        BuildLog.Info($"Addressables output copied for staging; player data retained at '{actual}'.");
+                    }
+                    else
+                    {
+                        EnsureMovedToTarget(actual, target);
+                    }
                 }
 
                 context.Meta["addressables.outputFolder"] = target;

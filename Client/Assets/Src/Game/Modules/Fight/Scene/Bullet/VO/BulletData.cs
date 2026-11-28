@@ -12,6 +12,9 @@ public class BulletData
 
     // public GameObject makers;//制造者
     public BaseLiving fromTarget;//来自放
+    public int attackSerial;
+    public bool isSecondary;
+    public bool isBasicAttack;
 
     // public BarbetteData data;//伤害数据
     public ERoleCamp targetCamp;

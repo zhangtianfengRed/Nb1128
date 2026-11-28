@@ -1,11 +1,382 @@
 # Active Session State
 
+## Current Task: TapTap 小游戏 SDK 与打包 (2026-11-28)
+
+- tap_impl 负责主工程 SDK 和构建入口，tap_review 独立复查，root 负责剥离微信插件和本机验证。微信 SDK 已移到工作区备份，TapTap AppID 暂未分配。
+
+## Current Task: WebGL 网页视口适配
+
+- web_fit 实施普通 WebGL 模板和一键构建工具，fit_review 独立复查，root 负责隔离构建和网页验证。旧包入口保留。Unity 工程正被编辑器占用，等待释放后尝试批处理构建。
+
+## Current Task: 我方二星战斗外观放大
+
+- root 实施单文件调整和离线编译，scale_review 独立复查角色显示与对象池路径。
+
+## Current Task: 我方二星普通兵种单体汇总属性
+
+- stars 实施，star_review 独立复查，root 负责验证合成与属性口径。
+
+## Current Task: WebGL Addressables 打包与试玩验证 (2026-11-25)
+
+- implement 已完成打包顺序修复，review 已完成独立静态复查。root 负责隔离构建、战斗与卡牌实测，以及验收后的 CDN 上传。
+
+## Current Task: 编辑器本地存档清理 (2026-11-18)
+
+- root 实施单文件菜单改动，review 独立复查。验证记录见 `production/reports/editor-local-storage/VALIDATION_REPORT.md`。
+
+## Current Task: FightUI 三件手绘素材接入 (2026-11-16)
+
+- fight_ui_install 实施，fight_ui_review 独立复查。换克制面板、克制入口和无字灰蓝战斗按钮底板，保留动态文案与点击行为。不启动 Unity 或编译。
+
+## Current Task: 战斗界面四处视觉修正 (2026-11-16)
+
+- pause_tiles 负责暂停页和特殊格；relation_icons 负责拖兵克制标识；settlement_fix 负责结算对齐和奖杯；root 负责出图及静态复查。不启动 Unity 或编译。
+
+## Current Task: 失败结算手绘界面接入 (2026-11-15)
+
+- 已接入失败美术及两排奖励区域；胜负结算均按现有商店碎片映射取图。静态检查，未启动 Unity 或编译。
+
+- settle 实施，settle_review 独立复查。按确认稿接入至少 4×2 道具布局并复用商城碎片头像。保留结算操作和广告确认弹窗。仅静态检查。
+
+## Current Task: 局内手绘场景与界面接入 (2026-11-15)
+
+- 特殊格兵种图标复用商店碎片素材。tile_icons 实施，tile_review 独立复查。
+
+- battle_install 实施，battle_review 独立复查，root 生成素材。按定稿接入独立地面、半透明棋格及统一手绘 HUD，保留原有战斗布阵、单位与操作逻辑。仅静态检查。
+
+## Current Task: 战斗内「选择技能」美术接入 (2026-11-14)
+
+- 实机点选召唤触发已销毁的 SoliderCenter 订阅异常，弹窗关闭被中断。summon_fix 实施事件清理和单选反馈，card_glow 实施多选轮廓高亮，summon_review 独立复查。
+
+- 眼睛图标重绘：eye_redraw 实施，eye_check 独立核对。
+
+- 2026-11-15 最新定稿：仅以半透明黑遮罩压暗实时战场，原卡全图并排，浅色召唤说明独立置于卡下。transparent_skill 实施，transparent_review 独立复查。
+
+- 最新确认：沿用原效果图的单框、上插画下标题与说明。restore_layout 实施，restore_audit 独立复查，root 协调。
+
+- 用户实机发现小卡嵌套与确认稿不符。skill_visual_fix 实施插画裁切与布局校准，skill_visual_audit 独立复查，root 协调。
+
+- 已接入 RoundSkillUI / RoundSkillOptionItem，独立复查节点、资源引用、三卡宽度和动态角色取图。未打开 Unity 或编译，实机待验收。
+
+- skill_install 实施，skill_review 独立复查。按确认的效果图接入纸纹面板、暖金按钮与新卡牌，保留技能选择、刷新和隐藏操作。仅静态检查，不启动 Unity 或编译。
+
+## Current Task: PvP 匹配页美术接入 (2026-11-14)
+
+- 头像底图按批准效果图重做。root 生成城墙插画与纸纹，frame_fix 接入预制体，frame_review 独立复查。
+
+- 用户实机发现旧字体描边、旧头像。fix_pvp 实施，check_pvp 独立复查，root 协调。已直接复用商店剑士与疾刃头像、恢复三个头像框并接入无描边文字材质；未启动 Unity 或编译。
+
+- 已接入 FightPVPLoadingUI 及独立庭院底图、头像框、放大镜、交叉剑。独审静态校验 40 个节点的关联、10 条运行时节点路径和 5 个 Sprite 引用。未运行 Unity 或编译。
+
+- pvp_install 实施，pvp_review 独立复查，root 生成纯背景与协调。按批准的浅暖庭院效果图接入，保留动态头像、玩家信息及匹配逻辑。静态检查，不启动 Unity 或编译。
+
+## Current Task: 《我的小军团》Loading 美术替换 (2026-11-14)
+
+- install 实施，audit 独立审核，root 协调和验收。使用已选的剑士出城底图、独立标题和 32×24 九宫格底槽与填充，保留现有进度和适龄、健康提示。
+- 已替换启动场景 Loading.unity，接入独立底图、标题和两张九宫格贴图。编辑器默认及小兵版使用新标题；进度仍由原 Slider 驱动。静态核对场景引用和平台分流。用户自行打开编辑器验收，未启动 Unity 或编译。
+
+## Current Task: 已批准主界面整套视觉落地 (2026-10-25)
+
+- 已按最终清单安装并冻结 27 个文件（MainUI/MainLevelUI 两预制体、12 组 PNG/meta、目录 meta），实际哈希一致。root 已查看原生素材、12 军衔源图、1080×1920 与 1080×2340 源合成；独审 raw ID/stripped 节点/引用闭包检查无阻塞，实际终读 338 基线仅 2 预制体改变、336 文件保护，27 哈希全部符合候选，两预制体保持 CRLF。新快捷图标无底板，独立轻文字影，所需 7 汉字在实际 SDF 字体中存在，不改平台入口规则。保留真实 iconLink 军衔动态图，原关卡名 nameTxt 继续禁用；进度与解锁路径、角色位置、C# 和购买/战斗逻辑未改。共用头部/底栏只改原始视觉资源绑定，原 Hero/Shop 快照恢复机制与共用几何保留。TASK/WORKFLOW/VALIDATION/CURRENT_DELIVERY、复盘与标准评估完成。未运行 Unity 或编译；实际显示、交互和跨页恢复仍需用户查看，源合成不当作运行验收。
+
+- 用户批准效果图 exec-458c9684-a632-4bee-b782-2d26102fdd64：顶部信息与紧凑段位带、现有营地与角色、底部深灰战斗区/解锁提示/金色 CTA、四个无底板独立快捷图标。只改视觉与必要布局，保留实际功能/角色/平台显示规则。home_implement 实施；home_review 独立复查；root 制作快捷图标并审原生素材和真实尺寸完整源合成后才允许安装。报告 kings-league-home-approved-20261025。
+- 保护其它页面、当前工作区改动及商城 prefab-null 修复。需核对共用头部/底栏与 Hero、Shop 快照恢复生命周期。用户禁止启动 Unity、导入刷新、编译、Play、构建或 Git；静态证据不替代真实 GPU 与视觉验收。
+
+## Current Task: 商城商品模板运行时空引用修复 (2026-10-23)
+
+- 新截图 b6611fc0 和本机 20:22 日志确认 content 有效、prefab=null，并在 RefreshShop.guardMissingReference 早退，这是本次空白的直接原因。源序列化 GUID/fileID/脚本类型匹配，但加载后引用丢失的内部原因尚未证明。
+- shop_implement 实施、shop_review 独立审核：单 MainShopView.cs 保留原序列化模板优先；为空时从固定真实 Resources 路径 Prefab/Main/ShopItemNode 加载原 GameObject 并获取 ShopItemNodeView，成功缓存，失败明确报错。商品数据/创建循环/商业逻辑和所有美术不变。root 与独审批准候选安装。报告 kings-league-shop-prefab-reference-20261023；未启动 Unity、编译或 Git，实际加载和界面恢复待用户运行验证。
+
+## Current Task: 商城每日特惠空白，等待运行诊断 (2026-10-23)
+
+- 用户截图 bc98d89f：补给正常、特惠全空，反馈 Console 无日志。shop_implement 与 shop_review 独立复查预制体引用/文件 ID/父子链，尚未建立现场唯一根因。既有 Editor.log 两次 9 商品记录早于本轮导入，不能证明当前加载正常；最新导入未发现 YAML 错误。
+- 仅 MainShopView.cs 增加 UNITY_EDITOR 条件阶段日志，覆盖 ShowView、前置刷新、缺引用早退、商品数、逐项创建绑定及布局协程；原业务逻辑剔除诊断后逐字一致，独立候选审查通过后安装，保持 CRLF。未改美术、配置或兜底生成商品。报告 kings-league-shop-empty-regression-20261023。空白未定位、未修复；下次用户自行打开商城后读取 C:/Users/admin/AppData/Local/Unity/Editor/Editor.log 定位。未启动 Unity、编译或 Git。
+
+## Current Task: Shop thumbnail alignment, card shadows and moving backing (2026-10-23)
+
+- 已安装并冻结：仅 MainShopUI、ShopItemNode 两个预制体，以及本页独立投影 PNG/meta。商品左侧父级、七类底板及图标统一安全区，底板不再进入底栏；新增不可点击的短投影，列表底部预留 48 单位；商城页面背景只读绑定现有 HeroBackdropFlow（16 单位/轴/秒，右上 45°）。已查看原生六类、61 类型源合成及完整页面；独立终读 4 文件哈希一致、670 基线文件未变。两预制体保持原 CRLF。商品价格、广告/限购、回调、异步头像、其他页面和共享动效资源未改。报告 kings-league-shop-alignment-flow-20261023；未启动 Unity、导入、编译或 Git，实际 GPU 动效与视觉仍由用户编辑器验收。
+
+- Useractual311ebca9...requestsiconsaligned,shadowunderproductcards,andmovingShopbacking. shop_implement+shop_review investigateShop-onlylayout matrix(bundle/fragment/gem/grade)usingactualRects;candidatefulltypes/sourcecontext/rootgatebeforeinstall. Newreport kings-league-shop-alignment-flow-20261023. Newlocalcardshadow/noninteractiveunderlayer,fitviewport/startend;reuseHeroFlowmaterialreadonly16native/s/rightup45°. Noheader/iconshader/globaltemplate/price/ad/limit/qty/analytics/asyncchanges. NoUnitycompileGit;actualGPU/humanvisualvalidationdistinctfromsource.
+
+## Current Task: Approved Shop in card-page visual family (2026-10-23)
+
+- Installed/frozen30paths:4existingconsumers+13PNG/meta pairs. Rootviewednativekit+repairedcomplete468context(actual3nav,currencyplates/rewardgeometry)beforegate. Independent646baseline4modified642protected/26new0unmapped,all30hashmatch,GUID/spriteIDcollisionclear. Threeprefab27fields/rect/layout/rays/events protected;Shopbusinesssource unchangedexceptfinite6Images sharedshellcapture/restore andOnDisable layoutcancel. Nested7rarityrefs coveredrealparentinstances. Hero/detail/gemlabel#53574Fprotected. OwnerTASK/WF/validation/CURRENT_DELIVERY/productionretro+standardreviewdone. FormalGate0–3NOTRUN,noUnitycompileGit. Actualvisual/runtimecommercialstates/longnames/scroll/sharedswitchrestore usereditorgate,sourcecontextnotactualsave/renderPASS.
+
+- Useracceptedlatestshoppreviewexec-e5ab9b50-a747-4a6a-8591-079e8e986c3e.png. Installingpalette/assets/layoutunderpolishworkflow, notnewshoprules. shop_implement implementation/shop_review independent; report kings-league-shop-approved-20261023. Fullcomponentcoverage/rootnative+actualsourcecontextgatebeforeproduction. Creamsmallcornerproducts/darkfooter/goldactions/warmgraphitediamond/camp/sharedheader-navscopedrestore. Real3dailyrewards/dynamicproductcounts/prices/limits/adanalytics/predicates/S3portrait preserved. ProtectHero/detail/gemlabel#53574F. NoUnity/import/compile/Play/build/Git;actualruntime/humanaestheticgateexplicit.
+
+## Current Task: Gem unlock label contrast and Shop preview (2026-10-23)
+
+- Fixedsingle detail-localDetailGemSlot.prefab TMPunlockfontColor/fontColor32 to#53574F, consistentpackedRGBA. ReadSetData(no coloroverwrite)/UIGrayGroup(grayscale preservesdarkluminance). Only2serializedcolorfields, no sharedslots/data/geometry/meta changes. Smallonefilepatch rootdirect;before/hash/VALIDATION in kings-league-gem-label-contrast-20261023. NoUnitycompile/Git.
+- Shop preview-only userrequest generatedexec-77c4ce2b-9e3e-4993-8852-65b906192486.png using actualshop e429 screenshot+approvedcreamgraphite style. Actualdaily3rewards/two-column6offers retainedasillustrativesamples. NoShopClientwrites or approval to install; awaituserartfeedback. Previewnotruntime/businessdata. NoPage actions.
+
+## Current Task: Approved detail popup installed (2026-10-23)
+
+- Userapprovedlatestmockup9fe7eb0e...andresumed继续afterinterruption. detail_implement installed4existingconsumers+12PNG/meta pairs; detail_review independent178before/174protected/28actualhashmatch no blockers. Complete9601500 cream popup/graphiteheader/unframed detailonly432Rawpreview/true4stats/6affixscroll/4darkgemslots and unlocklabels/facetedgoldaction-leftprice-right. Originaltypeicon retainedasboundinfo,actualtexts/prices/UID/readonly/events/rays/defaultpreview/Hero sourcepreserved. FourconsumerfilesalsoCRLF→LF normalized;onlysemanticCSedit240→432. Rootviewednativekit/468sourcegatebeforeinstall. OwnerTASK/WF/VALIDATION/productionretro+standardreviewcomplete,no newstandard. NoUnity/import/refresh/compile/Play/build/Git; actualGPU/mask/longtext/scroll/geminteraction andvisualparity remainusereditorgates. SourcecontextnotUnity.
+
+## Current Task: Actual Hero missing asset layers / full palette coverage (2026-10-23)
+
+- K1completekitinstalled/frozen afterrootnative+468sourcegate:57baseline16existingchanged(15PNG+View),41protected,4new(camp+plus PNG/meta). Independentno blockers. Correctpage/navpatternfields+separateplates/goldface/cardlongslashonly;newwarmcampimagegenraw/export1080180retainsfireandusesGraphicdefaultUImat(nongray);sixexactsharedImagescapture/restore. Navsource222approved. PageBack/Shadow/fonts/Item/geometries/flow16andshader-materialexistingmeta protected. Coverage24layers/ownervalidation+retro+standardreviewdone. StaticPageBase/NavvsanimatedFlowTexarenotphaselocked; sourcecontextnotruntimefidelityPASS. NoUnitycompileGit;actualGPU/switchrestore/useraestheticpending.
+
+- Userexplicitlycorrects primaryproblem:backgroundcolorsandmissingassets, notfonts. Stoppriorparityrefinefontsize/shadowproposals; zeroClientwrites confirmed57baseline. Newactual622cbee9...showswarmhookactive,sooldblue-rootguesssuperseded. Confirmedauthor_creamfilledPageBase/filtertray/normal/count/nav/topbars allsame#3C403B;approvedrequiresseparateplates/fullpage&navpattern;cardoldcornerlogo/3slashesunapproved;camp.9desatdestroysfirechroma. FlowOpacity1overridesPageBackRGBwithFlowTex.
+- Rootcoordinatescompleteapproved23a6asset-layerkit+consumercoverage ratherthanrepeatedtintpatch. Implementationpreparesnativeassets+Hero-onlygenuinewarmcampimagegenedit(rootauthorized), noClientinstallbeforerootfullkit/contextgate. Independentreviewcoverageledger+57baseline. Keepfonts/geometry/roles/business/flow16/masks/sharedrestore;NoUnitycompileGit. Source/GPU/aestheticmustremainseparate.
+
+## Current Task: Accepted cream cards and warm graphite Hero page (2026-10-23)
+
+- P1/P2installed/frozen. Independent50baseline/16existingmodified(15HeroPNG+View)/10new/34protected same. FifteenPNGs allsamecanvases/perpixelalpha; oldmetadata/MainUI/sharedsource/Item/flow16shader&material protected. Hero-onlyfiveImages runtimecapture sprite/material/color/type,restorebeforeHide+OnDisable/Destroyidempotentnullguard; newWarmCamp UIstencil/clip/alpha closure checked. Rootviewedfinalsourcecontext; ownerTASK/WF/VALIDATION/productionretro/standardreviewdone. NoUnity/compile/Git, actualshader/Canvas/switchrestore/aesthetichumanvalidationstillpending.
+
+- Rootviewedfinalnative/fullpagecandidate:creamcard/inkfooter/sageprogress/graphitebody andscoped5sharedImages(camp,score,currency2,navbg)warmgray. Approvedpaletteandhookinstallafterindependent50filebaseline. WarmCamp newlocalUIshader/material keepstencil/clip/alpha,nooriginalcampPNG edits/portraiticonstint. AllsharedchangescaptureandrevertonHide/disable/destroy; fullruntime/aestheticnotverified,noUnitycompile.
+
+- Userapprovedexec-23a6eb84-ee67-41ce-baa2-aa4cb4216a10.png: milkwhitecards/warmgraphiteconnecteddiamondbacking/inkgrayfooter/sageprogress/honeyactions. hero_elevated_implementation owns scopedart/View hook; hero_elevated_review independentbaseline. Report kings-league-hero-cream-graphite-20261023. Keep320420/.91/layout/roles/filter/transactions/background16native45degree. SharedMainheader/nav onlyHeroShow scopedcaptureandrestore onHide/disable/destroy; no globalHomeShop source changes. Rootmustviewnative/fullpagecandidatebeforeinstall. NoUnity/import/compile/Play/build/Git.
+
+## Current Task: Connected pattern perceived motion lost (2026-10-23)
+
+- M1installed/frozen3files(sourceShader/material/Vieweditorlog), independentno blockers. _FlowSpeed16native doubleaxis/period800 unchangedpattern; actualsamegutter2s28.41%changedvs10.67%,5s68.57%vs22.98%;2s32/32native→screen(+10.933,-10.933)@369. OwnerVALIDATION/retro/standardreviewcomplete. NoUnity/compile/Git;noactualGPU/clockadvanceconfirmed. Ifstillstatic actualtimeScale/log supportsfurtherdiagnosis, no claimuniqueoldrootcause.
+
+- User reports scrolllost afterC1. Actual[HeroBackdrop]log confirmsmaterial/shader supported/flow/activealpha1/rect1030x1287.77. Sourcefixedgutter2s only10.67%changed/mean.334RGB atold5native/s; no confirmedTime/cachefault. rootapproves_FlowSpeednativeproperty16 eachaxis/shader+material, keepsperiod800/palette/45degree; EditorShowdiagadds timeScale/time/unscaledtime only. NoextraUpdate/driver/materialalloc. hero_elevated_implementation+independentreview in kings-league-hero-flow-motion-fix-20261023. Runtime/GPU stillunverified/noUnitycompileGit.
+
+## Current Task: Accepted connected-diamond backing (2026-10-23)
+
+- Userapprovedimageexec-70b84b7e-5342-4f84-82ae-acf067924672.png. C1installed/frozennewreport kings-league-hero-connected-diamonds-20261023:3modified(texture/mat/shader),38protected unchanged,independentreviewno blockers. Continuousedge-to-edge2:1native400x200 rhombi in4near shades/twocolorfamilies groupeddiagonalbands,nooutline/gap/scatter. Period800/UVspeed.00625eachaxis maintains5/5native/s and2s(+10,+10),opacity1 affectsRGBonly/spritealphaunchanged. Rootviewedfinalsourcecandidate andapproved; ownerTASK/WF/validation/productionretro/standardreviewcomplete. NoUnity/compile/Git;actualGPU/rendering/aestheticnotverified.
+
+## Current Task: Two-color flat rhombus diagonal loop (2026-10-23)
+
+- R1安装冻结/独立无sourceblocker：4modified(texturePNG/meta/shader/material),37protected。真实RGBA双色#899AB1/#78A1A4扁菱texel88x44，alpha仅RGBmix .32，原sprite透明度不改；metadata仅sRGB0→1/GUIDRepeat不变。独立实际feature2秒native(+10,+10)，screen(+3.4,-3.4)@.34，严格右上45°。root已view候选上下文批准；owner验证/复盘/标准评估完成。NoUnity/compile/Git，真实GPU/动效/视觉仍未验收，sourceproof不当runtimePASS。
+
+- User explicitly requests flattened rhombi, one/twoappropriatecolors, seamlessanimation bottomleft→topright rather than horizontal. Newreport kings-league-hero-rhombus-flow-20261023. Implementation/review retained separateowners; candidatepreview rootgate beforeinstall. LimitedFlowTexRGBA+sRGBmeta/shaderRGBpatternmix/material; puredecorativebacking only. UV_time(.025,.025),native5/5 rightup45°, alpha/masks/card/layout/Viewprotected. Actualruntime stillnotvalidated/noUnity/noCompile/Git.
+
+## Current Task: Explicit geometric flow texture (2026-10-23)
+
+- G1安装/冻结，实际2existing changed(texturePNG/material)，39protected不变，独立终审无sourceblocker。root候选图方向批准，ownerVALIDATION/productionretros/标准评估完成。Geometry256gray0/128/240 repeat+amplitude.30在既有range内，code/masks/meta不变。CPUgutter静差15/17/20、T0T2最大28/32/37，仅源证据。未运行Unity，仍无现场唯一故障根因/动效成功证明；保留[HeroBackdrop]运行诊断供实际反馈。
+
+- Userstillseesnoeffect andnowexplicitlypermitsgeometricpattern. rootviewed report kings-league-hero-geometric-flow-20261023 fullpagesourcecontext/T0T2, approved sparse diagonaldiamond/shortcuts repeattexture andmaterialamplitude.30; no furtherlayout/code/card edits. hero_elevated_implementation owns limitedinstall, hero_elevated_review independent41before. Retaincurrentbinding/clip/alpha/velocity. Static/CPUproof distinctfromactualengine, noUnity/compile/Git. Sourcevisibilityapproval doesnotestablishactualruntimefixed.
+
+## Current Task: Actual flow effect invisible feedback (2026-10-23)
+
+- V1/V2安装冻结，独立41baseline/3modified/38protected无sourceblocker；Init/Show幂等重绑修复且参数.18/200/(.04,.03)已实际读回。采样纹理静态差9/10/12RGB、2秒变化7/8/9仅CPUproof非GPU。validation/retro/标准review完成。noUnity/noCompile保留，用户实际反馈仍是最终运行验收门禁；若仍无效果看新增editor[HeroBackdrop]实际资源/支持/rect/active证据，不能再推断唯一现场原因。
+
+- User reports no texture or animation; previous visual acceptance FAILED. Source confirms only2–3RGB contrast and Init-only/existingnode-return rebinding defect, not proof of unique现场rootcause. Staticprefab has transparentViewport/hiddenTop, no fixedopaqueoccluder evidence. hero_elevated_implementation repairscreate-or-reuse onInit/Show andvisibility tune .18/Period200/UVspeed(.04,.03), hero_elevated_review independent41file baseline. Report kings-league-hero-flow-visible-fix-20261023. NoUnity/compile; require honest runtime limit, don't reinterpret oldsourcePASS asvisualPASS.
+
+## Current Task: Hero backdrop scrolling tile texture (2026-10-23)
+
+- User rejects static geometric decoration, requests slow diagonal shader movement with repeatable texture. FinalF2 installed/frozen: new256periodic matte texture Linear/Bilinear/Repeat, UIshader/material andonlyView backplate materialbinding. OriginalPageBack/cards/layout untouched. ShaderlocalXY/300-time*(.018,.012), flow5.4/3.6native/s rightup,RGB±2.5%max,alpha/stencil/clip/tint preserved,noC#Update. F1cos18s historicalonly.
+- Independenthero_elevated_review finalsourcePASS/no blockers,7unique hashchains/8protected same;material/textureGUID andtile seamproof complete. VALIDATION_REPORT+retro/standardreview complete. NoUnity/import/refresh/compile/Play/build/Git; actualrender/shaderruntime/aesthetic pendingusereditor. Offline80sGIF isnotseamruntimeproof.
+
+## Current Task: Taller Hero cards and finished progress row (2026-10-22)
+
+- H2+H2a安装/冻结，独立无remainingP0–P3。27before目标/6existing变/21保护，existingmetadata与prefab/defaultpreview不变。真实shadow横向截断发现后已修，edges0/1/0/4。root已view最终全页sourcecontext，文档/validation/retro完成。Gate0–3NOTRUN按用户noUnity/noCompile；真实UI/交互/审美待用户编辑器，不把源合成当运行PASS。
+
+- User requests taller cards and a replacement for temporary-looking progress bars. H2 scope: native320×420 (+16.7%), footer320..420, same.91uniformscale andwidth/gap48; characters retain size/proportions with same top inset. Namecenter350 and separate18-high native progress rowcenter392/count72×28 to right, realupgradeconditional layout retained. New taller3surfaces/lock/shadow author from geometry, never stretch characters. No other screens/business/defaultChange changes.
+- hero_elevated_implementation owns H2 code/assets; hero_elevated_review independent27file snapshot ready in kings-league-hero-tall-cards-20261022. root viewed native kit and approved; author screencontext and alpha edges independent check required. NoUnity/import/refresh/compile/Play/build/Git. Source preview≠runtime orhumanvisualPASS.
+
+## Current Task: Implement accepted elevated Hero collection (2026-10-22)
+
+- Installed/frozen E1+E1a:3existing consumers and11new PNG/meta family. Independent hero_elevated_review complete, noP0–P3 source blockers;29baseline/26protected byte-identical. Full shadowgeometry1027.84≤1030 verified, noninteractive undercard/behindviewport layers and refreshpalette/defaultChange/actualdata/filter preserved. VALIDATION_REPORT/WORKFLOW/TASK+retro complete. FormalGate0–3NOT RUN byuser noUnity/noCompile; actualvisual/interaction human gate remains, sourcecontext isnotUnity. No claimof earlierbroadscope audit or aestheticPASS.
+
+- User approved fullpage `exec-9c78b22b-db61-4dc8-a966-3c6e6799964c.png` and instructed implementation. Latest steering: card fields must include restrained decoration, not pure solids. Preview-only gate below is superseded for this Hero scope. Preserve space between cards and slate backing using real shadows, not painted scenery. No outer card outlines, no full illustration; use quiet geometric planes/medallion/corner cuts.
+- root owns11native source-kit assets/reportQA; hero_elevated_implementation owns3existing consumers and newHero-only resources; hero_elevated_review independent29file working-state before snapshot ready. Report `production/reports/kings-league-hero-elevated-20261022`. Nativecard320360, wholecard.91scale,48gutter,32top64bottom,shadow384424 at samecenter. Actual viewport1030 must contain blur geometry and lastrow. No Unity/import/refresh/compile/Play/build/Git. Realcharacters/animations/defaultChange/filter/candidate8/actualdata/lifecycle protected. Generated mockup is visual target, not data or runtime evidence.
+
+## Current Task: Card background only, preview first (2026-10-22)
+
+- User rejects outlines and asks to iterate one component at a time, starting with card background. Latest clarification:先看效果图. Preview-only gate; do not install or change Client. Root coordinates; card_background_only prepares deterministic native background and genuine source-character context with no outer stroke. Preserve current role, text, progress, geometry and all other UI. Existing broad matte changes remain historical working state, not user-approved visual success. No Unity/compile/Git. User must review this narrow preview before replacement.
+
+## Current Task: Fix flat-content versus puffy surface mismatch (2026-10-22)
+
+- User explicitly requests修复一下 following cheap/roundedthickness diagnosis. Latestdirection overrides softpuffyD/E surface matching: crisp matte blocks, restrained r8buttons/cards/r10popup, visible3nativeedges, shallow3native action-only loweredge; no gradients/gloss. Currentlayout/actualdata/roleicons protected. Hero integratedfooter/progress/no whitegap, matchinglockedshape; exactnative or true9slice Home/Edit/buttons; completeGemSelect flow/olddeepbacking/mat coverage.
+- Rootdirection/reportQA, primary Shared/Hero/Home; secondary Shop/detail/GemSelect+dynamicitem; independentreview captures657current32MB targets0diffvs37718freeze and11prefab255component/32Buttonledger. report production/reports/kings-league-ui-surface-fix-20261022/TASK.md. Firstnative+369widthreportproof beforeClient production. NoUnity/import/refresh/compile/Play/build/Git. Shop isnowvisible innewusercaptures, generation/commerce not retouched. Only explicit reviewblockers justify extra mutations afterfreeze.
+
+## Current Task: Analyse actual button/card/popup surface problems only (2026-10-22)
+
+- Latest user emphasis:素材廉价、整体flat但卡/按钮背景圆润且有廉价厚度. Root must address art-language/softplastic pseudo-depth mismatch, not just technical stretch or recommend more thick borders. Current confirmed report CONFIRMED_SURFACE_PROBLEMS.md explains roundedrectangle/lineargradient/thinwhiteedge used as finalskin; flat content and soft puffy shell lack coherent contour/light/component hierarchy. Controlled corners/crisp blocks/moderate purposeful button loweredge are direction only, no implementation authorization.
+- Independent actual source confirms Hero8nativegap/outline.228screenpx, Simple equalnative not9slice failure; Home/Edit true nonuniformSimple stretch, Locked old272414 overlay vsnew320360; GemSelect oldmaterials+deep solidPanel1016x1440 framing994x1252.69 lightpanel causes visible98/89native darkslab. NewShop screenshot6products visible. NoClient/Unity/compile/Git changes this analysis.
+
+- User supplied6actual screenshots (Shop/Home/HeroAll/HeroSelected/detail/GemSelect) and asks先分析问题. NoClient/Unity/compile/Git or asset regeneration. root surface/source-design diagnosis; barracks_visual_review independent Hero/Image/stretch/scale trace; clean_ui_art independent Shop/detail/GemSelect material and panel trace. report production/reports/kings-league-ui-surface-diagnosis-20261022.
+- Confirmed screenshot Shop now has6visible products; oldblank not currently reproduced (unique old cause still unknown). Actual new geometry/style runs, so no blanketcache/notloaded explanation. Source card/back/buttons mostly author_native_surfaces lineargradient+roundedrect, thin.667native whitealpha110 edge becomes.228screenpixel at369width; lacks intended readable hierarchy atactualdisplay. Hero card320360 Simple/nativeequal, not9slice fault; native8px gap betweenprogressbottom304/footer312 becomes2.73screenwhiteband by design. Gold492188→650160 Simple and Edit27888→30072 nonuniformstretch are real adaptation defects. GemSelect independent consumers retain old embeddedfont/material/unload/blueClose, not covered detail-local25TMP cleanup. Read-only findings pending final report, not a new fix batch.
+
+## Current Task: Fix confirmed UI mismatch against original D/E/F (2026-10-22)
+
+- Implementation handoff complete, Client frozen after H1/H1a/N1/N2/H2/A1alpha/T1/H2b and S1/S11/S2/S21/D1/D2/D21/D22/S3/S4. New original-reference surfaces/header/nav, real Hero count/filters/cards, groupedHomeformation/15unlockcutouts, Shop26closeups/newchest/sections and detail25TMP/viewlocalrows complete. Independent source findings (titlegap/opacity/rarity/buttonray/nestedpadding) explicitly corrected and verified. No runtime or aesthetic PASS.
+- Final independent FINAL_FAITHFUL_PROTECTION PASS:37563→37718,37544unchanged/19modified/155new,0deleted/unmapped/unstable/collisions; complete19chains and protected metadata/config/roles/1366animations/502Fight/corecommerce/defaultpreview/4lifecycle preserved. CURRENT_DELIVERY.md and VALIDATION_REPORT.md under currentreport hold evidence/limits; retrospective and existing asset-resource-standard two-bullet promotion complete.
+- User explicitly responded editorclosed:可以先不管商城空白，等其它改完他再看反馈. No further log request required now. Keep Shop guard/Editordiagnostic source, unique blank rootcause/recovery remains user-deferred, not verifiedfixed. No agent Unity/import/refresh/compile/Play/build/export/Git. Detail unchangednoncardcamera source extent≈166.67, grounddiamond sourceunproven leftworldunchanged. User's future actual screenshots/logs steer any further narrow repair.
+
+- User authorizes repair after diagnosis. Direct originalD/E/F target, not previousadaptcontract. Root direction/new generatedcoherenticonfamily; primary barracks_visual_audit owns shared/Hero/Home; secondary clean_ui_art owns Shop/detail+nested; separate barracks_visual_review captures464-target29.8MB before snapshot (allmatch37563freeze) and independentreview. production/reports/kings-league-faithful-ui-fix-20261022/TASK.md.
+- Rebuild actual rounded surface/font/layout/framing hierarchy, realcollectedcount/filterstrip, Home formation/unlockcallout, actualShoplayoutvisiblecreation and detailcleanmaterial coverage. Preserve data/role/animation/battle.49/transactions/lifecycle; noUnity/import/refresh/compile/Play/build/export/Git. Offline images/sourcebounds do not certify runtime success. No Client mutation before independentbaseline ready (nowready); batches uniquely owned and reviewed.
+
+## Current Task: Diagnose renewed actual UI mismatch, no implementation (2026-10-22)
+
+- User supplied four new actual screenshots (Hero/Shop/Home/detail) and explicitly asks先确认问题. Read-only diagnosis only; noClient/Unity/import/refresh/compile/Play/build/Git/cache/save changes. New report production/reports/kings-league-parity-diagnosis-20261022.
+- root coordinates originalD/E/F versus actual implementation; clean_ui_art independently traces Shop blank generation/layout; barracks_visual_review reviews pixel/source/material coverage and prior validation blind spots. Newfilters/plate/CTA/daily layout actually render, so whole-cache/not-loaded explanation is unsupported.
+- Confirmed: reuse-and-layout adaptation did not implement full rounded/surface/icon/typographic/composition design; detail not inA1clean-material six sources and its title/numbers still embeddedoutline. Actual Shop product areablank; validbindings/activechain/grid+template450×260 and log9products do not prove instantiated visiblecards. Unique runtime cause remains unconfirmed. Offline drawncards/TTF/containment and exactchange/protectionPASS cannot sign visual fidelity. Prior implementation freeze remains; sourcePASS is not aestheticPASS. Root records previous acceptance of off-target adaptation as decisionerror, not user fault.
+
+## Current Task: Correct actual Unity UI to approved D/E/F previews (2026-10-22)
+
+- Final repair installed and Client frozen after A1/A2/A21/A22, B/B1–B7, C/C1 and D. User explicitly approved real 全部/已上阵/未解锁 filters; current predicates use actual roles/candidate8/unlocks, original8-slot editor transaction retained. Home has combined light rank/stage/progress plate, UIbase140 and650×160开始战斗CTA; battle.49/config/roles/animations/lifecycle unchanged. Root viewed installed-source fullpages, including corrected reachable Locked sample; these are offline, not engine screenshots.
+- Final independent protection PASS:37549baseline→37563current,37525unchanged,24modified,14new,0removed/unmapped/unstable; all19690existingmeta and protected config/roles/animation/business domains preserved. B45 guide-side-effect finding closed by B6 existing eligibility guard, B7 hierarchy fix and D exact reversal reviewed independently. FINAL_GEOMETRY_STATES has1280Home samples/0findings; source bounds do not certify GPU/live interaction. Current delivery/validation at production/reports/kings-league-preview-parity-20261022/CURRENT_DELIVERY.md and VALIDATION_REPORT.md, retrospective/promotion decision recorded. No Unity/import/refresh/compile/Play/build/export/Git. User editor render/interaction/aesthetic acceptance remains pending; original screenshots are last actual engine evidence.
+
+- User supplied three actual Unity screenshots and explicitly reports 和效果图不一致. This is a failed human visual gate; earlier source/hash protection PASS is still valid but did not establish visual parity. Reopen presentation repair, not a new broad art direction or rollback of unrelated changes.
+- root coordinates visual contracts/accepted D/E/F references. barracks_visual_audit implements scoped material/header/nav/Hero/Shop/Home presentation fixes; barracks_visual_review owns separate224-file current-byte repair baseline and independent code/source/state review; clean_ui_art prepares only one exact actual-warrior transparent header source and visual comparison, no Client writes. New report production/reports/kings-league-preview-parity-20261022.
+- Confirmed: current nav goldhelmet/coin are the current installed PNGs, not established stale Addressables. Actual Alibaba85Bold default SDF material enables outline/face dilation; previous plainFangzhen/PIL contact omitted real SDF material. NoOutline filename/onewidthfield alone is not proof: keyword/material chain matters.
+- Approved scoped production: isolated explicit no-outline material for3pages/related clones, shared large transparent staticwarrior header with real Name/Score/currencies, compact nav glyph/clear labels; Hero-only320x360 cards in one3column all26list inclcandidate8, keeping actual ChangeSoliderView8slot+draft transaction and GetGuideItem candidateidentity; Shop450x260 horizontal actualproduct cards; Home E-style hierarchy/650x160CTA/UI-only formation. Do not copy fake filters/counts/XP/roster/prices from generated previews.
+- Explicit cache exception: BadNorthUIPreview optional trailing card-layout-profile defaultnull, only newcompactHero passes hero-compact-v1. Existing defaultkeys/cardfit/Change/detail/noncard behavior unchanged. Other business/config/animation/battle.49/wrappers/physics/four lifecycle guards and existing uncommitted work protected.
+- Independent224-file repair snapshot ready before Client mutation; small batches A material/header-nav, B Hero, C Shop, D Home require exact diffs and real SDF/geometry contracts. Do not certify visual parity from a flat source swatch or substitute TTFrender. User will recheck actual editor result. No Unity launch/import/refresh/compile/Play/build/config export/Git.
+- Repair lane ownership extension: after primary A2 completed MainShopUI with exactafterhash(batchA2-header-installed.json), clean_ui_art now exclusively owns C MainShopUI/ShopItemNode prefab layout and newhorizontalPNG/meta/Price decorativeImage assets. It may not change MainShopView/purchase/ad/analytics/config code. Primary owns A2.1MainUI/B and D MainLevelUI/MainLevelView and must not overlap C2files. Reviewer remains independent of both, verifies A2→C snapshots. Priceblue is separate child/graphic under original Price active state, raycastfalse, never baked background. Full horizontal card click/purchase events and11products/daily3 data preserved.
+
+## Current Task: Approved clean collection UI production (2026-10-21)
+
+- FINAL IMPLEMENTATION HANDOFF (2026-10-22): Client frozen after01–28 and delegated art batches. Independent source/byte/metadata/protected-file audit PASS:37470prior→37549current,37182unchanged,288changed,79added,0deleted/unstable/unmapped.15missing conditional CardRef keys,2missing panels,detail26×4 projection,3result-role occlusions,8light-background text colors andoneold/newcaption repaired. Full exact current source coverage and bounded exclusions recorded; no productionpending confirmed. Final Bag/Gem11directTMP/15state read-only checks passed with explicit nested/LayoutGroup limits. Current delivery and validation: production/reports/kings-league-clean-ui-20261021/CURRENT_DELIVERY.md and VALIDATION_REPORT.md; independent FINAL_PROTECTION_FREEZE / FINAL_COVERAGE. Originalrole/animation/skin/battle.49/config/business/lifecycle fixes protected. Unity/import/refresh/compilation/Play/build/configexport/Git NOT RUN by user instruction; live rendering/interaction and human aesthetic acceptance remain user editor gates, not agent passes. Earlier pending bullets below are historical, superseded by this final status.
+
+- Latest closure ownership: primary barracks_visual_audit owns two confirmed missing background bindings and final secondary-screen geometry/state checks; secondary clean_ui_art owns exactly15 NEW missing CardRef PNG/meta assets (14 at200square, add_soldier119square) with true SkillRef semantics, approved generated glyph compositions/formalfont labels, root native QA before installation. Addressables ownership must be coordinated with primary. Root generated raw/pet-egg.png with full provenance PET_EGG_SOURCE.json. Independent barracks_visual_review audits all lanes and actual conditional domain. Guide100040 can select all65CardRefs;15missing keys are real conditional missing art, not dead. Current SpriteLoader hides missing sprites, so no claim they necessarily render white. Two missing panel bindings and15keys remain open; no full-scope completion/freeze yet.
+- Closure progress superseding the preceding pending list: primary20 fixed2missing background references and independent review passed; primary21 registered15 newkeys with original213entries/relativeorder/registry configuration unchanged; secondary15 native compositions approved by root and installed with unique newasset spriteID, independent final metadata check pending. Primary22 GM3controls replaced; OS2instruction-inset candidates root accepted, only exact oldgame/oldavatar regions may change. Primary owns actual MainInfo26role camera projection/layout candidate; secondary now read-only Bag/Gem contrast/state assistance. No final freeze/fullprotected audit yet.
+
+- User explicitly approves latest D hero collection + E home + F shop style: 可以按照这种风格去生成素材替换. This supersedes the preview-only gate and earlier blocked aesthetic choice. Resume full original ALL-active-UI art scope, not just three pages or earlier partial batches.
+- Current team: root coordinates/art direction/imagegen blank surfaces/backgrounds; barracks_visual_audit implements resource/native/state/layout integration; barracks_visual_review independently captures37470-current-file baseline/28511before bytes and reviews exact changes; clean_ui_art generates glyphs and owns explicitly delegated2battle PNG+8fixed-title PNG+3cup-TMP compatibility paths+10statcard PNG, with root nativeQA then same independent review. barracks_visual_audit must not overlap these paths; no business/config/other Client edits by secondary lane. barracks_visual_review stays independent from both implementation owners. Newreport production/reports/kings-league-clean-ui-20261021;targetAssets KingsLeague/UI/CleanCollectionV2.
+- Preserve actual roles/skins/animation contracts, battle.49, gameplay/config values, existing uncommitted changes and four lifecycle fixes. Do not copy generated fake filters/prices/role labels/quantities/newcommercialflow. Preserve8selected+collection+editing interaction; collection3column/largeportrait is allowed necessary presentation adaptation.
+- Independent baseline READY, implementation may mutate authorized Client files with perbatchbefore/after manifests. Root source family/glyph batches are delivered; implementation batches01nav/02surfaces/03cards(centered complete bounds)/04scenes-header-nav/05glyphs installed, independent review ongoing. Rank/round/unit-profile-fragment/unlock/stat/shop and all real conditional domains remain in progress; no whole-scope completion claim. Reviewer remains differentowner. Every actual screen/static/dynamic/config/TMP/conditionalstate needs coverage proof; former386 candidates/284active not ALL denominator. No Unity launch/refresh/import/compile/Play/build/Git.
+
+## Current Visual Correction: user rejected actual barracks screen (2026-10-21)
+
+- Latest user requests主界面和商城两个效果图. Root generates E-main-menu-clean-preview and F-shop-clean-preview using D clean collection preview as same-family style and actual2Droles as identity source. MainLevelView squad/rank/startfight and MainShopView three daily slots+claim/real fragment-gem item types inspected before prompts. PNGs+full provenance saved in barracks-revision. Preview only, quantities/prices/labels/formation illustrative, no accepted deployment or Client/Unity/compiler/Git action.
+
+- Latest user provides clean3column collection reference (clipboard-b62b14a3...) and requests one regenerated effect preview. Root produces D-clean-collection-reference-preview.png from that layout language plus actual2Drole contact: large3column portraits, quiet lightcards, compactbadge/namefooter/progress, no ornament. PREVIEW ONLY; generated labels/counters/newtabs are illustrative and not approved gameplay/layout changes. No Client/Unity/compile/Git; user acceptance pending.
+
+- Latest user feedback: attached B-adventure-camp concept has the right feel but individual cards look poor; requests regeneration. Root retains camp/wood/banner atmosphere and generates two preview-only card redesigns B-cards-v2-recruitment (lighter recruitment paper, lower name, simple levelstamp) and B-cards-v3-hero-banners (wine/forest footer, larger portraits, compact level/progress). User has NOT approved production replacement. New previews/prompts saved in barracks-revision; no Client/Unity/compile/Git. Earlier ABC-unselected block is superseded by this specific B refinement request; entire all-active-UI objective remains unfinished.
+
+- Direction gate revalidated across preview delivery and two continuations: A/B/C still unselected; both independent audit lanes completed. Bounded preparation is saved. Current goal is being marked blocked awaiting user's visual choice, not complete or paused. See barracks-revision/HUMAN_DIRECTION_GATE.md. Do not auto-generate/replace further resources or repeatedly restate waiting. Resume the full task only after user's direction/revision response.
+
+- Actual screenshot codex-clipboard-0a13fd0e-f194-4442-a4af-a581bb517151.png: user says 有些丑. This is failed human visual acceptance; prior native asset/source checks do not establish screen-level quality.
+- Stop extending the current ivory-card direction until a cohesive screen revision is reviewed. Root owns screenshot-based imagegen mockup; barracks_visual_audit owns actual source/geometry contract, barracks_visual_review independently reviews whole-screen hierarchy and compatibility. Both lanes read-only Client for this correction stage.
+- User rejects gray01/02 and bright-blue03 as 太丑, then explicitly says 先生成一些效果图让我先看看. PREVIEW-ONLY human gate is now explicit: stop production/staging/Client replacement until a direction is chosen. Root produces3 distinct whole-screen concepts A light graphic comic/B warm camp/C portrait-first tactics, actual current role art as reference. Existing2 staging card candidates are frozen, not accepted or installed. No Unity/refresh/compile/build/Git. Overall ALL-art goal remains active, not complete.
+- A/B/C preview PNGs, complete prompts and dimensions/hashes saved under barracks-revision; no chosen direction yet. Read-only continuation confirms16 current screen-family routes and33 directly captured unique existingPrefab contracts with0 current-hash mismatches (additionalLevel contracts require scope clarification). A/B also enlarge/recompose cards; not sprite-only swaps. Current root/audit/review lanes only report evidence, no production. Health/attack/attack_bar have realTMP asset references, so remain needs-trace until actual text/fallback consumers proven; do not exclude by absent literal call.
+
+## Current Task: ALL active UI regenerated from current character style (2026-10-21)
+
+- User now authorizes production regeneration+replacement of ALL actually used UI icons/related art,after previews,and emphasizes real prefab sizes/positions and minimal AI-feeling ornament. This supersedes preview-only gate for this batch. Must first compare true current role art;one coherent clean2D hard-shadow style,not rejected purpleTheme.
+- root imagegen/art direction/coordinator;unity_integration full consumer/geometry ledger+integration;spine_runtime role-style evidence;viewer_review independent37409-current-file baseline and two-way coverage. Report production/reports/kings-league-characterstyle-ui-20261021;targetAssets KingsLeague/UI/CharacterStyleV1.
+- 12 real-role comparison/contact+STYLE_CONTRACT complete;78candidateprefabs/327staticRefs/284dynamicCalls/195literalkeys/193configdomains/2838configrecords,ledger1316pending. Counts are current inventory,not full completion. Need independent dynamic/TMP/atlas/state/mask/fill closure;no prior119subset shortcut. Goal active. Batches1–9 installed incrementally (buttons/panels/cards/HUD/icons/TMP color sync); independent reverse checks passed through9, full coverage remains OPEN. Config role icons/fragments/avatars,11 gem families and77 active gem keys, remaining states/outcomes/panels and15+fallback grounds are in progress.
+- Preserve gameplay/roles/skins/.49/lifecycle4fixes;no Unity/compile/refresh/Git. Art allgenerated provenance,actual-size visual/slice checks,independent review required;live human gates explicit.
+
+## Current Task: UI design mockups before production assets (2026-10-21)
+
+- User explicitly gates new production art/replacement on reviewing corresponding screen mockups first. Preview only now;no Client asset/source edits allowed for this stage. Built-in imagegen skill used with actual supplied barracks/battle screenshots and selected new-role pose sheets.
+- Barracks preview01 ready;user rejected battle02 bright cartoon-grass direction as mismatched. Revised03-battle-ground-v2-preview.png uses muted olive/earth angular hand-painted ground and remains pending user review. All previews under production/reports/kings-league-ui-preview-20261021. Barracks character placeholders corrected in a targeted iteration;these are concept images,not actualUnityscreens or gameconfig changes. Pending user aesthetic approval/edits;do not generate production sprites/import/replace until accepted. No Unity/compile/refresh/Git.
+- Prior broad-theme rollback independently complete:41 exact restorations,29ThemeGUID active references0,roles/cards/.49 and four lifecycle fixes preserved.
+
+## Current Task: Rejected bulk UI theme restored (2026-10-21)
+
+- User says latest UI replacement looks uglier. Exact broad UI-unify rollback only:34prefab+4dynamic PNG+3currencyPNG restored to before-state. Roles/skins/animation/.49/cards and four MainView lifecycle fixes preserved. Implementation unity_integration,independent review viewer_review;root docs. Report production/reports/kings-league-ui-rollback-20261021.
+-41afterfiles/metas backed up;all affected afterhashes checked before restoring,no conflicts;1628currentprotectedhashes unchanged. NewTheme candidates retained but rejected/not active. Do not rerun old ui-unify --write to reapply rejected design. Future broad styling needs concrete screen comparison before applying. No Unity/compile/refresh/Git. Independent review pending.
+
+## Current Task: Destroyed MainView singleton callback (2026-10-21)
+
+- User console screenshot MissingReferenceException confirmed by real Editor.log stack ResolveMainInfoRoots220→ApplyMainInfoVisibilityByTab→Middle.CommitSwitch→MainMgr.ChangeTab→new Bottom.Show. Root coordinates/evidence/docs;unity_integration owns MainView+Middle lifecycle repair;viewer_review independent lifecycle review/protection checks.
+- Fix captures real subscription publisher, idempotentShow and immediate Hide/Dispose/disable/destroy unsubscribe; rejects stale multicast snapshot at ingress and cancels old async switch tokens. No Resolve null swallowing,MainMgr/API/gameplay/resource change. Report production/reports/mainview-destroyed-callback-20261021;Completed four-file view-lifecycle fix(Main/Middle/Top/Bottom);Top Player/Prop and Bottom Guide/Solider ownercleanup+snapshot/delayedgeneration guards included after independent finding.11-scenario modelPASS,4before hashes independently match,6203protectedpaths0unexpected/missing,independentreviewPASS with no unresolved blocker. TASK/WORKFLOW/IMPLEMENTATION/VALIDATION/review/retro+promotionreview complete,lane frozen;live editor gates remain pending. No Unity/compile/refresh/Git;accepted UI/role/scale protected.
+
+## Current Task: Active UI style unification using extracted Kings League art (2026-10-21)
+
+- User requests actual in-game UI resource audit and replacement where the extracted APK has similar reusable art, beyond completed cards. root coordinates/selects/docs; spine_runtime researches real source pixels/metadata; unity_integration audits actual consumers and implements; viewer_review owns independent baseline and review. Report production/reports/kings-league-ui-unify-20261021.
+- Preserve layout/events/text/quality/fill/masks and all accepted role/skin/animation/card/.49-scale fixes; unrelated changes retained. No Unity launch/refresh/compile/Git. Completed:78 registered/code/nested UI candidate prefabs audited;34prefabs119Image/47relatedtextRGB/2selected-state changes,29source-derived theme sprites,4dynamic Resources backgrounds,3same-key coinPNGs(TMPsameGoldtexture). Source straight-alpha/borders verified,Simple panels pre9sliced,textcontrast adapted,settings baked字 retained. Independent6207baseline0unauthorized/missing,34prefab exactreverse PASS,29GUID/importer/borderPASS,currency exactsourceRGBA PASS;runtime/role/skin/.49/cards/config protected.208 retained usages classified with no close source equivalent or protected semantics. TASK/WORKFLOW/PROJECT_STAGE/VALIDATION/IMPLEMENTATION/independentreview/retro and two project-standard bullets complete,lanes frozen. No compile/refresh/Unity/Git. Live visual acceptance remains human gate.
+
+## Current Task: Kings League weapon matching and extracted card UI (2026-10-21)
+
+- All26 roles must match visible weapons/actions as closely as possible, prefer no Japanese-style characters. User explicitly chooses all-new library even where no cavalry/siege equivalent exists; disclose closest approximations. Additional authorized scope: use extracted genuine card backgrounds to replace old card UI art.
+- root coordinates/selects; spine_runtime owns actual CPU Spine skin/animation evidence; unity_integration owns stable role mapping/prefab/playback integration and card art/bindings; viewer_review independently verifies visual evidence, source provenance, region closure and protected behavior. Report production/reports/kings-league-role-match-20261021.
+- Preserve battle visual0.49, UI portrait size, all gameplay/stats/skills/addresses, physical wrapper docs, white-block fixes and unrelated local edits. No Unity launch/refresh/compilation/Git. Completed:26 intents mapped to18 suitable sources with explicit skins/closest limitations;156 wrappers preserve source filenames/GUIDs and physical/business docs;33 exact optional cosmetics suppressed after animation evaluation;Tyshia/Dion real action chains and healing aliases corrected. Ten authentic card sprites include Main/Round layout-adapted variants;seven refs across three prefabs replace old card art,selected perimeter adapted. Independent role/skin/attack,151 real atlas closure,protected339-baseline,156 physical wrappers and text/progress alpha coverage PASS;final independent review has no unresolved blocker. Old five card GUID consumers zero. TASK/WORKFLOW/PROJECT_STAGE/VALIDATION/IMPLEMENTATION/review/retro and two project-standard bullets complete. Lanes frozen;noUnity/compile/refresh/Git. Editor acceptance remains human gate.
+
+## Current Task: Kings League battle-only 0.7 scale (2026-10-21)
+
+- Latest steering: user requests another70% reduction relative to the just-adjusted current size. Battle-only absolute child scale is now0.49 (=0.7*0.7) of the original authored-unit size. UI/root/body/colliders/animation timing remain unchanged; absolute assignment still prevents cumulative pool/revive shrinkage. No compile/Unity/Git actions.
+
+- User accepts UI sizing but requests battle characters at70% current visual size. unity_integration owns narrow BaseMonster battle-init visual-child scale; viewer_review independently checks no cumulative pool/revive drift, facing/shot-origin transforms and UI/physical-root protection; root coordinates/docs. Keep shared normalizedHeight/Library/Roster/UI untouched. No compile/Unity startup/refresh, no auto Git commit/push. Report production/reports/kings-league-battle-scale-20261021.
+- Implementation: one six-line KingsLeague-only InitAnimation insertion assigns authored-unit visual localScale=0.7, no multiplication accumulation. Exact-before static diff PASS; all156 authored visual scales were1 and all156prefab hashes unchanged; parent facing and bone TransformPoint remain compatible. UI sources/normalization/size untouched. Compilation/live battle/UI acceptance remain user gates; no Git actions.
+
+## Current Task: Fix Kings League white UI blocks (2026-10-21)
+
+- User screenshot shows some pure white role cards. Existing Editor.log identifies real missing atlas regions (raulin shadow_normal_peter, garroth/maxwell shadow_large_peter, warrior_infernal training bear hand), followed by incomplete Stage.camera NullReference storms. Root captured observed-errors.json and excerpts under production/reports/kings-league-white-blocks-20261021.
+- Ownership: spine_runtime imports actual shared training atlas/texture and patches only missing definitions; unity_integration repairs transactional preview creation/cleanup/visibility; viewer_review independently validates all151 real attachment-region closures and lifecycle code; root coordinates/evidence/docs. Existing business values and prior local changes protected. No compile/Unity launch/refresh; user performs visual gate. Prior metadata-only parsing did not establish atlas closure and is insufficient for this failure.
+- Completed implementation and independent static review: 17 exact missing-dependency definitions gain real shared94-region atlas+185869B PNG (source byte-identical), all151/24035 actualRegionMeshrequests zero missing region/page/parse errors; source generator preserves dependencies. Preview builds privately and first-renders before publish/show, cleans failure, invalidates shared errors, preserves inactive pooled initialization and existing card fit. Nine source invariants PASS, no shader/gameplay/config/old art changes. VALIDATION_REPORT/independent review/retro/project-standard clarification complete. All lanes frozen; user exits current run and reopens card page to validate. No agent compile/Unity startup/refresh/render performed; no new commit/push requested or performed for this fix.
+
 ## Current Task: Kings League full roster migration and editor browser (2026-10-20)
 
 - User superseded initial HTML request with Unity editor browser for 151 complete Spine 3.6 groups, then explicitly expanded the pilot to ALL existing active roles and synchronized animation playback. Preserve gameplay code/skills/stats, replace visual roster. Do not compile (including standalone C#), launch Unity, refresh/import assets or enter Play Mode; user opens editor for verification.
 - Ownership: root coordinates/imports data/records; spine_runtime implements namespaced official 3.6 core + renderer/asset + editor browser; unity_integration owns 26-role/team-level visual wrappers and gameplay/UI animation bridges; viewer_review owns independent baseline, protection and static review. Keep original 4.2 package API available for remaining code consumers; new visuals use the matching 3.6 runtime.
 - Reports: production/reports/kings-league-editor-browser-20261020. Source: D:/kings-league/EditorReady/Spine; 151 complete groups/302 packages; banner+flag orphan skeletons excluded from complete catalog. Current phase implementation; compilation/live rendering/animation/gameplay/UI human gates pending.
 - Implementation and independent static/incremental review now complete: 151 HD groups/459 data files/151 definitions; 26 mapped sources/156 wrappers; 4 existing presentation bridge scripts changed. Actual 302 binaries parse; all final26 action mappings valid, 1020 uses bandit_chief. 160 original authorized before-state captured; remaining35,784-baseline protected scope has no unexpected change/missing. Root import/ref check846newGUID/791protected/0failures. Default prefix-idle/type alias/pose reset/true bone shot origin/release-before-callback/frame sampling and metadata cleanup reviewed. All lanes frozen after final static review. User opens Tools/Kings League/角色动画浏览器; no Unity/refresh/compile performed; all runtime/human gates remain pending. README, VALIDATION_REPORT, independent review and retro/promotion review recorded.
+
+## Current Task: Correct rejected1016 Priest appearance (2026-10-19)
+
+- Completed1006+1016correction, implementation and independent offline REVIEW PASS. Actual bodies/equipment unit8/equip1 andunit7/equip2; native Archer actions, stable GUID/root1001,12wrapper visuals updated, other24/144wrappers untouched.35,716 baseline:35,697unchanged/19authorizedAssetschanges/12new/0missing+unauthorized. Active12closure0Priest/English/Spine with106dependenciesresolved. TintP2 corrected and independently replayed. Oldbatch read-onlyguard prevents Priest restoration. TASK/WORKFLOW/PROJECT_STAGE/VALIDATION/REVIEW/IMPLEMENTATION/retro/standard promotion complete. Final two-role-contract.json and TWO_ROLES_BEFORE_AFTER.png/TWO_ROLES_NATIVE_ACTIONS.png/TWO_ROLES_UI_210x235.png supersede older16/26role images for these2roles. Lanes frozen;noUnity/projectcompile/Git;actualEditor/battle/UI/humanacceptancepending.
+
+- Latest user steering: “1006也是”. Expand to1006+1016,12 wrappers,24 other roles protected.1006Viking_TankArcher body+Viking_Archer lightbow(equipment1),1016Viking_Archer body+TankArcher heavybow(equipment2), same native Archer flow and distinct palettes. Assembly owns both;review captures1006 before edits using existing full baseline. ActivePriest/English/Spine all excluded. Report folder unchanged for continuity. Reviewer found1016 equipmentTint missing from material due absent_Tint property;implementation correcting before freeze.
+
+- User rejected1016 Priest recolor as not native assembly and authorized continuing. root coordinates/docs; nonenglish_assembly owns actual Viking_Archer body + Viking_TankArcher bow assembly, native Archer actions, saved real equipment recipe and six1016visual wrappers; nonenglish_review owns independent current baseline and final review. Dark grey-purple/bronze infantry ranged design; no active Priest/English/Spine dependency. Other25roles/config/Workbook/runtime/tool code protected, external export GUID stable. Report production/reports/jiaxu-native-assembly-20261019. No Unity/projectcompile/Git; live/human gates pending. Earlier all16completion claim is superseded for rejected1016appearance.
+
+## Current Task: Non-English assembled roster with native tool animations (2026-10-19)
+
+- Completed implementation and independent static/offline closeout.16 editable sources/96 wrappers replaced, all26 native UI routes active;156 wrapper closures contain0English-character/Spine dependencies.3 generated equipment inputs consumed. Preview browser31→47 append-only;Creator Priest index14 and recipe equipment protections in place. Final1008TankArcher Draw/Release;both experimental runtime files restored exactly. Independent35,456 baseline:35,356unchanged/100authorizedchanged/260new/0missing+unauthorized. UI+Creator8standalone syntax cases0errors. TASK/WORKFLOW/PROJECT_STAGE/VALIDATION_REPORT/independent REVIEW/retro/standard promotion complete. Assembly/integration/review lanes frozen. No Unity/projectcompile/Git. Live animation/pooling/Canvas/Editor save-reopen and human appearance acceptance remain pending. Actual-source CPU previews:NEW16_COMPACT_ACTUAL_WRAPPERS.png and NATIVE26_UI_CARD_PROXY.png under current report folder.
+
+- User explicitly excludes all English/英军 replacement resources, rejects recent6Spine hand-painted styles, requests existing character assembly tool and its native animation pipeline, allows generated parts for selected roles, and now authorizes ‘生成吧’. Root art/imagegen/scope; nonenglish_assembly owns editable non-English sources/recipes/tool compatibility/native-action previews; nonenglish_integrate owns battle/UI/config/wrapper/catalog integration after source contract; nonenglish_review independently audits provenance/protection/bindings. Audit26active sources and transitiveEnglish dependencies plus1007/1008/1014/1016/1025/1026Spine. No oldSpine animation reuse, no English merely renamed. User answered missing native mounted/siege support: change4to non-English footsoldier designs with existing tool animations. All16targets authorized:10English[1001,1002,1003,1006,1011,1012,1013,1017,1019,1023]+6Spine[1007,1008,1014,1016,1025,1026],96wrappers; other60nativewrappers protected.1002nowrealVikingSwordShield,1012realVikingTwohanded, no fakeSpearman/Archer hack.3selectedimagegen equipment inputs supplied, shieldUV/nativeStaffgrip preserve animation. Config/Workbook can stay byte-identical because wrapper addresses stay and all26UIroute native. Preserve originals/earlierworks/gameplay and lastUI fit; new independent versions. Report production/reports/nonenglish-assembled-roster-20261019. No Unity/projectcompile/Git; offline/native rendering allowed; human/live gates pending.
+
+
+## Current Task: Match role portrait sizes in UI (2026-10-19)
+
+- Implemented and independent static/offline review passed with no blocker: only2UI scripts changed(MainSoliderItem/BadNorthUIPreview),35454other Assets+Unit baseline entries unchanged,0new/missing. Card-only210x235 area/bottom-80/8percent uniform fit;PC shared-stage256alpha probe/card cache/square fallback/cleanup with preview ambience excluded;Spine6nativeopaque profiles with asset.scale*MeshScale and facing sign. Default detail/recruit/unlock paths unchanged, all art/rig/config/battle/Workbook protected. Actual26source before/after+metrics and8Roslyn syntax cases PASS;wide spear compositions remain naturally shorter. TASK/WORKFLOW/PROJECT_STAGE/VALIDATION/independent REVIEW/retro/project-standard promotion complete. All lanes frozen;Unity/projectcompile/Console/GPUreadback/fullidle-extrema/liveCanvas/human gates unrun. User screenshot shows same hero card grid with tiny PC BadNorth figures versus much larger reskinned Spine mounts/catapult. Root coordinates; card_size_impl owns UI diagnosis/implementation, card_size_review independently captures Client/Workbook and checks actual geometry/lifecycle/scope; card_size_visuals owns report-only source-based portrait bounds/render comparisons. Need common visual occupancy/aspect/baseline without altering battle scale/source art/rigs/config/Workbook. Trace MainSoliderItem SkeletonGraphic currRef.Scale/OffsetY versus BadNorthUIPreview RenderTexture190x190/offset45 and actual card266x450 layout. Audit detail/unlock consumers as relevant, avoid indiscriminate expansion. Report production/reports/ui-role-size-match-20261019. No Unity/projectcompile/Git; standalone offline allowed, live/human gates pending.
+
+
+## Current Task: Repair circled neck/body material seams (2026-10-18)
+
+- Implemented and independent offline review complete: only6new-source files changed out of35642Client baseline,35636unchanged; Unit/meta/code/config/wrappers/otherroles protected. Both extended-neck images use full-alpha progressive existing-bone meshes(1007 64v/1025 72v), rigid face, rear neck/mane chest weighting and chest-behind draw order. Original-animation249samples/10actions and10setup resets, exact1025binary reverse restoration, landmark registration and isolated SHA-identical reproduction PASS. Original-art, rigid-tail and alpha-trim candidates were visually rejected; final bad attack/death poses now have continuous neck contours. Residual1007small rounded mane bend in2late-death samples(max3.78125world-square);1025folds not visibly exposed. TASK/WORKFLOW/VALIDATION_REPORT/independent REVIEW/retro/asset-standard promotion complete. All implementation lanes frozen; Unity/live/humanacceptancepending. User circles two remaining misalignments at1007 and1025 cyan-neck landmarks in last comparison and suspects source artwork. Root coordinates/owns imagegen if redraw needed; reskin_visual_rework independently diagnoses exact pixel/slot boundaries and implements new-source art/neck shape/skin transition, reskin_visual_review protects currentClient/Workbook and validates closeups/wholemotion. Determine1025target from screenshot rather than assume hand-hilt (existinghandmesh grip had passed). Need seamless anatomical contour/color at neck-to-body, not merely forward nose or alpha connectivity at one point. Preserve1007/1026 corrected head facing, all existing animation/bones/events, other parts/sourcepaths/UI/config/wrappers/originals. Audit1026samekind seam if proven. No Unity/projectcompile/Git; native offlineSpine allowed. Report production/reports/spine-neck-join-fix-20261018. Human visual acceptance/livegates pending.
+
+
+## Current Task: Correct locally reversed mount heads (2026-10-18)
+
+- Implemented/offline independently reviewed: only1007/1026horsehead local scaleX sign corrected(-.7/-.68),1025unchangedcontrol. Independent35642Client baseline,35640unchanged/2authorizedJSON/0new+missing+unauthorized,Unit/meta/art/config/wrappers/codeunchanged. OpaqueUV/world landmarks fixed nose→neck bodyfront positive124/124 and130/130,control125/125; neckcutbodyward/tailrearward,all5actionswhiteposes neckconnected/fixedUIfit. Animation/bones/events untouched. TASK/VALIDATION/REVIEW/retro and deterministicbuilderupdated; standard promoted pervariant anatomical direction afterreflection. All lanes frozen, Unity/live/humanacceptancepending. User confirmed mount looks back relative to body, not a request to face whole group right. Diagnosis1007/1026 native art muzzleleft/necksideright mirrored by negative root into nose towardbody;1025 native muzzle right mirrors correctly left. Root coordinates; reskin_visual_rework owns only1007/1026head attachment local reflection and deterministic rebuild script, preserving1025/allotherart/rigs/config/metadata; reskin_visual_review independently captures allClient/Workbook baseline and checks muzzle/eye/neck landmarks vs body/tail through actual actions. No full-root flip, newconcept, Unity/projectcompile/Git. Native offline Spine runtime allowed. Report production/reports/spine-mount-facing-fix-20261018. Previous technical/visual offline review missed local anatomical direction; human rejection overrides that visual assessment.
+
+
+## Current Task: Rework rejected five-role visuals (2026-10-18)
+
+- Implementation/offline correction review complete: all5newsource naturalratio geometry/clean horsebody+shortleg kits/sage singlearmkit/Aframe/ivorybase updated, noRuntimeC# or config/wrapper/Workbook/meta changes. Independent final PASS35642currentoriginals/15authorizednewsourcefiles/35627unchanged/0missing+unauthorized; knownP0–P3 clear. All23actions/553frames bone matrices/events unchanged;1025 hand29byte region→156byte6vertexweightedmesh onexistingbones, fullbinaryreversal exact and originalevent/animationtail identical, all125frames independentgripmax0.181world/no triangle flip. White complete-motion previews validate leg/waist/neck/shoulder/grip; fixedUI all5fit266width. Tiny1008offline UVplaceholder fleck corrected and independentlyrechecked. TASK/WORKFLOW/ART_DIRECTION/ASSET_REWORK/VALIDATION_REPORT/REVIEW/retro complete; asset-resource-standard updated to separate visual gates from technical invariants. All lanes frozen. Unity/projectcompile/import/liveUI/battle/humanacceptance stillpending. User rejected prior visuals with screenshots1007/1026/1016/1025. Prior static/offline integration PASS did not mean visual conformity; visual acceptance failed. Rework all5 approved-side-view styles incl1008 audit, prioritizing assembled proportions, geometry, weapon/shield placement, clean joins across actual animations. Root art direction/imagegen and coordination; reskin_visual_rework implements independent new-source attachment/skin/packing geometry and previews; reskin_visual_review independently protects current Client/config/Workbook/Robin/startup and reviews visual conformity plus animation contracts. Stable source paths/GUIDs and existing integration preserved. No Unity launch/project compilation/Git; standalone offline Spine runtime allowed. No new design concept required; faithfully match approved sheet without forcing newart onto oldatlas aspect ratios. Report production/reports/spine-visual-rework-20261018.
+
+
+## Current Task: Five remaining Spine role reskins (2026-10-18)
+
+- Implementation/static-offline complete: all five isolated new Spine sources integrated across30wrappers/465runtime paths/5Spine addresses/465Workbook cells. Independent REVIEW PASS35577originals/35545unchanged/32authorized/0missing,65newfiles only five sources. Actual offline Spine23actions with realIK,46GIF and46explicitsetup-reset checks; allbones/animations/events retained,1025binary byte-identical. Weapon direction/grip,1016frontwand,1026shield,1025roundhead/rump/neck9whiteposes corrected. Unit artifact authoring/final reimport with minimal ZIP merge preserves all non-target data. TASK/WORKFLOW/VALIDATION_REPORT/HANDOFF/retro complete, no new standard promotion until livevisual acceptance. All lanes frozen. Unity import/project compilation/Console/live UI/battle/playercatalog/poolreset/human gates NOT RUN. User authorized all remaining1007/1008/1016/1025/1026 using approved side-view sheet, existing Spine animations. Root art/imagegen and Unit.xlsx465 source cells; five_reskin_assets independent source assets/actual offline Spine animation previews; five_reskin_integrate30 battle wrappers/465 config rows/5 Addressables entries; five_reskin_review independent protection and validation. Red1007/1008 visual child transforms may match Blue source size/grounding, roots/gameplay preserved. Prior Robin and startup fixes protected. No Unity launch/project compilation/Git. Offline Spine console permitted; runtime/human gates pending.
+
+
+## Current Task: Robin 1014 card UI still old after Spine trial (2026-10-18)
+
+- Implemented/static-scope complete:1014config93spinePath fields+explicit Spine Addressables newentry+Editor-only RefMgr remove unitcache, Unit.xlsx93sourcecells aligned. Artifact author/final reimport/render and minimal ZIP merge preserve all non-target source data/styles. Independent REVIEW PASS35422Client originals,35419unchanged,3approved changes,0missing; trial and startup fixes preserved. Root4Roslyn/AST symbol cases PASS. VALIDATION_REPORT/retro complete; asset-resource-standard promoted cross-consumer reskin checks. All lanes frozen. Live card/Unity/project compile/player catalogs NOT RUN. User screenshot proves card still loads old art; prior trial only changed six battle wrappers. Root traced MainSoliderItem.InitHeroPortrait/LoadSpine to currRef.spinePath old20jin/2002A, unlike detail/formation battle-prefab paths. spine_trial_impl owns config93records+Spine Addressables entry+Editor-only RefMgr unit-table invalidation; spine_trial_review independently validates before/after and preserves startup4sources/trial. Root owns Unit.xlsx93BC1214:1306 source sync via artifact-tool authoring plus minimal shared-string merge (all other ZIP members byte-identical), final reimport/render checked. No original art/animation, gameplay or other roles changed. Report production/reports/spine-robin-card-fix-20261018/. No Unity launch/compile/Git; actual card/runtime gates pending. Config exporter bat references missing sync_unit_visual_fields.ps1 preexisting; do not run/destructively regenerate.
+
+
+## Current Task: Intermittent Main startup background-only stall (2026-10-18)
+
+- Implemented/static-scope complete:4source files GameApp/BasePanel/PanelMgr/Main reset per-Main routing, invalidate destroyed UI cache(sync/async/HasPanel), realtime initial wait/next-frame entry, scoped diagnostics. EditorSettings/platform/Robin art preserved. Independent startup_review accepted; root16Roslyn parses(4files×4symbols) zero syntax errors, not project compilation. TASK/VALIDATION_REPORT/retro saved; no standard promotion until runtime. Unity compile/Console/repeatedPlay/feed human gates NOT RUN; SDK readiness and broader disabled-domain singleton lifecycle residuals remain. All lanes frozen. User reports repeated Editor Play startup stuck at Main background, screenshot last SkipNetworkLogin and zeroConsoleErrors. Root read current Editor.log corroborating GameApp.Init completed/skip login, no main UI. Workflow Modify Existing System/Production bugfix; startup_fix owns diagnosis+minimal implementation, startup_review independent review and source tests, root coordinates logs/standards/validation. Evidence includes EditorSettings optionsEnabled1/options3 (domain+scene reload disabled), persistent Singleton<GameApp> route guard not reset in Init, PanelMgr stale entries, plus EnterGame first WaitForEndOfFrame/SDK readiness to check. Keep recent Robin assets, other user edits, platform settings and gameplay protected. No Unity launch/compile or Git; Unity MCP unavailable, runtime reproduction needs existing-user session. Report production/reports/main-startup-stall-20261018/.
+
+
+## Current Task: Original Spine reskin trial for Robin 1014 (2026-10-18)
+
+- Pilot1014 complete for implemented/static-offline scope: independent RobinHoodTrial1014 art source, six1014wrappers only source GUID changed; source JSON/bones/all4animations/5key bowstring deform/events byte-identical. Actual4action GIF comparisons generated. Original arrow had inverse tip direction; only new arrow art corrected, final aim frame inspected. Independent REVIEW PASS:35409 originals,35403unchanged,6approved wrapper changes,0missing,13new source/meta. Root verify PASS; VALIDATION_REPORT/HANDOFF/retro complete, no standard promotion for unaccepted pilot. All lanes frozen; Unity/import/compiler/runtime/human gates unrun. Other5roles not modified. User authorizes trying new designs by replacing Spine art while retaining original animations. Pilot1014 chosen to prove real idle/go/atk/die reuse; root art direction/imagegen, spine_trial_impl isolated source clone + six1014wrapper source reference integration + actual animation offline preview, spine_trial_review independent protection/animation/atlas review. Report production/reports/spine-robin-reskin-trial-20261018/. Preserve original20jin source, all other150wrappers/configs/meta and existing works. Only side view, free new design using latest side-view board and two initial references; no original costume preservation or rear-view requirement. No Unity launch/compile or Git; static/offline evidence only until actual runtime gate available.
+
+
+## Current Task: Side-view-only six-role redesign (2026-10-16)
+
+- Latest user request: redesign again, only battlefield side views; no dedicated rear designs. Root uses the two initial user style references, freely redesigns six roles1007/1008/1014/1016/1025/1026, one right-facing lateral view per role. Previous paired front/back sheets are superseded. Final side-view-six-redesign-v1.png saved and visually checked: six single lateral designs, no rear views. CURRENT_DESIGN.md updated. Old sources only informed facing audit, not costumes/weapons/palette. Concept delivery complete; no Client change, Unity, or Git.
+
+
+## Current Task: Six-role free redesign after facing clarification (2026-10-16)
+
+- Root generated a fresh six-role/twelve-view board using ONLY the user's two initial references. No old-asset preservation or Blue/Red variant requirement. CURRENT_DESIGN.md records current direction. New design roles1007/1008/1014/1016/1025/1026 each have front-side/rear-side proposals; current battle direction audit remains evidence, not a claim of implemented turning. Root visual check completed;1026 rear helmet front nasal/cross was corrected to a plain back. Final free-redesign-six-views-v2.png saved; six-role concept scope complete, human aesthetic approval and runtime implementation remain outside this deliverable. No Client changes, Unity, or Git. Project concept files stored under production/reports/badnorth-remaining-concepts-20261016/.
+## Latest user clarification: facing only, free redesign (2026-10-16)
+
+- User explicitly rejects preserving old role visual traits. Original-role comparison was requested ONLY to avoid incorrect orientation, not to retain weapons, colors, armor, silhouettes, or Blue/Red source differences. Design from the user's two original style references; freely redesign appearance. Prior source-preservation recommendations and original-derived front/back board are superseded as design direction. Keep source/facing audit as evidence only; distinguish x mirroring from genuine front/back and verify ambiguous1014 view without assuming. No new asset implementation requested by this clarification.
+
+
+## Current Task: Original appearance and battle-facing verification (2026-10-16)
+
+- Audit complete:36 wrappers/8actual sources;8offline setup views including2binary decoded, independent facing/decoder/atlas review accepted after trim fix. Old battle uses x mirror, no proven direction-based full-body back switch;1014 has ambiguous back-side visual cues.1007 and1008 have distinct Blue/Red sources,1008 Red is cannon. Report ORIGINAL_COMPARISON.md/VALIDATION_REPORT.md and revised concept board. Runtime/IK/animation/human gates unrun. User asks to compare the six remaining roles with their actual original appearance and verify suspected back-facing battle views before refining concepts. Root coordinates/design implications; original_visuals owns report-only actual Spine source reconstruction and contact sheet; facing_audit independently audits runtime facing/resource selection. No Client mutation or Unity/Git. Previous concept board is provisional pending this evidence. Outputs under production/reports/badnorth-remaining-concepts-20261016/original-audit/.
+
+
+## Current Task: Remaining roster audit and reference-based concepts (2026-10-16)
+
+- Concept board and ROSTER_AND_DESIGN.md saved under production/reports/badnorth-remaining-concepts-20261016. Root verified all156 configured wrappers:120 BadNorthVisual,36 remaining across1007/1008/1014/1016/1025/1026. Scope: verify remaining old Spine roles against current configs/wrappers, then create a six-role concept board based on the two user-provided visual references. Design only; no runtime asset replacement requested in this turn. Root owns art direction and concept generation using imagegen; roster_audit independently verifies current role coverage read-only. No Unity launch/compile or Git publication. Existing assets remain protected. Visual acceptance remains a human gate.
 
 
 ## Current Task: Edit existing assembled characters (2026-10-16)
@@ -452,3 +823,261 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Current Task: Approved ten role replacements (2026-10-25)
+
+- User approved genuine KingsLeague candidate sheets and explicitly allows cavalry without a mount.
+- Stage/workflow: Polish / Modify Existing System; replace the ten screenshot-red-box roles while preserving gameplay, names, numerical configs, .49 battle scale, other sixteen roles, and existing local work.
+- Leader: /root, mapping selection and assembled preview. Implementation: /root/role_replace_impl. Independent reviewer: /root/role_replace_review.
+- Proposed selection: 1001 ivo tier_2; 1003 gwynelle tier_2; 1004 peanut tier_2; 1005 ophelia tier_2; 1006 fraylix tier_2; 1007 philippe tier_3; 1010 johanna tier_2; 1017 bandit_melee default; 1018 warrior_infernal default; 1024 maxwell tier_1. Actual animation and healing contracts must be checked before installation.
+- Scope: exact existing role visual bindings for collection/battle/detail; no blanket rerun of previous 26-role migration, no new art.
+- Validation: before/after serialized field and protected-file closure, actual source motion/skin evidence, independent review. Unity MCP unavailable in this turn. Do not launch Unity, import, compile, build, or Git; runtime and visual gates remain explicit.
+- Report: production/reports/role-replacement-20261025. Status: implementation and independent baseline inspection in progress.
+
+### Ten role replacement installed / source validation complete
+
+- Installed exact approved ten mappings above: 60 battle wrappers plus 10 stable Roster companions; 70 prefabs change only definition GUID, selected skin and descriptive visual name. Two README paragraphs identify current delta; Client implementation frozen.
+- Actual collection path MainSoliderItem.InitRole -> currRef.link -> BadNorthUIPreview and detail link/link01 -> same preview verified. No config/workbook/address-key/runtime/UI artwork changes required.
+- Implementation parsed ten actual source binaries/skins/actions and applied 280 finite-bone pose samples. Root re-ran read-only binding verification PASS. Independent reviewer confirms 902 relevant baseline files: 70 intended prefabs + README changed, 831 unchanged; all metadata,86 other wrappers,16 other Roster prefabs, runtime/config/UI protected. Not a full Assets baseline claim.
+- Ophelia priest has no dedicated source heal clip; uses native attack presentation while original healing business callback remains unchanged. Cavalry uses unmounted Philippe tier_3 per explicit user preference.
+- Genuine source selection preview: production/reports/role-replacement-20261025/selected-roles.jpg. This is offline source material, not a Unity screenshot.
+- Formal Unity compile/test/Console/runtime gates NOT RUN; no Unity launch/import/refresh/build/Git. Live cards/detail/formation, both teams, cached instances and visual acceptance remain user runtime gates.
+- Retrospective/promotion review: production/retros/role-replacement-20261025.md; no new standard needed because existing asset-resource-standard covers this binding-only migration.
+- Lane state: implementation frozen; independent final review/report being finalized, no unresolved source blocker reported. Remaining action: normal Unity reload/import then actual visual acceptance, including priest presentation.
+
+- Final closeout: independent INDEPENDENT_REVIEW.md PASS with no actionable P0-P3; VALIDATION_REPORT and WORKFLOW finalized, explicit Gate 0-3 NOT RUN. Both lanes frozen; source/integration delivery complete, runtime/human gates pending.
+
+## Current Task: APK extracted assets integration (2026-11-12)
+- User target: D:\Nb\Client. User prohibits Unity launch/compilation; no Git/build/remote upload.
+- Adding isolated Assets/Recovered and six Addressables groups (868 entries), preserving existing character bindings and gameplay. No new Resources directory/API; ordinary SourceData.
+- Installation session36943 is running; not yet complete. Reports: production/reports/recovered-apk-assets-20261112.
+- Implementation /root/client_import_implementation; independent review /root/client_import_review. Source/static review PASS, installed byte verification and runtime gates remain open.
+
+
+### APK asset integration installed / static acceptance (2026-11-12)
+- Install36943 exit0:47201 planned files copied and SHA256 verified. Assets/Recovered has93 prefabs,1042 anim,20700 sprites;6 Addressables groups/868 entries; no new Resources directory/API.
+- Independent installed static review PASS:settings,6groups/12schemas,868entry hashes/GUIDs,93prefabs and2scripts match approved candidate. Not an independent rehash of all47201 files or a full business baseline.
+- Updated reports/catalogs:production/reports/recovered-apk-assets-20261112. Existing gameplay bindings not intentionally changed; only settings6group references outside new assets.
+- Unity/import/compile/Play/build/upload/catalog/runtime-load-release gates NOT RUN per user instruction. Remote profile retained. Source anomalies are documented; full runtime goal is not marked achieved.
+
+
+## Current Task: 商店 Price 渲染器重复注册修复 (2026-11-16)
+
+- root 实施单预制体修复，review 独立复查。移除 Price 上重复的 CanvasRenderer。报告见 production/reports/shop-price-renderer-20261116。
+- root 已完成预制体修复，review 独立静态复查通过。修复后的 Unity 导入、商店开关与价格显示待运行验收。
+
+## Current Task: 失败结算道具栏下移 (2026-11-16)
+
+- root 实施，settlement_review 独立复查。失败道具容器下移 56 UI 单位。报告见 production/reports/defeat-reward-offset-20261116。
+
+## Current Task: 战斗角色朝向修复 (2026-11-16)
+
+- facing_impl 实施，facing_review 独立审核，root 协调。备战时我方朝右、敌方朝左，攻击时按目标方向显示。报告见 production/reports/battle-facing-20261116。
+- 已实施并独立静态复查通过。156 个蓝红单位均走修复后的显示路径，Unity 运行验证待确认。
+
+## Current Task: 结算碎片奖励飞行图标 (2026-11-16)
+
+- reward_impl 实施，reward_review 独立复查，root 协调。飞行动画复用结算新版碎片头像映射。报告见 production/reports/battle-reward-flight-portraits。
+- 已实施并独立静态复查通过。飞行动画优先读取 29 项现有新版碎片及碎片包映射，Unity 运行验证待确认。
+
+## Current Task: 战斗表情事件销毁清理 (2026-11-16)
+
+- root 实施 HomeCenter 单文件修复，emote_review 独立复查。报告见 production/reports/fight-emote-lifecycle-20261116。
+- 已修复并通过独立静态复查。HomeCenter 退出或销毁时退订，并忽略无效城堡的回调。Unity 运行验证待确认。
+
+## Current Task: 主界面 Addressables 缓存释放 (2026-11-16)
+
+- release_impl 实施，release_review 独立复查，root 协调。修复进战斗时的对象释放报错。报告见 production/reports/addressables-ui-cache-release-20261116。
+- 最终代码通过独立复查，使用项目 Unity Roslyn 编译 Assembly-CSharp 为 0 错误。进战、返回及再次进战的 Console 检查待运行验收。
+
+## Current Task: 战斗死亡血迹 (2026-11-16)
+
+- root 生成及接入四张白色透明贴图，blood_impl 实现池化和生命周期，blood_review 独立复查。报告见 production/reports/battle-blood-stains-20261116。
+- 贴图、预制体与池化逻辑已接入。独立静态复查和 Unity Roslyn 编译通过，Play 模式画面与清理待确认。
+- 2026-11-17 回合清理调整。root 实施，blood_review 独立复查。血迹仅在 StartAttack 至 StopAttack 期间生成。
+
+## Current Task: 暂停退出结算外观 (2026-11-17)
+- root 实施单行样式条件修复，blood_review 独立复查。
+
+## Current Task: 选择宝石换肤 (2026-11-17)
+- gem_impl 实施，gem_review 独立复查，root 验证。
+- 已接入并独立静态复查通过。Unity 画面待验证，未重建发布 Addressables。
+
+## Current Task: 选择宝石稀有度底框
+- rarity_impl 实施，rarity_review 独立复查，root 核对原版分色和资源绑定。
+- 用户批准七档手绘色斑并接入，rarity_impl 实施，rarity_review 独立复查。
+
+## Current Task: 英雄卡兵种标识 (2026-11-18)
+- card_type_impl 实施，card_type_review 独立复查。
+- 已接入并独立复查，Roslyn 编译通过。Unity 实际显示待验证。
+
+## Current Task: 召唤技能卡兵种图标
+- skill_icon_impl 实施，skill_icon_review 独立复查。
+- 已接入并独立复查，Roslyn 编译通过。Unity 实际画面待验证。
+
+## Current Task: 胜利结算换肤
+- root 负责透明素材，win_impl 接入，win_review 独立复查。
+- 已接入，独立复查和 Roslyn 编译通过。实机待验证。
+
+## Current Task: 编辑器空格胜利
+- root 单文件实施，win_review 独立复查。
+- 已接入空格胜利，编译通过。需 Unity Play 模式验证。
+
+## Current Task: 解锁庆祝弹窗
+- root 负责横幅，unlock_impl 实施，unlock_review 独立复查。
+
+## Current Task: 首页段位九宫格进度条
+- rankbar_impl 实施，rankbar_review 独立复查。
+- 段位进度条已接入九宫格，静态复查和 Roslyn 编译通过。Unity 视觉待确认。
+
+## Current Task: 首页即将解锁可读性
+- unlock_notice_impl 实施，unlock_notice_review 独立复查。
+- 已完成卡面放大和动态名字；配置 15 个名称字形均覆盖，C# 编译通过。实际画面待确认。
+
+## Current Task: 战场城市背景
+- root 美术，city_impl 接入，city_review 独立复查。
+- 红蓝城市与蓝堡背面已接入，独立静态复查及 9:16 素材拼接验证通过。Unity 实际画面待确认。
+- 复修版四张分层贴图已接入，按实用卡牌配色及同源接缝拼接，Unity 待验证。
+
+## Current Task: 英雄详情卡牌
+- detail_card_impl 实施，detail_card_review 独立复查，编译通过。Unity 画面待验证。
+
+## Current Task: 感叹号提醒动画
+- pulse_impl 实施，pulse_review 独立复查。
+- 感叹号动画 5 处已接入，独立复查和 Roslyn 编译通过。Unity 视觉待确认。
+
+## Current Task: Android 本地构建工具
+- apk_impl 实施，apk_review 独立复查。编译、版本测试通过。完整调试构建受同项目编辑器占用阻断。
+
+## Current Task: GuideSystemUI 手绘换肤
+- guide_impl 实施，guide_review 独立复查。
+- GuideSystemUI 美术已接入，静态核对完毕，Unity 画面待验证。
+
+## Current Task: 战斗底栏引导回调
+- root 实施，guide_review 独立复查。
+
+## Current Task: UI prefab legacy asset audit (2026-11-19)
+- root: read-only dependency inventory and report; ui_asset_review: independent review. No Client modifications, Unity launch, build, or asset deletion. Report: production/reports/ui-legacy-assets-20261119.
+
+
+- UI legacy asset audit completed: 275 business prefabs, 76 UI/control roots; 16 depend on 25 historical GUI images, 27 depend on 46 RawAssets items. Full Assets GUID index and expanded 830-root scan complete; independent statistics/sample review PASS. No Client modifications or Unity execution. REPORT.md and VALIDATION_REPORT.md in production/reports/ui-legacy-assets-20261119.
+
+
+## Current Task: UI prefab placeholder cleanup (2026-11-19)
+- root coordination/validation; prefab_cleanup_impl implementation; prefab_cleanup_review independent review. Replace proven stale serialized UI placeholders with currently used assets; preserve genuine active legacy artwork and runtime dynamic state. No global resource deletion/migration. Reports: production/reports/ui-prefab-placeholder-cleanup-20261119.
+
+
+- UI prefab placeholder cleanup installed/frozen: 4 prefabs, 8 Image components, 10 finite serialized field changes. Stable Hero upgrade/lock art prebound; destroyed help and 5 disabled ornaments cleared. Independent four-file review and root protected-field verification PASS. Retained-reference dispositions, validation and retro complete. No C# changes/Unity startup/compile/build; live visuals and rebuilt Addressables verification remain open.
+
+
+## Current Task: Bake fixed runtime UI art into prefabs (2026-11-19)
+- User clarification: serialize current fixed artwork and remove redundant runtime substitution; do not clear old bindings as substitute. root coordination/compile; prefab_bake_hero Hero implementation; prefab_bake_other other UI and scoped restoration; prefab_bake_review independent review. Preserve dynamic/stateful art and shared shell restore. Reports: production/reports/ui-static-art-binding-20261119.
+
+
+- Fixed UI art binding installed/frozen: 5 files (2 C# +3 prefabs); card Upgrade/LockBox use prefab art, CollectionBackplate PageBack/material serialized, four duplicate constant loads removed. Prior 6 clearing edits and help enabled-state restored. Independent review/root coupling+hash+newline checks PASS. Unity Roslyn Player Assembly-CSharp exit0/errors0/warnings48; no Unity import/Play/build. Reports and retro complete; actual visual and rebuilt Addressables validation pending.
+
+
+## Current Task: Android Gradle repository/toolchain fix (2026-11-19)
+- root coordinates and isolates Gradle validation; gradle_fix_impl owns source templates; gradle_fix_review independent review. Remove obsolete repository/duplicate incompatible AGP configuration; use Unity bundled toolchain. No Unity launch/full Addressables rebuild or upload. Reports production/reports/android-gradle-repositories-20261119.
+
+
+- Android Gradle repository/toolchain fix installed/frozen: mainTemplate and launcherTemplate remove duplicate AGP8.5.1/JCenter declarations; inherit Unity root7.4.2 and centralized repositories. Independent review/root protected-template checks PASS. Isolated sanitized Gradle help+both module buildEnvironment tasks BUILD SUCCESSFUL (38s,exit0); no full Addressables/APK build/upload. Validation+retro recorded; actual complete build pending.
+
+
+## Current Task: Addressables size cleanup (2026-11-19)
+- root leader/baseline/build evidence; address_size_specialist asset specialist+implementation; address_size_review independent review; address_runtime_audit dynamic address/config usage audit. Reduce current Android content build by excluding proven unused resources, preserve runtime required assets and source originals. Reports production/reports/addressables-size-cleanup-20261119.
+
+
+- Addressables size cleanup installed/frozen: 6 unused Recovered archives IncludeInBuild0; UnitCards322->52, seven source config files, source assets retained. Independent seven-file review/root exact-diff+dynamic-key+bundle-closure checks PASS. Real old BuildLayout593.760MiB/1209bundles; projection158.641MiB/71bundles, reduction435.119MiB(73.28%), not new build measurement. Unity Roslyn0errors48warnings. Reports/retro complete; content rebuild/catalog/runtime gate NOT RUN.
+
+
+## Current Task: Remove unused Google Play Services metadata (2026-11-19)
+- root coordinates isolated resource-link validation; gms_manifest_impl owns one-line source manifest fix; gms_manifest_review independent review. User states Google Play Services not used. Remove version metadata only, preserve other SDK config/permissions. No full APK/Addressables build. Reports production/reports/android-gms-manifest-20261119.
+
+
+- Unused GMS version metadata removed (single source XML line, final SHA3fb92ccb). Independent byte/XML/permission preservation review and root verification PASS. Actual AAPT2 same16resource before(exit1 missinginteger)/after(exit0) control proves resource-link fix. No SDK added/full Gradle/APK/Addressables rebuild; StackOverflow separate/full-build confirmation pending. Reports/retro complete.
+
+
+## Current Task: Android game-isolated upload layout (2026-11-19)
+- root coordinates compile/path checks; upload_layout_impl implementation; upload_layout_review independent review. Future builds mirror Upload/Android/numberBattle/version to CDN /Android/numberBattle/version. Preserve existing0.0.9 URLs/files, versionlock and settings restoration. Reports production/reports/android-upload-layout-20261119.
+
+
+- Android upload layout installed/frozen: future release/Upload/Android/numberBattle/version mirrors CDN path; upload Upload contents to website root. Two source/doc files, independent review+path/hash checks PASS, Editor Roslyn0errors5warnings. Existing0.0.9 remains original URL; new tree/URL apply next successful build. README/validation/retro updated; no build/upload executed.
+
+
+## Current Task: Android startup crash and dormant SDK cleanup (2026-11-19)
+- root ADB log/equivalent native validation; startup_provider_fix implementation; startup_crash_audit independent APK DEX/component audit+review. Actual phone ClassNotFound FBContentProvider; user authorizes all dormant foreign SDK declarations together. Remove unsupported FB/Adjust manifest declarations, preserve required Unity/MultiDex/permissions. No full Unity build or phone install.
+
+
+- Startup crash cleanup installed/frozen: actual device FBContentProvider ClassNotFound beforeUnity; realAPK10components/8missing audited. User-authorized removal1FBprovider+6activities+4metadata+1Adjustreceiver from sourceManifest. Remaining2Unity/MultiDex classes present. Expanded independent review/root hash+permission+DEX/source checks/AAPT2link PASS. No newAPK build/install; oldphoneAPK unchanged, rebuild/launch verification pending. Reports/retro complete.
+
+
+## Current Task: Squad stars and combat migration (2026-11-19)
+- root owns config/affix and current-art star presentation, integration, and validation. stars owns fight placement and squad lifecycle. combat owns timing, assassin, hit feedback, and enemy selection. review owns independent review. Reference snapshot D:/NumberBattlewenzi at 347d07c5. Preserve current art and animation.
+- 2026-11-19 update: stars owns star-detail preview after completing transactional merge. combat owns reference final-star skill catalog/runtime and shared timed shield. root owns affix adaptation and integration. review remains independent.
+- 2026-11-20 update: stars completed scoped 30042 reinforcement; combat owns reference non-final unit skill migration. root owns Unity import and integration; review checks final lifecycle and exact trigger routing.
+- 2026-11-23: stars implements single-unit second tier and merge rules; review independently reviews; root owns frame-referenced hero art and integration.
+- combat owns generated sword frame integration into existing motion timing; stars completed code and offline validation; review independent.
+- Sword animation fidelity correction: combat owns exact full frame restoration and tier style; review verifies independently; root audits frame parity and documents validation.
+- Approved sword walk integration: `combat` binds the new 12-frame walk to both camps' 2★ and 3★ sword prefabs. `review` independently verifies runtime bindings and cadence. `root` coordinates delivery. Unity playtesting is reserved for the user.
+- New sword visuals on merge: `stars` traces merge prefab selection and asset loading, `combat` integrates both approved star-tier characters into their four prefabs, and `review` independently checks the merge and visual bindings. `root` coordinates delivery and evidence. Unity playtesting remains with the user.
+- Restore the six-member 2★ sword squad: `stars` owns sword-specific formation and per-unit stats, `combat` owns sprite size and foot anchor, and `review` checks both independently. Unity playtesting remains with the user.
+- Double 3★ sword sprite size: `combat` updates the approved sprites and exporters, `review` independently verifies size and anchoring, and `root` records validation. Unity playtesting remains with the user.
+- 2★ sword preview adjustment: `combat` owns the additional 30% scale and neutral base tint, `review` independently checks sizing and temporary effects, and `root` records validation.
+- All-roster star animation preview: `combat` exported the 26 units across both camps, `root` owns designs and HTML, and `review` independently checks roster, timing and frame closure. Preview-only work is in `production/reports/all-roster-star-animations`.
+
+- 2026-11-24 全兵种方向与动作自然度复修：按用户确认的新方向，combat 从原始 PNG 逐帧修饰二、三星，root 绑定 HTML 与原始锚点、帧序，review 独立检查。范围为全 26 角、双阵营及全部实际映射动作的本地预览。
+- 用户将本轮范围缩为剑士、枪兵、弓兵三个样例，供先行验收。
+- 三个样例已发布到原 HTML。独立复查 332 张高星 PNG 的尺寸和透明度一致，360 个原帧槽顺序与定位通过，待用户验收配色和播放观感。
+- 全兵种原帧升星：combat 负责批量生成与帧保护，stars 负责逐兵种二星、三星配色和材质配置，review 负责独立验收，root 负责全兵种 HTML、发布和综合核对。保持当前 Unity 项目资源的预览来源。
+- 回退实战二、三星替换造型：combat 恢复剑士红蓝四个预制体的默认原帧与材质，root 恢复剑士同阵营原色，stars 排查运行时，review 独立核对。合成及数值逻辑沿用当前版本。
+- BadNorthReusable 已删资源清理：combat 负责战斗和动画兼容分支，stars 负责 UI 预览调用，review 独立复查，root 负责序列化依赖扫描与编译。
+- 升星 Shader：stars 负责项目材质与红蓝高星预制体绑定，combat 核对纹理边界和动画材质，review 独立复查，root 核对全量引用并记录验收。
+
+- 二星 Poison 和三星 Outer Outline 已绑定红蓝高星 104 个预制体。全量地址与差异核对通过，待 Unity 实战验收。
+
+- 星级材质组合更新：stars 替换二星为粉紫 Outer Outline 并保留材质 GUID，review 复核红蓝绑定，root 核对前后预制体与三星材质。
+- 普通兵种恢复二星满编：combat 实施我方原编制与阵营隔离，review 复核招募、合成、数值及敌方路径，root 核对真实配置和离线编译。
+- 用户确认统一阿壮和其余 19 个我方普通兵种。六人满编、合成输出、双方容量与属性通过离线校验，编译零错误。
+- 高星描边流动辨识：stars 实作二档循环色带，review 独立核对采样与引用，root 验证实际像素与配置。
+- 布阵合并发光提示已接入。stars 负责判定，combat 负责临时材质，review 独立复核，root 编译与配置验证通过。二星保留粉紫流动描边。
+- 高星呼吸同步：combat 完成项目 Shader 变体，stars 调整常驻与合并材质，review 独立复核，root 验证不灭底光、颜色、资产引用。

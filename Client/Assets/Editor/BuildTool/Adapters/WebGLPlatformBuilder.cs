@@ -58,7 +58,17 @@ namespace BuildTool.Adapters
             }
 
             var options = context.IsDebug ? BuildOptions.Development : BuildOptions.None;
-            var report = BuildPipeline.BuildPlayer(scenePaths, context.PlayerOutputAbs, context.BuildTarget, options);
+            var previousTemplate = PlayerSettings.WebGL.template;
+            BuildReport report;
+            try
+            {
+                PlayerSettings.WebGL.template = "PROJECT:NumberBattlePortrait";
+                report = BuildPipeline.BuildPlayer(scenePaths, context.PlayerOutputAbs, context.BuildTarget, options);
+            }
+            finally
+            {
+                PlayerSettings.WebGL.template = previousTemplate;
+            }
             if (report.summary.result != BuildResult.Succeeded)
             {
                 context.Meta["platform.playerBuild.error"] =

@@ -79,6 +79,8 @@ public enum EAffixTriggerType
     /// 血量降到阈值以下时每次攻击刷新 modifier，治愈回阈值以上后 modifier 自然到期消失。
     /// </summary>
     OnSelfHpBelowInFight = 27,
+    OnAttackBurningTarget = 29,
+    OnTargetFullHp = 30,
 }
 
 public enum EAffixTargetCamp
@@ -153,4 +155,13 @@ public enum EAffixEffectType
     /// effectPara1: 增加量（千分比），如 500 = 暴击倍率 +0.5 倍（默认 2 倍变为 2.5 倍）。
     /// </summary>
     AddCriticalMultiple = 35,
+    HealMissingHpOnKill = 37,
+    HealMaxHpOnKill = 38,
+    AddHealingPercent = 39,
+    HealingShieldPercent = 40,
+    FirstHitDamagePercent = 41,
+    LostHpAttPercent = 42,
+    LostHpAttSpeedPercent = 43,
+    LivingCampDamageReductionAura = 44,
+    KillReinforcement = 45,
 }

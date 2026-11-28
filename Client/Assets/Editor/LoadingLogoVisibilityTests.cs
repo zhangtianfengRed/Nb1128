@@ -58,7 +58,7 @@ public sealed class LoadingLogoVisibilityTests
             .Select(match => match.Groups[1].Value).ToArray();
     }
 
-    [TestCase("wx5cefe41aeab223dc", "BgIcon (2)")]
+    [TestCase("wx5cefe41aeab223dc", "BgIcon My Little Legion")]
     [TestCase("wx4d6062397df765c0", "BgIcon Cuipi")]
     [TestCase("wx1e40d5c4672b1012", "BgIcon Bubu")]
     [TestCase("wxa0fa3d9adafd5eea", "BgIcon Xbgj")]

@@ -11,6 +11,52 @@ public class AffixMgr : BaseMgr<AffixMgr>, IMgr
 
     private Dictionary<int, AffixRef> affixRefs;
 
+    public float GetLivingCampDamageMultiplier(ERoleCamp camp)
+    {
+        if (this.runtime.currPhase != EAffixPhaseType.Battle || this.data == null)
+            return 1f;
+
+        var allies = camp == ERoleCamp.A ? this.data.livingsA : this.data.livingsB;
+        float reduction = 0f;
+        foreach (AffixRuntimeState entry in this.runtime.states)
+        {
+            AffixRef reference = entry.Ref;
+            if (entry.camp != camp || entry.scopeSoliderType <= 0 || reference == null
+                || reference.effectType != (int)EAffixEffectType.LivingCampDamageReductionAura)
+                continue;
+
+            foreach (BaseLiving ally in allies)
+            {
+                if (ally is Solider soldier && soldier.ItemData?.Ref?.soliderType == entry.scopeSoliderType
+                    && soldier.State != EFightRoleState.Die && soldier.LifeData.currHP > 0f)
+                {
+                    reduction = Mathf.Max(reduction, reference.effectPara1 / 1000f);
+                    break;
+                }
+            }
+        }
+        return 1f - Mathf.Clamp01(reduction);
+    }
+
+    public AffixRef GetScopedBattleAffix(BaseLiving owner, EAffixEffectType effect, EAffixTriggerType? trigger = null)
+    {
+        if (!(owner?.livingData is SoliderData soldier) || owner.State == EFightRoleState.Die)
+            return null;
+
+        AffixRef strongest = null;
+        foreach (AffixRuntimeState entry in this.runtime.states)
+        {
+            AffixRef reference = entry.Ref;
+            if (entry.camp == owner.Camp && entry.scopeSoliderType == soldier.Ref?.soliderType
+                && reference != null && reference.scope == (int)EAffixScope.Battle
+                && reference.effectType == (int)effect
+                && (!trigger.HasValue || reference.triggerType == (int)trigger.Value)
+                && (strongest == null || reference.effectPara1 > strongest.effectPara1))
+                strongest = reference;
+        }
+        return strongest;
+    }
+
     private readonly struct UnitAffixUnlockEntry
     {
         public readonly int MinLevel;
@@ -426,6 +472,13 @@ public class AffixMgr : BaseMgr<AffixMgr>, IMgr
         FightAffixEventContext ctx = this.BuildContext(EAffixEventType.BattlePhaseEnd);
         this.eventHub.Raise(ctx);
         this.runtime.currPhase = EAffixPhaseType.None;
+        for (int i = this.runtime.activeModifiers.Count - 1; i >= 0; i--)
+        {
+            AffixAppliedModifier modifier = this.runtime.activeModifiers[i];
+            if (modifier.effectType == EAffixEffectType.LostHpAttPercent
+                || modifier.effectType == EAffixEffectType.LostHpAttSpeedPercent)
+                this.RemoveModifier(modifier, true);
+        }
     }
 
     public void OnEndFight()
@@ -476,6 +529,13 @@ public class AffixMgr : BaseMgr<AffixMgr>, IMgr
         {
             return;
         }
+        if (hurtData.pendingFirstHitAffix != null)
+        {
+            if (hurtData.hurtVal > 0f)
+                hurtData.pendingFirstHitAffix.phaseMarks.Add(hurtData.pendingFirstHitKey);
+            hurtData.pendingFirstHitAffix = null;
+            hurtData.pendingFirstHitKey = null;
+        }
         FightAffixEventContext ctx = this.BuildContext(EAffixEventType.AfterAttack);
         ctx.source = attacker;
         ctx.attacker = attacker;
@@ -497,6 +557,42 @@ public class AffixMgr : BaseMgr<AffixMgr>, IMgr
         ctx.fromHpPct = fromHpPct;
         ctx.toHpPct = toHpPct;
         this.eventHub.Raise(ctx);
+        if (this.runtime.currPhase == EAffixPhaseType.Battle && unit.LifeData.maxHP > 0f)
+        {
+            float lost = 1f - Mathf.Clamp01(unit.LifeData.currHP / unit.LifeData.maxHP);
+            this.UpdateLostHpModifier(unit, EAffixEffectType.LostHpAttPercent, lost);
+            this.UpdateLostHpModifier(unit, EAffixEffectType.LostHpAttSpeedPercent, lost);
+        }
+    }
+
+    private void UpdateLostHpModifier(BaseLiving unit, EAffixEffectType effect, float lost)
+    {
+        AffixRef affix = this.GetScopedBattleAffix(unit, effect);
+        if (affix == null)
+            return;
+
+        float value = lost * affix.effectPara1 / 1000f;
+        var modifiers = this.GetModifiersForUnit(unit.id);
+        var previous = modifiers?.Find(modifier => modifier.effectType == effect);
+        if (previous != null)
+        {
+            if (Mathf.Approximately(previous.value1, value))
+                return;
+            this.RemoveModifier(previous, true);
+        }
+
+        if (value <= 0f || unit.LifeData.currHP <= 0f)
+            return;
+        var updated = new AffixAppliedModifier
+        {
+            affixId = affix.id,
+            effectType = effect,
+            target = unit,
+            value1 = value,
+            expireAt = -1f
+        };
+        this.ApplyModifierNow(updated);
+        this.AddModifier(updated);
     }
 
     public void OnUnitDead(BaseLiving dead, BaseLiving killer)
@@ -672,7 +768,9 @@ public class AffixMgr : BaseMgr<AffixMgr>, IMgr
                 {
                     continue;
                 }
-                if (!this.TryConsumeUniqueMark(state, uniqueKey))
+                bool firstHit = state.Ref.effectType == (int)EAffixEffectType.FirstHitDamagePercent
+                    && !string.IsNullOrEmpty(uniqueKey);
+                if (firstHit ? state.phaseMarks.Contains(uniqueKey) : !this.TryConsumeUniqueMark(state, uniqueKey))
                 {
                     continue;
                 }
@@ -693,6 +791,11 @@ public class AffixMgr : BaseMgr<AffixMgr>, IMgr
                         continue;
                     }
 
+                    if (firstHit)
+                    {
+                        ctx.hurtData.pendingFirstHitAffix = state;
+                        ctx.hurtData.pendingFirstHitKey = uniqueKey;
+                    }
                     state.triggerCountMatch++;
                     state.triggerCountPhase++;
                 }
@@ -1556,6 +1659,7 @@ public class AffixMgr : BaseMgr<AffixMgr>, IMgr
         switch (mod.effectType)
         {
             case EAffixEffectType.AddAttPercent:
+            case EAffixEffectType.LostHpAttPercent:
                 {
                     int baseAttForCalc = target.livingData.baseAtt > 0 ? target.livingData.baseAtt : target.livingData.att;
                     mod.appliedIntDelta = Mathf.RoundToInt(baseAttForCalc * mod.value1);
@@ -1591,6 +1695,7 @@ public class AffixMgr : BaseMgr<AffixMgr>, IMgr
                 }
                 break;
             case EAffixEffectType.AddAttSpeedPercent:
+            case EAffixEffectType.LostHpAttSpeedPercent:
                 mod.appliedFloatDelta = mod.value1;
                 target.livingData.OnChangeAttSpeedPer(mod.appliedFloatDelta);
                 target.OnChangeAttSpeed();
@@ -1626,6 +1731,7 @@ public class AffixMgr : BaseMgr<AffixMgr>, IMgr
         switch (mod.effectType)
         {
             case EAffixEffectType.AddAttPercent:
+            case EAffixEffectType.LostHpAttPercent:
                 {
                     float oldVal = target.livingData.att;
                     target.livingData.att -= mod.appliedIntDelta;
@@ -1657,6 +1763,7 @@ public class AffixMgr : BaseMgr<AffixMgr>, IMgr
                 }
                 break;
             case EAffixEffectType.AddAttSpeedPercent:
+            case EAffixEffectType.LostHpAttSpeedPercent:
                 target.livingData.OnChangeAttSpeedPer(-mod.appliedFloatDelta);
                 target.OnChangeAttSpeed();
                 break;
@@ -1994,6 +2101,20 @@ public class AffixMgr : BaseMgr<AffixMgr>, IMgr
             return;
         }
         state.lastAttackSerialByAttacker[ctx.attacker.id] = attackSerial;
+
+        if (state.Ref.effectPara2 == 1)
+        {
+            if (ctx.attacker.livingData is SoliderData soldier && soldier.Ref != null
+                && soldier.Ref.bulletType == (int)EBulletType.ParabolaPao)
+            {
+                BulletData projectile = BulletMgr.Instance.GetBulletData(soldier.Ref, ctx.attacker, ctx.target);
+                projectile.attackSerial = attackSerial;
+                projectile.isSecondary = true;
+                BulletMgr.Instance.OnAddBullet(projectile);
+                this.NoteAffixConsequentialOutcome(1);
+            }
+            return;
+        }
 
         int hitTimes = Mathf.Max(1, times);
         for (int i = 0; i < hitTimes; i++)

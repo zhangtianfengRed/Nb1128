@@ -100,7 +100,7 @@ public class BaseCollisionalMgr
         frameNum++;
 
         // this.OnCheckSpeed(delta);
-        this.OnCheckStates();
+        this.OnCheckStates(delta);
         this.OnCheckTargets();
         if (frameNum % 5 == 0)
         {
@@ -179,16 +179,16 @@ public class BaseCollisionalMgr
     /// <summary>
     /// 
     /// </summary>
-    private void OnCheckStates()
+    private void OnCheckStates(float delta)
     {
-        this.OnCheckState(this.livingsA, this.awitlivingsA, this.movelivingsA, this.attlivingsA, this.attWaitlivingsA);
-        this.OnCheckState(this.livingsB, this.awitlivingsB, this.movelivingsB, this.attlivingsB, this.attWaitlivingsB);
+        this.OnCheckState(this.livingsA, this.awitlivingsA, this.movelivingsA, this.attlivingsA, this.attWaitlivingsA, this.livingsB, delta);
+        this.OnCheckState(this.livingsB, this.awitlivingsB, this.movelivingsB, this.attlivingsB, this.attWaitlivingsB, this.livingsA, delta);
         // this.OnCheckState(this.awitlivingsA, this.movelivingsA, this.attlivingsA, this.livingsA);
     }
     /**
     *	检测状态
     */
-    private void OnCheckState(List<BaseLiving> livings, List<BaseLiving> awitlivings, List<BaseLiving> movelivings, List<BaseLiving> attlivings, List<BaseLiving> attWaitlivings)
+    private void OnCheckState(List<BaseLiving> livings, List<BaseLiving> awitlivings, List<BaseLiving> movelivings, List<BaseLiving> attlivings, List<BaseLiving> attWaitlivings, List<BaseLiving> enemies, float delta)
     {
         awitlivings.Clear();
         movelivings.Clear();
@@ -198,6 +198,8 @@ public class BaseCollisionalMgr
         for (int i = 0; i < len; i++)
         {
             BaseLiving element = livings[i];
+            if (element is Solider soldier && soldier.TickShadowOpening(delta, enemies)) continue;
+            if (FightMgr.Instance.finalStarSkills.IsCasting(element)) continue;
             switch (element.State)
             {
                 // case EFightRoleState.Idle:
@@ -228,6 +230,11 @@ public class BaseCollisionalMgr
                         FightMgr.Instance.affixMgr.OnUnitDead(element, element.LastDamageSource);
                     }
                     livings.Remove(element);
+                    if (data.isStart && element && (element is BaseMonster || element is BaseHero))
+                    {
+                        var stains = element.GetComponentInParent<FightBloodStains>();
+                        if (stains) stains.ShowAt(element.transform.position);
+                    }
                     // aRoles.splice(index, 1);
                     element.OnDie();
                     len--;
@@ -272,7 +279,7 @@ public class BaseCollisionalMgr
             // {
             //     continue;
             // }
-            if (a.Target == null || a.Target.State == EFightRoleState.Die)
+            if (a.Target == null || a.Target.State == EFightRoleState.Die || !a.Target.IsCanBeAtt())
             {
                 this.OnFindTarget(a, listB);
             }
@@ -301,7 +308,7 @@ public class BaseCollisionalMgr
             {
                 continue;
             }
-            if (a.Target.livingData.livingType != ELivingType.Camp)
+            if (a.Target.IsCanBeAtt() && a.Target.livingData.livingType != ELivingType.Camp)
             {
                 continue;
             }

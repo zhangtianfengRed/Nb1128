@@ -2,7 +2,6 @@
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 /// <summary>
@@ -19,6 +18,7 @@ public class MainUnlockSolider : BaseUI
     private Button upBtn;
     private GameObject roleObj;
     private SoliderRef currRef;
+    private int roleLoadToken;
     public override void Init()
     {
         base.Init();
@@ -64,42 +64,28 @@ public class MainUnlockSolider : BaseUI
     /// <summary>
     /// 
     /// </summary>
-    private void InitRole(SoliderRef soliderRef)
+    private async void InitRole(SoliderRef soliderRef)
     {
-        this.RemoveRole();
-        // if (this.roleObj != null)
-        // {
-        //     return;
-        // }
-        string url = soliderRef.link;
-        GameObject obj = UIMgr.Instance.AddPrefab(url, this.box.Find("RoleBox").gameObject);
-        // obj.transform.localScale = Vector3.one * 100;
-        obj.transform.localScale *= 300;
-
-        bool badNorth = BadNorthUIPreview.PrepareWorldPreview(obj);
-        if (badNorth) obj.transform.localScale = new Vector3(obj.transform.localScale.x, obj.transform.localScale.y, obj.transform.localScale.x);
-        obj.transform.localPosition = new Vector3(0, 0, 1000);
-        obj.AddComponent<SortingGroup>().sortingOrder = 10;
-
-        FunctionUtils.SetLayerContainsChildren(obj.transform, FightEnum.UI);
-        // Transform spear = obj.transform.Find("body/Ani/GreenGoblin_Body/WeaponSocket/spear");
-        // if (spear != null)
-        //     spear.transform.localPosition = Vector3.zero;
-        // SpriteRenderer[] sprites = obj.GetComponentsInChildren<SpriteRenderer>();
-        // foreach (var item in sprites)
-        // {
-        //     item.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
-        // }
-        this.roleObj = obj;
-        this.box.transform.Find("desTxt").GetComponent<TextMeshProUGUI>().text = "解锁了 " + soliderRef.name;
-
-        this.currRef = soliderRef;
+        RemoveRole();
+        currRef = soliderRef;
+        box.Find("desTxt").GetComponent<TextMeshProUGUI>().text = "解锁了 " + soliderRef.name;
+        int token = roleLoadToken;
+        bool IsCurrent() => this != null && token == roleLoadToken && gameObject.activeInHierarchy;
+        GameObject image = await RecoveredRoleImage.CreateAsync(box.Find("RoleBox"), soliderRef.soliderType,
+            soliderRef.level, new Vector2(360f, 360f), Vector2.zero, false, IsCurrent);
+        if (!IsCurrent())
+        {
+            if (image != null) Destroy(image);
+            return;
+        }
+        roleObj = image;
     }
     /// <summary>
     /// 
     /// </summary>
     private void RemoveRole()
     {
+        roleLoadToken++;
         if (this.roleObj != null)
         {
             GameObject.Destroy(this.roleObj);

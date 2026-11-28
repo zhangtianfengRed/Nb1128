@@ -99,6 +99,9 @@ public class BaseIconBullet : BaseBullet
     protected virtual void OnHurt(BaseLiving target, HurtData val)
     {
         val.sourceLiving = this.data.fromTarget;
+        val.attackSerial = this.data.attackSerial;
+        val.isSecondary |= this.data.isSecondary;
+        val.isBasicAttack = this.data.isBasicAttack && target == this.data.target && !val.isSecondary;
         this.data.fromTarget.DealDamageTo(target, val);
         // foreach (var item in this.Data.skillAttribute.buffDatas.Values)
         // {

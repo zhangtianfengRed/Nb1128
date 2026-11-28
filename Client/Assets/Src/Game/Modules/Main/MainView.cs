@@ -14,6 +14,7 @@ public class MainView : BaseView
     private MainViewLeft left;
     private MainViewTop top;
     private MainViewMiddle middle;
+    private MainMgr tabEventOwner;
     private Button shopNavBtn; // 主界面导航菜单上的 Button_01（兼容入口）
     private GameObject shopNavLockGo; // Button_01 下的 lock 节点（用于未解锁提示）
     private GameObject shopNavRedGo; // 商城红点（仅在解锁且有免费可领/可买时显示）
@@ -57,7 +58,9 @@ public class MainView : BaseView
     {
         base.Show();
 
-        MainMgr.Instance.ChangeTab += this.OnChangeTab;
+        this.UnbindTabEvents();
+        this.tabEventOwner = MainMgr.Instance;
+        this.tabEventOwner.ChangeTab += this.OnChangeTab;
         this.BindShopNavButtonEvents(true);
         this.RefreshShopNavUnlock();
         this.BindShopRedEvents(true);
@@ -76,9 +79,7 @@ public class MainView : BaseView
     {
         base.Hide();
 
-        MainMgr.Instance.ChangeTab -= this.OnChangeTab;
-        this.BindShopNavButtonEvents(false);
-        this.BindShopRedEvents(false);
+        this.ReleasePresentationCallbacks();
 
         this.bottom.Hide();
         this.right.Hide();
@@ -86,11 +87,51 @@ public class MainView : BaseView
         this.top.Hide();
         this.middle.Hide();
     }
+
+    private void UnbindTabEvents()
+    {
+        if (this.tabEventOwner == null) return;
+        this.tabEventOwner.ChangeTab -= this.OnChangeTab;
+        this.tabEventOwner = null;
+    }
+
+    private void ReleasePresentationCallbacks()
+    {
+        this.UnbindTabEvents();
+        this.BindShopNavButtonEvents(false);
+        this.BindShopRedEvents(false);
+        if (this.middle != null) this.middle.CancelPendingSwitch();
+        if (this.bottom != null) this.bottom.ReleaseCallbacks();
+        if (this.top != null) this.top.ReleaseCallbacks();
+    }
+
+    private void OnDisable()
+    {
+        this.ReleasePresentationCallbacks();
+    }
+
+    private void OnDestroy()
+    {
+        this.ReleasePresentationCallbacks();
+    }
+
+    public override void Dispose()
+    {
+        // Destroy is deferred: release singleton delegates before another panel can Show.
+        this.ReleasePresentationCallbacks();
+        base.Dispose();
+    }
     /// <summary>
     /// 
     /// </summary>
     private void OnChangeTab(Button button)
     {
+        // A multicast dispatch may already have captured this delegate before teardown.
+        // Check the subscription lifetime as well as Unity's deferred-destruction state.
+        if (this == null || this.tabEventOwner == null || !this.isActiveAndEnabled)
+        {
+            return;
+        }
         // 优化：当目标 Tab 需要异步加载时，不要提前隐藏主界面信息层。
         // 由 middle 在“真正切换完成”后回调通知我们更新显隐。
         EMainTab tab = this.GetTargetTab(button);
@@ -139,11 +180,11 @@ public class MainView : BaseView
         bool wantLeft = true;
         bool wantRight = true;
         // “添加到桌面”入口位于 right 下，但只允许在关卡主界面显示。
-        bool wantDesktopShortcut = tab == EMainTab.Fight;
+        bool wantDesktopShortcut = false;
 
         if (tab == EMainTab.Store)
         {
-            wantTop = false;
+            wantTop = true;
             wantLeft = false;
             wantRight = false;
         }

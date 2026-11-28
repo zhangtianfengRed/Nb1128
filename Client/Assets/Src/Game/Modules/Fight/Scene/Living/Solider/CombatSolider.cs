@@ -89,6 +89,7 @@ public class CombatSolider : Solider
                 val.hurtVal *= per;
                 // 标记：溅射属于同一次普攻动作，不应额外计数
                 val.isBasicAttack = true;
+                val.isSplash = true;
                 val.attackSerial = this.AttackSerial;
                 this.OnHurt(target, val);
                 // val.sourceLiving = this;

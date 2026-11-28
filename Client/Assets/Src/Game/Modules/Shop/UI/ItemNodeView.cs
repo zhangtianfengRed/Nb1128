@@ -72,7 +72,9 @@ public class ItemNodeView : MonoBehaviour
             itemRef = PropMgr.Instance.GetItemRef(itemId);
         }
 
-        if (this.iconImage != null)
+        ShopFragmentPortrait portrait = this.GetComponent<ShopFragmentPortrait>();
+        bool hasShopPortrait = portrait != null && portrait.Apply(itemId);
+        if (this.iconImage != null && !hasShopPortrait)
         {
             string iconKey = itemRef != null && !string.IsNullOrEmpty(itemRef.icon) ? itemRef.icon : string.Empty;
             SpriteLoader.SetSpriteAsync(this.iconImage, iconKey, toggleEnabled: true);

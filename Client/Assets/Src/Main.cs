@@ -68,15 +68,21 @@ public class Main : MonoBehaviour
         // 场景切换后，SceneManager需要时间完成UnloadUnusedAssets
         // 如果此时调用WaitForCompletion会阻塞主线程，导致死锁
         // 等待0.1秒确保SceneManager完成场景卸载和资源清理
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForSecondsRealtime(0.1f);
         
         //  检车资源更新与热更
         //   end
         GameApp.Instance.Init();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        Debug.Log("[Startup] GameApp initialization complete.");
+#endif
         // end
 
         // WebSocket 连接 + 平台登录（失败仅打日志，不阻塞后续进主界面）
         yield return LoginService.Instance.LoginCoroutine();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        Debug.Log("[Startup] Login coroutine complete; scheduling Main entry.");
+#endif
 
         // 先进入游戏（尽快显示主界面），避免“商城预热/下载”阻塞 MainUI 展示
         StartCoroutine(EnterGame());
@@ -141,7 +147,9 @@ public class Main : MonoBehaviour
     /// </summary>
     IEnumerator EnterGame()
     {
-        yield return new WaitForEndOfFrame();
+        // Startup must advance even when the Editor is showing the Scene tab.
+        // WaitForEndOfFrame depends on Game-view rendering in the Editor.
+        yield return null;
 
         // Loading -> Main 过渡兜底：
         // 如果主界面还未创建/显示，先显示全屏加载覆盖，避免出现“黑一下/空一下”的感觉。
@@ -166,12 +174,19 @@ public class Main : MonoBehaviour
             {
                 const float TIMEOUT = 8f;
                 float t0 = Time.realtimeSinceStartup;
+                bool mainReady = false;
                 while (Time.realtimeSinceStartup - t0 < TIMEOUT)
                 {
-                    bool ok = false;
-                    try { ok = PanelMgr.Instance != null && PanelMgr.Instance.HasPanel(PanelId.Main); } catch { ok = false; }
-                    if (ok) break;
+                    try { mainReady = PanelMgr.Instance != null && PanelMgr.Instance.HasPanel(PanelId.Main); } catch { mainReady = false; }
+                    if (mainReady) break;
                     yield return null;
+                }
+                if (!mainReady)
+                {
+                    Debug.LogWarning($"[Startup] Main panel has not opened after {TIMEOUT}s; " +
+                        $"sdkLaunchOptionsReady={DouyinSDKMgr.Instance.IsFeedLaunchOptionsReady}, " +
+                        $"feedLaunch={DouyinSDKMgr.Instance.IsFeedDirectPlayLaunch}. " +
+                        "Startup is still pending; inspect the preceding [Startup] stage logs.");
                 }
             }
         }

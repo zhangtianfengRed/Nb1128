@@ -12,6 +12,12 @@ public class BasePanel
     public bool IsShow { get => isShow; set => isShow = value; }
     public BaseView View { get => view; set => view = value; }
 
+    // A managed panel can outlive its Unity objects across scene/Editor Play
+    // lifetimes. An unassigned presentation (e.g. a scene-only panel) is valid.
+    public bool HasDestroyedPresentation =>
+        (!object.ReferenceEquals(this.view, null) && !this.view) ||
+        (!object.ReferenceEquals(this.scene, null) && !this.scene);
+
     protected GameObject sceneObj;
     protected GameObject uiObj;
     // protected GameObject bgObj;

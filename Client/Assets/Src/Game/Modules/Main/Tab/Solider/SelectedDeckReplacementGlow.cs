@@ -37,6 +37,435 @@ public sealed class SelectedDeckReplacementGlow : MonoBehaviour
         new Vector2(0.46f, 0.98f)
     };
 
+    // Sampled from the imported APK card alpha, clockwise from the top.
+    private static readonly Vector2[] KingsLeagueRarePath =
+    {
+        new Vector2(0.500000f, 1.001211f),
+        new Vector2(0.575231f, 1.001207f),
+        new Vector2(0.651897f, 1.001079f),
+        new Vector2(0.731639f, 1.001061f),
+        new Vector2(0.809959f, 0.991021f),
+        new Vector2(0.879640f, 0.966052f),
+        new Vector2(0.946404f, 0.938384f),
+        new Vector2(1.001545f, 0.901011f),
+        new Vector2(1.001628f, 0.829156f),
+        new Vector2(1.001316f, 0.769963f),
+        new Vector2(1.001643f, 0.719941f),
+        new Vector2(1.001166f, 0.675775f),
+        new Vector2(1.001145f, 0.636209f),
+        new Vector2(1.001423f, 0.599807f),
+        new Vector2(1.001250f, 0.565424f),
+        new Vector2(1.001265f, 0.532395f),
+        new Vector2(1.000923f, 0.500000f),
+        new Vector2(1.001265f, 0.467605f),
+        new Vector2(1.001250f, 0.434576f),
+        new Vector2(1.001423f, 0.400193f),
+        new Vector2(1.001145f, 0.363791f),
+        new Vector2(1.001166f, 0.324225f),
+        new Vector2(1.001643f, 0.280059f),
+        new Vector2(1.001316f, 0.230037f),
+        new Vector2(1.001628f, 0.170844f),
+        new Vector2(1.001545f, 0.098989f),
+        new Vector2(0.960754f, 0.047523f),
+        new Vector2(0.876596f, 0.037685f),
+        new Vector2(0.797956f, 0.027994f),
+        new Vector2(0.721463f, 0.020951f),
+        new Vector2(0.648117f, 0.011388f),
+        new Vector2(0.574779f, 0.001805f),
+        new Vector2(0.500000f, -0.000605f),
+        new Vector2(0.425221f, 0.001805f),
+        new Vector2(0.351883f, 0.011388f),
+        new Vector2(0.278537f, 0.020951f),
+        new Vector2(0.202044f, 0.027994f),
+        new Vector2(0.123404f, 0.037685f),
+        new Vector2(0.039246f, 0.047523f),
+        new Vector2(-0.001545f, 0.098989f),
+        new Vector2(-0.001628f, 0.170844f),
+        new Vector2(-0.001316f, 0.230037f),
+        new Vector2(-0.001643f, 0.280059f),
+        new Vector2(-0.001166f, 0.324225f),
+        new Vector2(-0.001145f, 0.363791f),
+        new Vector2(-0.001423f, 0.400193f),
+        new Vector2(-0.001250f, 0.434576f),
+        new Vector2(-0.001265f, 0.467605f),
+        new Vector2(-0.001845f, 0.500000f),
+        new Vector2(-0.001265f, 0.532395f),
+        new Vector2(-0.001250f, 0.565424f),
+        new Vector2(-0.001423f, 0.599807f),
+        new Vector2(-0.001145f, 0.636209f),
+        new Vector2(-0.001166f, 0.675775f),
+        new Vector2(-0.001643f, 0.719941f),
+        new Vector2(-0.001316f, 0.769963f),
+        new Vector2(-0.001628f, 0.829156f),
+        new Vector2(-0.001545f, 0.901011f),
+        new Vector2(0.054109f, 0.937880f),
+        new Vector2(0.121665f, 0.964450f),
+        new Vector2(0.190041f, 0.991021f),
+        new Vector2(0.268361f, 1.001061f),
+        new Vector2(0.348103f, 1.001079f),
+        new Vector2(0.424769f, 1.001207f),
+    };
+
+    // Sampled from the imported APK card alpha, clockwise from the top.
+    private static readonly Vector2[] KingsLeagueEpicPath =
+    {
+        new Vector2(0.500000f, 1.001211f),
+        new Vector2(0.575231f, 1.001207f),
+        new Vector2(0.651897f, 1.001079f),
+        new Vector2(0.731639f, 1.001061f),
+        new Vector2(0.816314f, 1.001087f),
+        new Vector2(0.880509f, 0.967119f),
+        new Vector2(0.942304f, 0.934357f),
+        new Vector2(1.001545f, 0.901011f),
+        new Vector2(1.001628f, 0.829156f),
+        new Vector2(1.001316f, 0.769963f),
+        new Vector2(1.001643f, 0.719941f),
+        new Vector2(1.001166f, 0.675775f),
+        new Vector2(1.001145f, 0.636209f),
+        new Vector2(1.001423f, 0.599807f),
+        new Vector2(1.001250f, 0.565424f),
+        new Vector2(1.001265f, 0.532395f),
+        new Vector2(1.000923f, 0.500000f),
+        new Vector2(1.001265f, 0.467605f),
+        new Vector2(1.001250f, 0.434576f),
+        new Vector2(1.001423f, 0.400193f),
+        new Vector2(1.001145f, 0.363791f),
+        new Vector2(1.001166f, 0.324225f),
+        new Vector2(1.001643f, 0.280059f),
+        new Vector2(1.001316f, 0.230037f),
+        new Vector2(1.001628f, 0.170844f),
+        new Vector2(1.001545f, 0.098989f),
+        new Vector2(0.960754f, 0.047523f),
+        new Vector2(0.876596f, 0.037685f),
+        new Vector2(0.797956f, 0.027994f),
+        new Vector2(0.721463f, 0.020951f),
+        new Vector2(0.648117f, 0.011388f),
+        new Vector2(0.574779f, 0.001805f),
+        new Vector2(0.500000f, -0.000605f),
+        new Vector2(0.425221f, 0.001805f),
+        new Vector2(0.351883f, 0.011388f),
+        new Vector2(0.278537f, 0.020951f),
+        new Vector2(0.202044f, 0.027994f),
+        new Vector2(0.123404f, 0.037685f),
+        new Vector2(0.039246f, 0.047523f),
+        new Vector2(-0.001545f, 0.098989f),
+        new Vector2(-0.001628f, 0.170844f),
+        new Vector2(-0.001316f, 0.230037f),
+        new Vector2(-0.001643f, 0.280059f),
+        new Vector2(-0.001166f, 0.324225f),
+        new Vector2(-0.001145f, 0.363791f),
+        new Vector2(-0.001423f, 0.400193f),
+        new Vector2(-0.001250f, 0.434576f),
+        new Vector2(-0.001265f, 0.467605f),
+        new Vector2(-0.001845f, 0.500000f),
+        new Vector2(-0.001265f, 0.532395f),
+        new Vector2(-0.001250f, 0.565424f),
+        new Vector2(-0.001423f, 0.599807f),
+        new Vector2(-0.001145f, 0.636209f),
+        new Vector2(-0.001166f, 0.675775f),
+        new Vector2(-0.001643f, 0.719941f),
+        new Vector2(-0.001316f, 0.769963f),
+        new Vector2(-0.001628f, 0.829156f),
+        new Vector2(-0.001545f, 0.901011f),
+        new Vector2(0.056671f, 0.935364f),
+        new Vector2(0.119491f, 0.967119f),
+        new Vector2(0.183686f, 1.001087f),
+        new Vector2(0.268361f, 1.001061f),
+        new Vector2(0.348103f, 1.001079f),
+        new Vector2(0.424769f, 1.001207f),
+    };
+
+    // Sampled from generated sprite alpha>=32; no legacy contour.
+    private static readonly Vector2[] GeneratedNormalPath =
+    {
+        new Vector2(0.500000f, 0.998184f),
+        new Vector2(0.574779f, 0.998195f),
+        new Vector2(0.651177f, 0.998704f),
+        new Vector2(0.730567f, 0.998744f),
+        new Vector2(0.814549f, 0.998291f),
+        new Vector2(0.906167f, 0.998617f),
+        new Vector2(0.983305f, 0.974622f),
+        new Vector2(1.001545f, 0.901011f),
+        new Vector2(1.001628f, 0.829156f),
+        new Vector2(1.001316f, 0.769963f),
+        new Vector2(1.001643f, 0.719941f),
+        new Vector2(1.001166f, 0.675775f),
+        new Vector2(1.001145f, 0.636209f),
+        new Vector2(1.001423f, 0.599807f),
+        new Vector2(1.001250f, 0.565424f),
+        new Vector2(1.001265f, 0.532395f),
+        new Vector2(1.000923f, 0.500000f),
+        new Vector2(1.001265f, 0.467605f),
+        new Vector2(1.001250f, 0.434576f),
+        new Vector2(1.001423f, 0.400193f),
+        new Vector2(1.001145f, 0.363791f),
+        new Vector2(1.001166f, 0.324225f),
+        new Vector2(1.001643f, 0.280059f),
+        new Vector2(1.001316f, 0.230037f),
+        new Vector2(1.001628f, 0.170844f),
+        new Vector2(1.001545f, 0.098989f),
+        new Vector2(0.985355f, 0.023365f),
+        new Vector2(0.907906f, -0.000752f),
+        new Vector2(0.816314f, -0.001087f),
+        new Vector2(0.731639f, -0.001061f),
+        new Vector2(0.651897f, -0.001079f),
+        new Vector2(0.575231f, -0.001207f),
+        new Vector2(0.500000f, -0.000605f),
+        new Vector2(0.424769f, -0.001207f),
+        new Vector2(0.348103f, -0.001079f),
+        new Vector2(0.268361f, -0.001061f),
+        new Vector2(0.183686f, -0.001087f),
+        new Vector2(0.092094f, -0.000752f),
+        new Vector2(0.014645f, 0.023365f),
+        new Vector2(-0.001545f, 0.098989f),
+        new Vector2(-0.001628f, 0.170844f),
+        new Vector2(-0.001316f, 0.230037f),
+        new Vector2(-0.001643f, 0.280059f),
+        new Vector2(-0.001166f, 0.324225f),
+        new Vector2(-0.001145f, 0.363791f),
+        new Vector2(-0.001423f, 0.400193f),
+        new Vector2(-0.001250f, 0.434576f),
+        new Vector2(-0.001265f, 0.467605f),
+        new Vector2(-0.001845f, 0.500000f),
+        new Vector2(-0.001265f, 0.532395f),
+        new Vector2(-0.001250f, 0.565424f),
+        new Vector2(-0.001423f, 0.599807f),
+        new Vector2(-0.001145f, 0.636209f),
+        new Vector2(-0.001166f, 0.675775f),
+        new Vector2(-0.001643f, 0.719941f),
+        new Vector2(-0.001316f, 0.769963f),
+        new Vector2(-0.001628f, 0.829156f),
+        new Vector2(-0.001545f, 0.901011f),
+        new Vector2(0.016695f, 0.974622f),
+        new Vector2(0.093833f, 0.998617f),
+        new Vector2(0.185451f, 0.998291f),
+        new Vector2(0.269433f, 0.998744f),
+        new Vector2(0.348823f, 0.998704f),
+        new Vector2(0.425221f, 0.998195f),
+    };
+
+    // Sampled from generated sprite alpha>=32; no legacy contour.
+    private static readonly Vector2[] GeneratedHeroPath =
+    {
+        new Vector2(0.500000f, 1.001211f),
+        new Vector2(0.575231f, 1.001207f),
+        new Vector2(0.651897f, 1.001079f),
+        new Vector2(0.731639f, 1.001061f),
+        new Vector2(0.816314f, 1.001087f),
+        new Vector2(0.907906f, 1.000752f),
+        new Vector2(0.980743f, 0.972106f),
+        new Vector2(0.993937f, 0.894928f),
+        new Vector2(0.994453f, 0.824447f),
+        new Vector2(0.994185f, 0.766123f),
+        new Vector2(0.993973f, 0.716578f),
+        new Vector2(0.993843f, 0.673207f),
+        new Vector2(0.994327f, 0.634356f),
+        new Vector2(0.994360f, 0.598402f),
+        new Vector2(0.994012f, 0.564479f),
+        new Vector2(0.993920f, 0.531921f),
+        new Vector2(0.993542f, 0.500000f),
+        new Vector2(0.993920f, 0.468079f),
+        new Vector2(0.994012f, 0.435521f),
+        new Vector2(0.994360f, 0.401598f),
+        new Vector2(0.994327f, 0.365644f),
+        new Vector2(0.993843f, 0.326793f),
+        new Vector2(0.993973f, 0.283422f),
+        new Vector2(0.994185f, 0.233877f),
+        new Vector2(0.994453f, 0.175553f),
+        new Vector2(0.993937f, 0.105072f),
+        new Vector2(0.980743f, 0.027894f),
+        new Vector2(0.907906f, -0.000752f),
+        new Vector2(0.816314f, -0.001087f),
+        new Vector2(0.731639f, -0.001061f),
+        new Vector2(0.651897f, -0.001079f),
+        new Vector2(0.575231f, -0.001207f),
+        new Vector2(0.500000f, -0.000605f),
+        new Vector2(0.424769f, -0.001207f),
+        new Vector2(0.348103f, -0.001079f),
+        new Vector2(0.268361f, -0.001061f),
+        new Vector2(0.183686f, -0.001087f),
+        new Vector2(0.092094f, -0.000752f),
+        new Vector2(0.017207f, 0.025881f),
+        new Vector2(0.006063f, 0.105072f),
+        new Vector2(0.005547f, 0.175553f),
+        new Vector2(0.005815f, 0.233877f),
+        new Vector2(0.006027f, 0.283422f),
+        new Vector2(0.006157f, 0.326793f),
+        new Vector2(0.005673f, 0.365644f),
+        new Vector2(0.005640f, 0.401598f),
+        new Vector2(0.005988f, 0.435521f),
+        new Vector2(0.006080f, 0.468079f),
+        new Vector2(0.005535f, 0.500000f),
+        new Vector2(0.006080f, 0.531921f),
+        new Vector2(0.005988f, 0.564479f),
+        new Vector2(0.005640f, 0.598402f),
+        new Vector2(0.005673f, 0.634356f),
+        new Vector2(0.006157f, 0.673207f),
+        new Vector2(0.006027f, 0.716578f),
+        new Vector2(0.005815f, 0.766123f),
+        new Vector2(0.005547f, 0.824447f),
+        new Vector2(0.006063f, 0.894928f),
+        new Vector2(0.017207f, 0.974119f),
+        new Vector2(0.092094f, 1.000752f),
+        new Vector2(0.183686f, 1.001087f),
+        new Vector2(0.268361f, 1.001061f),
+        new Vector2(0.348103f, 1.001079f),
+        new Vector2(0.424769f, 1.001207f),
+    };
+
+    // CleanCollectionV2 contour from actual alpha>=32.
+    private static readonly Vector2[] CleanNormalPath =
+    {
+        new Vector2(0.500000f, 1.001211f),
+        new Vector2(0.575231f, 1.001207f),
+        new Vector2(0.651897f, 1.001079f),
+        new Vector2(0.731639f, 1.001061f),
+        new Vector2(0.816314f, 1.001087f),
+        new Vector2(0.907906f, 1.000752f),
+        new Vector2(0.990480f, 0.981669f),
+        new Vector2(1.001545f, 0.901011f),
+        new Vector2(1.001628f, 0.829156f),
+        new Vector2(1.001316f, 0.769963f),
+        new Vector2(1.001643f, 0.719941f),
+        new Vector2(1.001166f, 0.675775f),
+        new Vector2(1.001145f, 0.636209f),
+        new Vector2(1.001423f, 0.599807f),
+        new Vector2(1.001250f, 0.565424f),
+        new Vector2(1.001265f, 0.532395f),
+        new Vector2(1.000923f, 0.500000f),
+        new Vector2(1.001265f, 0.467605f),
+        new Vector2(1.001250f, 0.434576f),
+        new Vector2(1.001423f, 0.400193f),
+        new Vector2(1.001145f, 0.363791f),
+        new Vector2(1.001166f, 0.324225f),
+        new Vector2(1.001643f, 0.280059f),
+        new Vector2(1.001316f, 0.230037f),
+        new Vector2(1.001628f, 0.170844f),
+        new Vector2(1.001545f, 0.098989f),
+        new Vector2(0.985355f, 0.023365f),
+        new Vector2(0.900078f, 0.008857f),
+        new Vector2(0.809959f, 0.008979f),
+        new Vector2(0.727086f, 0.008786f),
+        new Vector2(0.648837f, 0.009014f),
+        new Vector2(0.573694f, 0.009034f),
+        new Vector2(0.500000f, 0.006053f),
+        new Vector2(0.426306f, 0.009034f),
+        new Vector2(0.351163f, 0.009014f),
+        new Vector2(0.272914f, 0.008786f),
+        new Vector2(0.190041f, 0.008979f),
+        new Vector2(0.097747f, 0.006188f),
+        new Vector2(0.014645f, 0.023365f),
+        new Vector2(-0.001545f, 0.098989f),
+        new Vector2(-0.001628f, 0.170844f),
+        new Vector2(-0.001316f, 0.230037f),
+        new Vector2(-0.001643f, 0.280059f),
+        new Vector2(-0.001166f, 0.324225f),
+        new Vector2(-0.001145f, 0.363791f),
+        new Vector2(-0.001423f, 0.400193f),
+        new Vector2(-0.001250f, 0.434576f),
+        new Vector2(-0.001265f, 0.467605f),
+        new Vector2(-0.001845f, 0.500000f),
+        new Vector2(-0.001265f, 0.532395f),
+        new Vector2(-0.001250f, 0.565424f),
+        new Vector2(-0.001423f, 0.599807f),
+        new Vector2(-0.001145f, 0.636209f),
+        new Vector2(-0.001166f, 0.675775f),
+        new Vector2(-0.001643f, 0.719941f),
+        new Vector2(-0.001316f, 0.769963f),
+        new Vector2(-0.001628f, 0.829156f),
+        new Vector2(-0.001545f, 0.901011f),
+        new Vector2(0.009520f, 0.981669f),
+        new Vector2(0.092094f, 1.000752f),
+        new Vector2(0.183686f, 1.001087f),
+        new Vector2(0.268361f, 1.001061f),
+        new Vector2(0.348103f, 1.001079f),
+        new Vector2(0.424769f, 1.001207f),
+    };
+
+    // CleanCollectionV2 contour from actual alpha>=32.
+    private static readonly Vector2[] CleanHeroPath =
+    {
+        new Vector2(0.500000f, 1.001211f),
+        new Vector2(0.575231f, 1.001207f),
+        new Vector2(0.651897f, 1.001079f),
+        new Vector2(0.731639f, 1.001061f),
+        new Vector2(0.816314f, 1.001087f),
+        new Vector2(0.907906f, 1.000752f),
+        new Vector2(0.993043f, 0.984185f),
+        new Vector2(1.001545f, 0.901011f),
+        new Vector2(1.001628f, 0.829156f),
+        new Vector2(1.001316f, 0.769963f),
+        new Vector2(1.001643f, 0.719941f),
+        new Vector2(1.001166f, 0.675775f),
+        new Vector2(1.001145f, 0.636209f),
+        new Vector2(1.001423f, 0.599807f),
+        new Vector2(1.001250f, 0.565424f),
+        new Vector2(1.001265f, 0.532395f),
+        new Vector2(1.000923f, 0.500000f),
+        new Vector2(1.001265f, 0.467605f),
+        new Vector2(1.001250f, 0.434576f),
+        new Vector2(1.001423f, 0.400193f),
+        new Vector2(1.001145f, 0.363791f),
+        new Vector2(1.001166f, 0.324225f),
+        new Vector2(1.001643f, 0.280059f),
+        new Vector2(1.001316f, 0.230037f),
+        new Vector2(1.001628f, 0.170844f),
+        new Vector2(1.001545f, 0.098989f),
+        new Vector2(0.986893f, 0.021855f),
+        new Vector2(0.902253f, 0.006188f),
+        new Vector2(0.811725f, 0.006183f),
+        new Vector2(0.728157f, 0.006469f),
+        new Vector2(0.649557f, 0.006639f),
+        new Vector2(0.574055f, 0.006625f),
+        new Vector2(0.500000f, 0.004237f),
+        new Vector2(0.425945f, 0.006625f),
+        new Vector2(0.350443f, 0.006639f),
+        new Vector2(0.271843f, 0.006469f),
+        new Vector2(0.188275f, 0.006183f),
+        new Vector2(0.097747f, 0.006188f),
+        new Vector2(0.013107f, 0.021855f),
+        new Vector2(-0.001545f, 0.098989f),
+        new Vector2(-0.001628f, 0.170844f),
+        new Vector2(-0.001316f, 0.230037f),
+        new Vector2(-0.001643f, 0.280059f),
+        new Vector2(-0.001166f, 0.324225f),
+        new Vector2(-0.001145f, 0.363791f),
+        new Vector2(-0.001423f, 0.400193f),
+        new Vector2(-0.001250f, 0.434576f),
+        new Vector2(-0.001265f, 0.467605f),
+        new Vector2(-0.001845f, 0.500000f),
+        new Vector2(-0.001265f, 0.532395f),
+        new Vector2(-0.001250f, 0.565424f),
+        new Vector2(-0.001423f, 0.599807f),
+        new Vector2(-0.001145f, 0.636209f),
+        new Vector2(-0.001166f, 0.675775f),
+        new Vector2(-0.001643f, 0.719941f),
+        new Vector2(-0.001316f, 0.769963f),
+        new Vector2(-0.001628f, 0.829156f),
+        new Vector2(-0.001545f, 0.901011f),
+        new Vector2(0.006957f, 0.984185f),
+        new Vector2(0.092094f, 1.000752f),
+        new Vector2(0.183686f, 1.001087f),
+        new Vector2(0.268361f, 1.001061f),
+        new Vector2(0.348103f, 1.001079f),
+        new Vector2(0.424769f, 1.001207f),
+    };
+
+    private Vector2[] ActivePath
+    {
+        get
+        {
+            Sprite sprite = this.cardFrameImage != null ? this.cardFrameImage.sprite : null;
+            if (sprite != null && sprite.name == "collection-card-normal-272x414") return CleanNormalPath;
+            if (sprite != null && sprite.name == "collection-card-hero-272x414") return CleanHeroPath;
+            if (sprite != null && sprite.name == "main-card-normal-272x414") return GeneratedNormalPath;
+            if (sprite != null && sprite.name == "main-card-hero-272x414") return GeneratedHeroPath;
+            if (sprite != null && sprite.name == "KLCardMainRare") return KingsLeagueRarePath;
+            if (sprite != null && sprite.name == "KLCardMainEpic") return KingsLeagueEpicPath;
+            return NormalizedPath;
+        }
+    }
+
     private sealed class ParticleState
     {
         public RectTransform Rect;
@@ -52,7 +481,8 @@ public sealed class SelectedDeckReplacementGlow : MonoBehaviour
     }
 
     private readonly ParticleState[] particles = new ParticleState[ParticleCount];
-    private readonly float[] segmentLengths = new float[NormalizedPath.Length];
+    private float[] segmentLengths = new float[NormalizedPath.Length];
+    private Vector2[] cachedPath;
     private CanvasGroup canvasGroup;
     private Image glowImage;
     private Material runtimeMaterial;
@@ -378,14 +808,17 @@ public sealed class SelectedDeckReplacementGlow : MonoBehaviour
     {
         pathSize.x = Mathf.Max(1f, pathSize.x);
         pathSize.y = Mathf.Max(1f, pathSize.y);
-        if (Mathf.Abs(pathSize.x - this.cachedPathSize.x) < 0.01f && Mathf.Abs(pathSize.y - this.cachedPathSize.y) < 0.01f) return;
+        Vector2[] path = this.ActivePath;
+        if (path == this.cachedPath && Mathf.Abs(pathSize.x - this.cachedPathSize.x) < 0.01f && Mathf.Abs(pathSize.y - this.cachedPathSize.y) < 0.01f) return;
+        this.cachedPath = path;
+        if (this.segmentLengths.Length != path.Length) this.segmentLengths = new float[path.Length];
 
         this.cachedPathSize = pathSize;
         this.totalPathLength = 0f;
-        for (int i = 0; i < NormalizedPath.Length; i++)
+        for (int i = 0; i < path.Length; i++)
         {
-            Vector2 start = Vector2.Scale(NormalizedPath[i], pathSize);
-            Vector2 end = Vector2.Scale(NormalizedPath[(i + 1) % NormalizedPath.Length], pathSize);
+            Vector2 start = Vector2.Scale(path[i], pathSize);
+            Vector2 end = Vector2.Scale(path[(i + 1) % path.Length], pathSize);
             float length = Vector2.Distance(start, end);
             this.segmentLengths[i] = length;
             this.totalPathLength += length;
@@ -420,18 +853,19 @@ public sealed class SelectedDeckReplacementGlow : MonoBehaviour
 
     private void EvaluatePath(float phase, Vector2 pathSize, out Vector2 position, out Vector2 tangent)
     {
+        Vector2[] path = this.ActivePath;
         float distance = phase * this.totalPathLength;
-        for (int i = 0; i < NormalizedPath.Length; i++)
+        for (int i = 0; i < path.Length; i++)
         {
             float segmentLength = this.segmentLengths[i];
-            if (distance > segmentLength && i < NormalizedPath.Length - 1)
+            if (distance > segmentLength && i < path.Length - 1)
             {
                 distance -= segmentLength;
                 continue;
             }
 
-            Vector2 start = Vector2.Scale(NormalizedPath[i] - Vector2.one * 0.5f, pathSize);
-            Vector2 end = Vector2.Scale(NormalizedPath[(i + 1) % NormalizedPath.Length] - Vector2.one * 0.5f, pathSize);
+            Vector2 start = Vector2.Scale(path[i] - Vector2.one * 0.5f, pathSize);
+            Vector2 end = Vector2.Scale(path[(i + 1) % path.Length] - Vector2.one * 0.5f, pathSize);
             tangent = (end - start).normalized;
             position = Vector2.LerpUnclamped(start, end, segmentLength > 0f ? distance / segmentLength : 0f);
             return;

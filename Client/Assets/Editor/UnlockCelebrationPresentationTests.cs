@@ -69,7 +69,7 @@ public sealed class UnlockCelebrationPresentationTests
         Assert.That(prefab, Does.Contain("m_AnchorMin: {x: 0, y: 0}\n  m_AnchorMax: {x: 1, y: 1}\n  m_AnchoredPosition: {x: 0, y: 0}\n  m_SizeDelta: {x: 0, y: 0}")
             .And.Contain("m_Color: {r: 1, g: 1, b: 1, a: 0}\n  m_RaycastTarget: 1")
             .And.Contain("m_Name: Image_Title")
-            .And.Contain("m_AnchoredPosition: {x: 0, y: 525.12}")
+            .And.Contain("m_AnchoredPosition: {x: 0, y: 471.12}")
             .And.Contain("m_AnchoredPosition: {x: 0, y: -304.88}")
             .And.Contain("m_AnchoredPosition: {x: 0, y: 70}")
             .And.Contain("m_AnchoredPosition: {x: 0, y: -380}"));
@@ -116,7 +116,7 @@ public sealed class UnlockCelebrationPresentationTests
             .And.Contain("this.InitData();")
             .And.Contain("AllClosed?.Invoke()")
             .And.Contain("FightSettlementPopupQueue.NotifyUnlockSoliderClosed()")
-            .And.Contain("this.PlayCelebrationEnter(obj.transform, token)")
+            .And.Contain("PlayCelebrationEnter(roleTransform, token)")
             .And.Contain("this.transform.Find(\"ConfirmBtn\")")
             .And.Contain("this.upBtn.interactable = false")
             .And.Contain("GetComponentsInChildren<SkeletonAnimation>(true)")
@@ -124,7 +124,7 @@ public sealed class UnlockCelebrationPresentationTests
             .And.Contain("SetAnimation(0, \"idle\", true)")
             .And.Contain("rect.anchorMin = Vector2.zero;")
             .And.Contain("rect.anchorMax = Vector2.one;")
-            .And.Contain("rect.anchoredPosition = new Vector2(0f, -10f);")
+            .And.Contain("rect.anchoredPosition = new Vector2(0f, 16f);")
             .And.Contain("titleTxt.text = \"恭喜解锁\""));
         Assert.That(view, Does.Not.Contain("this.box.Find(\"ConfirmBtn\")"));
         Assert.That(solider, Does.Contain("PanelOpen.MainUnlockSolider(newRefs)"));

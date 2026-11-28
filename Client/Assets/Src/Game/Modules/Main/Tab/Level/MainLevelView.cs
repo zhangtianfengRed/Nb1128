@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
+using System.Collections.Generic;
 using DG.Tweening;
 using TMPro;
 using Unity.VisualScripting;
@@ -35,6 +37,10 @@ public class MainLevelView : BaseMainTabView
     private List<GameObject> roleObjects; // 角色对象列表
     private int rolesLoadToken;
     private Sprite formationShadowSprite;
+    private int unlockCardLoadToken;
+    private Image unlockCardImage;
+    private Sprite unlockCardSprite;
+    private AsyncOperationHandle<Sprite> unlockCardHandle;
     //
 
     public override void Init()
@@ -79,6 +85,7 @@ public class MainLevelView : BaseMainTabView
     public override void Hide()
     {
         base.Hide();
+        this.ClearUnlockCard();
         PlayerMgr.Instance.ChangeScore -= this.OnChangeScore;
         SoliderMgr.Instance.UpSolider -= this.OnUpSolider;
         
@@ -136,7 +143,11 @@ public class MainLevelView : BaseMainTabView
         {
             // 防止多次触发导致旧 tween 还在跑，出现“条/数字不同步”
             fillImage.DOKill();
-            fillImage.DOFillAmount(bl, 0.5f).OnComplete(() =>
+            Tween progressTween = fillImage.type == Image.Type.Sliced
+                ? DOTween.To(() => fillImage.rectTransform.anchorMax.x,
+                    value => SetSlicedScoreProgress(fillImage, value), bl, 0.5f).SetTarget(fillImage)
+                : fillImage.DOFillAmount(bl, 0.5f);
+            progressTween.OnComplete(() =>
             {
                 if (this.data.isFirstLevel)
                 {
@@ -194,7 +205,22 @@ public class MainLevelView : BaseMainTabView
 
         TextMeshProUGUI nameTxt;
         nameTxt = box.Find("nameTxt").GetComponent<TextMeshProUGUI>();
-        nameTxt.text = levelRef.name;
+        nameTxt.text = url switch
+        {
+            "Prefab/Main/Level/Level01" => "黑铁斥候",
+            "Prefab/Main/Level/Level02" => "青铜新兵",
+            "Prefab/Main/Level/Level03" => "白银卫士",
+            "Prefab/Main/Level/Level04" => "黄金战士",
+            "Prefab/Main/Level/Level05" => "铂金骑士",
+            "Prefab/Main/Level/Level07" => "钻石军师",
+            "Prefab/Main/Level/Level08" => "翡翠游侠",
+            "Prefab/Main/Level/Level09" => "大师统帅",
+            "Prefab/Main/Level/Level10" => "宗师将军",
+            "Prefab/Main/Level/Level11" => "王者校尉",
+            "Prefab/Main/Level/Level12" => "最强王者",
+            "Prefab/Main/Level/Level13" => "天梯无双",
+            _ => levelRef.scoreName ?? string.Empty,
+        };
 
         // 显示阶段名
         Transform scoreNameTrans = box.Find("ScoreBox/ScoreName");
@@ -207,14 +233,18 @@ public class MainLevelView : BaseMainTabView
             }
         }
 
+        this.ClearUnlockCard();
         Transform unlockBox = box.Find("UnlockBox");
-        bool isUnlockIcon = levelRef.unlockIcon != "";
-        unlockBox.gameObject.SetActive(isUnlockIcon);
-
-        if (isUnlockIcon)
+        int roleType = levelRef.unlockFragmentId;
+        bool showUnlock = !string.IsNullOrEmpty(levelRef.unlockIcon)
+            && RecoveredRoleCatalog.GetCardAddress(roleType, 1) != null;
+        unlockBox.gameObject.SetActive(showUnlock);
+        if (showUnlock)
         {
-            Image unlockIconImg = unlockBox.Find("icon").GetComponent<Image>();
-            SpriteLoader.SetSpriteAsync(unlockIconImg, levelRef.unlockIcon);
+            this.unlockCardImage = unlockBox.Find("icon").GetComponent<Image>();
+            var role = SoliderMgr.Instance.GetCurrSoliderRefByType(roleType);
+            unlockBox.Find("RoleName").GetComponent<TextMeshProUGUI>().text = role.name;
+            this.LoadUnlockCardAsync(RecoveredRoleCatalog.GetCardAddress(roleType, role.level), this.unlockCardLoadToken);
         }
         this.data.currLevelRef = levelRef;
 
@@ -224,6 +254,49 @@ public class MainLevelView : BaseMainTabView
     /// <summary>
     /// 
     /// </summary>
+    private async void LoadUnlockCardAsync(string address, int token)
+    {
+        AsyncOperationHandle<Sprite> pending = default;
+        try
+        {
+            pending = Addressables.LoadAssetAsync<Sprite>(address);
+            Sprite source = await pending.Task;
+            if (this == null || token != this.unlockCardLoadToken || this.unlockCardImage == null
+                || pending.Status != AsyncOperationStatus.Succeeded || source == null) return;
+
+            this.unlockCardSprite = MainSoliderItem.CropRecoveredCard(source);
+            this.unlockCardImage.sprite = this.unlockCardSprite;
+            this.unlockCardImage.enabled = true;
+            this.unlockCardHandle = pending;
+            pending = default;
+        }
+        catch (System.Exception exception)
+        {
+            if (this != null && token == this.unlockCardLoadToken)
+                Debug.LogWarning($"Unable to display upcoming unlock card {address}: {exception}");
+        }
+        finally
+        {
+            if (pending.IsValid()) Addressables.Release(pending);
+        }
+    }
+
+    private void ClearUnlockCard()
+    {
+        this.unlockCardLoadToken++;
+        if (this.unlockCardImage != null)
+        {
+            this.unlockCardImage.sprite = null;
+            this.unlockCardImage.enabled = false;
+        }
+        if (this.unlockCardSprite != null) Destroy(this.unlockCardSprite);
+        this.unlockCardSprite = null;
+        if (this.unlockCardHandle.IsValid()) Addressables.Release(this.unlockCardHandle);
+        this.unlockCardHandle = default;
+    }
+
+    private void OnDestroy() => this.ClearUnlockCard();
+
     private void OnShowScore(LevelRef levelRef)
     {
         // 如果当前显示的是首次关卡，使用上一个关卡的引用来计算进度
@@ -274,8 +347,24 @@ public class MainLevelView : BaseMainTabView
         if (fillImage != null)
         {
             fillImage.DOKill();
-            fillImage.fillAmount = bl;
+            if (fillImage.type == Image.Type.Sliced)
+            {
+                SetSlicedScoreProgress(fillImage, bl);
+            }
+            else
+            {
+                fillImage.fillAmount = bl;
+            }
         }
+    }
+
+    private static void SetSlicedScoreProgress(Image fillImage, float progress)
+    {
+        RectTransform fillRect = fillImage.rectTransform;
+        Vector2 anchorMax = fillRect.anchorMax;
+        anchorMax.x = progress;
+        fillRect.anchorMax = anchorMax;
+        fillImage.enabled = progress > 0f;
     }
 
     /// <summary>
@@ -1136,12 +1225,12 @@ public class MainLevelView : BaseMainTabView
 
             roleObj.transform.localPosition = Vector3.zero;
 
-            // 基础缩放150倍，C位在此基础上再放大（additionalScale = 1.5）
+            // 营地角色使用原展示基准的 40%，再应用队位和英雄系数。
             // 缩放时不能设置z，只缩放x和y轴
-            float baseScale = 150f;
+            float baseScale = 66f;
             float finalScale = baseScale * additionalScale;
-            bool badNorthPreview = BadNorthUIPreview.PrepareWorldPreview(roleObj);
-            roleObj.transform.localScale = new Vector3(finalScale, finalScale, badNorthPreview ? finalScale : 1f);
+            bool nativePreview = KingsLeagueUIPreview.PrepareWorldPreview(roleObj);
+            roleObj.transform.localScale = new Vector3(finalScale, finalScale, nativePreview ? finalScale : 1f);
 
             roleObj.name = url;
 
@@ -1162,7 +1251,7 @@ public class MainLevelView : BaseMainTabView
             sortingGroup.sortingOrder = 100 + Mathf.RoundToInt((172f - slotY) * 10f);
 
             // 角色创建完成后循环播放 Spine 的 idle 动画。
-            this.PlayRoleIdleAnimation(roleObj);
+            if (!nativePreview) this.PlayRoleIdleAnimation(roleObj);
 
             // 确保列表大小足够
             while (positionIndex >= this.roleObjects.Count)
@@ -1187,8 +1276,6 @@ public class MainLevelView : BaseMainTabView
         {
             return;
         }
-
-        if (BadNorthUIPreview.PrepareWorldPreview(roleObj)) return;
 
         var spinePlay = false;
         SkeletonAnimation[] skeletonAnimations = roleObj.GetComponentsInChildren<SkeletonAnimation>(true);

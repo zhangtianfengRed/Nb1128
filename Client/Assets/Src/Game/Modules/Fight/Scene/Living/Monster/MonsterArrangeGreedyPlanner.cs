@@ -167,7 +167,7 @@ public class MonsterArrangeGreedyPlanner
         if (skillRef == null) return 0f;
 
         ESkillType skillType = (ESkillType)skillRef.type;
-        int maxNum = Mathf.Max(1, soliderRef.maxNum);
+        int maxNum = Mathf.Max(1, SoliderData.GetCellCapacity(soliderRef, ERoleCamp.B));
 
         if (skillType == ESkillType.SoliderNumAdd)
         {
@@ -226,8 +226,7 @@ public class MonsterArrangeGreedyPlanner
     {
         if (target == null) return 0f;
 
-        // NewRandomSolider 在发卡阶段会把“将要生成的兵种”写入 target.soliderRef。
-        SoliderRef summonRef = target.soliderRef;
+        SoliderRef summonRef = target.summonRef;
         if (summonRef == null) return 0f;
 
         int summonCount = Mathf.Max(0, summonRef.unitNum);

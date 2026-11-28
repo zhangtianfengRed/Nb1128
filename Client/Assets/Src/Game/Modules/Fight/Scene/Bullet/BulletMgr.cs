@@ -43,6 +43,7 @@ public class BulletMgr : BaseMgr<BulletMgr>, IMgr
         // data.data = this.barbetteData;
         data.moveSpeed = livingRef.flySpeed / 1000f;
         data.fromTarget = fromTarget;
+        data.attackSerial = fromTarget.AttackSerial;
         data.url = livingRef.bulletLink;
         data.sputterRange = livingRef.sputterRange / 1000f * fromTarget.livingData.skillRangePer;
         data.sputterAttPer = livingRef.sputterAtt / 1000f;

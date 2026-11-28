@@ -401,13 +401,18 @@ public class SoliderMgr : BaseMgr<SoliderMgr>, IMgr
     /// <summary>编辑期替换槽位。仅修改工作副本；正式池与存档不受影响。</summary>
     public bool TryReplaceCandidateSoliderDraft(int slotIndex, int replaceType)
     {
-        if (!this.IsCandidateSoliderEditing
-            || slotIndex < 0 || slotIndex >= this.candidateSoliderDraft.Count) return false;
-        if (!this.data.itemDatas.TryGetValue(replaceType, out MainSoliderItemData item) || item == null || !item.IsUnlock()) return false;
-        if (this.candidateSoliderDraft.Contains(replaceType)) return false;
-
+        if (!this.CanReplaceCandidateSoliderDraft(slotIndex, replaceType)) return false;
         this.candidateSoliderDraft[slotIndex] = replaceType;
         return true;
+    }
+
+    public bool CanReplaceCandidateSoliderDraft(int slotIndex, int replaceType)
+    {
+        return this.IsCandidateSoliderEditing
+            && slotIndex >= 0 && slotIndex < this.candidateSoliderDraft.Count
+            && this.data.itemDatas.TryGetValue(replaceType, out MainSoliderItemData item)
+            && item != null && item.IsUnlock()
+            && !this.candidateSoliderDraft.Contains(replaceType);
     }
 
     /// <summary>结束编辑。commit=true 把副本写回正式池与存档并广播刷新；false 丢弃副本。</summary>
@@ -499,11 +504,12 @@ public class SoliderMgr : BaseMgr<SoliderMgr>, IMgr
         // return this.GetNextSoliderRefByType(type, lv);
 
         int quality = Ref.quality + 1;
-        if (!this.soliderRefsByTypeQualityLv[Ref.soliderType].ContainsKey(quality))
+        if (!this.soliderRefsByTypeQualityLv.TryGetValue(Ref.soliderType, out var qualities)
+            || !qualities.TryGetValue(quality, out var levels))
         {
             return null;
         }
-        return this.soliderRefsByTypeQualityLv[Ref.soliderType][quality][lv];
+        return levels.TryGetValue(lv, out SoliderRef next) ? next : null;
     }
     // public HomeBaseRef GetHomeBaseRefByLv(int lv)
     // {
@@ -710,54 +716,15 @@ public class SoliderMgr : BaseMgr<SoliderMgr>, IMgr
     /// </summary>
     public void OnAddSolider(FightBgItemData bgItemData)
     {
+        if (bgItemData == null || (bgItemData.roleDatas.Count > 0 && bgItemData.IsFull()))
+            return;
 
-        if (bgItemData.IsFull())
+        SoliderRef soliderRef = bgItemData.soliderRef ?? (bgItemData.id == 0
+            ? this.GetRandomSoliderRef()
+            : this.GetNextSoliderRefByType(bgItemData.id, 1));
+        for (int i = 0; i < TouchBallEnum.birthNum; i++)
         {
-            int length = bgItemData.roles.Count;
-            int lv = 99;
-            for (int i = 0; i < length; i++)
-            {
-                if (bgItemData.roles[i].ItemData.Ref.level < lv)
-                {
-                    lv = bgItemData.roles[i].ItemData.Ref.level;
-                }
-            }
-            List<Solider> roles = new List<Solider>();
-            int index = 0;
-            for (int i = 0; i < length; i++)
-            {
-                if (bgItemData.roles[i].ItemData.Ref.level == lv && this.GetNextSoliderRef(bgItemData.roles[i].ItemData.Ref) != null)
-                {
-                    index++;
-                    roles.Add(bgItemData.roles[i]);
-
-                    if (index == TouchBallEnum.upNum)
-                    {
-                        break;
-                    }
-                }
-            }
-            foreach (var item in roles)
-            {
-                this.OnUpdataSolider(item);
-            }
-        }
-        else
-        {
-            SoliderRef soliderRef;
-            if (bgItemData.id == 0)
-            {
-                soliderRef = this.GetRandomSoliderRef();
-            }
-            else
-            {
-                // soliderRef = this.GetSoliderRef(bgItemData.id);
-                soliderRef = this.GetNextSoliderRefByType(bgItemData.id, 1);
-            }
-            for (int i = 0; i < TouchBallEnum.birthNum; i++)
-            {
-                this.OnAddSolider(bgItemData, soliderRef);
-            }
+            this.OnAddSolider(bgItemData, soliderRef);
         }
     }
     public void OnAddSolider(FightBgItemData bgItemData, SoliderRef soliderRef)
@@ -770,15 +737,19 @@ public class SoliderMgr : BaseMgr<SoliderMgr>, IMgr
     /// 鎸囧畾闃佃惀娣诲姞澹叺锛堢敤浜?RoundSkill 绛夌郴缁熷寲鍙敜锛夈€?    /// </summary>
     public void OnAddSolider(FightBgItemData bgItemData, SoliderRef soliderRef, ERoleCamp camp)
     {
-        if (bgItemData == null || soliderRef == null) return;
+        if (bgItemData == null || soliderRef == null || bgItemData.HasStarSingleton)
+            return;
+        if (!soliderRef.isHero && soliderRef.quality >= 3 && bgItemData.HasCard())
+            return;
+        if (bgItemData.roleDatas.Count >= SoliderData.GetCellCapacity(soliderRef, camp))
+            return;
 
-        SoliderData soliderData = new SoliderData();
+        var soliderData = new SoliderData { camp = camp };
         Debug.Log("OnAddSolider: id= " + soliderRef.id + " link=" + soliderRef.link);
         soliderData.SetRef(soliderRef);
-        soliderData.camp = camp;
         soliderData.SetBgItemData(bgItemData);
         bgItemData.SetRef(soliderRef);
-        // 閲嶈锛氬崰浣嶆暟鎹繀椤诲啓鍏?roleDatas锛屽惁鍒欐牸瀛愬閲?IsFull 璁＄畻浼氬け鐪?        bgItemData.AddRoleData(soliderData);
+        bgItemData.AddRoleData(soliderData);
         EnemyMgr.Instance.OnAddData(soliderData);
         this.AddSolider?.Invoke(soliderData);
     }

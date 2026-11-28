@@ -7,36 +7,32 @@ using UnityEngine;
 /// </summary>
 public static class RoundSkillExecutor
 {
-    /// <summary>
-    /// 是否为“广告增益格”（卡牌 triggerType=Ad）。
-    /// 注意：FightBgItemData.HasCard() 依赖 isOpenCard，而 isOpenCard 由 SetCardRef 维护。
-    /// </summary>
-    private static bool IsAdBuffCell(FightBgItemData cell)
+    public static bool TryApplyKillReinforcement(MapData mapData, Solider killer)
     {
-        if (cell == null) return false;
-        if (!cell.HasCard()) return false;
-        if (cell.cardRef == null) return false;
-        return (ECardTriggerType)cell.cardRef.triggerType == ECardTriggerType.Ad;
+        SoliderRef reference = killer?.ItemData?.Ref;
+        if (mapData == null || reference == null || reference.isHero || killer.ItemData.IsFinalStar
+            || killer.ItemData.isKillReinforcement)
+            return false;
+
+        EnemyCenter center = killer.GetComponentInParent<EnemyCenter>();
+        FightBgItemData cell = PickEmptyCell(mapData, killer.Camp, reference);
+        return center != null && cell != null && center.TrySpawnBattleReinforcement(cell, reference);
     }
 
     /// <summary>
-    /// 为“招募/召唤兵种”挑选落点：优先内部格，其次避开广告增益格。
-    /// 选择策略（仅挑完全空格）：
-    /// - 先挑非广告的内部格（非最外圈）
-    /// - 再挑非广告格（含边角格兜底）
-    /// - 若没有非广告空格，再退化允许广告格（避免招募失败）
+    /// 优先选择没有士兵和未触发卡牌的内部格，找不到时检查边角格。
     /// 内部格优先的原因：首队按数组顺序原本会命中 (0,0) 角格，而格内站位方案（如 3 人横排）
     /// 的点位几乎顶满整格宽，摆在边角时外侧士兵会落到格区边缘外/被基地等边缘物件遮挡，
     /// 表现为“队伍不成排”。
     /// </summary>
-    private static FightBgItemData PickEmptyCellPreferNonAd(MapData mapData, ERoleCamp camp, SoliderRef soliderRef)
+    private static FightBgItemData PickEmptyCell(MapData mapData, ERoleCamp camp, SoliderRef soliderRef)
     {
         if (mapData == null || mapData.fightBgData == null || soliderRef == null) return null;
 
         List<FightBgItemData> itemDatas = camp == ERoleCamp.A ? mapData.fightBgData.itemDatasA : mapData.fightBgData.itemDatasB;
         if (itemDatas == null || itemDatas.Count == 0) return null;
 
-        int cap = Mathf.Max(1, soliderRef.maxNum);
+        int cap = Mathf.Max(1, SoliderData.GetCellCapacity(soliderRef, camp));
         CalcGridBounds(itemDatas, out int minX, out int maxX, out int minY, out int maxY);
 
         // pass0：非广告格 + 内部格
@@ -45,8 +41,8 @@ public static class RoundSkillExecutor
             var cell = itemDatas[i];
             if (cell == null) continue;
             if (cell.camp != camp) continue;
-            if (cell.roleDatas != null && cell.roleDatas.Count != 0) continue;
-            if (IsAdBuffCell(cell)) continue;
+            if (cell.roleDatas.Count != 0 || cell.roles.Count != 0) continue;
+            if (cell.HasUnspentCard) continue;
             if (!IsInteriorCell(cell, minX, maxX, minY, maxY)) continue;
 
             if (cell.pointss == null || cell.pointss.Count < cap) continue;
@@ -62,23 +58,8 @@ public static class RoundSkillExecutor
             var cell = itemDatas[i];
             if (cell == null) continue;
             if (cell.camp != camp) continue;
-            if (cell.roleDatas != null && cell.roleDatas.Count != 0) continue;
-            if (IsAdBuffCell(cell)) continue;
-
-            if (cell.pointss == null || cell.pointss.Count < cap) continue;
-            var layout = cell.pointss[cap - 1];
-            if (layout == null || layout.Count < cap) continue;
-
-            return cell;
-        }
-
-        // pass2：允许广告格（兜底）
-        for (int i = 0; i < itemDatas.Count; i++)
-        {
-            var cell = itemDatas[i];
-            if (cell == null) continue;
-            if (cell.camp != camp) continue;
-            if (cell.roleDatas != null && cell.roleDatas.Count != 0) continue;
+            if (cell.roleDatas.Count != 0 || cell.roles.Count != 0) continue;
+            if (cell.HasUnspentCard) continue;
 
             if (cell.pointss == null || cell.pointss.Count < cap) continue;
             var layout = cell.pointss[cap - 1];
@@ -160,7 +141,7 @@ public static class RoundSkillExecutor
         // - 在该格子内按 maxNum 顺序填满（GetPoint 依赖 pointIndex++ 的顺序）
         // - 满了就换下一个空格子
         int summoned = 0;
-        int capPerCell = Mathf.Max(1, r.maxNum);
+        int capPerCell = Mathf.Max(1, SoliderData.GetCellCapacity(r, camp));
 
         FightBgItemData bg = null;
         int guardPick = 0;
@@ -169,9 +150,7 @@ public static class RoundSkillExecutor
             // 避免异常配置/格子布局缺失导致死循环
             for (int attempt = 0; attempt < 50; attempt++)
             {
-                // 关键修复：优先避开“广告增益格”，避免开局招募把兵落在 Ad buff tile 上，
-                // 后续玩家挪动触发广告时出现遮罩卡死/微信服务异常导致体验极差。
-                FightBgItemData cell = PickEmptyCellPreferNonAd(mapData, camp, r);
+                FightBgItemData cell = PickEmptyCell(mapData, camp, r);
                 if (cell == null) return null;
 
                 cell.SetRef(r);
@@ -200,9 +179,8 @@ public static class RoundSkillExecutor
                 if (bg == null) break;
             }
 
-            SoliderData data = new SoliderData();
+            var data = new SoliderData { camp = camp };
             data.SetRef(r);
-            data.camp = camp;
             data.SetBgItemData(bg);
             if (useAnim)
             {
@@ -235,7 +213,7 @@ public static class RoundSkillExecutor
         List<FightBgItemData> itemDatas = camp == ERoleCamp.A ? mapData.fightBgData.itemDatasA : mapData.fightBgData.itemDatasB;
         if (itemDatas == null) return list;
 
-        int cap = Mathf.Max(1, soliderRef.maxNum);
+        int cap = Mathf.Max(1, SoliderData.GetCellCapacity(soliderRef, camp));
         foreach (var cell in itemDatas)
         {
             if (cell == null) continue;

@@ -21,9 +21,8 @@ public class PanelMgr : Singleton<PanelMgr>
 
         BasePanel panel;
 
-        if (this.panelViewDic.ContainsKey(id))
+        if (this.TryGetUsablePanel(id, out panel))
         {
-            panel = panelViewDic[id];
             // 无参重复打开：保持幂等。带参打开必须继续走 Show，否则界面逻辑状态仍 IsShow=true 但内容未刷新（如 GemSelect 列表为空）。
             if (panel.IsShow && obj == null && obj2 == null)
             {
@@ -64,9 +63,8 @@ public class PanelMgr : Singleton<PanelMgr>
         if ((id == PanelId.GM || typeof(T) == typeof(GMPanel)) && !DingfengGMAccess.CanOpen) return null;
         BasePanel panel;
 
-        if (this.panelViewDic.ContainsKey(id))
+        if (this.TryGetUsablePanel(id, out panel))
         {
-            panel = panelViewDic[id];
             if (panel.IsShow && obj == null && obj2 == null)
             {
                 return panel;
@@ -119,11 +117,27 @@ public class PanelMgr : Singleton<PanelMgr>
     }
     public bool HasPanel(PanelId id)
     {
-        if (panelViewDic.ContainsKey(id))
+        if (this.TryGetUsablePanel(id, out BasePanel panel))
         {
-            BasePanel t = panelViewDic[id];
-            return t.IsShow;
+            return panel.IsShow;
         }
+        return false;
+    }
+
+    private bool TryGetUsablePanel(PanelId id, out BasePanel panel)
+    {
+        if (!this.panelViewDic.TryGetValue(id, out panel)) return false;
+        if (panel != null && !panel.HasDestroyedPresentation) return true;
+
+        // Do not call Hide: a destroyed fight presentation must not report a
+        // fresh battle result or run other gameplay/visibility side effects.
+        this.panelViewDic.Remove(id);
+        if (panel != null)
+        {
+            panel.IsShow = false;
+            panel.Dispose();
+        }
+        panel = null;
         return false;
     }
     public void DesposePanel(PanelId id)

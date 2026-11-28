@@ -84,6 +84,8 @@ public class BaseLife : BaseRole, ILife
         this.lifeBar = item.AddComponent<LivingBar>();
         this.lifeBar.Init();
         this.lifeBar.Show(this.lifeData);
+        if (this is BaseLiving living && FightMgr.Instance != null)
+            this.SetFinalSkillShieldBar(FightMgr.Instance.finalStarSkills.GetShield(living));
         item.name = this.gameObject.name + "bar";
         EnemyMgr.Instance.OnChangeLifeBar(lifeBar, true);
         this.OnChangeBarPos();
@@ -98,6 +100,11 @@ public class BaseLife : BaseRole, ILife
     public virtual void ChangeHp(HurtData hurtData)
     {
         float val = hurtData.hurtVal;
+        if (val > 0f && this is Solider soldier && soldier.IsShadowPhased)
+        {
+            hurtData.hurtVal = 0f;
+            return;
+        }
         float beforeHp = this.lifeData.currHP;
         float beforePct = this.lifeData.maxHP > 0 ? beforeHp / this.lifeData.maxHP : 0f;
         // if (!this.isShow)
@@ -124,11 +131,23 @@ public class BaseLife : BaseRole, ILife
             this.ShowFloatingText(hurtData);
             return;
         }
+        if (val > 0f && this is BaseLiving shieldedLiving && FightMgr.Instance != null)
+        {
+            val *= FightMgr.Instance.affixMgr?.GetLivingCampDamageMultiplier(shieldedLiving.Camp) ?? 1f;
+            val = FightMgr.Instance.finalStarSkills.LimitDamage(shieldedLiving, hurtData, val);
+            hurtData.hurtVal = val;
+            if (val <= 0f)
+            {
+                this.OnChangeHpBar(hurtData);
+                return;
+            }
+        }
         // this.target
         // 治疗修正（val < 0）
         if (val < 0 && this is BaseLiving living && living.livingData != null)
         {
             float mul = living.livingData.healTakenMul;
+            mul *= FightMgr.Instance?.finalStarSkills.HealingMultiplier(living) ?? 1f;
             if (mul < 0) mul = 0;
             val *= mul;
             hurtData.hurtVal = val;
@@ -276,6 +295,12 @@ public class BaseLife : BaseRole, ILife
         }
         if (this.lifeBar != null)
             this.lifeBar.SetHp(this.lifeData.currHP, this.lifeData.maxHP);
+    }
+
+    internal void SetFinalSkillShieldBar(float amount)
+    {
+        if (this.lifeBar != null)
+            this.lifeBar.SetShield(this.lifeData.maxHP > 0f ? amount / this.lifeData.maxHP : 0f);
     }
     protected virtual void ShowFloatingText(HurtData hurtData)
     {

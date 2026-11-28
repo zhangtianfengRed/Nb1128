@@ -1,15 +1,5 @@
 apply plugin: 'com.android.application'
 
-buildscript {    
-	repositories {        
-		jcenter()        
-		google()    
-	}    
-	dependencies {        
-		classpath 'com.android.tools.build:gradle:8.5.1'
-	}
-}
-
 dependencies {
     implementation project(':unityLibrary')
     }

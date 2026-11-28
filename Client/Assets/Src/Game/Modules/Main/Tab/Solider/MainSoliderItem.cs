@@ -1,10 +1,12 @@
-﻿using System;
+using System;
 using System.Threading.Tasks;
 using Spine.Unity;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 /// <summary>
 /// 
@@ -17,13 +19,21 @@ public class MainSoliderItem : BaseUI
     public MainSoliderItemData itemData;
     //
     public Button upBtn;
+    [SerializeField] private Image typeIcon;
+    private int typeIconLoadToken;
     public event Action<MainSoliderItem> ClickItem;
     private GameObject roleObj;
     private int roleLoadToken;
+    private AsyncOperationHandle<Sprite> cardSurfaceHandle;
+    private Sprite croppedCardSurface;
+    private Image cardSurfaceImage;
+    private Image.Type previousSurfaceType;
+    private bool previousPreserveAspect;
     private int spineLoadToken;
     private Material defaultSpineMaterial;
     private Material straightSpineMaterial;
     private Button itemButton;
+    private bool heroCollectionPresentation;
 
     // LockBox 保留在卡牌内部，以便界面复用时稳定刷新解锁状态。
     private RectTransform lockBox;
@@ -67,6 +77,69 @@ public class MainSoliderItem : BaseUI
             this.bgHero = bgRoot.Find("Bg (2)")?.gameObject;
         }
     }
+    // Full-card layout shared by the collection and team editor.
+    internal void ConfigureFullCardPresentation()
+    {
+        this.heroCollectionPresentation = true;
+        if (this.transform.Find("HeroCardShadow") == null)
+        {
+            GameObject shadow = new GameObject("HeroCardShadow", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            shadow.layer = this.gameObject.layer;
+            shadow.transform.SetParent(this.transform, false);
+            shadow.transform.SetAsFirstSibling();
+            this.SetHeroCollectionRect("HeroCardShadow", Vector2.zero, new Vector2(384f, 484f));
+            Image image = shadow.GetComponent<Image>();
+            image.sprite = Resources.Load<Sprite>("GUI/ElevatedHero/HeroShadow");
+            image.raycastTarget = false;
+        }
+
+        // Fixed card artwork is serialized on MainSoliderItemUI.
+
+        this.SetHeroCollectionRect("", Vector2.zero, new Vector2(320f, 420f));
+        this.SetHeroCollectionRect("Bg", Vector2.zero, new Vector2(320f, 420f));
+        foreach (string path in new[] { "Bg/Bg (1)", "Bg/Bg (2)", "Bg/Bg (3)", "LockBox", "Slider" })
+            this.SetHeroCollectionRect(path, Vector2.zero, new Vector2(320f, 420f));
+        this.SetHeroCollectionRect("nameTxt", new Vector2(0f, -140f), new Vector2(288f, 40f));
+        
+        
+        this.SetHeroCollectionRect("Slider/LvBox", new Vector2(-110f, 174f), new Vector2(73f, 31f));
+        this.SetHeroCollectionRect("Slider/LvBox/txt", Vector2.zero, new Vector2(73f, 31f));
+        this.SetHeroCollectionRect("LockBox/Icon", new Vector2(0f, 67f), new Vector2(61f, 74f));
+        this.SetHeroCollectionRect("Red", new Vector2(145f, 195f), new Vector2(84f, 84f));
+        this.transform.Find("nameTxt").GetComponent<TextMeshProUGUI>().fontSize = 30f;
+        TextMeshProUGUI levelText = this.transform.Find("Slider/LvBox/txt").GetComponent<TextMeshProUGUI>();
+        levelText.fontSize = 25f;
+        levelText.color = new Color32(87, 36, 60, 255);
+        levelText.alignment = TextAlignmentOptions.Center;
+        levelText.enableAutoSizing = true;
+        levelText.fontSizeMin = 18f;
+        levelText.fontSizeMax = 25f;
+        levelText.enableWordWrapping = false;
+        levelText.overflowMode = TextOverflowModes.Ellipsis;
+        this.SetHeroCollectionRect("Slider/FillArea", new Vector2(0f, -187f), new Vector2(260f, 24f));
+        this.SetHeroCollectionRect("Slider/FillArea/Fill", Vector2.zero, new Vector2(256f, 20f));
+        this.SetHeroCollectionRect("Slider/txt", new Vector2(0f, -187f), new Vector2(150f, 25f));
+        this.SetHeroCollectionRect("Slider/Icon_Up", new Vector2(141f, -187f), new Vector2(18f, 18f));
+        TextMeshProUGUI countText = this.transform.Find("Slider/txt").GetComponent<TextMeshProUGUI>();
+        countText.fontSize = 23f;
+        countText.color = new Color32(87, 36, 60, 255);
+        countText.alignment = TextAlignmentOptions.Center;
+        countText.enableAutoSizing = true;
+        countText.fontSizeMin = 17f;
+        countText.fontSizeMax = 23f;
+        countText.enableWordWrapping = false;
+        countText.overflowMode = TextOverflowModes.Ellipsis;
+    }
+
+    private void SetHeroCollectionRect(string path, Vector2 position, Vector2 size)
+    {
+        RectTransform rect = (path.Length == 0 ? this.transform : this.transform.Find(path)) as RectTransform;
+        if (rect == null) return;
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
+        rect.anchoredPosition = position;
+        rect.sizeDelta = size;
+    }
+
     public override void Show<T>(T t)
     {
         this.itemData = t as MainSoliderItemData;
@@ -87,6 +160,15 @@ public class MainSoliderItem : BaseUI
         // 对象池隐藏后，之前尚未结束的 Addressables 回调不允许再写入此卡。
         this.spineLoadToken++;
         this.roleLoadToken++;
+        this.typeIconLoadToken++;
+        if (this.typeIcon != null)
+        {
+            this.typeIcon.enabled = false;
+            this.typeIcon.sprite = null;
+        }
+        if (roleObj != null) Destroy(roleObj);
+        roleObj = null;
+        ClearCardSurface();
         base.Hide();
         if (this.lockBox != null)
         {
@@ -104,100 +186,87 @@ public class MainSoliderItem : BaseUI
     /// <summary>
     /// 
     /// </summary>
-    private void InitRole()
+    private async void InitRole()
     {
-        if (this.roleObj != null)
-        {
-            // 兼容上一版曾创建的战斗预制体卡面：切回 UI Spine 前先移除它。
-            GameObject.Destroy(this.roleObj);
-            this.roleObj = null;
-        }
-
-        this.roleLoadToken++;
-        this.spineLoadToken++;
-        if (BadNorthUIPreview.IsMapped(this.itemData.currRef.soliderType))
-        {
-            mSke_Anima.Clear();
-            mSke_Anima.gameObject.SetActive(false);
-            this.LoadBadNorthCardAsync(this.itemData.currRef.link, this.roleLoadToken, this.itemData.currRef.id);
-            return;
-        }
-
-        // 原角色继续使用 SkeletonGraphic，受 UI 遮罩裁切。
-        if (this.InitHeroPortrait())
-        {
-            return;
-        }
-
-        string url = this.itemData.currRef.link;
-        if (string.IsNullOrEmpty(url))
-        {
-            return;
-        }
-
-        this.roleLoadToken++;
-        int token = this.roleLoadToken;
-        this.InitRoleAsync(url, token);
+        if (roleObj != null) Destroy(roleObj);
+        roleObj = null;
+        ClearCardSurface();
+        mSke_Anima.Clear();
+        mSke_Anima.gameObject.SetActive(false);
+        spineLoadToken++;
+        int token = ++roleLoadToken;
+        SoliderRef reference = itemData.currRef;
+        bool IsCurrent() => this != null && token == roleLoadToken &&
+            gameObject.activeInHierarchy && itemData?.currRef?.id == reference.id;
+        await ReplaceCardSurfaceAsync(reference, IsCurrent);
     }
 
-#if false
-    // 英雄卡池使用 UI 立绘，避免复用战斗 Spine 预制体而影响局内单位。
-    private bool InitHeroPortrait()
+    private async Task ReplaceCardSurfaceAsync(SoliderRef reference, Func<bool> isCurrent)
     {
-        string portraitPath = this.GetHeroPortraitPath();
-        if (string.IsNullOrEmpty(portraitPath))
-        {
-            return false;
-        }
+        string address = RecoveredRoleCatalog.GetCardAddress(reference.soliderType, reference.level);
+        GameObject background = reference.isHero ? bgHero : bgNormal;
+        Image surface = background != null ? background.GetComponent<Image>() : null;
+        if (surface == null || string.IsNullOrEmpty(address)) return;
 
-        Texture2D portraitTexture = Resources.Load<Texture2D>(portraitPath);
-        RectTransform body = this.transform.Find("Body") as RectTransform;
-        if (portraitTexture == null || body == null)
-        {
-            return false;
-        }
-
-        Sprite portraitSprite = Sprite.Create(
-            portraitTexture,
-            this.GetHeroPortraitVisibleRect(portraitTexture),
-            new Vector2(0.5f, 0.5f),
-            100f);
-
-        GameObject portrait = new GameObject("HeroPortrait", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-        RectTransform rect = portrait.GetComponent<RectTransform>();
-        rect.SetParent(body, false);
-        rect.anchorMin = new Vector2(0.5f, 0.5f);
-        rect.anchorMax = new Vector2(0.5f, 0.5f);
-        rect.pivot = new Vector2(0.5f, 0.5f);
-        rect.anchoredPosition = new Vector2(0f, 0.2f);
-        rect.sizeDelta = new Vector2(145f, 205f);
-        // Body 是为战斗单位预制体保留的 200 倍缩放；UI 立绘需要抵消它。
-        rect.localScale = Vector3.one / 200f;
-
-        Image image = portrait.GetComponent<Image>();
-        image.sprite = portraitSprite;
-        image.preserveAspect = true;
-        image.raycastTarget = false;
-
-        this.roleObj = portrait;
-        return true;
-    }
-
-#endif
-
-    private async void LoadBadNorthCardAsync(string url, int token, int refId)
-    {
+        AsyncOperationHandle<Sprite> pending = default;
         try
         {
-            GameObject prefab = await ResMgr.Instance.GetOrLoadAddressableAsync<GameObject>(url);
-            if (this == null || token != this.roleLoadToken || !gameObject.activeInHierarchy
-                || itemData == null || itemData.currRef == null || itemData.currRef.id != refId) return;
-            roleObj = BadNorthUIPreview.Create(prefab, url, mSke_Anima.transform.parent,
-                new Vector2(190f, 190f), new Vector2(mOriginLocalPos.x, 45f));
-            if (roleObj != null) roleObj.transform.SetSiblingIndex(mSke_Anima.transform.GetSiblingIndex());
+            pending = Addressables.LoadAssetAsync<Sprite>(address);
+            Sprite source = await pending.Task;
+            if (!isCurrent() || surface == null || source == null ||
+                pending.Status != AsyncOperationStatus.Succeeded) return;
+
+            croppedCardSurface = CropRecoveredCard(source);
+            cardSurfaceImage = surface;
+            previousSurfaceType = surface.type;
+            previousPreserveAspect = surface.preserveAspect;
+            surface.type = Image.Type.Simple;
+            surface.preserveAspect = false;
+            surface.overrideSprite = croppedCardSurface;
+            surface.enabled = true;
+            if (RecoveredRoleCatalog.HasPrintedCardName(address))
+                this.transform.Find("nameTxt").GetComponent<TextMeshProUGUI>().text = string.Empty;
+            cardSurfaceHandle = pending;
+            pending = default;
         }
-        catch (Exception e) { Debug.LogError($"BadNorth card load failed url={url}, err={e}"); }
+        catch (Exception exception)
+        {
+            if (isCurrent()) Debug.LogError($"Unable to display recovered card {address}: {exception}");
+        }
+        finally
+        {
+            if (pending.IsValid()) Addressables.Release(pending);
+        }
     }
+
+    internal static Sprite CropRecoveredCard(Sprite source)
+    {
+        // Measured alpha envelope of the original HD card set, in a 512 × 1024 canvas.
+        Rect canvas = source.rect;
+        Rect art = new Rect(canvas.x + canvas.width * (62f / 512f),
+            canvas.y + canvas.height * (229f / 1024f),
+            canvas.width * (389f / 512f), canvas.height * (566f / 1024f));
+        return Sprite.Create(source.texture, art, new Vector2(.5f, .5f),
+            source.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+    }
+
+    private void ClearCardSurface()
+    {
+        if (cardSurfaceImage != null)
+        {
+            cardSurfaceImage.enabled = false;
+            cardSurfaceImage.overrideSprite = null;
+            cardSurfaceImage.type = previousSurfaceType;
+            cardSurfaceImage.preserveAspect = previousPreserveAspect;
+        }
+        cardSurfaceImage = null;
+        if (croppedCardSurface != null) Destroy(croppedCardSurface);
+        croppedCardSurface = null;
+        if (cardSurfaceHandle.IsValid()) Addressables.Release(cardSurfaceHandle);
+        cardSurfaceHandle = default;
+    }
+
+    private void OnDestroy() => ClearCardSurface();
 
     private async Task LoadSpine(int token, int refId, string spinePath)
     {
@@ -232,6 +301,7 @@ public class MainSoliderItem : BaseUI
             // 生成并标脏 UI 网格，确保当前页面立刻可见。
             mSke_Anima.Update(0f);
             mSke_Anima.UpdateMesh();
+            this.FitCardSpine(asset);
             mSke_Anima.SetVerticesDirty();
             mSke_Anima.SetMaterialDirty();
             Canvas.ForceUpdateCanvases();
@@ -245,6 +315,33 @@ public class MainSoliderItem : BaseUI
                 mSke_Anima.gameObject.SetActive(false);
             }
         }
+    }
+
+    // Native idle opaque bounds, measured from the current six isolated skins.
+    // Provenance: production/reports/ui-role-size-match-20261019/spine-visible-profiles.json.
+    // Regenerate these bounds if a portrait skin is replaced; do not fit each animation frame.
+    // Excludes transparent attachment rectangles. These are UI framing profiles,
+    // not combat transforms; keep the authored pose and a single scale for each card.
+    private void FitCardSpine(SkeletonDataAsset asset)
+    {
+        Rect bounds;
+        switch (itemData.currRef.soliderType)
+        {
+            case 1007: bounds = Rect.MinMaxRect(-97.78862f, -18.24017f, 82.90048f, 159.19131f); break;
+            case 1008: bounds = Rect.MinMaxRect(-63.20777f, -15f, 116.70555f, 91.89810f); break;
+            case 1014: bounds = Rect.MinMaxRect(-70.26224f, -12.83538f, 40.94921f, 112.63014f); break;
+            case 1016: bounds = Rect.MinMaxRect(-78.49350f, -12.51740f, 38.93738f, 125.49247f); break;
+            case 1025: bounds = Rect.MinMaxRect(-75.29888f, -17.67520f, 80.72398f, 154.21439f); break;
+            case 1026: bounds = Rect.MinMaxRect(-79.68225f, -17.67845f, 82.69799f, 156.44757f); break;
+            default: return;
+        }
+        float units = Mathf.Abs(asset.scale * mSke_Anima.MeshScale);
+        if (units < .00001f) return;
+        float scale = Mathf.Min(240f / 1.08f / bounds.width, 284f / 1.08f / bounds.height);
+        float facing = itemData.currRef.ScaleX < 0f ? -1f : 1f;
+        mSke_Anima.transform.localScale = new Vector3(facing * scale / units, scale / units, 1f);
+        mSke_Anima.transform.localPosition = new Vector3(-bounds.center.x * facing * scale,
+            25f - bounds.center.y * scale, 0f);
     }
 
     /// <summary>
@@ -708,6 +805,7 @@ public class MainSoliderItem : BaseUI
     public void InitData()
     {
         this.transform.Find("nameTxt").GetComponent<TextMeshProUGUI>().text = itemData.currRef.name;
+        this.RefreshTypeIcon();
 
         // 多背景：普通角色=背景0，英雄角色=背景1
         bool isHero = false;
@@ -750,11 +848,41 @@ public class MainSoliderItem : BaseUI
         this.OnChangeUpgrade();
     }
 
+    private async void RefreshTypeIcon()
+    {
+        if (!this.heroCollectionPresentation || this.typeIcon == null)
+        {
+            return;
+        }
+
+        int token = ++this.typeIconLoadToken;
+        this.typeIcon.enabled = false;
+        this.typeIcon.sprite = null;
+        if (!FightCounterAddressables.TryGetIconKeyByUnitType(this.itemData.currRef.soliderType, out _, out string iconKey))
+        {
+            return;
+        }
+
+        Sprite sprite = FightCounterRelationTip.GetRelationSprite(iconKey);
+        if (sprite == null)
+        {
+            sprite = await SpriteLoader.LoadSpriteAsync(iconKey);
+        }
+        if (this == null || this.typeIcon == null || token != this.typeIconLoadToken)
+        {
+            return;
+        }
+
+        this.typeIcon.sprite = sprite;
+        this.typeIcon.enabled = sprite != null;
+    }
+
     /// <summary>
     /// 
     /// </summary>
     public void OnChangeMoney()
     {
+        if (this.heroCollectionPresentation) this.OnChangeUpgrade();
         int val = this.itemData.currRef.coinNum;
         this.upBtn.GetComponentInChildren<TextMeshProUGUI>().color = PlayerMgr.Instance.HasMoney(val, false) ? Color.green : Color.red;
     }
@@ -784,7 +912,7 @@ public class MainSoliderItem : BaseUI
         if (this.itemData.IsCanUpgrade())
         {
             if (fillImage != null) fillImage.fillAmount = 1f;
-            Icon_Up.gameObject.SetActive(false);
+            Icon_Up.gameObject.SetActive(this.heroCollectionPresentation);
             // Icon_Fragment.gameObject.SetActive(false);
         }
         else
@@ -796,7 +924,7 @@ public class MainSoliderItem : BaseUI
             // Icon_Fragment.gameObject.SetActive(true);
         }
         sliderTrans.Find("txt").GetComponent<TextMeshProUGUI>().text = currNum.ToString() + "/" + maxNum.ToString();
-        sliderTrans.Find("LvBox/txt").GetComponent<TextMeshProUGUI>().text = itemData.currRef.level.ToString();
+        sliderTrans.Find("LvBox/txt").GetComponent<TextMeshProUGUI>().text = this.heroCollectionPresentation ? $"Lv.{itemData.currRef.level}" : itemData.currRef.level.ToString();
 
     }
 

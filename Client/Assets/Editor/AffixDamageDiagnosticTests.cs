@@ -18,6 +18,7 @@ public sealed class AffixDamageDiagnosticTests
     private bool previousLogging;
     private Random.State previousRandom;
 
+
     [SetUp]
     public void SetUp()
     {
@@ -162,5 +163,53 @@ public sealed class AffixDamageDiagnosticTests
         TestContext.WriteLine("1000 calls: disabled=" + disabledBytes + " bytes; old two-builder floor=" + oldBuilderFloor + " bytes");
         Assert.AreEqual(0L, disabledBytes, "Only this isolated modifier method is measured, not the whole attack.");
         Assert.Greater(oldBuilderFloor, disabledBytes);
+    }
+}
+
+public sealed class SquadStarAttributeTests
+{
+    [TestCase(1001, 1, false, 1, 6)]
+    [TestCase(1001, 2, false, 1, 6)]
+    [TestCase(1001, 3, false, 6, 1)]
+    [TestCase(1002, 2, false, 6, 1)]
+    [TestCase(1002, 3, false, 6, 1)]
+    [TestCase(1011, 2, true, 1, 6)]
+    [TestCase(1011, 3, true, 1, 6)]
+    public void StarConsolidationUsesTroopAndRank(int type, int quality, bool isHero, int multiplier, int capacity)
+    {
+        var reference = new SoliderRef { soliderType = type, quality = quality, isHero = isHero, att = 20, hp = 50, frequency = 2400, maxNum = 6 };
+        var unit = new SoliderData();
+        unit.SetRef(reference);
+        Assert.That(unit.att, Is.EqualTo(20 * multiplier));
+        Assert.That(unit.hp, Is.EqualTo(50 * multiplier));
+        Assert.That(unit.currAttSpeed, Is.EqualTo(2.4f).Within(.001f));
+        Assert.That(unit.maxNum, Is.EqualTo(capacity));
+        Assert.That(unit.IsFinalStar, Is.EqualTo(!isHero && quality == 3));
+
+        var tile = new FightBgItemData();
+        tile.Init();
+        tile.SetRef(reference);
+        tile.AddRoleData(unit);
+        Assert.That(tile.maxNum, Is.EqualTo(capacity));
+        Assert.That(tile.IsFull(), Is.EqualTo(capacity == 1));
+
+        unit.UpdataAttribute();
+        Assert.That(unit.att, Is.EqualTo(20 * multiplier));
+        Assert.That(unit.hp, Is.EqualTo(50 * multiplier));
+    }
+
+    [Test]
+    public void FinalStarCatalogCoversAllTwentyNormalSoldiers()
+    {
+        int[] types = { 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010,
+            1017, 1018, 1019, 1020, 1021, 1022, 1023, 1024, 1025, 1026 };
+        Assert.That(FinalStarSkillCatalog.All.Length, Is.EqualTo(types.Length));
+        foreach (int type in types)
+        {
+            FinalStarSkillSpec skill = FinalStarSkillCatalog.Get(type);
+            Assert.That(skill, Is.Not.Null, $"Soldier type {type}");
+            Assert.That(skill.Cooldown, Is.GreaterThan(0f));
+            Assert.That(skill.Description, Is.Not.Empty);
+        }
     }
 }
