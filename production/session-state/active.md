@@ -2,6 +2,8 @@
 
 ## Current Task: TapTap 小游戏 SDK 与打包 (2026-11-28)
 
+- root 修复默认编译宏，sdk_review 完成独立复查。
+
 - tap_impl 负责主工程 SDK 和构建入口，tap_review 独立复查，root 负责剥离微信插件和本机验证。微信 SDK 已移到工作区备份，TapTap AppID 暂未分配。
 
 ## Current Task: WebGL 网页视口适配
