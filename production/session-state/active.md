@@ -1,5 +1,13 @@
 # Active Session State
 
+## Current Task: TapTap 主界面定时 Banner
+
+- banner_ui 负责运行时与主界面，banner_review 独立复查，root 负责验证和交付。
+
+## Current Task: TapTap 小游戏广告适配
+
+- impl 负责运行时适配和构建配置，review 独立复查，root 负责集成验证和交付记录。
+
 ## Current Task: TapTap 小游戏 SDK 与打包 (2026-11-28)
 
 - root 修复默认编译宏，sdk_review 完成独立复查。

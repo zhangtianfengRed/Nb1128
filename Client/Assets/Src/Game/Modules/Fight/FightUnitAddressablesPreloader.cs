@@ -46,7 +46,7 @@ public static class FightUnitAddressablesPreloader
     // 每个网络/资源操作均使用非阻塞超时，避免小游戏端 Addressables handle 永远不结束。
     private const float DOWNLOAD_OPERATION_TIMEOUT_SECONDS = 20f;
     private const float LOAD_OPERATION_TIMEOUT_SECONDS = 20f;
-    private const float PRELOAD_TOTAL_TIMEOUT_SECONDS = 30f;
+    private const float PRELOAD_TOTAL_TIMEOUT_SECONDS = 50f;
 
     // 派生缓存：避免每局战斗都全表扫描 tb_unit_ref / tb_skill_ref
     // - soliderType -> (link/link01/bulletLink/vfx)
@@ -149,193 +149,152 @@ public static class FightUnitAddressablesPreloader
         List<string> downloadKeys = new List<string>(keys.Count);
         foreach (var k in keys) downloadKeys.Add(k);
 
-        // 4.0) 先判断是否真的需要下载：WebGL 下每次都调用 DownloadDependencies 会导致看起来“每次都在下载”
-        // 使用 IEnumerable 重载（避免 IList<object> obsolete）
-        long downloadBytes = 0;
-        AsyncOperationHandle<long> sizeHandle = default;
-        try
+        // 直接请求依赖，复用 Addressables 缓存并下载缺失的包。
+        // 批量下载失败后按现有平台策略决定是否逐个重试。
+        bool useBatchDownloadTimeout = true;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        // TapTap 的首批资源下载可能超过 20 秒，整轮预加载仍由总时限兜底。
+        useBatchDownloadTimeout = !TapTapAdWrapper.IsTapTapHost();
+#endif
+        bool ok = false;
+        AsyncOperationHandle downloadHandle = default;
+        for (int attempt = 0; attempt < MAX_BATCH_DOWNLOAD_ATTEMPTS && !ok; attempt++)
         {
-            // 某些 Addressables 版本会把 IList<object> 重载标记 obsolete；
-            // 这里显式走 IEnumerable 重载，并额外加 pragma 兜底，避免在不同分析器/编译器下出现误报。
+            try
+            {
 #pragma warning disable CS0618
-            // 使用 IEnumerable 重载，避免 IList<object> obsolete
-            sizeHandle = Addressables.GetDownloadSizeAsync((System.Collections.IEnumerable)downloadKeys);
+                // 使用 IEnumerable 重载，避免 IList<object> obsolete
+                downloadHandle = Addressables.DownloadDependenciesAsync((System.Collections.IEnumerable)downloadKeys, Addressables.MergeMode.Union, false);
 #pragma warning restore CS0618
-        }
-        catch
-        {
-            sizeHandle = default;
-        }
-        TrackActiveHandle(sizeHandle);
-        if (sizeHandle.IsValid())
-        {
-            float sizeStart = Time.realtimeSinceStartup;
-            while (!sizeHandle.IsDone && Time.realtimeSinceStartup - sizeStart <= DOWNLOAD_OPERATION_TIMEOUT_SECONDS)
+            }
+            catch
+            {
+                downloadHandle = default;
+            }
+            TrackActiveHandle(downloadHandle);
+
+            if (!downloadHandle.IsValid())
+            {
+                yield return null;
+                if (generation != s_preloadGeneration) yield break;
+                continue;
+            }
+
+            float downloadStart = Time.realtimeSinceStartup;
+            while (!downloadHandle.IsDone)
             {
                 if (Time.realtimeSinceStartup - preloadStartedAt > PRELOAD_TOTAL_TIMEOUT_SECONDS)
                 {
-                    ReleaseActiveHandle(sizeHandle);
-                    FailPreload("Preload", "<batch>", "TotalTimeout", null);
+                    Debug.LogWarning($"[FightUnitPreload] 批量下载达到预加载总时限 {PRELOAD_TOTAL_TIMEOUT_SECONDS}s，进度={downloadHandle.PercentComplete:P0}，资源数={downloadKeys.Count}");
+                    ReleaseActiveHandle(downloadHandle);
+                    FailPreload("DownloadDependenciesAsync(batch)", "<batch>", "TotalTimeout", null);
                     yield break;
                 }
-                yield return null;
-                if (generation != s_preloadGeneration) yield break;
-            }
-            if (sizeHandle.Status == AsyncOperationStatus.Succeeded)
-            {
-                downloadBytes = sizeHandle.Result;
-            }
-            else
-            {
-                Debug.LogWarning($"[FightUnitPreload] stage=GetDownloadSize key=<batch> status={sizeHandle.Status} exception={sizeHandle.OperationException}");
-            }
-            ReleaseActiveHandle(sizeHandle);
-        }
-
-        // 4.1) 下载依赖：优先批量下载（非 obsolete：IEnumerable keys + MergeMode）
-        // 若平台偶发返回 invalid handle，再回退到逐 key 下载（与你们之前的策略一致）。
-        if (downloadBytes > 0)
-        {
-            bool ok = false;
-            AsyncOperationHandle downloadHandle = default;
-            for (int attempt = 0; attempt < MAX_BATCH_DOWNLOAD_ATTEMPTS && !ok; attempt++)
-            {
+                if (useBatchDownloadTimeout && Time.realtimeSinceStartup - downloadStart > DOWNLOAD_OPERATION_TIMEOUT_SECONDS)
+                {
+                    Debug.LogWarning($"[FightUnitPreload] stage=DownloadDependenciesAsync(batch) key=<batch> status={downloadHandle.Status} exception={downloadHandle.OperationException} timeout={DOWNLOAD_OPERATION_TIMEOUT_SECONDS}s");
+                    break;
+                }
+                float d = 0f;
                 try
                 {
-                    // 同上：显式 IEnumerable + pragma 兜底，避免误报 obsolete
-#pragma warning disable CS0618
-                    // 使用 IEnumerable 重载，避免 IList<object> obsolete
-                    downloadHandle = Addressables.DownloadDependenciesAsync((System.Collections.IEnumerable)downloadKeys, Addressables.MergeMode.Union, false);
-#pragma warning restore CS0618
+                    var st = downloadHandle.GetDownloadStatus();
+                    if (st.TotalBytes > 0) d = Mathf.Clamp01((float)st.DownloadedBytes / st.TotalBytes);
+                    else d = Mathf.Clamp01(downloadHandle.PercentComplete);
                 }
                 catch
                 {
-                    downloadHandle = default;
-                }
-                TrackActiveHandle(downloadHandle);
-
-                if (!downloadHandle.IsValid())
-                {
-                    yield return null;
-                    if (generation != s_preloadGeneration) yield break;
-                    continue;
+                    d = Mathf.Clamp01(downloadHandle.PercentComplete);
                 }
 
-                float downloadStart = Time.realtimeSinceStartup;
-                while (!downloadHandle.IsDone)
-                {
-                    if (Time.realtimeSinceStartup - preloadStartedAt > PRELOAD_TOTAL_TIMEOUT_SECONDS)
-                    {
-                        ReleaseActiveHandle(downloadHandle);
-                        FailPreload("Preload", "<batch>", "TotalTimeout", null);
-                        yield break;
-                    }
-                    if (Time.realtimeSinceStartup - downloadStart > DOWNLOAD_OPERATION_TIMEOUT_SECONDS)
-                    {
-                        Debug.LogWarning($"[FightUnitPreload] stage=DownloadDependenciesAsync(batch) key=<batch> status={downloadHandle.Status} exception={downloadHandle.OperationException} timeout={DOWNLOAD_OPERATION_TIMEOUT_SECONDS}s");
-                        break;
-                    }
-                    float d = 0f;
-                    try
-                    {
-                        var st = downloadHandle.GetDownloadStatus();
-                        if (st.TotalBytes > 0) d = Mathf.Clamp01((float)st.DownloadedBytes / st.TotalBytes);
-                        else d = Mathf.Clamp01(downloadHandle.PercentComplete);
-                    }
-                    catch
-                    {
-                        d = Mathf.Clamp01(downloadHandle.PercentComplete);
-                    }
-
-                    onProgress?.Invoke(d * 0.5f);
-                    yield return null;
-                    if (generation != s_preloadGeneration) yield break;
-                }
-
-                if (downloadHandle.Status == AsyncOperationStatus.Succeeded)
-                {
-                    ok = true;
-                }
-                else
-                {
-                    Debug.LogError($"[FightUnitPreload] DownloadDependenciesAsync(batch) 失败: status={downloadHandle.Status}, err={(downloadHandle.IsValid() ? downloadHandle.OperationException : null)}");
-                }
-
-                ReleaseActiveHandle(downloadHandle);
-                downloadHandle = default;
+                onProgress?.Invoke(d * 0.5f);
+                yield return null;
+                if (generation != s_preloadGeneration) yield break;
             }
 
-            // WebGL/小游戏超时后底层请求未必真正停止；本轮直接失败，禁止立即 batch 重试或逐 key 叠加请求。
-            if (!ok && !ALLOW_PER_KEY_DOWNLOAD_FALLBACK)
+            if (downloadHandle.Status == AsyncOperationStatus.Succeeded)
             {
-                FailPreload("DownloadDependenciesAsync", "<batch>", "BatchFailedNoOverlapRetry", null);
-                yield break;
-            }
-
-            if (!ok)
-            {
-                int dlTotal = downloadKeys.Count;
-                int dlDone = 0;
-                for (int i = 0; i < downloadKeys.Count; i++)
-                {
-                    string k = downloadKeys[i];
-                    AsyncOperationHandle h = default;
-                    Exception downloadStartException = null;
-                    for (int attempt = 0; attempt < MAX_LOAD_START_ATTEMPTS; attempt++)
-                    {
-                        try { h = Addressables.DownloadDependenciesAsync(k, false); }
-                        catch (Exception e) { h = default; downloadStartException = e; }
-                        if (h.IsValid()) break;
-                        yield return null;
-                        if (generation != s_preloadGeneration) yield break;
-                    }
-                    TrackActiveHandle(h);
-
-                    if (!h.IsValid())
-                    {
-                        FailPreload("DownloadDependenciesAsync", k, "InvalidHandle", downloadStartException);
-                        yield break;
-                    }
-
-                    float keyDownloadStart = Time.realtimeSinceStartup;
-                    while (!h.IsDone)
-                    {
-                        if (Time.realtimeSinceStartup - preloadStartedAt > PRELOAD_TOTAL_TIMEOUT_SECONDS)
-                        {
-                            ReleaseActiveHandle(h);
-                            FailPreload("Preload", k, "TotalTimeout", null);
-                            yield break;
-                        }
-                        if (Time.realtimeSinceStartup - keyDownloadStart > DOWNLOAD_OPERATION_TIMEOUT_SECONDS)
-                        {
-                            ReleaseActiveHandle(h);
-                            FailPreload("DownloadDependenciesAsync", k, "Timeout", null);
-                            yield break;
-                        }
-                        float p = (dlTotal > 0) ? ((dlDone + h.PercentComplete) / dlTotal) : 1f;
-                        onProgress?.Invoke(p * 0.5f);
-                        yield return null;
-                        if (generation != s_preloadGeneration) yield break;
-                    }
-
-                    if (h.Status != AsyncOperationStatus.Succeeded)
-                    {
-                        Exception operationException = h.IsValid() ? h.OperationException : null;
-                        string status = h.Status.ToString();
-                        ReleaseActiveHandle(h);
-                        FailPreload("DownloadDependenciesAsync", k, status, operationException);
-                        yield break;
-                    }
-
-                    ReleaseActiveHandle(h);
-                    dlDone++;
-                    onProgress?.Invoke(((float)dlDone / dlTotal) * 0.5f);
-                }
+                ok = true;
             }
             else
             {
-                onProgress?.Invoke(0.5f);
+                Debug.LogError($"[FightUnitPreload] DownloadDependenciesAsync(batch) 失败: status={downloadHandle.Status}, err={(downloadHandle.IsValid() ? downloadHandle.OperationException : null)}");
             }
+
+            ReleaseActiveHandle(downloadHandle);
+            downloadHandle = default;
+        }
+
+        // WebGL/小游戏超时后底层请求未必真正停止；本轮直接失败，禁止立即 batch 重试或逐 key 叠加请求。
+        if (!ok && !ALLOW_PER_KEY_DOWNLOAD_FALLBACK)
+        {
+            FailPreload("DownloadDependenciesAsync", "<batch>", "BatchFailedNoOverlapRetry", null);
+            yield break;
+        }
+
+        if (!ok)
+        {
+            int dlTotal = downloadKeys.Count;
+            int dlDone = 0;
+            for (int i = 0; i < downloadKeys.Count; i++)
+            {
+                string k = downloadKeys[i];
+                AsyncOperationHandle h = default;
+                Exception downloadStartException = null;
+                for (int attempt = 0; attempt < MAX_LOAD_START_ATTEMPTS; attempt++)
+                {
+                    try { h = Addressables.DownloadDependenciesAsync(k, false); }
+                    catch (Exception e) { h = default; downloadStartException = e; }
+                    if (h.IsValid()) break;
+                    yield return null;
+                    if (generation != s_preloadGeneration) yield break;
+                }
+                TrackActiveHandle(h);
+
+                if (!h.IsValid())
+                {
+                    FailPreload("DownloadDependenciesAsync", k, "InvalidHandle", downloadStartException);
+                    yield break;
+                }
+
+                float keyDownloadStart = Time.realtimeSinceStartup;
+                while (!h.IsDone)
+                {
+                    if (Time.realtimeSinceStartup - preloadStartedAt > PRELOAD_TOTAL_TIMEOUT_SECONDS)
+                    {
+                        ReleaseActiveHandle(h);
+                        FailPreload("Preload", k, "TotalTimeout", null);
+                        yield break;
+                    }
+                    if (Time.realtimeSinceStartup - keyDownloadStart > DOWNLOAD_OPERATION_TIMEOUT_SECONDS)
+                    {
+                        ReleaseActiveHandle(h);
+                        FailPreload("DownloadDependenciesAsync", k, "Timeout", null);
+                        yield break;
+                    }
+                    float p = (dlTotal > 0) ? ((dlDone + h.PercentComplete) / dlTotal) : 1f;
+                    onProgress?.Invoke(p * 0.5f);
+                    yield return null;
+                    if (generation != s_preloadGeneration) yield break;
+                }
+
+                if (h.Status != AsyncOperationStatus.Succeeded)
+                {
+                    Exception operationException = h.IsValid() ? h.OperationException : null;
+                    string status = h.Status.ToString();
+                    ReleaseActiveHandle(h);
+                    FailPreload("DownloadDependenciesAsync", k, status, operationException);
+                    yield break;
+                }
+
+                ReleaseActiveHandle(h);
+                dlDone++;
+                onProgress?.Invoke(((float)dlDone / dlTotal) * 0.5f);
+            }
+        }
+        else
+        {
+            onProgress?.Invoke(0.5f);
         }
 
         // 5) 限流并发加载 prefab 并写入缓存（提升加载速度，同时控制内存峰值）

@@ -15,6 +15,9 @@ public class MainView : BaseView
     private MainViewTop top;
     private MainViewMiddle middle;
     private MainMgr tabEventOwner;
+#if UNITY_WEBGL && !UNITY_EDITOR
+    private TapTapTopBanner tapTapBanner;
+#endif
     private Button shopNavBtn; // 主界面导航菜单上的 Button_01（兼容入口）
     private GameObject shopNavLockGo; // Button_01 下的 lock 节点（用于未解锁提示）
     private GameObject shopNavRedGo; // 商城红点（仅在解锁且有免费可领/可买时显示）
@@ -53,6 +56,9 @@ public class MainView : BaseView
         // 兼容：主界面导航菜单 Button_01 直接打开商城
         this.BindShopNavButton();
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        this.tapTapBanner = TapTapTopBanner.Attach(gameObject, PanelId.Main);
+#endif
     }
     public override void Show()
     {
@@ -97,6 +103,9 @@ public class MainView : BaseView
 
     private void ReleasePresentationCallbacks()
     {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        this.tapTapBanner?.SetScreenVisible(false);
+#endif
         this.UnbindTabEvents();
         this.BindShopNavButtonEvents(false);
         this.BindShopRedEvents(false);
@@ -167,6 +176,9 @@ public class MainView : BaseView
 
     private void ApplyMainInfoVisibilityByTab(EMainTab tab)
     {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        this.tapTapBanner?.SetScreenVisible(tab == EMainTab.Fight);
+#endif
         // 兜底：若节点引用未找到（层级变化/外部重构），再扫一次
         if (this.topGo == null || this.leftGo == null || this.rightGo == null || this.desktopShortcutGo == null)
         {

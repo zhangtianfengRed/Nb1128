@@ -8,6 +8,9 @@ using TTSDK;
 
 public class AdMgr : BaseMgr<AdMgr>, IMgr
 {
+#if UNITY_WEBGL && !UNITY_EDITOR
+    internal TapTapAdWrapper TapTapBanner => platformWrapper as TapTapAdWrapper;
+#endif
     private IAdPlatformWrapper platformWrapper;
     private const string PREF_KEY_REWARDED_ID_EDITOR = "douyin_ad_rewarded_id";
     private const string DEFAULT_REWARDED_ID_EDITOR = "2kdb5e0iljdepetmov";
@@ -273,6 +276,12 @@ public class AdMgr : BaseMgr<AdMgr>, IMgr
         platformWrapper = new WXAdWrapper();
         Debug.Log("[AdMgr] 使用微信平台广告Wrapper");
 #elif UNITY_WEBGL
+        var tapTapAdConfig = Resources.Load<TextAsset>(TapTapAdWrapper.BuildConfigResource);
+        if (tapTapAdConfig != null || TapTapAdWrapper.IsTapTapHost())
+        {
+            platformWrapper = new TapTapAdWrapper(tapTapAdConfig);
+            return;
+        }
         // WebGL 非容器环境：免广告直接成功（避免PC广告模拟UI在WebGL环境下干扰/阻塞）
         platformWrapper = new PCAdWrapper(instantSuccess: true);
         Debug.Log("[AdMgr] 使用PC免广告Wrapper（WebGL非容器环境）");
@@ -439,7 +448,11 @@ public class AdMgr : BaseMgr<AdMgr>, IMgr
             TryEndAdLoadingMask(loadingToken);
             RecoverAudioAfterAd();
             // WebGL 非容器环境兜底：即便平台/宏误配导致返回“非容器”错误，也按免广告成功处理
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if (!(platformWrapper is TapTapAdWrapper) && Application.platform == RuntimePlatform.WebGLPlayer &&
+#else
             if (Application.platform == RuntimePlatform.WebGLPlayer &&
+#endif
                 !string.IsNullOrEmpty(err) &&
                 (err.Contains("InContainerEnv=false") || err.Contains("非抖音容器环境") || err.Contains("容器环境")))
             {
@@ -465,6 +478,9 @@ public class AdMgr : BaseMgr<AdMgr>, IMgr
                 {
                     // 重要：拉起超时除了关遮罩，还必须走失败回调，避免战斗暂停/弹窗/流程卡死。
                     // 这里用 safeFailed 做一次性保护，避免后续晚到回调重复结算。
+#if UNITY_WEBGL && !UNITY_EDITOR
+                    if (platformWrapper is TapTapAdWrapper tapTapWrapper) tapTapWrapper.CancelPendingAd();
+#endif
                     safeFailed?.Invoke("广告服务超时（未收到回调）");
                 }
             );
@@ -558,7 +574,11 @@ public class AdMgr : BaseMgr<AdMgr>, IMgr
             interstitialInFlight = false;
             TryEndAdLoadingMask(loadingToken);
             RecoverAudioAfterAd();
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if (!(platformWrapper is TapTapAdWrapper) && Application.platform == RuntimePlatform.WebGLPlayer &&
+#else
             if (Application.platform == RuntimePlatform.WebGLPlayer &&
+#endif
                 !string.IsNullOrEmpty(err) &&
                 (err.Contains("InContainerEnv=false") || err.Contains("非抖音容器环境") || err.Contains("容器环境")))
             {
@@ -579,6 +599,9 @@ public class AdMgr : BaseMgr<AdMgr>, IMgr
                 blockRaycasts: true,
                 onTimeout: () =>
                 {
+#if UNITY_WEBGL && !UNITY_EDITOR
+                    if (platformWrapper is TapTapAdWrapper tapTapWrapper) tapTapWrapper.CancelPendingAd();
+#endif
                     safeFailed?.Invoke("广告服务超时（未收到回调）");
                 }
             );

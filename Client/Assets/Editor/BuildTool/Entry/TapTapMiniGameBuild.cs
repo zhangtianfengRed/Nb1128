@@ -58,6 +58,7 @@ namespace BuildTool.Entry
             var addressables = TemporaryAddressablesBuiltinOverride.Apply(context, settings);
             try
             {
+                using var adConfig = ImportAdConfig();
                 PlayerSettings.bundleVersion = version;
                 PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.WebGL, false);
                 PlayerSettings.SetGraphicsAPIs(BuildTarget.WebGL, new[] { GraphicsDeviceType.OpenGLES3 });
@@ -77,6 +78,60 @@ namespace BuildTool.Entry
                 settings.BuildAddressablesWithPlayerBuild = previousBuildOption;
                 addressables.Restore();
                 UnityEngine.Object.DestroyImmediate(config);
+            }
+        }
+
+        private static IDisposable ImportAdConfig()
+        {
+            // BuildTool.Editor cannot reference the game's predefined runtime assembly.
+            const string path = "Assets/Resources/TapTapMiniGameAdBuildConfig.json";
+            if (File.Exists(path) || File.Exists(path + ".meta"))
+                throw new InvalidOperationException($"Remove stale TapTap build configuration at {path} before retrying.");
+
+            var config = new TapTapAdBuildConfig
+            {
+                rewardedAdUnitId = Environment.GetEnvironmentVariable("NB_TAPTAP_REWARDED_AD_UNIT_ID")?.Trim() ?? "",
+                interstitialAdUnitId = Environment.GetEnvironmentVariable("NB_TAPTAP_INTERSTITIAL_AD_UNIT_ID")?.Trim() ?? "",
+                bannerAdUnitId = Environment.GetEnvironmentVariable("NB_TAPTAP_BANNER_AD_UNIT_ID")?.Trim() ?? ""
+            };
+            var cleanup = new TemporaryAdConfig(path);
+            try
+            {
+                File.WriteAllText(path, JsonUtility.ToJson(config));
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+                if (AssetDatabase.LoadAssetAtPath<TextAsset>(path) == null)
+                    throw new InvalidOperationException($"TapTap ad build configuration was not imported: {path}");
+                return cleanup;
+            }
+            catch
+            {
+                cleanup.Dispose();
+                throw;
+            }
+        }
+
+        [Serializable]
+        private sealed class TapTapAdBuildConfig
+        {
+            public string rewardedAdUnitId;
+            public string interstitialAdUnitId;
+            public string bannerAdUnitId;
+        }
+
+        private sealed class TemporaryAdConfig : IDisposable
+        {
+            private readonly string path;
+
+            internal TemporaryAdConfig(string path) => this.path = path;
+
+            public void Dispose()
+            {
+                if (!AssetDatabase.DeleteAsset(path) && File.Exists(path))
+                {
+                    File.Delete(path);
+                    File.Delete(path + ".meta");
+                    AssetDatabase.Refresh();
+                }
             }
         }
 

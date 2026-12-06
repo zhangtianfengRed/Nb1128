@@ -5,7 +5,10 @@ param(
     [ValidatePattern('^\d+\.\d+\.\d+$')]
     [string]$Version = '1.0.0',
     [string]$UnityPath,
-    [switch]$VerifySdk
+    [switch]$VerifySdk,
+    [string]$RewardedAdUnitId = $env:NB_TAPTAP_REWARDED_AD_UNIT_ID,
+    [string]$InterstitialAdUnitId = $env:NB_TAPTAP_INTERSTITIAL_AD_UNIT_ID,
+    [string]$BannerAdUnitId = $env:NB_TAPTAP_BANNER_AD_UNIT_ID
 )
 
 $ErrorActionPreference = 'Stop'
@@ -64,6 +67,9 @@ $env:NB_TAPTAP_APP_ID = $AppId
 $env:NB_TAPTAP_CDN = $CdnUrl
 $env:NB_TAPTAP_EXPORT = $export
 $env:NB_TAPTAP_VERSION = $Version
+$env:NB_TAPTAP_REWARDED_AD_UNIT_ID = $RewardedAdUnitId
+$env:NB_TAPTAP_INTERSTITIAL_AD_UNIT_ID = $InterstitialAdUnitId
+$env:NB_TAPTAP_BANNER_AD_UNIT_ID = $BannerAdUnitId
 
 # Only replace the selected define lines. Unity and the exporter may persist other settings.
 $definesPattern = [regex]'(?m)^(    (?:WebGL|Standalone): )([^\r\n]*)'

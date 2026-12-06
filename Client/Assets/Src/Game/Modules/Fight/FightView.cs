@@ -22,6 +22,9 @@ public class FightView : BaseView
     private FightViewRight right;
     private BaseFightView bottom;
     private FightRealtimeOverlayView realtimeOverlay;
+#if UNITY_WEBGL && !UNITY_EDITOR
+    private TapTapTopBanner tapTapBanner;
+#endif
     // private RoleCenter roleCenter;
     // private BulletCenter bulletCenter;
 
@@ -29,6 +32,9 @@ public class FightView : BaseView
     {
         base.Init();
         this.panelId = PanelId.Fight;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        this.tapTapBanner = TapTapTopBanner.Attach(gameObject, PanelId.Fight);
+#endif
 
         // Button btn;
         // btn = this.transform.Find("top/closeBtn").GetComponent<Button>();
@@ -71,6 +77,9 @@ public class FightView : BaseView
     }
     public override void Hide()
     {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        this.tapTapBanner?.SetScreenVisible(false);
+#endif
         base.Hide();
         SoliderInfoOverlay.HideIfOpen();
         this.middle.Hide();
@@ -86,6 +95,9 @@ public class FightView : BaseView
     }
     public void OnEnterLevelResult(bool flag)
     {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        this.tapTapBanner?.SetScreenVisible(false);
+#endif
         this.top.OnEnterLevelResult(flag);
         this.right.OnEnterLevelResult(flag);
         this.middle.OnEnterLevelResult(flag);
@@ -105,6 +117,9 @@ public class FightView : BaseView
 
     public void OnStartArrange()
     {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        this.tapTapBanner?.SetScreenVisible(false);
+#endif
         SoliderInfoOverlay.Preload();
         try
         {
@@ -167,12 +182,19 @@ public class FightView : BaseView
         this.right.OnStartAttack();
         this.middle.OnStartAttack();
         this.bottom.OnStartAttack();
+#if UNITY_WEBGL && !UNITY_EDITOR
+        if (this.tapTapBanner != null)
+            this.tapTapBanner.SetScreenVisible(!GuideMgr.Instance.IsFirstFight());
+#endif
         // this.roleCenter.OnStartAttack();
         // this.bulletCenter.OnStartAttack();
 
     }
     public void OnStopAttack()
     {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        this.tapTapBanner?.SetScreenVisible(false);
+#endif
         this.top.OnStopAttack();
         this.right.OnStopAttack();
         this.middle.OnStopAttack();
@@ -209,6 +231,9 @@ public class FightView : BaseView
     }
     public void OnEndFight()
     {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        this.tapTapBanner?.SetScreenVisible(false);
+#endif
         SoliderInfoOverlay.HideIfOpen();
         this.top.OnEndFight();
         this.right.OnEndFight();

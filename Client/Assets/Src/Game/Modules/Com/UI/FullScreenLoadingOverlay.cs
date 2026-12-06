@@ -12,6 +12,7 @@ public sealed class FullScreenLoadingOverlay : MonoBehaviour
 {
     private static FullScreenLoadingOverlay s_instance;
     private static int s_refCount;
+    public static bool IsVisible => s_refCount > 0;
     private static bool s_loggedMissingMessage;
 
     private CanvasGroup canvasGroup;

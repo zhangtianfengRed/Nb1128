@@ -16,6 +16,18 @@
 
 还未取得小游戏 AppID 时，可运行 `.\Build-TapTap-MiniGame.bat -VerifySdk` 检查 SDK 导入、WebGL 目标和脚本编译。该模式输出日志。
 
+在 Dirichlet 媒体管理平台创建「小游戏」媒体，并取得各类广告位 ID（`adUnitId`）。`Build-TapTap-MiniGame.bat` 和 `TapTap-Packager\Build-TapTap.bat` 均支持下列广告参数。
+
+| 广告 | 打包参数 | 环境变量 |
+| --- | --- | --- |
+| 激励视频 | `-RewardedAdUnitId` | `NB_TAPTAP_REWARDED_AD_UNIT_ID` |
+| 横幅 | `-BannerAdUnitId` | `NB_TAPTAP_BANNER_AD_UNIT_ID` |
+| 插屏 | `-InterstitialAdUnitId` | `NB_TAPTAP_INTERSTITIAL_AD_UNIT_ID` |
+
+测试媒体切换到正式媒体时，替换对应广告位 ID 后重新打包。TapTap 小游戏 AppID 仍由 `-AppId` 单独指定，快捷打包入口沿用其项目 AppID。缺少广告位 ID 时，对应广告不可用。
+
+参考 [Dirichlet 小游戏媒体接入](https://ssp.dirichlet.cn/docs/mini-program-guide/) 和 [TapTap Unity 广告接口](https://developer.taptap.cn/minigameapidoc/dev/engine/unity-adaptation/unity-ad/)。
+
 参考 [TapTap Unity 接入与打包](https://developer.taptap.cn/minigameapidoc/dev/engine/unity-adaptation/unity-webGL/) 和 [资源部署](https://developer.taptap.cn/minigameapidoc/dev/engine/unity-adaptation/resource/)。
 
 ### Windows 网页试玩包

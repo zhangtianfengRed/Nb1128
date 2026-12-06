@@ -1,10 +1,18 @@
 param(
     [string]$RepoPath,
     [string]$UnityPath,
-    [switch]$Preview
+    [switch]$Preview,
+    [string]$RewardedAdUnitId = $env:NB_TAPTAP_REWARDED_AD_UNIT_ID,
+    [string]$BannerAdUnitId = $env:NB_TAPTAP_BANNER_AD_UNIT_ID,
+    [string]$InterstitialAdUnitId = $env:NB_TAPTAP_INTERSTITIAL_AD_UNIT_ID,
+    [switch]$TestAds
 )
 
 $ErrorActionPreference = 'Stop'
+if ($TestAds) {
+    if (!$PSBoundParameters.ContainsKey('RewardedAdUnitId')) { $RewardedAdUnitId = '1081572' }
+    if (!$PSBoundParameters.ContainsKey('BannerAdUnitId')) { $BannerAdUnitId = '1081574' }
+}
 $appId = '1104159'
 $cdnRoot = "https://gamecasual.redtianfeng.xyz/xiaobingclg2026/taptap/$appId"
 $releasedVersion = [version]'1.0.1'
@@ -59,6 +67,7 @@ try {
     Write-Host "App ID: $appId | Version: $version"
     Write-Host "Output: $destination"
     Write-Host "CDN URL: $cdnUrl"
+    if ($TestAds) { Write-Host "Test ad units: rewarded=$RewardedAdUnitId, banner=$BannerAdUnitId" }
     if ($Preview) { return }
 
     $previous = @(Get-ChildItem -LiteralPath $buildRoot -Directory -Filter "$version-*" |
@@ -66,6 +75,9 @@ try {
     $buildArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $builder,
         '-AppId', $appId, '-CdnUrl', $cdnUrl, '-Version', $version)
     if ($UnityPath) { $buildArgs += @('-UnityPath', $UnityPath) }
+    if ($RewardedAdUnitId) { $buildArgs += @('-RewardedAdUnitId', $RewardedAdUnitId) }
+    if ($BannerAdUnitId) { $buildArgs += @('-BannerAdUnitId', $BannerAdUnitId) }
+    if ($InterstitialAdUnitId) { $buildArgs += @('-InterstitialAdUnitId', $InterstitialAdUnitId) }
     & powershell.exe @buildArgs
     if ($LASTEXITCODE -ne 0) { throw "TapTap build failed. Check the build log printed above." }
 
